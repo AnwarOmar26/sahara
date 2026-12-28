@@ -1,0 +1,502 @@
+﻿import { test, expect, type Browser, type Page } from "@playwright/test";
+import fs from "node:fs";
+const bank = ["quiz-curated", "quiz-party"].flatMap((file) =>
+  JSON.parse(fs.readFileSync("data/" + file + ".json", "utf8")),
+);
+let pages: Page[] = [];
+const errors: string[] = [];
+async function join(browser: Browser, name: string, host = false) {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  const page = await context.newPage();
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/");
+  await page.getByLabel("شو منناديلك؟").fill(name);
+  if (host) {
+    await page.getByText("أنا مضيف السهرة", { exact: true }).click();
+    await page.getByLabel("رمز المضيف من اللابتوب").fill("browser-test-host");
+  }
+  await page.getByRole("button", { name: "فوت عالسهرة" }).click();
+  await expect(
+    page.getByRole("heading", { name: "جمّع الرفقة. خلّينا نلعب." }),
+  ).toBeVisible();
+  return page;
+}
+test.describe.serial("phone browsers over the local server", () => {
+  test.afterAll(async () => {
+    for (const p of pages) await p.context().close();
+  });
+  test("join, play simultaneous quiz, commit one point, reconnect and cancel next match", async ({
+    browser,
+  }) => {
+    pages = [];
+    for (let i = 0; i < 4; i++)
+      pages.push(await join(browser, "رفيق " + (i + 1), i === 0));
+    const host = pages[0];
+    await expect(host.getByLabel("نوع الأسئلة")).toHaveValue("party");
+    await host.getByLabel("عدد الأسئلة / الجولات").fill("1");
+    await host.getByRole("button", { name: "بلّش اللعبة" }).click();
+    await expect(
+      host.getByRole("heading", { name: "أسرع جواب", exact: true, level: 1 }),
+    ).toBeVisible();
+    const question = await host.locator(".question h2").innerText();
+    const q = bank.find((q: any) => q.question === question);
+    expect(q).toBeTruthy();
+    for (let i = 0; i < 4; i++) {
+      await expect(pages[i].locator(".question h2")).toHaveText(question);
+      await pages[i]
+        .getByRole("button", {
+          name:
+            i === 0 ? q.answer : q.options.find((o: string) => o !== q.answer),
+          exact: false,
+        })
+        .click();
+    }
+    await expect(
+      host.getByRole("button", { name: "احسم النتيجة" }),
+    ).toBeVisible();
+    await host.getByRole("button", { name: "احسم النتيجة" }).click();
+    await expect(
+      host.getByRole("heading", { name: "هيدي إلكن!" }),
+    ).toBeVisible();
+    await expect(
+      host.getByRole("heading", { name: "رفيق 1", exact: true }),
+    ).toBeVisible();
+    await host.getByRole("button", { name: "لعبة تانية؟ يلّا" }).click();
+    await expect(
+      host
+        .locator(".leader-row")
+        .filter({ hasText: "رفيق 1" })
+        .locator("strong"),
+    ).toHaveText("1");
+    await pages[1].reload();
+    await expect(
+      pages[1].getByText("رفيق 2 (إنت)", { exact: true }),
+    ).toBeVisible();
+    await host.getByRole("button", { name: "بلّش اللعبة" }).click();
+    await host.getByText("إدارة المباراة", { exact: true }).click();
+    await host
+      .getByRole("button", { name: "إلغاء المباراة", exact: true })
+      .click();
+    await expect(host.getByRole("dialog")).toBeVisible();
+    await host.getByRole("button", { name: "خلّينا نكمّل" }).click();
+    await expect(host.getByRole("dialog")).not.toBeVisible();
+    await host
+      .getByRole("button", { name: "إلغاء المباراة", exact: true })
+      .click();
+    await host.getByRole("button", { name: "إيه، إلغي المباراة" }).click();
+    await expect(
+      host.getByRole("heading", { name: "منرجع عاللوبي" }),
+    ).toBeVisible();
+    await host.getByRole("button", { name: "لعبة تانية؟ يلّا" }).click();
+    await expect(
+      host
+        .locator(".leader-row")
+        .filter({ hasText: "رفيق 1" })
+        .locator("strong"),
+    ).toHaveText("1");
+  });
+  test("classic advances on touch release across four phones", async () => {
+    const host = pages[0];
+    await host.getByRole("button", { name: "المزيف" }).click();
+    await expect(host.getByLabel("طريقة الرسم")).toHaveValue("classic");
+    await host.getByRole("button", { name: "بلّش اللعبة" }).click();
+    await expect(host.locator(".question h2")).toContainText("دور رفيق");
+    const current = await host.locator(".question h2").innerText();
+    const player = pages[Number(current.match(/رفيق (\d)/)![1]) - 1];
+    await player.locator("canvas.active").tap();
+    for (const page of pages) {
+      await expect(page.locator(".question h2")).not.toHaveText(current);
+      await expect(page.getByText("تراجع عن خطّي")).toHaveCount(0);
+    }
+    await host.getByText("إدارة المباراة", { exact: true }).click();
+    await host
+      .getByRole("button", { name: "إلغاء المباراة", exact: true })
+      .click();
+    await host.getByRole("button", { name: "إيه، إلغي المباراة" }).click();
+    await host.getByRole("button", { name: "لعبة تانية؟ يلّا" }).click();
+  });
+  test("shared canvas streams strokes and undo consistently to four phone screens", async () => {
+    const host = pages[0];
+    await host.getByRole("button", { name: "المزيف", exact: false }).click();
+    await host.getByLabel("طريقة الرسم").selectOption("free");
+    await host.getByLabel("وقت الرسم لكل دور").fill("30");
+    await host.getByRole("button", { name: "بلّش اللعبة" }).click();
+    await expect(host.locator(".question h2")).toContainText("دور رفيق");
+    const current = await host.locator(".question h2").innerText();
+    const index = Number(current.match(/رفيق (\d)/)![1]) - 1;
+    const player = pages[index];
+    await expect(player.locator("canvas")).toBeVisible();
+    const canvas = player.locator("canvas"),
+      box = (await canvas.boundingBox())!;
+    await player.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.2);
+    await player.mouse.down();
+    await player.mouse.move(box.x + box.width * 0.7, box.y + box.height * 0.7, {
+      steps: 12,
+    });
+    await player.mouse.up();
+    await expect
+      .poll(async () => {
+        const urls = await Promise.all(
+          pages.map((p) =>
+            p.locator("canvas").evaluate((c: any) => c.toDataURL()),
+          ),
+        );
+        return new Set(urls).size;
+      })
+      .toBe(1);
+    const drawn = await canvas.evaluate((c: any) => c.toDataURL());
+    await player.getByRole("button", { name: "تراجع عن خطّي" }).click();
+    await expect
+      .poll(() => canvas.evaluate((c: any) => c.toDataURL()))
+      .not.toBe(drawn);
+    await expect
+      .poll(async () => {
+        const urls = await Promise.all(
+          pages.map((p) =>
+            p.locator("canvas").evaluate((c: any) => c.toDataURL()),
+          ),
+        );
+        return new Set(urls).size;
+      })
+      .toBe(1);
+    await player.getByRole("button", { name: "خلّصت رسمي" }).click();
+    await expect(host.locator(".question h2")).not.toHaveText(current);
+    await host.getByText("إدارة المباراة", { exact: true }).click();
+    await host
+      .getByRole("button", { name: "إلغاء المباراة", exact: true })
+      .click();
+    await host.getByRole("button", { name: "إيه، إلغي المباراة" }).click();
+    await host.getByRole("button", { name: "لعبة تانية؟ يلّا" }).click();
+  });
+  test("offline assets, RTL layouts, QR, display toggle and no horizontal overflow", async ({
+    browser,
+  }) => {
+    const host = pages[0];
+    fs.mkdirSync("output/playwright", { recursive: true });
+    for (const width of [390, 768, 1024, 1440]) {
+      await host.setViewportSize({ width, height: 900 });
+      await expect
+        .poll(() =>
+          host.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        )
+        .toBe(true);
+      await host.screenshot({
+        path: `output/playwright/lobby-${width}.png`,
+        fullPage: true,
+      });
+    }
+    await host.getByRole("button", { name: "جيب باقي الرفقة" }).click();
+    await expect(host.locator(".invite img")).toBeVisible();
+    const display = await browser.newPage({
+      viewport: { width: 1440, height: 900 },
+    });
+    await display.route("**/*", (route) => {
+      const url = new URL(route.request().url());
+      return ["127.0.0.1", "localhost"].includes(url.hostname)
+        ? route.continue()
+        : route.abort();
+    });
+    await display.goto("/display");
+    await expect(
+      display.getByRole("heading", { name: "شو منلعب الليلة؟" }),
+    ).toBeVisible();
+    await host.getByLabel("الشاشة المشتركة", { exact: true }).click();
+    await expect(
+      display.getByRole("heading", { name: "شاشة العرض مطفّاية" }),
+    ).toBeVisible();
+    await host.getByLabel("الشاشة المشتركة", { exact: true }).click();
+    await expect(
+      display.getByRole("heading", { name: "شو منلعب الليلة؟" }),
+    ).toBeVisible();
+    expect(await display.evaluate(() => document.documentElement.dir)).toBe(
+      "rtl",
+    );
+    await display.close();
+    expect(errors).toEqual([]);
+  });
+  test("all other game interfaces start and keep judge information private", async ({
+    browser,
+  }) => {
+    test.setTimeout(90000);
+    const host = pages[0];
+    pages.push(await join(browser, "رفيق 5"));
+    const judge = pages[4];
+    await host.setViewportSize({ width: 390, height: 844 });
+    const cancel = async () => {
+      await host.getByText("إدارة المباراة", { exact: true }).click();
+      await host
+        .getByRole("button", { name: "إلغاء المباراة", exact: true })
+        .click();
+      await host.getByRole("button", { name: "إيه، إلغي المباراة" }).click();
+      await host.getByRole("button", { name: "لعبة تانية؟ يلّا" }).click();
+    };
+    for (const mode of ["type", "bet", "buzz"]) {
+      await host.getByRole("button", { name: /مين اللاعب/ }).click();
+      await host.getByLabel("طريقة الجواب").selectOption(mode);
+      await host.getByLabel(/ثواني لكل كشف/).fill("20");
+      if (mode === "buzz") {
+        await host
+          .getByLabel("مين الحكم؟ (خارج المشاركين)")
+          .selectOption({ label: "رفيق 5" });
+        await host.getByLabel(/فريقين متساويين/).check();
+      }
+      await host.getByRole("button", { name: "بلّش اللعبة" }).click();
+      await expect(host.locator(".career .pitch")).toBeVisible();
+      await expect(host.locator(".career .pitch li small")).toHaveText(
+        /^(19|20)\d{2}$/,
+      );
+      await expect(host.locator(".private-panel")).toHaveCount(0);
+      if (mode === "type") {
+        const phone = pages[1];
+        await phone.setViewportSize({ width: 360, height: 500 });
+        await phone.getByLabel("اسم اللاعب", { exact: true }).focus();
+        await phone.evaluate(() =>
+          window.scrollTo(0, document.body.scrollHeight),
+        );
+        await expect
+          .poll(() =>
+            phone.evaluate(() => {
+              const timer = document
+                .querySelector('[role="timer"]')
+                ?.getBoundingClientRect();
+              return (
+                scrollY > 100 && !!timer && timer.top >= 0 && timer.bottom <= 90
+              );
+            }),
+          )
+          .toBe(true);
+        await phone.screenshot({ path: "output/career/scrolled-timer.png" });
+        await phone.setViewportSize({ width: 390, height: 844 });
+        await phone.evaluate(() => window.scrollTo(0, 0));
+      }
+      await host.screenshot({
+        path: "output/career/" + mode + ".png",
+        animations: "disabled",
+        fullPage: true,
+      });
+      expect(
+        await host.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+      if (mode === "buzz") {
+        await expect(judge.locator(".private-panel")).toBeVisible();
+        const original = await judge.locator(".private-panel bdi").innerText();
+        await expect(
+          host.getByRole("button", { name: /بدّل اللاعب/ }),
+        ).toHaveCount(0);
+        await judge.getByRole("button", { name: /بدّل اللاعب/ }).click();
+        await expect(judge.locator(".private-panel bdi")).not.toHaveText(
+          original,
+        );
+        await pages[2].getByRole("button", { name: /إكبس الجرس/ }).click();
+        await judge.getByRole("button", { name: /غلط −٥٠/ }).click();
+        await expect(host.locator(".team-scores strong").first()).toHaveText(
+          "-50",
+        );
+        await expect(host.getByText(/انخصم ٥٠ نقطة/)).toBeVisible();
+        await pages[1].getByRole("button", { name: /إكبس الجرس/ }).click();
+        await judge.getByRole("button", { name: "صح", exact: true }).click();
+        await expect(host.locator(".answer-reveal")).toBeVisible();
+        await expect(
+          host.locator(".career .pitch li small").nth(1),
+        ).toBeVisible();
+        await judge
+          .getByRole("button", { name: "اللاعب اللي بعده", exact: true })
+          .click();
+        await expect(host.locator(".career .pitch header")).toContainText(
+          "المسيرة 2 من",
+        );
+      } else {
+        await host.getByLabel("اسم اللاعب", { exact: true }).fill("غلط");
+        await host.locator(".career form button").click();
+        await expect(
+          host.getByText(mode === "bet" ? /تثبّت الرهان/ : /مش هو/),
+        ).toBeVisible();
+      }
+      await cancel();
+    }
+    for (const game of [
+      "حطّ مصرياتك",
+      "أسرع إصبع",
+      "ارسم الكارثة",
+      "الجواب الكذّاب",
+      "ممنوع تقولها",
+      "برا السالفة",
+      "مافيا",
+      "تحدّي الثلاثين",
+    ]) {
+      await host.getByRole("button", { name: game, exact: false }).click();
+      if (["أسرع إصبع", "مافيا", "تحدّي الثلاثين"].includes(game))
+        await host
+          .getByLabel("مين الحكم؟ (خارج المشاركين)")
+          .selectOption({ label: "رفيق 5" });
+      if (game === "تحدّي الثلاثين")
+        await host.getByLabel(/أسئلة ماذا تعرف/).fill("1");
+      if (game === "مافيا") {
+        await host.getByLabel("عدد المافيا مع العرّاب").fill("1");
+        for (const label of ["دكتور", "عمدة سري", "قنّاص"])
+          await host
+            .getByRole("checkbox", { name: label, exact: true })
+            .uncheck();
+      }
+      await host.getByRole("button", { name: "بلّش اللعبة" }).click();
+      await expect(
+        host.getByRole("heading", { level: 1, name: game, exact: true }),
+      ).toBeVisible();
+      await expect(host.locator(".game-content")).toBeVisible();
+      if (game === "حطّ مصرياتك") {
+        for (const [i, page] of pages.entries()) {
+          await page.getByLabel("خمّن رقم صحيح").fill(i ? String(i) : "٠");
+          await page.getByRole("button", { name: "ثبّت التخمين" }).click();
+        }
+        for (const page of pages) {
+          await page.locator(".options button").first().click();
+          await page.getByRole("button", { name: "راهن بـ100" }).click();
+        }
+        await expect(host.locator(".answer-reveal")).toBeVisible();
+      }
+      if (game === "أسرع إصبع") {
+        await expect(host.locator(".question h2")).toHaveText(
+          "اسمع السؤال من الحكم",
+        );
+        const question = await judge.locator(".question h2").innerText();
+        expect(question.trim()).toBeTruthy();
+        await expect(host.locator(".question")).not.toContainText(question);
+        await host.getByRole("button", { name: "إكبس الجرس" }).click();
+        await expect(
+          judge.getByText("للحكم بس:", { exact: false }),
+        ).toBeVisible();
+        await expect(host.locator(".private-panel")).toHaveCount(0);
+      }
+      if (game === "ارسم الكارثة") {
+        await expect(
+          host.getByRole("button", { name: "ابعث الرسمة" }),
+        ).toBeVisible();
+        await expect(host.locator("canvas")).toHaveCount(1);
+      }
+      if (game === "الجواب الكذّاب") {
+        await host.getByLabel("جوابك الكذّاب").fill("كذبة للتجربة");
+        await host.getByRole("button", { name: "ثبّت الكذبة" }).click();
+        await expect(
+          host.getByText("وصلت الكذبة. ما حدا بيعرف إنها إلك."),
+        ).toBeVisible();
+      }
+      if (game === "ممنوع تقولها") {
+        await host
+          .getByRole("button", { name: "بلّش الدور", exact: true })
+          .click();
+        await expect(host.locator(".taboo-card")).toBeVisible();
+        await expect(pages[1].locator(".taboo-card")).toHaveText(
+          (await host.locator(".taboo-card").textContent())!,
+        );
+        await expect(pages[1].getByText(/راقب الشرح/)).toBeVisible();
+        await expect(pages[2].locator(".taboo-card")).toHaveCount(0);
+        await expect(pages[2].getByText(/دورك تحزّر/)).toBeVisible();
+      }
+      if (game === "برا السالفة") {
+        await host.getByRole("button", { name: "خلصنا أسئلة — صوّتوا" }).click();
+        await expect(host.locator(".options button")).toHaveCount(5);
+      }
+      if (game === "مافيا") {
+        await expect(judge.getByText("لوحة الأدوار — للحكم بس")).toBeVisible();
+        await expect(host.getByText("لوحة الأدوار — للحكم بس")).toHaveCount(0);
+        await judge.getByRole("button", { name: "طلع النهار" }).click();
+        await judge
+          .getByRole("button", { name: "افتح التصويت العلني" })
+          .click();
+        await expect(judge.locator(".vote-counter")).toHaveCount(4);
+      }
+      if (game === "تحدّي الثلاثين") {
+        for (const page of pages) {
+          const teams = page.locator(".team-scores > div");
+          await expect(teams).toHaveCount(2);
+          await expect(teams.first()).toContainText("رفيق 1 و رفيق 3");
+          await expect(teams.last()).toContainText("رفيق 2 و رفيق 4");
+        }
+        await judge
+          .getByRole("button", { name: "اسحب سؤال", exact: true })
+          .click();
+        await judge.getByRole("button", { name: "اكشف الجواب إلي" }).click();
+        await expect(judge.locator(".private-panel")).toBeVisible();
+        await expect(host.locator(".private-panel")).toHaveCount(0);
+        await judge.getByRole("button", { name: "إجابة صحيحة" }).click();
+        await judge.getByRole("button", { name: "اسحب سؤال" }).click();
+        const input = host.getByLabel("عدد الأجوبة", { exact: true });
+        await input.clear();
+        await expect(input).toHaveValue("");
+        await expect(host.getByRole("button", { name: "زايد" })).toBeDisabled();
+        await input.pressSequentially("١٢");
+        await expect(input).toHaveValue("12");
+        await input.fill("٥");
+        await host.getByRole("button", { name: "زايد" }).click();
+        const reply = pages[1].getByLabel("عدد الأجوبة", { exact: true });
+        await expect(reply).toHaveValue("6");
+        await reply.clear();
+        await reply.pressSequentially("10");
+        await expect(reply).toHaveValue("10");
+        await expect(judge.locator(".match-heading")).toContainText("العرض 5");
+        await pages[1].getByRole("button", { name: "مرّر" }).click();
+        await expect(host.locator(".match-heading")).toContainText("العرض 5");
+      }
+      await cancel();
+    }
+    expect(errors).toEqual([]);
+  });
+  test("host resets scores with confirmation, removes all identities and rejoins on the same live socket", async () => {
+    const host = pages[0];
+    await expect(
+      host
+        .locator(".leader-row")
+        .filter({ hasText: "رفيق 1" })
+        .locator("strong"),
+    ).toHaveText("1");
+    await expect(
+      pages[1].getByRole("button", { name: "صفّر نقاط السهرة" }),
+    ).toHaveCount(0);
+    await host.getByRole("button", { name: "صفّر نقاط السهرة" }).click();
+    await expect(host.getByRole("dialog")).toBeVisible();
+    await host.getByRole("button", { name: "تراجع", exact: true }).click();
+    await expect(
+      host
+        .locator(".leader-row")
+        .filter({ hasText: "رفيق 1" })
+        .locator("strong"),
+    ).toHaveText("1");
+    await host.getByRole("button", { name: "صفّر نقاط السهرة" }).click();
+    await host.getByRole("button", { name: "إيه، صفّر النقاط" }).click();
+    for (const p of pages.slice(0, 4))
+      await expect(p.locator(".leader-row strong")).toHaveText([
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+      ]);
+    await host.getByRole("button", { name: "إزالة كل المستخدمين" }).click();
+    await expect(host.getByRole("dialog")).toBeVisible();
+    await host.getByRole("button", { name: "إيه، شيل الكل" }).click();
+    for (const p of pages) {
+      await expect(p.getByLabel("شو منناديلك؟")).toBeVisible();
+      expect(
+        await p.evaluate(() => localStorage.getItem("sahra-identity")),
+      ).toBeNull();
+    }
+    await host.getByLabel("شو منناديلك؟").fill("مضيف جديد");
+    await host.getByText("أنا مضيف السهرة", { exact: true }).click();
+    await host.getByLabel("رمز المضيف من اللابتوب").fill("browser-test-host");
+    await host.getByRole("button", { name: "فوت عالسهرة" }).click();
+    await expect(
+      host.getByText("مضيف جديد (إنت)", { exact: true }),
+    ).toBeVisible();
+    await expect(host.locator(".player-row")).toHaveCount(1);
+    await expect(host.locator(".leader-row strong")).toHaveText("0");
+    expect(errors).toEqual([]);
+  });
+});

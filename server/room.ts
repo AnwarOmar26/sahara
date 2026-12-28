@@ -1,0 +1,530 @@
+import {
+  randomUUID,
+  randomBytes,
+  createHash,
+  timingSafeEqual,
+} from "node:crypto";
+import { z } from "zod";
+import {
+  catalog,
+  defaultSettings,
+  needsJudge,
+  type GameId,
+  type Settings,
+} from "../shared/catalog.ts";
+import {
+  Game,
+  clean,
+  norm,
+  requireThat,
+  shuffle,
+  type Action,
+} from "./games/base.ts";
+import { makeGame } from "./games/index.ts";
+import { Store } from "./store.ts";
+import { baraBank } from "./banks.ts";
+const hash = (text: string) => createHash("sha256").update(text).digest("hex");
+type Player = {
+  id: string;
+  name: string;
+  credentialHash: string;
+  removed?: boolean;
+};
+export class Room {
+  players: Player[] = [];
+  hostId = "";
+  displayEnabled = true;
+  game: Game | null = null;
+  match: any = null;
+  lastResult: any = null;
+  used: Record<string, string[]> = {};
+  connections = new Map<string, string>();
+  paused = false;
+  pauseReason = "";
+  remaining: number | null = null;
+  now = () => Date.now();
+  onChange = () => {};
+  constructor(
+    public store: Store,
+    public hostCode: string,
+  ) {
+    const saved = store.load();
+    if (saved) {
+      this.players = saved.players;
+      this.hostId = saved.hostId;
+      this.displayEnabled = saved.displayEnabled;
+      this.used = saved.used || {};
+      this.lastResult = saved.lastResult;
+      this.match = saved.match;
+      if (this.match?.game === "mini") this.finalize("cancelled", [], {});
+      if (this.match) {
+        this.game = makeGame(this.match.game, this.context());
+        this.game.s = saved.game;
+        this.paused = true;
+        this.pauseReason = "السيرفر رجع اشتغل. المضيف بيكمّل لما الكل يرجع";
+        this.remaining =
+          saved.remaining ??
+          (this.game.s.deadline
+            ? Math.max(0, this.game.s.deadline - saved.savedAt)
+            : null);
+        this.game.s.deadline = null;
+      }
+    }
+  }
+  context() {
+    return {
+      participants: this.match.participants,
+      judge: this.match.judge,
+      host: () => this.hostId,
+      settings: this.match.settings,
+      now: () => this.now(),
+      connected: (id: string) => this.connections.has(id),
+      pick: <T>(key: string, items: T[]): T => {
+        requireThat(items.length > 0, "ما في محتوى متاح");
+        const seen = this.used[key] || [];
+        const keyOf = (v: any) =>
+          typeof v === "string"
+            ? v
+            : v.id || v.question || v.word || JSON.stringify(v);
+        const fresh = items.filter((item) => !seen.includes(keyOf(item)));
+        const selected = shuffle(fresh.length ? fresh : items)[0];
+        this.used[key] = [
+          ...seen.filter((id) => id !== keyOf(selected)),
+          keyOf(selected),
+        ].slice(-1500);
+        return selected;
+      },
+      finish: (w: string[], s: Record<string, number>) => this.complete(w, s),
+    };
+  }
+  snapshot() {
+    return {
+      players: this.players,
+      hostId: this.hostId,
+      displayEnabled: this.displayEnabled,
+      used: this.used,
+      match: this.match,
+      game: this.game?.s,
+      lastResult: this.lastResult,
+      savedAt: this.now(),
+      remaining: this.remaining,
+    };
+  }
+  persist() {
+    this.store.save(this.snapshot());
+  }
+  connected(id: string) {
+    return this.connections.has(id);
+  }
+  verifyHostCode(code: unknown) {
+    requireThat(
+      typeof code === "string" && code.length <= 100,
+      "رمز المضيف مش صحيح",
+    );
+    requireThat(
+      timingSafeEqual(
+        Buffer.from(hash(code)),
+        Buffer.from(hash(this.hostCode)),
+      ),
+      "رمز المضيف مش صحيح",
+    );
+  }
+  join(socketId: string, input: any) {
+    const data = z
+      .object({
+        name: z.string().max(80).optional(),
+        credential: z.string().max(100).optional(),
+        hostCode: z.string().max(100).optional(),
+      })
+      .parse(input);
+    let player: Player | undefined;
+    let credential = data.credential;
+    if (credential) {
+      const digest = hash(credential);
+      player = this.players.find(
+        (p) => !p.removed && p.credentialHash === digest,
+      );
+      requireThat(player, "هالهوية مش موجودة. فوت باسم جديد");
+      requireThat(
+        !this.connections.has(player.id),
+        "هالهوية فاتحة بتلفون أو تبويب تاني",
+      );
+    } else {
+      if (data.hostCode) {
+        this.verifyHostCode(data.hostCode);
+        requireThat(
+          !this.hostId || !this.connected(this.hostId),
+          "في مضيف متصل موجود",
+        );
+      }
+      requireThat(
+        this.players.filter((p) => !p.removed).length < 40,
+        "الغرفة مليانة",
+      );
+      const name = clean(data.name, 28);
+      requireThat(name.length >= 2, "اكتب اسم من حرفين عالأقل");
+      requireThat(
+        !this.players.some((p) => !p.removed && norm(p.name) === norm(name)),
+        "هالاسم محجوز. جرّب اسم تاني",
+      );
+      credential = randomBytes(32).toString("base64url");
+      player = { id: randomUUID(), name, credentialHash: hash(credential) };
+      this.players.push(player);
+    }
+    if (data.hostCode) {
+      this.verifyHostCode(data.hostCode);
+      requireThat(
+        !this.hostId ||
+          this.hostId === player.id ||
+          !this.connected(this.hostId),
+        "في مضيف متصل موجود",
+      );
+      this.hostId = player.id;
+    }
+    this.connections.set(player.id, socketId);
+    this.persist();
+    return { id: player.id, credential };
+  }
+  disconnect(id: string, socketId: string) {
+    if (this.connections.get(id) !== socketId) return;
+    this.connections.delete(id);
+    if (this.match?.judge === id && !this.paused)
+      this.pause("الحكم فصل. منكمّل لما يرجع أو يتعيّن حكم جديد");
+    this.persist();
+    this.onChange();
+  }
+  pause(reason: string) {
+    if (!this.game || this.paused) return;
+    this.paused = true;
+    this.pauseReason = reason;
+    this.remaining = this.game.s.deadline
+      ? Math.max(0, this.game.s.deadline - this.now())
+      : null;
+    this.game.s.deadline = null;
+  }
+  resume() {
+    requireThat(this.game && this.paused);
+    requireThat(
+      !this.match.judge || this.connected(this.match.judge),
+      "الحكم لازم يكون متصل",
+    );
+    this.paused = false;
+    if (this.remaining !== null) {
+      this.game.s.deadline = this.now() + this.remaining;
+      if (this.game.s.openedAt)
+        this.game.s.openedAt +=
+          this.now() -
+          (this.game.s.openedAt +
+            Number(this.match.settings.seconds) * 1000 -
+            this.remaining);
+    }
+    this.remaining = null;
+    this.pauseReason = "";
+  }
+  start(id: string, input: any) {
+    requireThat(id === this.hostId && !this.match, "المضيف بيبلّش من اللوبي");
+    const data = z
+      .object({
+        game: z.enum(catalog.map((g) => g.id) as [GameId, ...GameId[]]),
+        participants: z.array(z.string().uuid()).max(24),
+        judge: z.string().uuid().nullable(),
+        settings: z
+          .record(
+            z.string(),
+            z.union([z.number().finite(), z.boolean(), z.string().max(50)]),
+          )
+          .optional(),
+      })
+      .parse(input);
+    const info = catalog.find((g) => g.id === data.game)!;
+    const ps = [...new Set(data.participants)];
+    requireThat(
+      ps.length === data.participants.length &&
+        ps.length >= info.min &&
+        ps.length <= info.max,
+      "تأكد من عدد المشاركين",
+    );
+    requireThat(
+      ps.every(
+        (p) =>
+          this.connected(p) &&
+          this.players.some((x) => x.id === p && !x.removed),
+      ),
+      "كل المشاركين لازم يكونوا متصلين",
+    );
+    const settings = { ...defaultSettings, ...data.settings };
+    const withJudge = needsJudge(info, settings);
+    requireThat(
+      !withJudge ||
+        (data.judge && this.connected(data.judge) && !ps.includes(data.judge)),
+      "اختار حكم متصل وخارج المشاركين",
+    );
+    if (data.game === "artist")
+      requireThat(settings.artistMode === "classic" || settings.artistMode === "free");
+    const ranges: Record<string, [number, number]> = {
+      rounds: [1, 40],
+      seconds: [3, 120],
+      turnSeconds: [3, 60],
+      passes: [1, 4],
+      spies: [1, 22],
+      mafia: [1, 10],
+      know: [1, 40],
+      auction: [1, 40],
+      buzzer: [1, 40],
+      comeback: [1, 40],
+      topic: [0, baraBank.length - 1],
+      turns: [2, 40],
+      drawSeconds: [15, 180],
+      guessSeconds: [10, 90],
+    };
+    for (const [k, [min, max]] of Object.entries(ranges))
+      requireThat(
+        Number.isInteger(settings[k]) &&
+          Number(settings[k]) >= min &&
+          Number(settings[k]) <= max,
+        "إعدادات الوقت أو العدد مش صحيحة",
+      );
+    for (const k of ["doctor", "mayor", "vigilante", "partyQuestions"])
+      requireThat(typeof settings[k] === "boolean");
+    requireThat(
+      ["football", "clash", "general"].includes(String(settings.category)) &&
+        ["easy", "medium", "hard"].includes(String(settings.difficulty)),
+    );
+    if (data.game === "taboo")
+      requireThat(
+        Number(settings.turns) % 2 === 0,
+        "عدد أدوار ممنوع تقولها لازم يكون زوجي",
+      );
+    this.match = {
+      id: randomUUID(),
+      game: data.game,
+      participants: ps,
+      judge: withJudge ? data.judge : null,
+      settings,
+      startedAt: this.now(),
+    };
+    this.game = makeGame(data.game, this.context());
+    try {
+      this.game.start();
+    } catch (error) {
+      this.match = null;
+      this.game = null;
+      throw error;
+    }
+    this.paused = false;
+    this.remaining = null;
+    this.lastResult = null;
+    this.store.begin(this.match.id, data.game, this.now());
+    this.persist();
+  }
+  complete(winners: string[], scores: Record<string, number>) {
+    requireThat(this.match && this.game);
+    requireThat(
+      winners.length > 0 &&
+        winners.every((p) => this.match.participants.includes(p)),
+    );
+    this.finalize("completed", winners, scores);
+  }
+  finalize(
+    status: "completed" | "cancelled",
+    winners: string[],
+    scores: Record<string, number>,
+  ) {
+    const previous = {
+      match: this.match,
+      game: this.game,
+      lastResult: this.lastResult,
+      paused: this.paused,
+      remaining: this.remaining,
+    };
+    const old = this.match;
+    this.lastResult = {
+      matchId: old.id,
+      game: old.game,
+      winners,
+      scores,
+      cancelled: status === "cancelled",
+    };
+    this.match = null;
+    this.game = null;
+    this.paused = false;
+    this.remaining = null;
+    try {
+      const changed = this.store.finish(
+        old.id,
+        status,
+        winners,
+        scores,
+        this.now(),
+        this.snapshot(),
+      );
+      requireThat(changed, "المباراة خلصت من قبل");
+    } catch (error) {
+      Object.assign(this, previous);
+      throw error;
+    }
+  }
+  key() {
+    const s = this.game?.s;
+    return s
+      ? [
+          s.phase,
+          s.round,
+          this.game?.id === "career" && s.phase === "reveal" ? undefined : s.step,
+          s.turn,
+          s.stage,
+          s.index,
+          s.buzz,
+          s.buzzTeam,
+          s.phase === "auctionBid" ? s.bid : undefined,
+          s.out?.length,
+          s.revealChain,
+          s.revealStep,
+          s.cardSeq,
+          s.questionSeq,
+        ].join(":")
+      : "";
+  }
+  command(id: string, input: any) {
+    const a = z
+      .object({ type: z.string().max(40) })
+      .passthrough()
+      .parse(input) as Action;
+    requireThat(this.players.some((p) => p.id === id && !p.removed));
+    if (a.type === "claimHost") {
+      this.verifyHostCode(a.hostCode);
+      requireThat(
+        !this.hostId || !this.connected(this.hostId) || this.hostId === id,
+        "في مضيف متصل موجود",
+      );
+      this.hostId = id;
+      this.persist();
+      return;
+    }
+    if (a.type === "start") {
+      this.start(id, a);
+      return;
+    }
+    if (a.type === "resetScores" || a.type === "removeAllUsers") {
+      requireThat(id === this.hostId, "هيدا القرار للمضيف");
+      requireThat(!this.match, "خلّص المباراة أو إلغيها قبل إدارة السهرة");
+      requireThat(a.confirm === true, "أكّد هالخطوة قبل ما نكمّل");
+      const previous = {
+        players: this.players,
+        hostId: this.hostId,
+        lastResult: this.lastResult,
+      };
+      this.lastResult = null;
+      try {
+        if (a.type === "resetScores") this.store.resetScores(this.snapshot());
+        else {
+          this.players = [];
+          this.hostId = "";
+          this.persist();
+          this.connections.clear();
+        }
+      } catch (error) {
+        Object.assign(this, previous);
+        throw error;
+      }
+      return;
+    }
+    if (
+      [
+        "transferHost",
+        "remove",
+        "display",
+        "cancel",
+        "pause",
+        "resume",
+        "judgeTransfer",
+        "lobby",
+      ].includes(a.type)
+    ) {
+      requireThat(id === this.hostId, "هيدا القرار للمضيف");
+      if (a.type === "transferHost") {
+        requireThat(this.connected(a.target));
+        this.hostId = a.target;
+      }
+      if (a.type === "remove") {
+        requireThat(
+          !this.match && a.target !== id,
+          "فينا نشيل لاعب من اللوبي بس",
+        );
+        const p = this.players.find((p) => p.id === a.target);
+        requireThat(p);
+        p.removed = true;
+        this.connections.delete(p.id);
+      }
+      if (a.type === "display") {
+        requireThat(typeof a.enabled === "boolean");
+        this.displayEnabled = a.enabled;
+      }
+      if (a.type === "pause") {
+        requireThat(this.game);
+        this.pause("اللعبة موقوفة من المضيف");
+      }
+      if (a.type === "resume") this.resume();
+      if (a.type === "judgeTransfer") {
+        requireThat(
+          this.match?.judge &&
+            this.connected(a.target) &&
+            !this.match.participants.includes(a.target),
+        );
+        this.match.judge = a.target;
+        this.game!.c.judge = a.target;
+      }
+      if (a.type === "cancel") {
+        requireThat(this.match && a.confirm === true, "أكّد إلغاء المباراة");
+        this.finalize("cancelled", [], {});
+      }
+      if (a.type === "lobby") {
+        requireThat(!this.match);
+        this.lastResult = null;
+      }
+    } else {
+      requireThat(
+        this.game && this.match && !this.paused,
+        "اللعبة واقفة أو خلصت",
+      );
+      requireThat(
+        a.matchId === this.match.id && a.key === this.key(),
+        "هالدور تغيّر. جرّب كمان مرة",
+      );
+      this.game.action(id, a);
+    }
+    this.persist();
+  }
+  tick() {
+    if (!this.paused && this.game?.tick()) {
+      this.persist();
+      this.onChange();
+    }
+  }
+  view(id: string | null) {
+    const player = this.players.find((p) => p.id === id && !p.removed);
+    const canDisplay = !!player || this.displayEnabled;
+    return {
+      serverTime: this.now(),
+      selfId: player?.id || null,
+      hostId: this.hostId,
+      displayEnabled: this.displayEnabled,
+      players: this.players
+        .filter((p) => !p.removed)
+        .map((p) => ({
+          id: p.id,
+          name: p.name,
+          connected: this.connected(p.id),
+          points: this.store.points(p.id),
+        })),
+      topics: baraBank.map((t) => ({ name: t.name, count: t.items.length })),
+      match: canDisplay && this.match ? { ...this.match } : null,
+      game: canDisplay ? this.game?.view(player?.id || null) : null,
+      key: this.key(),
+      paused: this.paused,
+      pauseReason: this.pauseReason,
+      lastResult: canDisplay ? this.lastResult : null,
+      history: player && id === this.hostId ? this.store.history() : undefined,
+    };
+  }
+}

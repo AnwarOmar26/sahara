@@ -1,0 +1,1394 @@
+[
+  {
+    "id": "curated-football-1",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "مين ربح كأس العالم 2014؟",
+    "answer": "ألمانيا",
+    "options": [
+      "ألمانيا",
+      "البرازيل",
+      "الأرجنتين",
+      "إسبانيا"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "football",
+        "index": 0
+      }
+    }
+  },
+  {
+    "id": "curated-football-2",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "مين ربح كأس العالم 2022؟",
+    "answer": "الأرجنتين",
+    "options": [
+      "فرنسا",
+      "كرواتيا",
+      "المغرب",
+      "الأرجنتين"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "football",
+        "index": 3
+      }
+    }
+  },
+  {
+    "id": "curated-football-3",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "بأي بلد انلعب مونديال 2010؟",
+    "answer": "جنوب أفريقيا",
+    "options": [
+      "روسيا",
+      "قطر",
+      "جنوب أفريقيا",
+      "ألمانيا"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "football",
+        "index": 22
+      }
+    }
+  },
+  {
+    "id": "curated-football-4",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "مين سجّل هدف نهائي مونديال 2010؟",
+    "answer": "إنييستا",
+    "options": [
+      "راموس",
+      "إنييستا",
+      "تشافي",
+      "دافيد فيا"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "football",
+        "index": 1
+      }
+    }
+  },
+  {
+    "id": "curated-football-5",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "قدّيش عدد لاعبي الفريق ببداية مباراة كرة القدم؟",
+    "answer": "11",
+    "options": [
+      "11",
+      "9",
+      "10",
+      "12"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "football",
+        "index": 8
+      }
+    }
+  },
+  {
+    "id": "curated-football-6",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "شو ملعب ليفربول؟",
+    "answer": "أنفيلد",
+    "options": [
+      "ويمبلي",
+      "أولد ترافورد",
+      "ستامفورد بريدج",
+      "أنفيلد"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "football",
+        "index": 14
+      }
+    }
+  },
+  {
+    "id": "curated-football-7",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "مين ربح دوري الأبطال 2004؟",
+    "answer": "بورتو",
+    "options": [
+      "ميلان",
+      "ريال مدريد",
+      "بورتو",
+      "موناكو"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-football-8",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي منتخب معروف بالسامبا؟",
+    "answer": "البرازيل",
+    "options": [
+      "البرتغال",
+      "البرازيل",
+      "إيطاليا",
+      "الأرجنتين"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "football",
+        "index": 12
+      }
+    }
+  },
+  {
+    "id": "curated-clash-1",
+    "category": "clash",
+    "difficulty": "easy",
+    "question": "أي بطاقة بتركب خنزير وبتهاجم المباني؟",
+    "answer": "Hog Rider",
+    "options": [
+      "Hog Rider",
+      "Prince",
+      "Knight",
+      "Miner"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "clash",
+        "index": 1
+      }
+    }
+  },
+  {
+    "id": "curated-clash-2",
+    "category": "clash",
+    "difficulty": "easy",
+    "question": "أي تعويذة بتجمّد الوحدات مؤقتاً؟",
+    "answer": "Freeze",
+    "options": [
+      "Poison",
+      "Rage",
+      "Clone",
+      "Freeze"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "clash",
+        "index": 4
+      }
+    }
+  },
+  {
+    "id": "curated-clash-3",
+    "category": "clash",
+    "difficulty": "easy",
+    "question": "أي بطاقة بتنقسم لصغار حمم عند موتها؟",
+    "answer": "Lava Hound",
+    "options": [
+      "Phoenix",
+      "Balloon",
+      "Lava Hound",
+      "Baby Dragon"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "clash",
+        "index": 16
+      }
+    }
+  },
+  {
+    "id": "curated-clash-4",
+    "category": "clash",
+    "difficulty": "easy",
+    "question": "شو اسم المبنى اللي بيجمع إكسير؟",
+    "answer": "Elixir Collector",
+    "options": [
+      "Cannon",
+      "Elixir Collector",
+      "Tesla",
+      "Mortar"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-clash-5",
+    "category": "clash",
+    "difficulty": "medium",
+    "question": "أي تعويذة بتسحب الوحدات لمركزها؟",
+    "answer": "Tornado",
+    "options": [
+      "Tornado",
+      "Fireball",
+      "Arrows",
+      "Zap"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-clash-6",
+    "category": "clash",
+    "difficulty": "medium",
+    "question": "أي بطاقة بيطلع منها بربري بعد تدحرجها؟",
+    "answer": "Barbarian Barrel",
+    "options": [
+      "Goblin Barrel",
+      "The Log",
+      "Rocket",
+      "Barbarian Barrel"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "clash",
+        "index": 19
+      }
+    }
+  },
+  {
+    "id": "curated-clash-7",
+    "category": "clash",
+    "difficulty": "medium",
+    "question": "أي بطاقة معها فأس وبتدور حواليها؟",
+    "answer": "Valkyrie",
+    "options": [
+      "Princess",
+      "Musketeer",
+      "Valkyrie",
+      "Witch"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "clash",
+        "index": 2
+      }
+    }
+  },
+  {
+    "id": "curated-clash-8",
+    "category": "clash",
+    "difficulty": "medium",
+    "question": "أي مبنى بيطلع شعاع بيقوى تدريجياً؟",
+    "answer": "Inferno Tower",
+    "options": [
+      "Tombstone",
+      "Inferno Tower",
+      "Bomb Tower",
+      "Goblin Hut"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "clash",
+        "index": 10
+      }
+    }
+  },
+  {
+    "id": "curated-general-1",
+    "category": "general",
+    "difficulty": "easy",
+    "question": "شو العملة الرسمية باليابان؟",
+    "answer": "الين",
+    "options": [
+      "الين",
+      "اليورو",
+      "الوون",
+      "اليوان"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "general",
+        "index": 19
+      }
+    }
+  },
+  {
+    "id": "curated-general-2",
+    "category": "general",
+    "difficulty": "easy",
+    "question": "قدّيش ضلع بالشكل السداسي؟",
+    "answer": "6",
+    "options": [
+      "5",
+      "7",
+      "8",
+      "6"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "general",
+        "index": 17
+      }
+    }
+  },
+  {
+    "id": "curated-general-3",
+    "category": "general",
+    "difficulty": "easy",
+    "question": "شو اللغة الرسمية بالبرازيل؟",
+    "answer": "البرتغالية",
+    "options": [
+      "الفرنسية",
+      "الإنجليزية",
+      "البرتغالية",
+      "الإسبانية"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "general",
+        "index": 11
+      }
+    }
+  },
+  {
+    "id": "curated-general-4",
+    "category": "general",
+    "difficulty": "easy",
+    "question": "شو الجهاز اللي بيقيس الحرارة؟",
+    "answer": "ميزان الحرارة",
+    "options": [
+      "مقياس الزلازل",
+      "ميزان الحرارة",
+      "البارومتر",
+      "البوصلة"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "general",
+        "index": 13
+      }
+    }
+  },
+  {
+    "id": "curated-general-5",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "شو رمز الذهب الكيميائي؟",
+    "answer": "Au",
+    "options": [
+      "Au",
+      "Ag",
+      "Fe",
+      "Cu"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "general",
+        "index": 3
+      }
+    }
+  },
+  {
+    "id": "curated-general-6",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "مين كتب مئة عام من العزلة؟",
+    "answer": "غابرييل غارسيا ماركيز",
+    "options": [
+      "نجيب محفوظ",
+      "جورج أورويل",
+      "إرنست همنغواي",
+      "غابرييل غارسيا ماركيز"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-general-7",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "بحسب دائرة الألوان التقليديّة بالرسم، أي لون ثانوي بين الأزرق والأصفر؟",
+    "answer": "الأخضر",
+    "options": [
+      "البرتقالي",
+      "الأحمر",
+      "الأخضر",
+      "البنفسجي"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-general-8",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "شو أصغر عدد أولي؟",
+    "answer": "2",
+    "options": [
+      "3",
+      "2",
+      "0",
+      "1"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-geography-1",
+    "category": "geography",
+    "difficulty": "easy",
+    "question": "شو عاصمة اليابان؟",
+    "answer": "طوكيو",
+    "options": [
+      "طوكيو",
+      "سيول",
+      "بكين",
+      "بانكوك"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "general",
+        "index": 2
+      }
+    }
+  },
+  {
+    "id": "curated-geography-2",
+    "category": "geography",
+    "difficulty": "easy",
+    "question": "شو عاصمة أستراليا؟",
+    "answer": "كانبرا",
+    "options": [
+      "سيدني",
+      "ملبورن",
+      "بيرث",
+      "كانبرا"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "general",
+        "index": 4
+      }
+    }
+  },
+  {
+    "id": "curated-geography-3",
+    "category": "geography",
+    "difficulty": "easy",
+    "question": "شو أكبر محيط بالعالم؟",
+    "answer": "الهادئ",
+    "options": [
+      "الهندي",
+      "المتجمد الشمالي",
+      "الهادئ",
+      "الأطلسي"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "general",
+        "index": 0
+      }
+    }
+  },
+  {
+    "id": "curated-geography-4",
+    "category": "geography",
+    "difficulty": "easy",
+    "question": "أي بلد فيه أهرامات الجيزة؟",
+    "answer": "مصر",
+    "options": [
+      "المغرب",
+      "مصر",
+      "العراق",
+      "الأردن"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-geography-5",
+    "category": "geography",
+    "difficulty": "medium",
+    "question": "شو عاصمة كندا؟",
+    "answer": "أوتاوا",
+    "options": [
+      "أوتاوا",
+      "تورونتو",
+      "مونتريال",
+      "فانكوفر"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "general",
+        "index": 8
+      }
+    }
+  },
+  {
+    "id": "curated-geography-6",
+    "category": "geography",
+    "difficulty": "medium",
+    "question": "أي مضيق بيفصل إسبانيا عن المغرب؟",
+    "answer": "جبل طارق",
+    "options": [
+      "البوسفور",
+      "هرمز",
+      "باب المندب",
+      "جبل طارق"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-geography-7",
+    "category": "geography",
+    "difficulty": "medium",
+    "question": "شو عاصمة إيطاليا؟",
+    "answer": "روما",
+    "options": [
+      "نابولي",
+      "تورينو",
+      "روما",
+      "ميلان"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "general",
+        "index": 12
+      }
+    }
+  },
+  {
+    "id": "curated-geography-8",
+    "category": "geography",
+    "difficulty": "medium",
+    "question": "أي قارة فيها جبال الأنديز؟",
+    "answer": "أميركا الجنوبية",
+    "options": [
+      "أوروبا",
+      "أميركا الجنوبية",
+      "آسيا",
+      "أفريقيا"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-history-1",
+    "category": "history",
+    "difficulty": "easy",
+    "question": "بأي سنة وصل الإنسان للقمر أول مرة؟",
+    "answer": "1969",
+    "options": [
+      "1969",
+      "1957",
+      "1972",
+      "1981"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-history-2",
+    "category": "history",
+    "difficulty": "easy",
+    "question": "مين أول إنسان طلع للفضاء؟",
+    "answer": "يوري غاغارين",
+    "options": [
+      "نيل أرمسترونغ",
+      "باز ألدرين",
+      "جون غلين",
+      "يوري غاغارين"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-history-3",
+    "category": "history",
+    "difficulty": "easy",
+    "question": "بأي سنة انتهت الحرب العالمية الثانية؟",
+    "answer": "1945",
+    "options": [
+      "1918",
+      "1950",
+      "1945",
+      "1939"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-history-4",
+    "category": "history",
+    "difficulty": "easy",
+    "question": "شو اسم أول قمر صناعي سنة 1957؟",
+    "answer": "سبوتنيك 1",
+    "options": [
+      "هابل",
+      "سبوتنيك 1",
+      "أبولو 11",
+      "فوياجر 1"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-history-5",
+    "category": "history",
+    "difficulty": "medium",
+    "question": "أي حضارة بنت الكولوسيوم؟",
+    "answer": "الرومان",
+    "options": [
+      "الرومان",
+      "الفراعنة",
+      "الفرس",
+      "المايا"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-history-6",
+    "category": "history",
+    "difficulty": "medium",
+    "question": "بأي سنة سقط جدار برلين؟",
+    "answer": "1989",
+    "options": [
+      "1979",
+      "1991",
+      "1961",
+      "1989"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-history-7",
+    "category": "history",
+    "difficulty": "medium",
+    "question": "مين طوّر الطباعة بالحروف المتحركة بأوروبا بالقرن الخامس عشر؟",
+    "answer": "غوتنبرغ",
+    "options": [
+      "غاليليو",
+      "داروين",
+      "غوتنبرغ",
+      "نيوتن"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-history-8",
+    "category": "history",
+    "difficulty": "medium",
+    "question": "أي نهر قامت على ضفافه الحضارة المصرية القديمة؟",
+    "answer": "النيل",
+    "options": [
+      "الأمازون",
+      "النيل",
+      "الفرات",
+      "الدانوب"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-screen-1",
+    "category": "screen",
+    "difficulty": "easy",
+    "question": "مين مخرج فيلم Titanic سنة 1997؟",
+    "answer": "جيمس كاميرون",
+    "options": [
+      "جيمس كاميرون",
+      "ستيفن سبيلبرغ",
+      "كريستوفر نولان",
+      "ريدلي سكوت"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-screen-2",
+    "category": "screen",
+    "difficulty": "easy",
+    "question": "شو اسم مدرسة هاري بوتر؟",
+    "answer": "هوغوورتس",
+    "options": [
+      "نارنيا",
+      "وينترفيل",
+      "موردور",
+      "هوغوورتس"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-screen-3",
+    "category": "screen",
+    "difficulty": "easy",
+    "question": "أي مسلسل فيه شخصية والتر وايت؟",
+    "answer": "Breaking Bad",
+    "options": [
+      "Lost",
+      "Dark",
+      "Breaking Bad",
+      "Friends"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-screen-4",
+    "category": "screen",
+    "difficulty": "easy",
+    "question": "شو اسم مدينة باتمان الخيالية؟",
+    "answer": "غوثام",
+    "options": [
+      "أغرابا",
+      "غوثام",
+      "متروبوليس",
+      "واكاندا"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-screen-5",
+    "category": "screen",
+    "difficulty": "medium",
+    "question": "أي فيلم من بيكسار عن ألعاب بتتحرّك؟",
+    "answer": "Toy Story",
+    "options": [
+      "Toy Story",
+      "Finding Nemo",
+      "Cars",
+      "Up"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-screen-6",
+    "category": "screen",
+    "difficulty": "medium",
+    "question": "مين الشخصية الرئيسية بفيلم The Lion King؟",
+    "answer": "سيمبا",
+    "options": [
+      "شريك",
+      "نيمو",
+      "بامبي",
+      "سيمبا"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-screen-7",
+    "category": "screen",
+    "difficulty": "medium",
+    "question": "أي مسلسل فيه مقهى Central Perk؟",
+    "answer": "Friends",
+    "options": [
+      "Sherlock",
+      "Suits",
+      "Friends",
+      "The Office"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-screen-8",
+    "category": "screen",
+    "difficulty": "medium",
+    "question": "مين أخرج Spirited Away؟",
+    "answer": "هاياو ميازاكي",
+    "options": [
+      "ساتوشي كون",
+      "هاياو ميازاكي",
+      "أكيرا كوروساوا",
+      "ماكوتو شينكاي"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-games-1",
+    "category": "games",
+    "difficulty": "easy",
+    "question": "أي استوديو طوّر Minecraft واشتراه مايكروسوفت سنة ٢٠١٤؟",
+    "answer": "Mojang",
+    "options": [
+      "Mojang",
+      "Nintendo",
+      "Valve",
+      "Ubisoft"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-games-2",
+    "category": "games",
+    "difficulty": "easy",
+    "question": "شو اسم أخو ماريو؟",
+    "answer": "لويجي",
+    "options": [
+      "واريو",
+      "يوشي",
+      "لينك",
+      "لويجي"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-games-3",
+    "category": "games",
+    "difficulty": "easy",
+    "question": "بأي سلسلة ألعاب في شخصية لينك؟",
+    "answer": "The Legend of Zelda",
+    "options": [
+      "Halo",
+      "Sonic",
+      "The Legend of Zelda",
+      "Final Fantasy"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-games-4",
+    "category": "games",
+    "difficulty": "easy",
+    "question": "أي لعبة فيها خريطة Dust II؟",
+    "answer": "Counter-Strike",
+    "options": [
+      "Tetris",
+      "Counter-Strike",
+      "Rocket League",
+      "FIFA"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-games-5",
+    "category": "games",
+    "difficulty": "medium",
+    "question": "شو اسم العملة بلعبة Minecraft اللي بتتاجر فيها مع القرويين؟",
+    "answer": "زمرد",
+    "options": [
+      "زمرد",
+      "ذهب",
+      "ألماس",
+      "نحاس"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-games-6",
+    "category": "games",
+    "difficulty": "medium",
+    "question": "أي شركة صنعت جهاز PlayStation؟",
+    "answer": "Sony",
+    "options": [
+      "Sega",
+      "Nintendo",
+      "Microsoft",
+      "Sony"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-games-7",
+    "category": "games",
+    "difficulty": "medium",
+    "question": "أي لعبة رياضية بتستخدم سيارات لضرب طابة؟",
+    "answer": "Rocket League",
+    "options": [
+      "Gran Turismo",
+      "Need for Speed",
+      "Rocket League",
+      "Forza"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-games-8",
+    "category": "games",
+    "difficulty": "medium",
+    "question": "شو اسم الشخصية الصفراء المشهورة من Pokémon؟",
+    "answer": "بيكاتشو",
+    "options": [
+      "دونكي كونغ",
+      "بيكاتشو",
+      "كيربي",
+      "سونيك"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-science-1",
+    "category": "science",
+    "difficulty": "easy",
+    "question": "شو الكوكب الأحمر؟",
+    "answer": "المريخ",
+    "options": [
+      "المريخ",
+      "الزهرة",
+      "عطارد",
+      "زحل"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "general",
+        "index": 7
+      }
+    }
+  },
+  {
+    "id": "curated-science-2",
+    "category": "science",
+    "difficulty": "easy",
+    "question": "شو أكبر كوكب بالمجموعة الشمسية؟",
+    "answer": "المشتري",
+    "options": [
+      "الأرض",
+      "نبتون",
+      "أورانوس",
+      "المشتري"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "general",
+        "index": 1
+      }
+    }
+  },
+  {
+    "id": "curated-science-3",
+    "category": "science",
+    "difficulty": "easy",
+    "question": "شو الغاز اللي بتمتصه النباتات بالبناء الضوئي؟",
+    "answer": "ثاني أكسيد الكربون",
+    "options": [
+      "الهيليوم",
+      "الهيدروجين",
+      "ثاني أكسيد الكربون",
+      "الأكسجين"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "general",
+        "index": 6
+      }
+    }
+  },
+  {
+    "id": "curated-science-4",
+    "category": "science",
+    "difficulty": "easy",
+    "question": "شو أقرب نجم للأرض؟",
+    "answer": "الشمس",
+    "options": [
+      "منكب الجوزاء",
+      "الشمس",
+      "الشعرى اليمانية",
+      "نجم القطب"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "general",
+        "index": 16
+      }
+    }
+  },
+  {
+    "id": "curated-science-5",
+    "category": "science",
+    "difficulty": "medium",
+    "question": "شو وحدة المقاومة الكهربائية؟",
+    "answer": "أوم",
+    "options": [
+      "أوم",
+      "فولت",
+      "واط",
+      "أمبير"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-science-6",
+    "category": "science",
+    "difficulty": "medium",
+    "question": "شو العنصر اللي رمزه O؟",
+    "answer": "الأكسجين",
+    "options": [
+      "الذهب",
+      "الفضة",
+      "الحديد",
+      "الأكسجين"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API",
+      "importedFrom": {
+        "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+        "bank": "Q",
+        "category": "general",
+        "index": 14
+      }
+    }
+  },
+  {
+    "id": "curated-science-7",
+    "category": "science",
+    "difficulty": "medium",
+    "question": "شو اسم تحوّل الصلب لغاز مباشرة؟",
+    "answer": "التسامي",
+    "options": [
+      "التجمد",
+      "الانصهار",
+      "التسامي",
+      "التكاثف"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-science-8",
+    "category": "science",
+    "difficulty": "medium",
+    "question": "قدّيش عدد عظام الإنسان البالغ عادةً؟",
+    "answer": "206",
+    "options": [
+      "406",
+      "206",
+      "106",
+      "306"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-lebanon-1",
+    "category": "lebanon",
+    "difficulty": "easy",
+    "question": "شو عاصمة لبنان؟",
+    "answer": "بيروت",
+    "options": [
+      "بيروت",
+      "طرابلس",
+      "صيدا",
+      "زحلة"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-lebanon-2",
+    "category": "lebanon",
+    "difficulty": "easy",
+    "question": "بأي شهر عيد استقلال لبنان؟",
+    "answer": "تشرين الثاني",
+    "options": [
+      "أيار",
+      "آذار",
+      "آب",
+      "تشرين الثاني"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-lebanon-3",
+    "category": "lebanon",
+    "difficulty": "easy",
+    "question": "شو الشجرة الموجودة عالعلم اللبناني؟",
+    "answer": "الأرز",
+    "options": [
+      "الصنوبر",
+      "النخيل",
+      "الأرز",
+      "الزيتون"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-lebanon-4",
+    "category": "lebanon",
+    "difficulty": "easy",
+    "question": "أي مدينة لبنانية مشهورة بقلعتها البحرية؟",
+    "answer": "صيدا",
+    "options": [
+      "جونيه",
+      "صيدا",
+      "زحلة",
+      "بعلبك"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-lebanon-5",
+    "category": "lebanon",
+    "difficulty": "medium",
+    "question": "شو المكوّن الأساسي بالحمص بطحينة؟",
+    "answer": "الحمص",
+    "options": [
+      "الحمص",
+      "العدس",
+      "الفاصولياء",
+      "الأرز"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-lebanon-6",
+    "category": "lebanon",
+    "difficulty": "medium",
+    "question": "أي مدينة لبنانية فيها معبد باخوس؟",
+    "answer": "بعلبك",
+    "options": [
+      "جبيل",
+      "البترون",
+      "صور",
+      "بعلبك"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-lebanon-7",
+    "category": "lebanon",
+    "difficulty": "medium",
+    "question": "شو اسم مغارة لبنان المشهورة بنهرها الجوفي؟",
+    "answer": "جعيتا",
+    "options": [
+      "عين وزين",
+      "أفقا",
+      "جعيتا",
+      "قاديشا"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  },
+  {
+    "id": "curated-lebanon-8",
+    "category": "lebanon",
+    "difficulty": "medium",
+    "question": "مين ألّف كتاب «النبي» المنشور بالإنكليزي سنة ١٩٢٣؟",
+    "answer": "جبران خليل جبران",
+    "options": [
+      "سعيد عقل",
+      "جبران خليل جبران",
+      "ميخائيل نعيمة",
+      "أمين الريحاني"
+    ],
+    "source": {
+      "kind": "editorial-static",
+      "review": "Authored answer and distractors; stable facts, no runtime API"
+    }
+  }
+]

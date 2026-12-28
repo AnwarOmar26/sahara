@@ -1,0 +1,194 @@
+[
+  {
+    "id": "party-1",
+    "category": "food",
+    "question": "شو منضيف عالفتّوش عادةً ليقرمش؟",
+    "answer": "خبز محمّص",
+    "options": [
+      "خبز محمّص",
+      "رزّ",
+      "معكرونة",
+      "عدس"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "party-2",
+    "category": "food",
+    "question": "أي نوع خضرة منفرمو ناعم للتبّولة وبيكون أكتر شي فيها؟",
+    "answer": "بقدونس",
+    "options": [
+      "بقدونس",
+      "خسّ",
+      "ملفوف",
+      "جرجير"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "party-3",
+    "category": "food",
+    "question": "من شو منعمل الطحينة العاديّة؟",
+    "answer": "سمسم",
+    "options": [
+      "سمسم",
+      "ذرة",
+      "بطاطا",
+      "بندورة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "party-4",
+    "category": "food",
+    "question": "شو الفاكهة اللي منعصرها لنعمل ليموناضة لبنانيّة تقليديّة؟",
+    "answer": "حامض",
+    "options": [
+      "حامض",
+      "موز",
+      "تفاح",
+      "عنب"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "party-5",
+    "category": "food",
+    "question": "أي خضرة منشويها لنعمل بابا غنّوج لبناني؟",
+    "answer": "باذنجان",
+    "options": [
+      "باذنجان",
+      "خيار",
+      "كوسا",
+      "جزر"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "party-6",
+    "category": "food",
+    "question": "أي نوع حبوب بينطبخ مع الرزّ أو البرغل بالمجدّرة اللبنانيّة؟",
+    "answer": "عدس",
+    "options": [
+      "عدس",
+      "حمّص",
+      "ذرة",
+      "فول"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "party-7",
+    "category": "table",
+    "question": "بالورق، أي شكل من هول لونو أحمر بالشدّة العاديّة؟",
+    "answer": "القلب",
+    "options": [
+      "القلب",
+      "البستوني",
+      "السباتي",
+      "ولا واحد"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "party-8",
+    "category": "table",
+    "question": "شو اسم اللعبة اللي فيها ملك ووزير وأحصنة وبيادق؟",
+    "answer": "شطرنج",
+    "options": [
+      "شطرنج",
+      "طاولة زهر",
+      "دومينو",
+      "بلياردو"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "party-9",
+    "category": "table",
+    "question": "شو القطعة اللي منرميها بطاولة الزهر لنعرف قديش نحرّك؟",
+    "answer": "حجر النرد",
+    "options": [
+      "حجر النرد",
+      "ورقة لعب",
+      "طابة",
+      "عملة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "party-10",
+    "category": "table",
+    "question": "شو اسم اللعبة اللي منضرب فيها طابات بعصاية ع طاولة فيها جيوب؟",
+    "answer": "بلياردو",
+    "options": [
+      "بلياردو",
+      "تنس",
+      "بولينغ",
+      "غولف"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "party-11",
+    "category": "table",
+    "question": "بأي لعبة منشتري شوارع ومنقبض إيجار من رفقاتنا؟",
+    "answer": "مونوبولي",
+    "options": [
+      "مونوبولي",
+      "طرنيب",
+      "ليخة",
+      "شطرنج"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "party-12",
+    "category": "table",
+    "question": "شو اسم اللعبة اللي منصفّ فيها ٣ إشارات متشابهة عخط واحد برقعة ٣ ب٣؟",
+    "answer": "إكس أو",
+    "options": [
+      "إكس أو",
+      "دومينو",
+      "أونو",
+      "سلّم وحيّة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  }
+]

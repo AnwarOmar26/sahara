@@ -1,0 +1,4643 @@
+[
+  {
+    "id": "original-football-q-0",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من فاز بكأس العالم عام 2014؟",
+    "answer": "ألمانيا (Germany)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 0,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-1",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من سجّل هدف الفوز في نهائي كأس العالم 2010؟",
+    "answer": "أندريس إنييستا (Andrés Iniesta)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 1,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-2",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "ما اسم ملعب نادي برشلونة التاريخي؟",
+    "answer": "كامب نو (Camp Nou)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 2,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-3",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من فاز بكأس العالم عام 2022؟",
+    "answer": "الأرجنتين (Argentina)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 3,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-4",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من فاز بكأس العالم عام 2018؟",
+    "answer": "فرنسا (France)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 4,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-5",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من هو اللاعب الملقّب بالدون؟",
+    "answer": "كريستيانو رونالدو (Cristiano Ronaldo)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 5,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-6",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي نادٍ يُلقّب بالشياطين الحمر في إنجلترا؟",
+    "answer": "مانشستر يونايتد (Manchester United)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 6,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-7",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من سجّل هدف الفوز للبرتغال في نهائي يورو 2016؟",
+    "answer": "إيدر (Éder)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 7,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-8",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "كم لاعباً يبدأ المباراة لكل فريق في كرة القدم؟",
+    "answer": "أحد عشر لاعباً (Eleven Players)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 8,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-9",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "ما اسم البطولة الأوروبية الأبرز للأندية؟",
+    "answer": "دوري أبطال أوروبا (UEFA Champions League)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 9,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-10",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بكأس العالم عام 2006؟",
+    "answer": "إيطاليا (Italy)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 10,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-11",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "ما جنسية اللاعب محمد صلاح؟",
+    "answer": "مصري (Egyptian)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 11,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-12",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "ما اسم المنتخب الملقّب بالسامبا؟",
+    "answer": "البرازيل (Brazil)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 12,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-13",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بكأس العالم عام 1998؟",
+    "answer": "فرنسا (France)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 13,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-14",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "أي نادٍ يلعب مبارياته في ملعب أنفيلد؟",
+    "answer": "ليفربول (Liverpool)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 14,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-15",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "ما اسم الجائزة الفردية الشهيرة لأفضل لاعب في العالم؟",
+    "answer": "الكرة الذهبية (Ballon d’Or)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 15,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-16",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بكأس العالم عام 2010؟",
+    "answer": "إسبانيا (Spain)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 16,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-17",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي منتخب فاز بكأس العالم عام 2002؟",
+    "answer": "البرازيل (Brazil)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 17,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-18",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "ما اسم ملعب ريال مدريد؟",
+    "answer": "سانتياغو برنابيو (Santiago Bernabéu)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 18,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-19",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من هو حارس مرمى إيطاليا في نهائي كأس العالم 2006؟",
+    "answer": "جانلويجي بوفون (Gianluigi Buffon)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 19,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-20",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي نادٍ يُلقّب بالسيدة العجوز؟",
+    "answer": "يوفنتوس (Juventus)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 20,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-21",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من هو الهداف التاريخي لكأس العالم للرجال؟",
+    "answer": "كيليان مبابي — 22 هدفاً (Kylian Mbappé — 22 goals)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 21,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-22",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "في أي دولة أقيم كأس العالم 2022؟",
+    "answer": "قطر (Qatar)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 22,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-23",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "ما اسم المنتخب الذي فاز بيورو 2024؟",
+    "answer": "إسبانيا (Spain)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 23,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-24",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "أي منتخب فاز بكأس العالم 2010؟",
+    "answer": "إسبانيا (Spain)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 24,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-25",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "أي منتخب فاز بكأس العالم 2014؟",
+    "answer": "ألمانيا (Germany)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 25,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-26",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "أي منتخب فاز بكأس العالم 2018؟",
+    "answer": "فرنسا (France)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 26,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-27",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "أي منتخب فاز بكأس العالم 2022؟",
+    "answer": "الأرجنتين (Argentina)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 27,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-28",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من سجّل هدف فوز إسبانيا في نهائي كأس العالم 2010؟",
+    "answer": "أندريس إنييستا (Andrés Iniesta)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 28,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-29",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "في أي نادٍ بدأ ليونيل ميسي مسيرته الاحترافية مع الفريق الأول؟",
+    "answer": "برشلونة (FC Barcelona)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 29,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-30",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "أي نادٍ إنجليزي لعب له واين روني أغلب مسيرته؟",
+    "answer": "مانشستر يونايتد (Manchester United)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 30,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-31",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "أي منتخب فاز بكأس أوروبا 2016؟",
+    "answer": "البرتغال (Portugal)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 31,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-32",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من فاز بكأس أوروبا 2020 التي أقيمت عام 2021؟",
+    "answer": "إيطاليا (Italy)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 32,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-33",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "ما اسم ملعب ريال مدريد الرئيسي؟",
+    "answer": "سانتياغو برنابيو (Santiago Bernabéu)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 33,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-34",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من سجّل هدف الأرجنتين الثاني في نهائي مونديال 2022؟",
+    "answer": "أنخيل دي ماريا (Ángel Di María)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 34,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-35",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "أي منتخب هزم البرازيل 7-1 في نصف نهائي كأس العالم 2014؟",
+    "answer": "ألمانيا (Germany)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 35,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-36",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من سجّل هدف ألمانيا الوحيد في نهائي كأس العالم 2014؟",
+    "answer": "ماريو غوتزه (Mario Götze)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 36,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-37",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بجائزة أفضل لاعب في كأس العالم 2018؟",
+    "answer": "لوكا مودريتش (Luka Modrić)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 37,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-38",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بالحذاء الذهبي في كأس العالم 2022؟",
+    "answer": "كيليان مبابي (Kylian Mbappé)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 38,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-39",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من كان مدرب الأرجنتين عند فوزها بكأس العالم 2022؟",
+    "answer": "ليونيل سكالوني (Lionel Scaloni)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 39,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-40",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من سجّل هدف تشيلسي الوحيد في نهائي دوري أبطال أوروبا 2021؟",
+    "answer": "كاي هافرتز (Kai Havertz)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 40,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-41",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق فاز بدوري أبطال أوروبا 2004 بقيادة جوزيه مورينيو؟",
+    "answer": "بورتو (FC Porto)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 41,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-42",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بجائزة الكرة الذهبية عام 2007؟",
+    "answer": "كاكا (Kaká)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 42,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-43",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق فاز بالدوري الإنجليزي موسم 2015/16؟",
+    "answer": "ليستر سيتي (Leicester City)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 43,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-44",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من كان قائد إيطاليا في نهائي يورو 2020؟",
+    "answer": "جورجيو كيليني (Giorgio Chiellini)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 44,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-45",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من سجّل هدف الفوز في نهائي دوري أبطال أوروبا 2013؟",
+    "answer": "آريين روبن (Arjen Robben)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 45,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-46",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق خسر أمام ليفربول في نهائي دوري أبطال أوروبا 2005؟",
+    "answer": "ميلان (AC Milan)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 46,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-47",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من سجّل هدف ريال مدريد في نهائي دوري أبطال أوروبا 2014 ليعادل النتيجة 1-1؟",
+    "answer": "سيرخيو راموس (Sergio Ramos)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 47,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-48",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي منتخب أقصى البرازيل من ربع نهائي كأس العالم 2022؟",
+    "answer": "كرواتيا (Croatia)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 48,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-49",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي منتخب فاز بكوبا أميركا 2015؟",
+    "answer": "تشيلي (Chile)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 49,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-50",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2014/15؟",
+    "answer": "Barcelona",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 50,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-51",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2015/16؟",
+    "answer": "Real Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 51,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-52",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2016/17؟",
+    "answer": "Real Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 52,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-53",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2017/18؟",
+    "answer": "Real Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 53,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-54",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2018/19؟",
+    "answer": "Liverpool",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 54,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-55",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2019/20؟",
+    "answer": "Bayern Munich",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 55,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-56",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2020/21؟",
+    "answer": "Chelsea",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 56,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-57",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2021/22؟",
+    "answer": "Real Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 57,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-58",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2022/23؟",
+    "answer": "Manchester City",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 58,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-59",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2023/24؟",
+    "answer": "Real Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 59,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-60",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2024/25؟",
+    "answer": "Paris Saint-Germain",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 60,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-61",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2025/26؟",
+    "answer": "Paris Saint-Germain",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 61,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-62",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من توّج بكأس العالم للرجال سنة 2002؟",
+    "answer": "Brazil",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 62,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-63",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من توّج بكأس العالم للرجال سنة 2006؟",
+    "answer": "Italy",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 63,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-64",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من توّج بكأس العالم للرجال سنة 2010؟",
+    "answer": "Spain",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 64,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-65",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من توّج بكأس العالم للرجال سنة 2014؟",
+    "answer": "Germany",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 65,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-66",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من توّج بكأس العالم للرجال سنة 2018؟",
+    "answer": "France",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 66,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-67",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من توّج بكأس العالم للرجال سنة 2022؟",
+    "answer": "Argentina",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 67,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-68",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من توّج بكأس العالم للرجال سنة 2026؟",
+    "answer": "Spain",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 68,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-69",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من فاز ببطولة أمم أوروبا يورو 2016؟",
+    "answer": "Portugal",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 69,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-70",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من فاز ببطولة أمم أوروبا يورو 2020؟",
+    "answer": "Italy",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 70,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-71",
+    "category": "football",
+    "difficulty": "easy",
+    "question": "من فاز ببطولة أمم أوروبا يورو 2024؟",
+    "answer": "Spain",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 71,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-72",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بدوري أبطال أوروبا موسم 1999/00؟",
+    "answer": "Real Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 72,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-73",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2000/01؟",
+    "answer": "Bayern Munich",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 73,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-74",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2001/02؟",
+    "answer": "Real Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 74,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-75",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2002/03؟",
+    "answer": "AC Milan",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 75,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-76",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2003/04؟",
+    "answer": "Porto",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 76,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-77",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2004/05؟",
+    "answer": "Liverpool",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 77,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-78",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2005/06؟",
+    "answer": "Barcelona",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 78,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-79",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2006/07؟",
+    "answer": "AC Milan",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 79,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-80",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2007/08؟",
+    "answer": "Manchester United",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 80,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-81",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2008/09؟",
+    "answer": "Barcelona",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 81,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-82",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2009/10؟",
+    "answer": "Inter Milan",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 82,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-83",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2010/11؟",
+    "answer": "Barcelona",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 83,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-84",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2011/12؟",
+    "answer": "Chelsea",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 84,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-85",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2012/13؟",
+    "answer": "Bayern Munich",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 85,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-86",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2013/14؟",
+    "answer": "Real Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 86,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-87",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2015؟",
+    "answer": "Juventus",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 87,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-88",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2016؟",
+    "answer": "Atlético Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 88,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-89",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2017؟",
+    "answer": "Juventus",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 89,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-90",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2018؟",
+    "answer": "Liverpool",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 90,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-91",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2019؟",
+    "answer": "Tottenham Hotspur",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 91,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-92",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2020؟",
+    "answer": "Paris Saint-Germain",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 92,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-93",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2021؟",
+    "answer": "Manchester City",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 93,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-94",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2022؟",
+    "answer": "Liverpool",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 94,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-95",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2023؟",
+    "answer": "Inter Milan",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 95,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-96",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2024؟",
+    "answer": "Borussia Dortmund",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 96,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-97",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2025؟",
+    "answer": "Inter Milan",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 97,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-98",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2026؟",
+    "answer": "Arsenal",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 98,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-99",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2015؟",
+    "answer": "Lionel Messi",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 99,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-100",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2016؟",
+    "answer": "Cristiano Ronaldo",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 100,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-101",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2017؟",
+    "answer": "Cristiano Ronaldo",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 101,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-102",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2018؟",
+    "answer": "Luka Modrić",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 102,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-103",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2019؟",
+    "answer": "Lionel Messi",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 103,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-104",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2021؟",
+    "answer": "Lionel Messi",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 104,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-105",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2022؟",
+    "answer": "Karim Benzema",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 105,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-106",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2023؟",
+    "answer": "Lionel Messi",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 106,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-107",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2024؟",
+    "answer": "Rodri",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 107,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-108",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2025؟",
+    "answer": "Ousmane Dembélé",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 108,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-109",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من خسر نهائي كأس العالم للرجال 2002؟",
+    "answer": "Germany",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 109,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-110",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أين أُقيم كأس العالم للرجال 2002؟",
+    "answer": "Japan and South Korea",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 110,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-111",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من خسر نهائي كأس العالم للرجال 2006؟",
+    "answer": "France",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 111,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-112",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أين أُقيم كأس العالم للرجال 2006؟",
+    "answer": "Germany",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 112,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-113",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من خسر نهائي كأس العالم للرجال 2010؟",
+    "answer": "Netherlands",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 113,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-114",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أين أُقيم كأس العالم للرجال 2010؟",
+    "answer": "South Africa",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 114,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-115",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من خسر نهائي كأس العالم للرجال 2014؟",
+    "answer": "Argentina",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 115,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-116",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أين أُقيم كأس العالم للرجال 2014؟",
+    "answer": "Brazil",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 116,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-117",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من خسر نهائي كأس العالم للرجال 2018؟",
+    "answer": "Croatia",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 117,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-118",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أين أُقيم كأس العالم للرجال 2018؟",
+    "answer": "Russia",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 118,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-119",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من خسر نهائي كأس العالم للرجال 2022؟",
+    "answer": "France",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 119,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-120",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أين أُقيم كأس العالم للرجال 2022؟",
+    "answer": "Qatar",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 120,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-121",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من خسر نهائي كأس العالم للرجال 2026؟",
+    "answer": "Argentina",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 121,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-122",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أين أُقيم كأس العالم للرجال 2026؟",
+    "answer": "United States, Canada and Mexico",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 122,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-123",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز ببطولة أمم أوروبا يورو 2000؟",
+    "answer": "France",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 123,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-124",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز ببطولة أمم أوروبا يورو 2004؟",
+    "answer": "Greece",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 124,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-125",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز ببطولة أمم أوروبا يورو 2008؟",
+    "answer": "Spain",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 125,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-126",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "من فاز ببطولة أمم أوروبا يورو 2012؟",
+    "answer": "Spain",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 126,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-127",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Valencia في نهائي دوري أبطال أوروبا 2000؟",
+    "answer": "Real Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 127,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-128",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Valencia في نهائي دوري أبطال أوروبا 2001؟",
+    "answer": "Bayern Munich",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 128,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-129",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Bayer Leverkusen في نهائي دوري أبطال أوروبا 2002؟",
+    "answer": "Real Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 129,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-130",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Juventus في نهائي دوري أبطال أوروبا 2003؟",
+    "answer": "AC Milan",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 130,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-131",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على AS Monaco في نهائي دوري أبطال أوروبا 2004؟",
+    "answer": "Porto",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 131,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-132",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على AC Milan في نهائي دوري أبطال أوروبا 2005؟",
+    "answer": "Liverpool",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 132,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-133",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Arsenal في نهائي دوري أبطال أوروبا 2006؟",
+    "answer": "Barcelona",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 133,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-134",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Liverpool في نهائي دوري أبطال أوروبا 2007؟",
+    "answer": "AC Milan",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 134,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-135",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Chelsea في نهائي دوري أبطال أوروبا 2008؟",
+    "answer": "Manchester United",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 135,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-136",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Manchester United في نهائي دوري أبطال أوروبا 2009؟",
+    "answer": "Barcelona",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 136,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-137",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Bayern Munich في نهائي دوري أبطال أوروبا 2010؟",
+    "answer": "Inter Milan",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 137,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-138",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Manchester United في نهائي دوري أبطال أوروبا 2011؟",
+    "answer": "Barcelona",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 138,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-139",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Bayern Munich في نهائي دوري أبطال أوروبا 2012؟",
+    "answer": "Chelsea",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 139,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-140",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Borussia Dortmund في نهائي دوري أبطال أوروبا 2013؟",
+    "answer": "Bayern Munich",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 140,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-141",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Atlético Madrid في نهائي دوري أبطال أوروبا 2014؟",
+    "answer": "Real Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 141,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-142",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Juventus في نهائي دوري أبطال أوروبا 2015؟",
+    "answer": "Barcelona",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 142,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-143",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Atlético Madrid في نهائي دوري أبطال أوروبا 2016؟",
+    "answer": "Real Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 143,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-144",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Juventus في نهائي دوري أبطال أوروبا 2017؟",
+    "answer": "Real Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 144,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-145",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Liverpool في نهائي دوري أبطال أوروبا 2018؟",
+    "answer": "Real Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 145,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-146",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Tottenham Hotspur في نهائي دوري أبطال أوروبا 2019؟",
+    "answer": "Liverpool",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 146,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-147",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Paris Saint-Germain في نهائي دوري أبطال أوروبا 2020؟",
+    "answer": "Bayern Munich",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 147,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-148",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Manchester City في نهائي دوري أبطال أوروبا 2021؟",
+    "answer": "Chelsea",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 148,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-149",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Liverpool في نهائي دوري أبطال أوروبا 2022؟",
+    "answer": "Real Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 149,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-150",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Inter Milan في نهائي دوري أبطال أوروبا 2023؟",
+    "answer": "Manchester City",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 150,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-151",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Borussia Dortmund في نهائي دوري أبطال أوروبا 2024؟",
+    "answer": "Real Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 151,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-152",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Inter Milan في نهائي دوري أبطال أوروبا 2025؟",
+    "answer": "Paris Saint-Germain",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 152,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-q-153",
+    "category": "football",
+    "difficulty": "medium",
+    "question": "أي فريق تغلّب على Arsenal في نهائي دوري أبطال أوروبا 2026؟",
+    "answer": "Paris Saint-Germain",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 153,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-0",
+    "category": "clash",
+    "difficulty": "easy",
+    "question": "ما اسم البطاقة التي تقفز على الأعداء وتحدث ضرراً عند الهبوط؟",
+    "answer": "الفارس الضخم (Mega Knight)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 0,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-1",
+    "category": "clash",
+    "difficulty": "easy",
+    "question": "ما اسم البطاقة التي تركب خنزيراً وتستهدف المباني؟",
+    "answer": "راكب الخنزير (Hog Rider)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 1,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-2",
+    "category": "clash",
+    "difficulty": "easy",
+    "question": "ما اسم البطاقة التي تحمل فأساً وتدور حول نفسها؟",
+    "answer": "فالكيري (Valkyrie)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 2,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-3",
+    "category": "clash",
+    "difficulty": "easy",
+    "question": "ما اسم التعويذة التي تُلحق ضرراً متواصلاً بمنطقة؟",
+    "answer": "السم (Poison)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 3,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-4",
+    "category": "clash",
+    "difficulty": "easy",
+    "question": "ما اسم التعويذة التي تجمّد الوحدات والمباني مؤقتاً؟",
+    "answer": "التجميد (Freeze)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 4,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-5",
+    "category": "clash",
+    "difficulty": "medium",
+    "question": "ما اسم المبنى الذي يطلق قذائف هاون من مسافة بعيدة؟",
+    "answer": "الهاون (Mortar)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 5,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-6",
+    "category": "clash",
+    "difficulty": "easy",
+    "question": "ما اسم البطاقة التي تطلق صاروخاً كبيراً نحو الهدف؟",
+    "answer": "الصاروخ (Rocket)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 6,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-7",
+    "category": "clash",
+    "difficulty": "easy",
+    "question": "ما اسم البطاقة التي ترمي برميلاً يحتوي على غوبلن؟",
+    "answer": "برميل الغوبلن (Goblin Barrel)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 7,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-8",
+    "category": "clash",
+    "difficulty": "easy",
+    "question": "ما اسم البطاقة التي تحمل قنبلة ضخمة وتسقطها عند موتها؟",
+    "answer": "الهيكل العظمي العملاق (Giant Skeleton)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 8,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-9",
+    "category": "clash",
+    "difficulty": "medium",
+    "question": "ما اسم البطاقة الطائرة التي تنفث النار وتزداد قوة هجومها مع الوقت؟",
+    "answer": "تنين الجحيم (Inferno Dragon)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 9,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-10",
+    "category": "clash",
+    "difficulty": "medium",
+    "question": "ما اسم المبنى الذي يطلق شعاعاً يزداد ضرره تدريجياً؟",
+    "answer": "برج الجحيم (Inferno Tower)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 10,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-11",
+    "category": "clash",
+    "difficulty": "medium",
+    "question": "ما اسم التعويذة التي تدفع الوحدات وتسبّب ضرراً خفيفاً؟",
+    "answer": "الجذع (The Log)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 11,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-12",
+    "category": "clash",
+    "difficulty": "medium",
+    "question": "ما اسم البطاقة التي تطلق طلقة واحدة بعيدة المدى من بندقيتها؟",
+    "answer": "المسكيتيرة (Musketeer)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 12,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-13",
+    "category": "clash",
+    "difficulty": "medium",
+    "question": "ما اسم الوحدة التي تحفر تحت الأرض وتظهر قرب الهدف؟",
+    "answer": "الحفّار (Miner)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 13,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-14",
+    "category": "clash",
+    "difficulty": "easy",
+    "question": "ما اسم البطاقة التي تنشر خفافيش صغيرة؟",
+    "answer": "الخفافيش (Bats)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 14,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-15",
+    "category": "clash",
+    "difficulty": "medium",
+    "question": "ما اسم البطاقة التي تنفجر عند موتها وتترك قنبلة؟",
+    "answer": "بالون (Balloon)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 15,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-16",
+    "category": "clash",
+    "difficulty": "easy",
+    "question": "ما اسم البطاقة الطائرة التي تنقسم إلى صغار الحمم عند موتها؟",
+    "answer": "كلب الحمم (Lava Hound)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 16,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-17",
+    "category": "clash",
+    "difficulty": "medium",
+    "question": "ما اسم البطاقة التي تهاجم من بعيد وترمي رماحاً؟",
+    "answer": "غوبلن الرماح (Spear Goblins)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 17,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-18",
+    "category": "clash",
+    "difficulty": "medium",
+    "question": "ما اسم البطاقة التي تحمل مطرقة وتستهدف المباني وتقفز فوق النهر؟",
+    "answer": "راكبة الكبش (Ram Rider)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 18,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-19",
+    "category": "clash",
+    "difficulty": "medium",
+    "question": "ما اسم البطاقة التي ترمي برميلاً يتدحرج على الأرض ويُخرج بربرياً؟",
+    "answer": "برميل البربري (Barbarian Barrel)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 19,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-20",
+    "category": "clash",
+    "difficulty": "medium",
+    "question": "ما اسم التعويذة التي تصعق الوحدات وتعيد ضبط هجماتها؟",
+    "answer": "الصعقة (Zap)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 20,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-21",
+    "category": "clash",
+    "difficulty": "medium",
+    "question": "ما اسم البطاقة التي تطلق قذائف مدفعية وتصبح مبنى ثابتاً عند تدمير درعها؟",
+    "answer": "عربة المدفع (Cannon Cart)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 21,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-22",
+    "category": "clash",
+    "difficulty": "medium",
+    "question": "ما اسم بطاقة الهياكل العظمية الرخيصة التي تستدعي مجموعة صغيرة من الجنود؟",
+    "answer": "الهياكل العظمية (Skeletons)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 22,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-q-23",
+    "category": "clash",
+    "difficulty": "medium",
+    "question": "ما اسم التعويذة التي تُطلق كرة نارية واحدة وتسبب ضرراً في منطقة؟",
+    "answer": "كرة النار (Fireball)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 23,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-0",
+    "category": "general",
+    "difficulty": "easy",
+    "question": "ما أكبر محيط على سطح الأرض؟",
+    "answer": "المحيط الهادئ (Pacific Ocean)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 0,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-1",
+    "category": "general",
+    "difficulty": "easy",
+    "question": "ما أكبر كوكب في المجموعة الشمسية؟",
+    "answer": "المشتري (Jupiter)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 1,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-2",
+    "category": "general",
+    "difficulty": "easy",
+    "question": "ما عاصمة اليابان؟",
+    "answer": "طوكيو (Tokyo)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 2,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-3",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "ما الرمز الكيميائي للذهب؟",
+    "answer": "Au (Gold)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 3,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-4",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "ما عاصمة أستراليا؟",
+    "answer": "كانبرا (Canberra)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 4,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-5",
+    "category": "general",
+    "difficulty": "easy",
+    "question": "كم عدد قارات العالم وفق التصنيف الشائع؟",
+    "answer": "سبع قارات (Seven Continents)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 5,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-6",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "ما الغاز الذي تمتصّه النباتات خلال البناء الضوئي؟",
+    "answer": "ثاني أكسيد الكربون (Carbon Dioxide)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 6,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-7",
+    "category": "general",
+    "difficulty": "easy",
+    "question": "ما الكوكب المعروف بالكوكب الأحمر؟",
+    "answer": "المريخ (Mars)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 7,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-8",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "ما عاصمة كندا؟",
+    "answer": "أوتاوا (Ottawa)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 8,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-9",
+    "category": "general",
+    "difficulty": "easy",
+    "question": "ما أسرع حيوان بري؟",
+    "answer": "الفهد الصيّاد (Cheetah)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 9,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-10",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "ما أكبر عضو في جسم الإنسان؟",
+    "answer": "الجلد (Skin)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 10,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-11",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "ما اللغة الرسمية في البرازيل؟",
+    "answer": "البرتغالية (Portuguese)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 11,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-12",
+    "category": "general",
+    "difficulty": "easy",
+    "question": "ما عاصمة إيطاليا؟",
+    "answer": "روما (Rome)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 12,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-13",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "ما الجهاز المستخدم لقياس درجة الحرارة؟",
+    "answer": "ميزان الحرارة (Thermometer)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 13,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-14",
+    "category": "general",
+    "difficulty": "easy",
+    "question": "ما العنصر الكيميائي الذي رمزه O؟",
+    "answer": "الأكسجين (Oxygen)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 14,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-15",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "ما عاصمة إسبانيا؟",
+    "answer": "مدريد (Madrid)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 15,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-16",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "ما أقرب نجم إلى الأرض؟",
+    "answer": "الشمس (Sun)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 16,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-17",
+    "category": "general",
+    "difficulty": "easy",
+    "question": "كم عدد أضلاع الشكل السداسي؟",
+    "answer": "ستة (Six)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 17,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-18",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "ما أكبر صحراء حارة في العالم؟",
+    "answer": "الصحراء الكبرى (Sahara Desert)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 18,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-19",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "ما العملة الرسمية في اليابان؟",
+    "answer": "الين الياباني (Japanese Yen)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 19,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-20",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "ما اسم العملية التي يتحوّل فيها الماء إلى بخار؟",
+    "answer": "التبخّر (Evaporation)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 20,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-21",
+    "category": "general",
+    "difficulty": "easy",
+    "question": "ما عاصمة فرنسا؟",
+    "answer": "باريس (Paris)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 21,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-22",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "ما اسم المجرة التي تقع فيها مجموعتنا الشمسية؟",
+    "answer": "درب التبانة (Milky Way)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 22,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-q-23",
+    "category": "general",
+    "difficulty": "easy",
+    "question": "ما عاصمة مصر؟",
+    "answer": "القاهرة (Cairo)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "Q",
+      "index": 23,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-0",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بكأس العالم للرجال 2026؟",
+    "answer": "إسبانيا (Spain)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 0,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-1",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالحذاء الذهبي لكأس العالم 2026؟",
+    "answer": "كيليان مبابي — 10 أهداف (Kylian Mbappé — 10 goals)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 1,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-2",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية لكأس العالم 2026؟",
+    "answer": "رودري (Rodri)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 2,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-3",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالقفاز الذهبي لكأس العالم 2026؟",
+    "answer": "أوناي سيمون (Unai Simón)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 3,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-4",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بجائزة أفضل لاعب شاب في كأس العالم 2026؟",
+    "answer": "باو كوبارسي (Pau Cubarsí)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 4,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-5",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2026؟",
+    "answer": "هاري كين (Harry Kane)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 5,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-6",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بدوري أبطال أوروبا موسم 2025/26؟",
+    "answer": "باريس سان جيرمان (Paris Saint-Germain)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 6,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-7",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من كان وصيف دوري أبطال أوروبا موسم 2025/26؟",
+    "answer": "أرسنال (Arsenal)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 7,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-8",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالدوري الإنجليزي الممتاز موسم 2025/26؟",
+    "answer": "أرسنال (Arsenal)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 8,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-9",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "أي ثلاثة أندية صعدت للدوري الإنجليزي الممتاز موسم 2026/27؟",
+    "answer": "كوفنتري سيتي وهال سيتي وإيبسويتش تاون (Coventry City, Hull City and Ipswich Town)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 9,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-10",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "كم هدفاً سجّل كيليان مبابي في تاريخ كأس العالم حتى نهاية 2026؟",
+    "answer": "22 هدفاً (22 goals)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 10,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-11",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من يحتل المركز الثاني تاريخياً في أهداف كأس العالم حتى نهاية 2026؟",
+    "answer": "ليونيل ميسي — 21 هدفاً (Lionel Messi — 21 goals)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 11,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-12",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من سجّل هدف التقدّم 2–1 لريال مدريد في الوقت الإضافي بنهائي دوري أبطال أوروبا 2014؟",
+    "answer": "غاريث بيل (Gareth Bale)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 12,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-13",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "أي نادٍ فاز بدوري أبطال أوروبا عام 2004؟",
+    "answer": "بورتو (FC Porto)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 13,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-14",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من درّب اليونان عند فوزها بيورو 2004؟",
+    "answer": "أوتو ريهاجل (Otto Rehhagel)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 14,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-15",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من سجّل هدف إسبانيا الوحيد في نهائي كأس العالم 2010؟",
+    "answer": "أندريس إنييستا (Andrés Iniesta)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 15,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-16",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية عام 2007؟",
+    "answer": "كاكا (Kaká)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 16,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-17",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية عام 2006؟",
+    "answer": "فابيو كانافارو (Fabio Cannavaro)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 17,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-18",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "أي منتخب أقصى البرازيل من كأس العالم 2006؟",
+    "answer": "فرنسا (France)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 18,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-19",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من سجّل هدف تشيلسي في نهائي دوري الأبطال 2012؟",
+    "answer": "ديدييه دروغبا (Didier Drogba)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 19,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-20",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "أي فريق فاز بأول نسخة من كأس العالم للأندية بنظامها عام 2000؟",
+    "answer": "كورينثيانز (Corinthians)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 20,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-21",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من كان قائد إيطاليا في نهائي كأس العالم 2006؟",
+    "answer": "فابيو كانافارو (Fabio Cannavaro)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 21,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-22",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بكأس العالم 1994؟",
+    "answer": "البرازيل (Brazil)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 22,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-23",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من سجّل هدف الفوز في نهائي يورو 2016؟",
+    "answer": "إيدر (Éder)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 23,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-24",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بدوري أبطال أوروبا عام 1999؟",
+    "answer": "مانشستر يونايتد (Manchester United)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 24,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-25",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بجائزة الكرة الذهبية عام 2001؟",
+    "answer": "مايكل أوين (Michael Owen)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 25,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-26",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بدوري أبطال أوروبا عام 2005؟",
+    "answer": "ليفربول (Liverpool)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 26,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-27",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "أي منتخب خسر نهائي كأس العالم 1990؟",
+    "answer": "الأرجنتين (Argentina)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 27,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-28",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من سجّل هدف الفوز في نهائي كأس العالم 2014؟",
+    "answer": "ماريو غوتزه (Mario Götze)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 28,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-29",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز ببطولة يورو 1992؟",
+    "answer": "الدنمارك (Denmark)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 29,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-30",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بكأس العالم 1986؟",
+    "answer": "الأرجنتين (Argentina)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 30,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-31",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بدوري أبطال أوروبا عام 2010؟",
+    "answer": "إنتر ميلان (Inter Milan)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 31,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-32",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من سجّل هدف اليونان في نهائي يورو 2004؟",
+    "answer": "أنجيلوس خاريستياس (Angelos Charisteas)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 32,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-33",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من سجّل هدف الفوز في نهائي كأس العالم 2010؟",
+    "answer": "أندريس إنييستا (Andrés Iniesta)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 33,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-34",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "أي نادٍ فاز بكأس أوروبا 1991 على حساب مارسيليا؟",
+    "answer": "ريد ستار بلغراد (Red Star Belgrade)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 34,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-35",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالحذاء الذهبي في كأس العالم 1994؟",
+    "answer": "أوليغ سالينكو وخريستو ستويتشكوف (Oleg Salenko and Hristo Stoichkov)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 35,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-36",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من كان حارس مرمى ليفربول في نهائي دوري أبطال أوروبا 2005؟",
+    "answer": "يرزي دوديك (Jerzy Dudek)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 36,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-37",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من سجّل هدف فوز مانشستر يونايتد في الوقت بدل الضائع في نهائي دوري أبطال أوروبا 1999؟",
+    "answer": "أولي غونار سولشاير (Ole Gunnar Solskjær)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 37,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-38",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "أي نادٍ فاز بأول نسخة من دوري أبطال أوروبا بالنظام الجديد موسم 1992/93؟",
+    "answer": "مارسيليا (Olympique de Marseille)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 38,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-39",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من كان مدرب إنتر ميلان عند فوزه بالثلاثية عام 2010؟",
+    "answer": "جوزيه مورينيو (José Mourinho)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 39,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-40",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية عام 1995 كأول لاعب أفريقي ينالها؟",
+    "answer": "جورج ويا (George Weah)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 40,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-41",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "أي منتخب خسر نهائي كأس العالم 1954 أمام ألمانيا الغربية؟",
+    "answer": "المجر (Hungary)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 41,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-42",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من سجّل هدف فوز البرتغال في نهائي يورو 2016؟",
+    "answer": "إيدر (Éder)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 42,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-43",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "أي منتخب فاز بكأس العالم 1966؟",
+    "answer": "إنجلترا (England)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 43,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-44",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من سجّل هدف يوفنتوس الوحيد في نهائي دوري أبطال أوروبا 1997؟",
+    "answer": "أليساندرو دل بييرو (Alessandro Del Piero)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 44,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-45",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2000؟",
+    "answer": "Valencia",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 45,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-46",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2000، من كان خصم Real Madrid؟",
+    "answer": "Valencia",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 46,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-47",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2001؟",
+    "answer": "Valencia",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 47,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-48",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2001، من كان خصم Bayern Munich؟",
+    "answer": "Valencia",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 48,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-49",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2002؟",
+    "answer": "Bayer Leverkusen",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 49,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-50",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2002، من كان خصم Real Madrid؟",
+    "answer": "Bayer Leverkusen",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 50,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-51",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2003؟",
+    "answer": "Juventus",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 51,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-52",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2003، من كان خصم AC Milan؟",
+    "answer": "Juventus",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 52,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-53",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2004؟",
+    "answer": "AS Monaco",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 53,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-54",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2004، من كان خصم Porto؟",
+    "answer": "AS Monaco",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 54,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-55",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2005؟",
+    "answer": "AC Milan",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 55,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-56",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2005، من كان خصم Liverpool؟",
+    "answer": "AC Milan",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 56,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-57",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2006؟",
+    "answer": "Arsenal",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 57,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-58",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2006، من كان خصم Barcelona؟",
+    "answer": "Arsenal",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 58,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-59",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2007؟",
+    "answer": "Liverpool",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 59,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-60",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2007، من كان خصم AC Milan؟",
+    "answer": "Liverpool",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 60,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-61",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2008؟",
+    "answer": "Chelsea",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 61,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-62",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2008، من كان خصم Manchester United؟",
+    "answer": "Chelsea",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 62,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-63",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2009؟",
+    "answer": "Manchester United",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 63,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-64",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2009، من كان خصم Barcelona؟",
+    "answer": "Manchester United",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 64,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-65",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2010؟",
+    "answer": "Bayern Munich",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 65,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-66",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2010، من كان خصم Inter Milan؟",
+    "answer": "Bayern Munich",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 66,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-67",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2011؟",
+    "answer": "Manchester United",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 67,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-68",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2011، من كان خصم Barcelona؟",
+    "answer": "Manchester United",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 68,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-69",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2012؟",
+    "answer": "Bayern Munich",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 69,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-70",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2012، من كان خصم Chelsea؟",
+    "answer": "Bayern Munich",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 70,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-71",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2013؟",
+    "answer": "Borussia Dortmund",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 71,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-72",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2013، من كان خصم Bayern Munich؟",
+    "answer": "Borussia Dortmund",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 72,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-73",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من خسر نهائي دوري أبطال أوروبا سنة 2014؟",
+    "answer": "Atlético Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 73,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-74",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2014، من كان خصم Real Madrid؟",
+    "answer": "Atlético Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 74,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-75",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2015، من كان خصم Barcelona؟",
+    "answer": "Juventus",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 75,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-76",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2016، من كان خصم Real Madrid؟",
+    "answer": "Atlético Madrid",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 76,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-77",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2017، من كان خصم Real Madrid؟",
+    "answer": "Juventus",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 77,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-78",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2018، من كان خصم Real Madrid؟",
+    "answer": "Liverpool",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 78,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-79",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2019، من كان خصم Liverpool؟",
+    "answer": "Tottenham Hotspur",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 79,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-80",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2020، من كان خصم Bayern Munich؟",
+    "answer": "Paris Saint-Germain",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 80,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-81",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2021، من كان خصم Chelsea؟",
+    "answer": "Manchester City",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 81,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-82",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2022، من كان خصم Real Madrid؟",
+    "answer": "Liverpool",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 82,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-83",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2023، من كان خصم Manchester City؟",
+    "answer": "Inter Milan",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 83,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-84",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2024، من كان خصم Real Madrid؟",
+    "answer": "Borussia Dortmund",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 84,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-85",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2025، من كان خصم Paris Saint-Germain؟",
+    "answer": "Inter Milan",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 85,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-86",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "في نهائي دوري أبطال أوروبا 2026، من كان خصم Paris Saint-Germain؟",
+    "answer": "Arsenal",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 86,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-87",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2000؟",
+    "answer": "Luís Figo",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 87,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-88",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2001؟",
+    "answer": "Michael Owen",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 88,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-89",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2002؟",
+    "answer": "Ronaldo Nazário",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 89,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-90",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2003؟",
+    "answer": "Pavel Nedvěd",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 90,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-91",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2004؟",
+    "answer": "Andriy Shevchenko",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 91,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-92",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2005؟",
+    "answer": "Ronaldinho",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 92,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-93",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2006؟",
+    "answer": "Fabio Cannavaro",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 93,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-94",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2007؟",
+    "answer": "Kaká",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 94,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-95",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2008؟",
+    "answer": "Cristiano Ronaldo",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 95,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-96",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2009؟",
+    "answer": "Lionel Messi",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 96,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-97",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2010؟",
+    "answer": "Lionel Messi",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 97,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-98",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2011؟",
+    "answer": "Lionel Messi",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 98,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-99",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2012؟",
+    "answer": "Lionel Messi",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 99,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-100",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2013؟",
+    "answer": "Cristiano Ronaldo",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 100,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-101",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من فاز بالكرة الذهبية للرجال عام 2014؟",
+    "answer": "Cristiano Ronaldo",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 101,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-102",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من كان وصيف يورو 2000؟",
+    "answer": "Italy",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 102,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-103",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من كان وصيف يورو 2004؟",
+    "answer": "Portugal",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 103,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-104",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من كان وصيف يورو 2008؟",
+    "answer": "Germany",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 104,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-105",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من كان وصيف يورو 2012؟",
+    "answer": "Italy",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 105,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-106",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من كان وصيف يورو 2016؟",
+    "answer": "France",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 106,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-107",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من كان وصيف يورو 2020؟",
+    "answer": "England",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 107,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-football-h-108",
+    "category": "football",
+    "difficulty": "hard",
+    "question": "من كان وصيف يورو 2024؟",
+    "answer": "England",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 108,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-0",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "ما البطاقة النادرة التي أُضيفت في سبتمبر 2026 وتطير وتستهدف المباني؟",
+    "answer": "عملاق المينيون (Minion Giant)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 0,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-1",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "ما اسم البطل الذي أُضيف في سبتمبر 2026 وله قدرة Frosty Fella؟",
+    "answer": "ساحر الجليد البطل (Hero Ice Wizard)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 1,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-2",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "ما اسم البطل الذي أُضيف في أكتوبر 2026 وله قدرة Surging Strikes؟",
+    "answer": "الساحر الكهربائي البطل (Hero Electro Wizard)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 2,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-3",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "أي بطاقة حصلت على تطوير يجعلها تغضب عند انخفاض صحتها للنصف في نوفمبر 2026؟",
+    "answer": "العملاق المطوّر (Evolved Giant)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 3,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-4",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "أي تطوير جديد في نوفمبر 2026 ينسخ النسخة المطوّرة من آخر بطاقة لُعبت؟",
+    "answer": "المرآة المطوّرة (Evolved Mirror)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 4,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-5",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "ما اسم وضع الألغاز اليومية الجديد في تحديث نوفمبر 2026؟",
+    "answer": "الألغاز اليومية (Daily Puzzles)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 5,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-6",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "ما البطاقة الأسطورية التي تعكس الضرر عند استخدام قدرتها؟",
+    "answer": "الراهب (Monk)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 6,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-7",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "ما البطاقة الطائرة التي تطلق صعقة كهربائية ترتد بين عدة أهداف؟",
+    "answer": "التنين الكهربائي (Electro Dragon)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 7,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-8",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "ما اسم البطاقة الطائرة التي يزيد ضرر شعاعها كلما استمر على الهدف نفسه؟",
+    "answer": "تنين الجحيم (Inferno Dragon)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 8,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-9",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "أي بطاقة مبنى تُخفي نفسها تحت الأرض عندما لا تستهدف الأعداء؟",
+    "answer": "تسلا (Tesla)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 9,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-10",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "ما البطاقة الطائرة التي تنقسم إلى صغار الحمم بعد تدميرها؟",
+    "answer": "كلب الحمم (Lava Hound)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 10,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-11",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "ما البطاقة التي تستهدف المباني وتُلقي قنبلة عند موتها؟",
+    "answer": "البالون (Balloon)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 11,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-12",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "ما اسم البطاقة التي تستدعي هياكل عظمية باستمرار حول ساحة محددة؟",
+    "answer": "المقبرة (Graveyard)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 12,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-13",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "ما البطاقة التي تضرب الأرض بفأسها وتؤثر على الوحدات المحيطة؟",
+    "answer": "الفالكيري (Valkyrie)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 13,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-14",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "ما اسم البطاقة التي تستدعي الخفافيش أثناء بقائها في الساحة؟",
+    "answer": "الساحرة الليلية (Night Witch)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 14,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-15",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "أي تعويذة تُعيد الوحدات إلى موضع محدد عبر سحبها؟",
+    "answer": "الإعصار (Tornado)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 15,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-16",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "ما اسم البطاقة التي تستهدف المباني ويبطّئ راكبها الأعداء بمقذوفاته؟",
+    "answer": "راكبة الكبش (Ram Rider)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 16,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-17",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "ما اسم البطاقة الأسطورية التي تختفي عن الأنظار أثناء تحركها ثم تظهر عند الهجوم؟",
+    "answer": "الشبح الملكي (Royal Ghost)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 17,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-18",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "أي بطاقة بطل تستطيع إطلاق سلسلة من الطلقات بسرعة متزايدة؟",
+    "answer": "الملكة الرامية (Archer Queen)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 18,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-19",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "ما اسم البطاقة التي تنتقل تحت الأرض إلى مكان تختاره في ساحة الخصم؟",
+    "answer": "الحفّار (Miner)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 19,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-20",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "ما اسم البطاقة التي تتدحرج وتدفع الوحدات الأرضية وتطلق بربرياً؟",
+    "answer": "برميل البرابرة (Barbarian Barrel)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 20,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-21",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "ما اسم المبنى الذي يولّد هياكل عظمية على فترات؟",
+    "answer": "شاهد القبر (Tombstone)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 21,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-22",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "أي بطاقة تقفز إلى هدف بعيد وتُحدث ضرراً عند الهبوط؟",
+    "answer": "الفارس الضخم (Mega Knight)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 22,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-23",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "ما اسم البطاقة التي ترمي فأسها لترتد بين عدة أهداف؟",
+    "answer": "الجلاد (Executioner)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 23,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-24",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "أي تعويذة تُطلق ثلاث دفعات من السهام على منطقة محددة؟",
+    "answer": "الأسهم (Arrows)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 24,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-clash-h-25",
+    "category": "clash",
+    "difficulty": "hard",
+    "question": "ما اسم البطاقة التي تتحول إلى برج دفاعي بعد تدمير درعها؟",
+    "answer": "عربة المدفع (Cannon Cart)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 25,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-0",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "ما اسم العنصر الكيميائي الذي عدده الذري 74؟",
+    "answer": "التنغستن (Tungsten)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 0,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-1",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "ما اسم أكبر قمر في المجموعة الشمسية؟",
+    "answer": "غانيميد (Ganymede)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 1,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-2",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "من كتب رواية مئة عام من العزلة؟",
+    "answer": "غابرييل غارسيا ماركيز (Gabriel García Márquez)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 2,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-3",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "ما اسم أعمق نقطة معروفة في المحيطات؟",
+    "answer": "تشالنجر ديب (Challenger Deep)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 3,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-4",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "ما عاصمة منغوليا؟",
+    "answer": "أولان باتور (Ulaanbaatar)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 4,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-5",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "ما اسم وحدة قياس المقاومة الكهربائية؟",
+    "answer": "الأوم (Ohm)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 5,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-6",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "ما اسم الطبقة الجوية التي تحتوي معظم الأوزون؟",
+    "answer": "الستراتوسفير (Stratosphere)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 6,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-7",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "ما اسم أكبر أقمار زحل؟",
+    "answer": "تيتان (Titan)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 7,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-8",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "من اكتشف البنسلين عام 1928؟",
+    "answer": "ألكسندر فليمنغ (Alexander Fleming)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 8,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-9",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "ما اسم المضيق الذي يفصل أوروبا عن أفريقيا عند إسبانيا والمغرب؟",
+    "answer": "مضيق جبل طارق (Strait of Gibraltar)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 9,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-10",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "ما اسم أول عنصر في الجدول الدوري؟",
+    "answer": "الهيدروجين (Hydrogen)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 10,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-11",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "ما عاصمة أوزبكستان؟",
+    "answer": "طشقند (Tashkent)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 11,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-12",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "ما اسم العالم الذي صاغ قوانين حركة الكواكب الثلاثة؟",
+    "answer": "يوهانس كبلر (Johannes Kepler)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 12,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-13",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "ما اسم أكبر عظمة في جسم الإنسان؟",
+    "answer": "عظم الفخذ (Femur)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 13,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-14",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "ما اسم العملية التي تتحول فيها المادة مباشرة من الصلب إلى الغاز؟",
+    "answer": "التسامي (Sublimation)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 14,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-15",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "ما اسم العملة الرسمية في كوريا الجنوبية؟",
+    "answer": "الوون الكوري الجنوبي (South Korean Won)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 15,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-16",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "من رسم لوحة إصرار الذاكرة؟",
+    "answer": "سلفادور دالي (Salvador Dalí)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 16,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-17",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "ما اسم أول قمر صناعي أطلق إلى الفضاء عام 1957؟",
+    "answer": "سبوتنيك 1 (Sputnik 1)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 17,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-18",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "ما اسم أصغر دولة في العالم من حيث المساحة؟",
+    "answer": "الفاتيكان (Vatican City)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 18,
+      "verified": false
+    }
+  },
+  {
+    "id": "original-general-h-19",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "ما اسم أكبر صحراء في العالم بما فيها الصحارى القطبية؟",
+    "answer": "صحراء أنتاركتيكا (Antarctic Desert)",
+    "source": {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bank": "HARD",
+      "index": 19,
+      "verified": false
+    }
+  }
+]

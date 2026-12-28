@@ -1,0 +1,1369 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,user-scalable=no"
+    />
+    <meta name="theme-color" content="#111827" />
+    <title>برا السالفة</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0b1020;
+        color: #f8fafc;
+        font-family: system-ui, Tahoma, sans-serif;
+      }
+      main {
+        max-width: 540px;
+        margin: auto;
+        padding: 20px 16px 50px;
+      }
+      h1 {
+        font-size: 34px;
+        margin: 10px 0;
+        color: #fb923c;
+      }
+      h2 {
+        font-size: 23px;
+      }
+      p {
+        color: #cbd5e1;
+        line-height: 1.7;
+      }
+      .panel {
+        background: #192236;
+        border: 1px solid #334155;
+        border-radius: 18px;
+        padding: 18px;
+        margin: 14px 0;
+      }
+      .btn {
+        display: block;
+        width: 100%;
+        border: 0;
+        border-radius: 13px;
+        background: #ea580c;
+        color: white;
+        padding: 16px;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 10px 0;
+        cursor: pointer;
+      }
+      .secondary {
+        background: #334155;
+      }
+      .danger {
+        background: #7f1d1d;
+      }
+      .choice {
+        display: block;
+        width: 100%;
+        text-align: right;
+        background: #263248;
+        border: 1px solid #475569;
+        border-radius: 12px;
+        color: white;
+        padding: 14px;
+        margin: 8px 0;
+        font-size: 16px;
+      }
+      .chosen {
+        border-color: #fb923c;
+        background: #78350f;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 13px;
+        border-radius: 11px;
+        border: 1px solid #475569;
+        background: #101827;
+        color: white;
+        font-size: 16px;
+        margin: 7px 0;
+      }
+      label {
+        display: block;
+        margin-top: 10px;
+        color: #cbd5e1;
+      }
+      small {
+        color: #94a3b8;
+      }
+      .pill {
+        display: inline-block;
+        background: #334155;
+        border-radius: 20px;
+        padding: 7px 11px;
+        margin: 4px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .row input {
+        flex: 1;
+      }
+      .row button {
+        width: auto;
+      }
+      .hidden {
+        display: none;
+      }
+      .center {
+        text-align: center;
+      }
+      .secret {
+        font-size: 30px;
+        color: #fb923c;
+        font-weight: 800;
+        padding: 30px 8px;
+      }
+      .correct {
+        color: #4ade80;
+      }
+      .wrong {
+        color: #f87171;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>🕵️ برا السالفة</h1>
+      <p>مين بيعرف السالفة ومين عم يمثّل؟ مرّروا التلفون بين بعض!</p>
+      <div id="app">
+        <div class="panel">
+          <h2>اللاعبين</h2>
+          <p>عم تتحمّل اللعبة...</p>
+        </div>
+      </div>
+    </main>
+    <script>
+      const base = [
+        {
+          name: "كرة قدم (لاعبين وأندية مشهورين)",
+          items: [
+            "ميسي",
+            "كريستيانو رونالدو",
+            "نيمار",
+            "مبابي",
+            "هالاند",
+            "محمد صلاح",
+            "لامين يامال",
+            "مودريتش",
+            "بنزيما",
+            "رونالدينيو",
+            "ريال مدريد",
+            "برشلونة",
+            "مانشستر سيتي",
+            "ليفربول",
+            "بايرن ميونخ",
+            "بيلينغهام",
+            "فينيسيوس جونيور",
+            "رودري",
+            "بيدري",
+            "غافي",
+            "رافينيا",
+            "ليفاندوفسكي",
+            "هاري كين",
+            "ساكا",
+            "كول بالمر",
+            "فودين",
+            "دي بروين",
+            "برونو فيرنانديز",
+            "فيرجيل فان دايك",
+            "أليسون بيكر",
+            "كورتوا",
+            "دوناروما",
+            "أشرف حكيمي",
+            "عثمان ديمبيلي",
+            "خفيتشا كفاراتسخيليا",
+            "فيتينيا",
+            "ديكلان رايس",
+            "ساليبا",
+            "غابرييل مارتينيلي",
+            "ألكسندر إيزاك",
+            "فلوريان فيرتز",
+            "جمال موسيالا",
+            "مايكل أوليسيه",
+            "جوليان ألفاريز",
+            "لاوتارو مارتينيز",
+            "نيكولو باريلا",
+            "باستوني",
+            "فيديريكو فالفيردي",
+            "تشواميني",
+            "كامافينغا",
+            "أردا غولر",
+            "نيكو ويليامز",
+            "داني أولمو",
+            "جواو نيفيش",
+            "برادلي باركولا",
+            "ماركوس راشفورد",
+            "فيكتور أوسيمين",
+            "روميلو لوكاكو",
+            "دوشان فلاهوفيتش",
+            "كينان يلديز",
+            "كريستيان بوليسيتش",
+            "أنطوان غريزمان",
+            "سون هيونغ مين",
+            "خوليان براندت",
+            "خوسيلو",
+            "إنتر ميلان",
+            "أرسنال",
+            "باريس سان جيرمان",
+            "أتلتيكو مدريد",
+            "تشيلسي",
+            "مانشستر يونايتد",
+            "يوفنتوس",
+            "ميلان",
+            "نابولي",
+            "بوروسيا دورتموند",
+            "أندريس إنييستا",
+            "تشافي",
+            "سيرجيو بوسكيتس",
+            "سيرجيو راموس",
+            "جيرارد بيكيه",
+            "مارسيلو",
+            "داني ألفيش",
+            "كريم أديمي",
+            "سيرهو غيراسي",
+            "نيكلاس فولكروغ",
+            "إيرلينغ براوت هالاند",
+            "ألكسيس ماك أليستر",
+            "دومينيك سوبوسلاي",
+            "ريان غرافينبيرخ",
+            "كودي خاكبو",
+            "لويس دياز",
+            "داروين نونيز",
+            "ديوغو جوتا",
+            "ترينت ألكسندر أرنولد",
+            "أندرو روبرتسون",
+            "إبراهيما كوناتي",
+            "كاي هافيرتز",
+            "مارتن أوديغارد",
+            "غابرييل جيسوس",
+            "لياندرو تروسار",
+            "يورين تيمبر",
+            "بوكايو ساكا",
+            "ميكيل ميرينو",
+            "ويليام ساليبا",
+            "دافيد رايا",
+            "روبرت سانشيز",
+            "إنزو فيرنانديز",
+            "مويسيس كايسيدو",
+            "نيكولاس جاكسون",
+            "كريستوفر نكونكو",
+            "نوني مادويكي",
+            "ريس جيمس",
+            "مارك كوكوريلا",
+            "كوليبالي",
+            "روبن دياز",
+            "جون ستونز",
+            "جوسكو غفارديول",
+            "ماتيو كوفاسيتش",
+            "برناردو سيلفا",
+            "جيريمي دوكو",
+            "جاك غريليش",
+            "عمر مرموش",
+            "سافينيو",
+            "إيدرسون",
+            "إيلكاي غوندوغان",
+            "روبن أموريم",
+            "أماد ديالو",
+            "أليخاندرو غارناتشو",
+            "كوبي ماينو",
+            "ليساندرو مارتينيز",
+            "ماتيس دي ليخت",
+            "نصير مزراوي",
+            "لوك شو",
+            "أندريه أونانا",
+            "راسموس هويلوند",
+            "جوشوا زيركزي",
+            "دومينيك سولانكي",
+            "جيمس ماديسون",
+            "كريستيان روميرو",
+            "ميكي فان دي فين",
+            "ديان كولوسيفسكي",
+            "بيدرو بورو",
+            "برينان جونسون",
+            "محمد قدوس",
+            "جارود بوين",
+            "لوكاس باكيتا",
+            "إيفان توني",
+            "أولي واتكينز",
+            "مورغان روجرز",
+            "إيميليانو مارتينيز",
+            "جون دوران",
+            "يوري تيليمانس",
+            "برونو غيماريش",
+            "أنتوني غوردون",
+            "ساندرو تونالي",
+            "جويلينتون",
+            "سفين بوتمان",
+            "كييران تريبيير",
+            "جانلويجي بوفون",
+            "مانويل نوير",
+            "توماس مولر",
+            "جوشوا كيميش",
+            "ألفونسو ديفيز",
+            "دايوت أوباميكانو",
+            "كيم مين جاي",
+            "ليون غوريتسكا",
+            "سيرج غنابري",
+            "ليروي ساني",
+            "كينغسلي كومان",
+            "ماتياس تيل",
+            "هوجو إيكيتيكي",
+            "عمر تراوري",
+            "تشافي سيمونز",
+            "بنجامين سيسكو",
+            "لويس أوبيندا",
+            "نيكو شلوتربيك",
+            "جوليان براندت",
+            "مارسيل سابيتزر",
+            "كريم بنزيما",
+            "نجولو كانتي",
+            "فابينيو",
+            "رياض محرز",
+            "ساديو ماني",
+            "روبرتو فيرمينو",
+            "مالكوم",
+            "ألكسندر ميتروفيتش",
+            "سيرجي ميلينكوفيتش سافيتش",
+            "ياسين بونو",
+            "كاليدو كوليبالي",
+            "روبن نيفيز",
+            "جواو كانسيلو",
+            "مالكوم دي أوليفيرا",
+            "فيران توريس",
+            "فرينكي دي يونغ",
+            "جول كوندي",
+            "رونالد أراوخو",
+            "باو كوبارسي",
+            "إينيغو مارتينيز",
+            "أليخاندرو بالدي",
+            "مارك أندريه تير شتيغن",
+            "فيرمين لوبيز",
+            "مارك كاسادو",
+            "إريك غارسيا",
+            "إندريك",
+            "رودريغو",
+          ],
+        },
+        {
+          name: "كلاش رويال",
+          items: [
+            "الفارس (Knight)",
+            "الرماة (Archers)",
+            "الغوبلن (Goblins)",
+            "العملاق (Giant)",
+            "بيكا (P.E.K.K.A)",
+            "التوابع (Minions)",
+            "المنطاد (Balloon)",
+            "الساحرة (Witch)",
+            "البرابرة (Barbarians)",
+            "الغولم (Golem)",
+            "الهياكل العظمية (Skeletons)",
+            "الفالكيري (Valkyrie)",
+            "جيش الهياكل العظمية (Skeleton Army)",
+            "المفجّر (Bomber)",
+            "حاملة البندقية (Musketeer)",
+            "التنين الصغير (Baby Dragon)",
+            "الأمير (Prince)",
+            "الساحر (Wizard)",
+            "ميني بيكا (Mini P.E.K.K.A)",
+            "غوبلن الرماح (Spear Goblins)",
+            "الهيكل العظمي العملاق (Giant Skeleton)",
+            "راكب الخنزير (Hog Rider)",
+            "حشد المينيون (Minion Horde)",
+            "ساحر الجليد (Ice Wizard)",
+            "العملاق الملكي (Royal Giant)",
+            "الحراس (Guards)",
+            "الأميرة (Princess)",
+            "الأمير المظلم (Dark Prince)",
+            "الفرسان الثلاثة (Three Musketeers)",
+            "كلب الحمم (Lava Hound)",
+            "روح الجليد (Ice Spirit)",
+            "روح النار (Fire Spirit)",
+            "عامل المنجم (Miner)",
+            "سباركي (Sparky)",
+            "رامي الصخور (Bowler)",
+            "الحطّاب (Lumberjack)",
+            "كبش المعركة (Battle Ram)",
+            "تنين الجحيم (Inferno Dragon)",
+            "غولم الجليد (Ice Golem)",
+            "المينيون الضخم (Mega Minion)",
+            "غوبلن السهام (Dart Goblin)",
+            "عصابة الغوبلن (Goblin Gang)",
+            "الساحر الكهربائي (Electro Wizard)",
+            "البرابرة النخبة (Elite Barbarians)",
+            "الصياد (Hunter)",
+            "الجلّاد (Executioner)",
+            "اللصّة (Bandit)",
+            "المجندون الملكيون (Royal Recruits)",
+            "ساحرة الليل (Night Witch)",
+            "الخفافيش (Bats)",
+            "الشبح الملكي (Royal Ghost)",
+            "راكبة الكبش (Ram Rider)",
+            "الصاعقون (Zappies)",
+            "المشاغبون (Rascals)",
+            "عربة المدفع (Cannon Cart)",
+            "الفارس الضخم (Mega Knight)",
+            "برميل الهياكل العظمية (Skeleton Barrel)",
+            "الآلة الطائرة (Flying Machine)",
+            "محطّمو الجدران (Wall Breakers)",
+            "الخنازير الملكية (Royal Hogs)",
+            "عملاق الغوبلن (Goblin Giant)",
+            "الصيّاد (Fisherman)",
+            "الرامي السحري (Magic Archer)",
+            "التنين الكهربائي (Electro Dragon)",
+            "قاذفة الألعاب النارية (Firecracker)",
+            "عامل المنجم الجبار (Mighty Miner)",
+            "غولم الإكسير (Elixir Golem)",
+            "المعالجة المقاتلة (Battle Healer)",
+            "ملك الهياكل العظمية (Skeleton King)",
+            "ملكة الرماة (Archer Queen)",
+            "الفارس الذهبي (Golden Knight)",
+            "الراهب (Monk)",
+            "تنانين الهياكل العظمية (Skeleton Dragons)",
+            "الساحرة الأم (Mother Witch)",
+            "الروح الكهربائية (Electro Spirit)",
+            "العملاق الكهربائي (Electro Giant)",
+            "العنقاء (Phoenix)",
+            "الأمير الصغير (Little Prince)",
+            "مدمّر الغوبلن (Goblin Demolisher)",
+            "آلة الغوبلن (Goblin Machine)",
+            "الشجيرة المشبوهة (Suspicious Bush)",
+            "غوبلنشتاين (Goblinstein)",
+            "طباخة الرون (Rune Giant)",
+            "الهائجة (Berserker)",
+            "اللصة الزعيمة (Boss Bandit)",
+            "رونين (Ronin)",
+            "العملاق الطائر (Minion Giant)",
+            "المدفع (Cannon)",
+            "كوخ الغوبلن (Goblin Hut)",
+            "الهاون (Mortar)",
+            "برج الجحيم (Inferno Tower)",
+            "برج القنابل (Bomb Tower)",
+            "كوخ البرابرة (Barbarian Hut)",
+            "تيسلا (Tesla)",
+            "جامع الإكسير (Elixir Collector)",
+            "القوس إكس (X-Bow)",
+            "شاهد القبر (Tombstone)",
+            "الفرن (Furnace)",
+            "قفص الغوبلن (Goblin Cage)",
+            "حفّار الغوبلن (Goblin Drill)",
+            "كرة النار (Fireball)",
+            "السهام (Arrows)",
+            "الغضب (Rage)",
+            "الصاروخ (Rocket)",
+            "برميل الغوبلن (Goblin Barrel)",
+            "التجميد (Freeze)",
+            "المرآة (Mirror)",
+            "الصاعقة (Lightning)",
+            "الصعقة (Zap)",
+            "السم (Poison)",
+            "المقبرة (Graveyard)",
+            "الجذع (The Log)",
+            "الإعصار (Tornado)",
+            "الاستنساخ (Clone)",
+            "الزلزال (Earthquake)",
+            "برميل البرابرة (Barbarian Barrel)",
+            "روح الشفاء (Heal Spirit)",
+            "كرة الثلج (Snowball)",
+            "التوصيل الملكي (Royal Delivery)",
+            "الفراغ (Void)",
+            "لعنة الغوبلن (Goblin Curse)",
+            "إمبراطورة الأرواح (Spirit Empress)",
+            "الكروم (Vines)",
+          ],
+        },
+        {
+          name: "طعام لبناني",
+          items: [
+            "تبولة",
+            "فتوش",
+            "كبة نية",
+            "كبة مقلية",
+            "ورق عنب",
+            "حمص",
+            "متبل",
+            "شاورما",
+            "مناقيش زعتر",
+            "مناقيش جبنة",
+            "كفتة",
+            "شيش طاووق",
+            "فتة",
+            "مجدرة",
+            "صفيحة بعلبكية",
+          ],
+        },
+        {
+          name: "حيوانات",
+          items: [
+            "أسد",
+            "نمر",
+            "فيل",
+            "زرافة",
+            "قرد",
+            "دب",
+            "ذئب",
+            "ثعلب",
+            "تمساح",
+            "قرش",
+            "دلفين",
+            "بطريق",
+            "كنغر",
+            "حصان",
+            "أرنب",
+            "غوريلا",
+            "شمبانزي",
+            "إنسان الغاب",
+            "وحيد القرن",
+            "فرس النهر",
+            "حمار وحشي",
+            "غزال",
+            "أيل",
+            "ماعز",
+            "خروف",
+            "بقرة",
+            "جاموس",
+            "جمل",
+            "لاما",
+            "باندا",
+            "كوالا",
+            "كسلان",
+            "سنجاب",
+            "قنفذ",
+            "خفاش",
+            "فأر",
+            "جرذ",
+            "قط",
+            "كلب",
+            "ثعبان",
+            "كوبرا",
+            "سلحفاة",
+            "ضفدع",
+            "أخطبوط",
+            "حبار",
+            "سرطان البحر",
+            "قنديل البحر",
+            "فقمة",
+            "فظ",
+            "حوت",
+          ],
+        },
+        {
+          name: "وظائف",
+          items: [
+            "طبيب",
+            "مهندس",
+            "محامي",
+            "طيار",
+            "شرطي",
+            "أستاذ",
+            "طباخ",
+            "ممرض",
+            "حلاق",
+            "نجار",
+            "كهربائي",
+            "ميكانيكي",
+            "مزارع",
+            "مصور",
+            "مبرمج",
+          ],
+        },
+        {
+          name: "أنميات",
+          items: [
+            "Naruto",
+            "One Piece",
+            "Attack on Titan",
+            "Death Note",
+            "Dragon Ball",
+            "Demon Slayer",
+            "Jujutsu Kaisen",
+            "Bleach",
+            "Hunter x Hunter",
+            "Fullmetal Alchemist",
+            "Tokyo Ghoul",
+            "Black Clover",
+            "My Hero Academia",
+            "Solo Leveling",
+            "Chainsaw Man",
+            "Vinland Saga",
+            "Code Geass",
+            "Steins;Gate",
+            "Mob Psycho 100",
+            "One Punch Man",
+            "Haikyuu!!",
+            "Blue Lock",
+            "Kuroko’s Basketball",
+            "JoJo’s Bizarre Adventure",
+            "Spy x Family",
+            "Dr. Stone",
+            "The Promised Neverland",
+            "Fire Force",
+            "Fairy Tail",
+            "Sword Art Online",
+            "Re:Zero",
+            "Overlord",
+            "Mushoku Tensei",
+            "Tokyo Revengers",
+            "Parasyte",
+            "Monster",
+            "Berserk",
+            "Cowboy Bebop",
+            "Samurai Champloo",
+            "Neon Genesis Evangelion",
+            "Gintama",
+            "Assassination Classroom",
+            "Classroom of the Elite",
+            "Food Wars",
+            "Your Lie in April",
+            "Violet Evergarden",
+            "Frieren",
+            "Kaiju No. 8",
+            "Dandadan",
+            "Wind Breaker",
+            "Mashle",
+            "Hell’s Paradise",
+            "The Apothecary Diaries",
+            "Oshi no Ko",
+            "The Seven Deadly Sins",
+            "Noragami",
+            "Akame ga Kill!",
+            "Erased",
+            "Made in Abyss",
+            "Hellsing Ultimate",
+            "Black Lagoon",
+            "Fate/Zero",
+            "Fate/stay night",
+            "The Rising of the Shield Hero",
+            "Blue Exorcist",
+            "Boruto",
+            "Detective Conan",
+            "Pokémon",
+            "Yu-Gi-Oh!",
+            "Inuyasha",
+            "Slam Dunk",
+            "Initial D",
+            "Great Teacher Onizuka",
+            "Baki",
+            "Record of Ragnarok",
+            "Zom 100",
+            "Cyberpunk: Edgerunners",
+            "Trigun",
+            "Psycho-Pass",
+            "91 Days",
+            "Golden Kamuy",
+            "Kingdom",
+            "The Eminence in Shadow",
+            "That Time I Got Reincarnated as a Slime",
+            "Tower of God",
+            "The God of High School",
+            "Nana",
+            "Clannad",
+            "Angel Beats!",
+            "Horimiya",
+            "Kaguya-sama: Love Is War",
+            "My Dress-Up Darling",
+            "Toradora!",
+            "A Silent Voice",
+            "Your Name",
+            "Spirited Away",
+            "Princess Mononoke",
+            "Howl’s Moving Castle",
+          ],
+        },
+        {
+          name: "مسلسلات شامية",
+          items: [
+            "باب الحارة",
+            "ضيعة ضايعة",
+            "الخربة",
+            "الهيبة",
+            "الزند",
+            "الفصول الأربعة",
+            "أهل الغرام",
+            "الولادة من الخاصرة",
+            "زمن البرغوت",
+            "بيت جدي",
+            "طاش ما طاش",
+            "مرايا",
+            "بقعة ضوء",
+            "الندم",
+            "العراب",
+            "الزير سالم",
+            "التغريبة الفلسطينية",
+            "نهاية رجل شجاع",
+            "يوميات مدير عام",
+            "عيلة خمس نجوم",
+            "عيلة ست نجوم",
+            "جميل وهناء",
+            "أبو جانتي",
+            "رجال العز",
+            "الدبور",
+            "طوق البنات",
+            "الزعيم",
+            "العكيد",
+            "ليالي الصالحية",
+            "أيام شامية",
+            "حمام القيشاني",
+            "الخوالي",
+            "أبو كامل",
+            "أيام الدراسة",
+            "صبايا",
+            "بنات العيلة",
+            "أشواك ناعمة",
+            "قلم حمرة",
+            "تخت شرقي",
+            "على صفيح ساخن",
+            "كسر عضم",
+            "ابتسم أيها الجنرال",
+            "العربجي",
+            "سوق الحرير",
+            "حارة القبة",
+            "مقابلة مع السيد آدم",
+            "العميد",
+            "للموت",
+            "2020",
+            "عروس بيروت",
+          ],
+        },
+        {
+          name: "مسلسلات أجنبية",
+          items: [
+            "Breaking Bad",
+            "Prison Break",
+            "Game of Thrones",
+            "The Walking Dead",
+            "Stranger Things",
+            "Dark",
+            "Money Heist",
+            "Peaky Blinders",
+            "The Boys",
+            "Lost",
+            "Friends",
+            "The Office",
+            "Better Call Saul",
+            "Squid Game",
+            "Sherlock",
+            "The Last of Us",
+            "House of the Dragon",
+            "The Witcher",
+            "Vikings",
+            "The 100",
+            "Suits",
+            "Dexter",
+            "You",
+            "Wednesday",
+            "The Umbrella Academy",
+            "Black Mirror",
+            "The Queen’s Gambit",
+            "The Mandalorian",
+            "The Sopranos",
+            "The Wire",
+            "Succession",
+            "The Bear",
+            "Severance",
+            "The White Lotus",
+            "Euphoria",
+            "The Vampire Diaries",
+            "The Originals",
+            "Supernatural",
+            "Lucifer",
+            "The Flash",
+            "Arrow",
+            "The Big Bang Theory",
+            "How I Met Your Mother",
+            "Brooklyn Nine-Nine",
+            "Modern Family",
+            "The Good Doctor",
+            "Grey’s Anatomy",
+            "House M.D.",
+            "Narcos",
+            "Ozark",
+          ],
+        },
+        {
+          name: "فواكه",
+          items: [
+            "تفاح",
+            "موز",
+            "برتقال",
+            "فراولة",
+            "مانغا",
+            "أناناس",
+            "بطيخ",
+            "شمام",
+            "عنب",
+            "كرز",
+            "خوخ",
+            "مشمش",
+            "رمان",
+            "كيوي",
+            "تين",
+          ],
+        },
+        {
+          name: "بلدان",
+          items: [
+            "لبنان",
+            "سوريا",
+            "الأردن",
+            "مصر",
+            "السعودية",
+            "الإمارات",
+            "تركيا",
+            "فرنسا",
+            "ألمانيا",
+            "إيطاليا",
+            "إسبانيا",
+            "البرازيل",
+            "الأرجنتين",
+            "اليابان",
+            "الولايات المتحدة",
+            "كندا",
+            "المكسيك",
+            "المغرب",
+            "الجزائر",
+            "تونس",
+            "ليبيا",
+            "العراق",
+            "قطر",
+            "الكويت",
+            "عُمان",
+            "البحرين",
+            "اليمن",
+            "فلسطين",
+            "السودان",
+            "إثيوبيا",
+            "جنوب أفريقيا",
+            "نيجيريا",
+            "السنغال",
+            "كينيا",
+            "الهند",
+            "الصين",
+            "كوريا الجنوبية",
+            "كوريا الشمالية",
+            "تايلاند",
+            "إندونيسيا",
+            "ماليزيا",
+            "باكستان",
+            "أستراليا",
+            "نيوزيلندا",
+            "روسيا",
+            "أوكرانيا",
+            "بولندا",
+            "هولندا",
+            "بلجيكا",
+            "سويسرا",
+          ],
+        },
+      ];
+      const legacyBase = [
+        [
+          "ميسي",
+          "كريستيانو رونالدو",
+          "نيمار",
+          "مبابي",
+          "هالاند",
+          "محمد صلاح",
+          "لامين يامال",
+          "مودريتش",
+          "بنزيما",
+          "رونالدينيو",
+          "ريال مدريد",
+          "برشلونة",
+          "مانشستر سيتي",
+          "ليفربول",
+          "بايرن ميونخ",
+          "بيلينغهام",
+          "فينيسيوس جونيور",
+          "رودري",
+          "بيدري",
+          "غافي",
+          "رافينيا",
+          "ليفاندوفسكي",
+          "هاري كين",
+          "ساكا",
+          "كول بالمر",
+          "فودين",
+          "دي بروين",
+          "برونو فيرنانديز",
+          "فيرجيل فان دايك",
+          "أليسون بيكر",
+          "كورتوا",
+          "دوناروما",
+          "أشرف حكيمي",
+          "عثمان ديمبيلي",
+          "خفيتشا كفاراتسخيليا",
+          "فيتينيا",
+          "ديكلان رايس",
+          "ساليبا",
+          "غابرييل مارتينيلي",
+          "ألكسندر إيزاك",
+          "فلوريان فيرتز",
+          "جمال موسيالا",
+          "مايكل أوليسيه",
+          "جوليان ألفاريز",
+          "لاوتارو مارتينيز",
+          "نيكولو باريلا",
+          "باستوني",
+          "فيديريكو فالفيردي",
+          "تشواميني",
+          "كامافينغا",
+          "أردا غولر",
+          "نيكو ويليامز",
+          "داني أولمو",
+          "جواو نيفيش",
+          "برادلي باركولا",
+          "ماركوس راشفورد",
+          "فيكتور أوسيمين",
+          "روميلو لوكاكو",
+          "دوشان فلاهوفيتش",
+          "كينان يلديز",
+          "كريستيان بوليسيتش",
+          "أنطوان غريزمان",
+          "سون هيونغ مين",
+          "خوليان براندت",
+          "خوسيلو",
+          "إنتر ميلان",
+          "أرسنال",
+          "باريس سان جيرمان",
+          "أتلتيكو مدريد",
+          "تشيلسي",
+          "مانشستر يونايتد",
+          "يوفنتوس",
+          "ميلان",
+          "نابولي",
+          "بوروسيا دورتموند",
+        ],
+        [
+          "Mega Knight",
+          "P.E.K.K.A",
+          "Mini P.E.K.K.A",
+          "Hog Rider",
+          "Wizard",
+          "Electro Wizard",
+          "Sparky",
+          "Goblin Barrel",
+          "Princess",
+          "The Log",
+          "Skeleton King",
+          "Archer Queen",
+          "Royal Giant",
+          "Balloon",
+          "Firecracker",
+          "Miner",
+          "Lava Hound",
+          "Golem",
+          "Electro Giant",
+          "Little Prince",
+          "Monk",
+          "Golden Knight",
+          "Mighty Miner",
+          "Goblin Giant",
+          "Royal Hogs",
+        ],
+        [
+          "تبولة",
+          "فتوش",
+          "كبة نية",
+          "كبة مقلية",
+          "ورق عنب",
+          "حمص",
+          "متبل",
+          "شاورما",
+          "مناقيش زعتر",
+          "مناقيش جبنة",
+          "كفتة",
+          "شيش طاووق",
+          "فتة",
+          "مجدرة",
+          "صفيحة بعلبكية",
+        ],
+        [
+          "أسد",
+          "نمر",
+          "فيل",
+          "زرافة",
+          "قرد",
+          "دب",
+          "ذئب",
+          "ثعلب",
+          "تمساح",
+          "قرش",
+          "دلفين",
+          "بطريق",
+          "كنغر",
+          "حصان",
+          "أرنب",
+        ],
+        [
+          "طبيب",
+          "مهندس",
+          "محامي",
+          "طيار",
+          "شرطي",
+          "أستاذ",
+          "طباخ",
+          "ممرض",
+          "حلاق",
+          "نجار",
+          "كهربائي",
+          "ميكانيكي",
+          "مزارع",
+          "مصور",
+          "مبرمج",
+        ],
+        [
+          "Naruto",
+          "One Piece",
+          "Attack on Titan",
+          "Death Note",
+          "Dragon Ball",
+          "Demon Slayer",
+          "Jujutsu Kaisen",
+          "Bleach",
+          "Hunter x Hunter",
+          "Fullmetal Alchemist",
+          "Tokyo Ghoul",
+          "Black Clover",
+          "My Hero Academia",
+          "Solo Leveling",
+          "Chainsaw Man",
+        ],
+        [
+          "باب الحارة",
+          "ضيعة ضايعة",
+          "الخربة",
+          "الهيبة",
+          "الزند",
+          "الفصول الأربعة",
+          "أهل الغرام",
+          "الولادة من الخاصرة",
+          "زمن البرغوت",
+          "بيت جدي",
+          "طاش ما طاش",
+          "مرايا",
+          "بقعة ضوء",
+          "الندم",
+          "العراب",
+        ],
+        [
+          "Breaking Bad",
+          "Prison Break",
+          "Game of Thrones",
+          "The Walking Dead",
+          "Stranger Things",
+          "Dark",
+          "Money Heist",
+          "Peaky Blinders",
+          "The Boys",
+          "Lost",
+          "Friends",
+          "The Office",
+          "Better Call Saul",
+          "Squid Game",
+          "Sherlock",
+        ],
+        [
+          "تفاح",
+          "موز",
+          "برتقال",
+          "فراولة",
+          "مانغا",
+          "أناناس",
+          "بطيخ",
+          "شمام",
+          "عنب",
+          "كرز",
+          "خوخ",
+          "مشمش",
+          "رمان",
+          "كيوي",
+          "تين",
+        ],
+        [
+          "لبنان",
+          "سوريا",
+          "الأردن",
+          "مصر",
+          "السعودية",
+          "الإمارات",
+          "تركيا",
+          "فرنسا",
+          "ألمانيا",
+          "إيطاليا",
+          "إسبانيا",
+          "البرازيل",
+          "الأرجنتين",
+          "اليابان",
+          "الولايات المتحدة",
+        ],
+      ];
+      let lib = base.map((t) => ({ name: t.name, items: [...t.items] }));
+      // Local Android content:// pages may block storage; the game must work without it.
+      try {
+        const stored = JSON.parse(localStorage.getItem("baraLibrary"));
+        if (Array.isArray(stored)) {
+          for (const t of stored) {
+            if (!t || typeof t.name !== "string" || !Array.isArray(t.items))
+              continue;
+            const target = lib.find((x) => x.name === t.name);
+            if (target) {
+              const incoming = t.items.filter((x) => typeof x === "string");
+              if (target.name === "كلاش رويال") {
+                const canonical = new Set(target.items);
+                const oldNames = new Set(
+                  target.items.map((x) => x.replace(/ \([^)]*\)$/, "")),
+                );
+                target.items = [
+                  ...target.items,
+                  ...incoming.filter(
+                    (x) =>
+                      !canonical.has(x) &&
+                      !oldNames.has(x) &&
+                      !/\((?:Hero |Evolved |[^)]*Evolution\))/i.test(x),
+                  ),
+                ];
+              } else {
+                target.items = [...new Set([...target.items, ...incoming])];
+              }
+            } else
+              lib.push({
+                name: t.name,
+                items: t.items.filter((x) => typeof x === "string"),
+              });
+          }
+        }
+      } catch (e) {}
+      let players = ["", "", ""],
+        topic = 0,
+        spyCount = 1,
+        phase = "setup",
+        roles = [],
+        word = "",
+        options = [],
+        cursor = 0,
+        visible = false,
+        selected = -1,
+        guess = -1,
+        round = 0,
+        guesser = 0,
+        votes = [],
+        votedOut = [],
+        scores = {},
+        guessResults = [],
+        scoredRound = false;
+      const app = document.getElementById("app"),
+        esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          ),
+        btn = (label, fn, cls = "") =>
+          `<button class="btn ${cls}" onclick="${fn}">${label}</button>`,
+        shuffle = (a) => [...a].sort(() => Math.random() - 0.5),
+        save = () => {
+          try {
+            localStorage.setItem("baraLibrary", JSON.stringify(lib));
+          } catch (e) {}
+        };
+      function scoreBoard() {
+        return `<div class="panel"><h2>🏆 ترتيب النقاط</h2>${Object.entries(
+          scores,
+        )
+          .sort((a, b) => b[1] - a[1])
+          .map(
+            ([name, points], i) =>
+              `<div class="row" style="justify-content:space-between;padding:9px;border-bottom:1px solid #334155"><span>${i + 1}. ${esc(name)}</span><b>${points} ⭐</b></div>`,
+          )
+          .join("")}</div>`;
+      }
+      function finishGuess() {
+        guessResults[guesser] = options[guess] === word;
+        if (guesser < roles.filter((r) => r.spy).length - 1) {
+          guesser++;
+          guess = -1;
+          phase = "guessIntro";
+        } else {
+          awardScores();
+          phase = "scoreboard";
+        }
+        render();
+      }
+      function awardScores() {
+        if (scoredRound) return;
+        scoredRound = true;
+        const allCaught = roles.every((r, i) => !r.spy || votedOut.includes(i));
+        for (const [i, r] of roles.entries()) {
+          let points = r.spy
+            ? (votedOut.includes(i) ? 0 : 1) +
+              (guessResults[
+                roles.slice(0, i + 1).filter((x) => x.spy).length - 1
+              ]
+                ? 1
+                : 0)
+            : allCaught
+              ? 1
+              : 0;
+          scores[r.name] = (scores[r.name] || 0) + points;
+        }
+      }
+      function render() {
+        if (phase === "setup") {
+          app.innerHTML = `<div class="panel"><h2>اللاعبين</h2>${players.map((p, i) => `<div class="row"><input placeholder="اللاعب ${i + 1}" value="${esc(p)}" oninput="players[${i}]=this.value"><button class="btn secondary" onclick="players.splice(${i},1);render()">×</button></div>`).join("")}${btn("＋ إضافة لاعب", "players.push('');render()", "secondary")}</div><div class="panel"><h2>الموضوع</h2><select onchange="topic=+this.value;render()">${lib.map((t, i) => `<option value="${i}" ${topic === i ? "selected" : ""}>${esc(t.name)} (${t.items.length})</option>`).join("")}</select><label>عدد الأشخاص برا السالفة</label><select onchange="spyCount=+this.value">${Array.from({ length: Math.max(1, players.filter((x) => x.trim()).length - 2) }, (_, i) => `<option value="${i + 1}" ${spyCount === i + 1 ? "selected" : ""}>${i + 1}</option>`).join("")}</select>${btn("تعديل المواضيع والسالفات", "phase='edit';render()", "secondary")}</div>${scoreBoard()}${btn("بلّش اللعبة", "start()")}<small>كل الأدوار سرية. ما تطلعوا على شاشة بعض.</small>`;
+          return;
+        }
+        if (phase === "edit") {
+          app.innerHTML = `<div class="panel"><h2>تعديل المكتبة</h2><select onchange="topic=+this.value;render()">${lib.map((t, i) => `<option value="${i}" ${topic === i ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select><div>${lib[topic].items.map((x, i) => `<span class="pill">${esc(x)} <a href="#" style="color:#fca5a5" onclick="event.preventDefault();lib[topic].items.splice(${i},1);save();render()">×</a></span>`).join("")}</div><textarea id="words" rows="3" placeholder="أضف سالفات، كل واحدة بسطر أو بفاصلة"></textarea>${btn("إضافة السالفات", "addWords()")}<input id="newtopic" placeholder="اسم موضوع جديد">${btn("إضافة موضوع", "addTopic()", "secondary")}${btn("العودة للعبة", "phase='setup';render()", "secondary")}</div>`;
+          return;
+        }
+        if (phase === "reveal") {
+          let r = roles[cursor];
+          app.innerHTML = `<div class="panel center"><p>اللاعب ${cursor + 1} من ${roles.length}</p><h2>${esc(r.name)}</h2>${visible ? (r.spy ? '<div class="secret wrong">إنت برا السالفة!<p>حاول تكتشفها من الأسئلة.</p></div>' : `<div class="secret">السالفة: ${esc(word)}</div>`) : '<div class="secret">🔒<p>خد التلفون لحالك قبل ما تكشف الدور.</p></div>'}${visible ? btn("خبّي الدور ومرّر التلفون", "nextReveal()") : btn("اكشف دوري", "visible=true;render()")}</div>`;
+          return;
+        }
+        if (phase === "talk") {
+          app.innerHTML = `<div class="panel center"><h2>🎤 بلّشوا الأسئلة!</h2><p>الموضوع: ${esc(lib[topic].name)}</p><p>اسألوا بعض وحاولوا تعرفوا مين برا السالفة.</p>${btn("خلصنا — ننتقل للتصويت", "phase='vote';render()")}</div>`;
+          return;
+        }
+        if (phase === "vote") {
+          let max = Math.max(0, ...votes),
+            leaders = votes
+              .map((n, i) =>
+                n === max && max > 0 && !votedOut.includes(i) ? i : -1,
+              )
+              .filter((i) => i >= 0),
+            total = votes.reduce((a, b) => a + b, 0),
+            remaining = roles
+              .map((r, i) => ({ r, i }))
+              .filter((x) => !votedOut.includes(x.i)),
+            needed = remaining.length;
+          app.innerHTML = `<div class="panel"><h2>🗳️ التصويت ${spyCount > 1 ? `— الجولة ${votedOut.length + 1} من ${spyCount}` : ""}</h2><p>كل لاعب باقي باللعبة بيصوّت مرة. كبس + جنب اسم الشخص اللي بيشك فيه. فيكن تنقصوا تصويت إذا غلطتوا.</p>${votedOut.length ? `<p>اللي طلعوا بالتصويت: ${votedOut.map((i) => esc(roles[i].name)).join("، ")}</p>` : ""}${remaining.map(({ r, i }) => `<div class="row" style="align-items:center;gap:8px;margin:10px 0;background:#263248;padding:10px;border-radius:12px"><b style="flex:1;min-width:0;overflow-wrap:anywhere">${esc(r.name)}</b><button class="btn secondary" style="width:44px;min-width:44px;margin:0;padding:10px" onclick="changeVote(${i},-1)">−</button><strong style="min-width:30px;text-align:center;font-size:21px">${votes[i] || 0}</strong><button class="btn secondary" style="width:44px;min-width:44px;margin:0;padding:10px" onclick="changeVote(${i},1)">+</button></div>`).join("")}<p>مجموع الأصوات: ${total} / ${needed}</p>${total === needed ? (leaders.length === 1 ? btn("اعتمدوا نتيجة التصويت", "selected=" + leaders[0] + ";phase='voteResult';render()") : '<p class="wrong">في تعادل بين ' + leaders.map((i) => esc(roles[i].name)).join(" و ") + " — لازم تعيدوا التصويت.</p>" + btn("إعادة التصويت", "votes=roles.map(()=>0);render()", "secondary")) : "<small>لما يصير مجموع الأصوات قد عدد اللاعبين الباقيين، بتظهر النتيجة.</small>"}</div>`;
+          return;
+        }
+        if (phase === "voteResult") {
+          let caught = roles[selected].spy;
+          app.innerHTML = `<div class="panel center"><h2>${caught ? "✅ مسكتوه!" : "❌ طلعتوا غلط!"}</h2><p>${esc(roles[selected].name)} ${caught ? "برا السالفة فعلاً" : "مش برا السالفة"}</p><p>التصويت ${votedOut.length + 1} من ${spyCount}</p>${votedOut.length + 1 < spyCount ? btn("التصويت التالي", "finishVote()") : btn("الانتقال للتخمين الأخير", "finishVote()")}</div>`;
+          return;
+        }
+        if (phase === "guessIntro") {
+          let spies = roles.filter((r) => r.spy);
+          app.innerHTML = `<div class="panel center"><h2>التخمين الأخير</h2><p>اعطوا التلفون لـ <b>${esc(spies[guesser].name)}</b>.</p><p>رح يختار السالفة من أربع خيارات.</p>${btn("جاهز أخمّن", "phase='guess';render()")}</div>`;
+          return;
+        }
+        if (phase === "guess") {
+          app.innerHTML = `<div class="panel"><h2>شو كانت السالفة؟</h2>${options.map((o, i) => `<button class="choice ${guess === i ? "chosen" : ""}" onclick="guess=${i};render()">${esc(o)}</button>`).join("")}${guess >= 0 ? btn("تأكيد الجواب", "phase='result';render()") : ""}</div>`;
+          return;
+        }
+        if (phase === "result") {
+          let spies = roles.filter((r) => r.spy),
+            win = options[guess] === word;
+          app.innerHTML = `<div class="panel center"><h2 class="${win ? "correct" : "wrong"}">${win ? "🎉 عرف السالفة!" : "❌ ما عرف السالفة!"}</h2><p>${esc(spies[guesser].name)}</p><div class="secret">${esc(word)}</div>${btn(guesser < spies.length - 1 ? "تخمين الشخص التالي" : "عرض النقاط", "finishGuess()")}</div>`;
+          return;
+        }
+        if (phase === "scoreboard") {
+          let allCaught = roles.every((r, i) => !r.spy || votedOut.includes(i));
+          app.innerHTML = `<div class="panel center"><h2>🏁 نتيجة الجولة</h2><p>${allCaught ? "أهل السالفة كشفوا كل اللي برا السالفة: +1 لكل واحد منهم" : "بقي أشخاص برا السالفة من دون كشف: +1 لكل واحد نجا"}</p>${roles.map((r, i) => `<p>${esc(r.name)}: ${r.spy ? (votedOut.includes(i) ? 0 : 1) + (guessResults[roles.slice(0, i + 1).filter((x) => x.spy).length - 1] ? 1 : 0) : allCaught ? 1 : 0} نقطة بهالجولة</p>`).join("")}</div>${scoreBoard()}${btn("جولة جديدة بنفس اللاعبين", "start()")}${btn("تعديل اللاعبين أو الموضوع", "phase='setup';render()", "secondary")}`;
+          return;
+        }
+      }
+      function start() {
+        players = players.map((x) => x.trim()).filter(Boolean);
+        if (players.length < 3) return alert("لازم 3 لاعبين على الأقل");
+        if (spyCount > players.length - 2) spyCount = 1;
+        if (lib[topic].items.length < 4)
+          return alert("لازم 4 سالفات على الأقل");
+        let pool = lib[topic].items;
+        word = pool[Math.floor(Math.random() * pool.length)];
+        options = shuffle([
+          word,
+          ...shuffle(pool.filter((x) => x !== word)).slice(0, 3),
+        ]);
+        let spies = shuffle(players.map((_, i) => i)).slice(0, spyCount);
+        roles = players.map((name, i) => ({ name, spy: spies.includes(i) }));
+        cursor = 0;
+        visible = false;
+        selected = -1;
+        votes = roles.map(() => 0);
+        votedOut = [];
+        guessResults = [];
+        scoredRound = false;
+        guess = -1;
+        guesser = 0;
+        roles.forEach((r) => {
+          if (!(r.name in scores)) scores[r.name] = 0;
+        });
+        round++;
+        phase = "reveal";
+        render();
+      }
+      function finishVote() {
+        votedOut.push(selected);
+        selected = -1;
+        votes = roles.map(() => 0);
+        phase = votedOut.length < spyCount ? "vote" : "guessIntro";
+        render();
+      }
+      function changeVote(i, delta) {
+        const total = votes.reduce((a, b) => a + b, 0);
+        if (votedOut.includes(i)) return;
+        if (delta > 0 && total >= roles.length - votedOut.length) return;
+        if (delta < 0 && votes[i] <= 0) return;
+        votes[i] += delta;
+        render();
+      }
+      function nextReveal() {
+        visible = false;
+        cursor++;
+        if (cursor >= roles.length) phase = "talk";
+        render();
+      }
+      function addWords() {
+        let words = document
+          .getElementById("words")
+          .value.split(/[,،\n]+/)
+          .map((x) => x.trim())
+          .filter(Boolean);
+        lib[topic].items = [...new Set([...lib[topic].items, ...words])];
+        save();
+        render();
+      }
+      function addTopic() {
+        let n = document.getElementById("newtopic").value.trim();
+        if (!n) return;
+        lib.push({ name: n, items: [] });
+        topic = lib.length - 1;
+        save();
+        render();
+      }
+      try {
+        render();
+      } catch (e) {
+        document.getElementById("app").innerHTML =
+          '<div class="panel"><h2>صار خطأ بتحميل اللعبة</h2><p>جرّب إعادة فتح الملف. ' +
+          String(e.message).replace(/</g, "&lt;") +
+          "</p></div>";
+      }
+    </script>
+  </body>
+</html>

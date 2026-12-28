@@ -1,0 +1,566 @@
+﻿import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import {
+  Wifi,
+  Volume2,
+  VolumeX,
+  Expand,
+  PartyPopper,
+  ArrowLeft,
+} from "lucide-react";
+import { catalog } from "../shared/catalog";
+import { socket, request, send, type Send } from "./net";
+import { Button, Timer, ScoreList, phases } from "./common";
+import Lobby from "./Lobby";
+const QuizView = lazy(() => import("./games/QuizView"));
+const CareerView = lazy(() => import("./games/CareerView"));
+const CoinsView = lazy(() => import("./games/CoinsView"));
+const Social = () => import("./games/SocialViews");
+const BluffView = lazy(() => Social().then((m) => ({ default: m.BluffView }))),
+  BaraView = lazy(() => Social().then((m) => ({ default: m.BaraView }))),
+  TabooView = lazy(() => Social().then((m) => ({ default: m.TabooView })));
+const Draw = () => import("./games/DrawingViews");
+const ArtistView = lazy(() => Draw().then((m) => ({ default: m.ArtistView }))),
+  TelephoneView = lazy(() =>
+    Draw().then((m) => ({ default: m.TelephoneView })),
+  );
+const Judges = () => import("./games/JudgeViews");
+const MafiaView = lazy(() => Judges().then((m) => ({ default: m.MafiaView }))),
+  ThirtyView = lazy(() => Judges().then((m) => ({ default: m.ThirtyView })));
+function tone() {
+  try {
+    const a = new AudioContext(),
+      o = a.createOscillator(),
+      g = a.createGain();
+    o.connect(g);
+    g.connect(a.destination);
+    o.frequency.setValueAtTime(660, a.currentTime);
+    o.frequency.exponentialRampToValueAtTime(880, a.currentTime + 0.08);
+    g.gain.setValueAtTime(0.035, a.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + 0.14);
+    o.start();
+    o.stop(a.currentTime + 0.15);
+    o.onended = () => void a.close();
+  } catch {}
+}
+function HostRecovery({ act }: { act: Send }) {
+  const [code, setCode] = useState("");
+  return (
+    <details className="notice">
+      <summary>المضيف مش متصل؟ استرجع إدارة السهرة</summary>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void act({ type: "claimHost", hostCode: code });
+        }}
+      >
+        <label>
+          رمز المضيف من اللابتوب
+          <input
+            type="password"
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            autoComplete="off"
+          />
+        </label>
+        <Button disabled={!code}>استلم إدارة السهرة</Button>
+      </form>
+    </details>
+  );
+}
+export default function App() {
+  const [room, setRoom] = useState<any>(null),
+    [connected, setConnected] = useState(false),
+    [error, setError] = useState(""),
+    [info, setInfo] = useState<any>(null),
+    [name, setName] = useState(""),
+    [hostCode, setHostCode] = useState(""),
+    [muted, setMuted] = useState(
+      () => localStorage.getItem("sahra-mute") !== "false",
+    ),
+    [reduce, setReduce] = useState(
+      () => localStorage.getItem("sahra-motion") === "true",
+    ),
+    [cancel, setCancel] = useState(false),
+    [newJudge, setNewJudge] = useState("");
+  const display = location.pathname === "/display";
+  const winnerRef = useRef<HTMLDivElement>(null);
+  const credential = useRef(localStorage.getItem("sahra-identity"));
+  const [joining, setJoining] = useState(false);
+  useEffect(() => {
+    fetch("/api/info")
+      .then((r) => r.json())
+      .then(setInfo)
+      .catch(() => setError("ما قدرنا نحمّل عنوان الشبكة"));
+    const onConnect = async () => {
+      setConnected(true);
+      if (!display && credential.current) {
+        try {
+          await request("join", { credential: credential.current });
+        } catch (e) {
+          if ((e as Error).message === "هالهوية مش موجودة. فوت باسم جديد") {
+            credential.current = null;
+            localStorage.removeItem("sahra-identity");
+            return;
+          }
+          setError((e as Error).message);
+        }
+      }
+    };
+    const onState = (s: any) => setRoom(s);
+    const onStroke = (data: any) =>
+      setRoom((s: any) => {
+        if (s?.match?.id !== data.matchId || !s.game?.strokes) return s;
+        const strokes = [...s.game.strokes],
+          i = strokes.findIndex((x: any) => x.id === data.stroke.id);
+        if (i >= 0)
+          strokes[i] = {
+            ...strokes[i],
+            points: [...strokes[i].points, ...data.stroke.points],
+          };
+        else strokes.push(data.stroke);
+        return { ...s, game: { ...s.game, strokes } };
+      });
+    socket.on("connect", onConnect);
+    socket.on("disconnect", () => setConnected(false));
+    socket.on("state", onState);
+    socket.on("identityCleared", () => {
+      credential.current = null;
+      localStorage.removeItem("sahra-identity");
+      setError("المضيف شال المستخدمين من الغرفة. فيكن تفوتوا من جديد.");
+    });
+    socket.on("stroke", onStroke);
+    socket.connect();
+    return () => {
+      socket.removeAllListeners();
+      socket.disconnect();
+    };
+  }, [display]);
+  useEffect(() => {
+    document.documentElement.dataset.reduced = String(reduce);
+    localStorage.setItem("sahra-motion", String(reduce));
+  }, [reduce]);
+  useEffect(() => {
+    if (
+      !room?.lastResult ||
+      reduce ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const animations: Animation[] = [];
+    const symbol = winnerRef.current?.querySelector(".winner-symbol");
+    const copy = winnerRef.current?.querySelector(".winner-copy");
+    if (symbol)
+      animations.push(
+        symbol.animate(
+          [
+            {
+              transform: "translateY(18px) rotate(-12deg) scale(.65)",
+              opacity: 0,
+            },
+            { transform: "translateY(0) rotate(0) scale(1)", opacity: 1 },
+          ],
+          { duration: 650, easing: "cubic-bezier(.2,.8,.25,1.2)" },
+        ),
+      );
+    if (copy)
+      animations.push(
+        copy.animate(
+          [
+            { transform: "translateY(16px)", opacity: 0 },
+            { transform: "translateY(0)", opacity: 1 },
+          ],
+          { duration: 400, delay: 150, fill: "backwards", easing: "ease-out" },
+        ),
+      );
+    return () => animations.forEach((animation) => animation.cancel());
+  }, [room?.lastResult?.matchId, reduce]);
+  const act: Send = async (data) => {
+    try {
+      const result = await send(room, data);
+      setError("");
+      if (!muted) tone();
+      return result;
+    } catch (e) {
+      setError((e as Error).message);
+      return { ok: false };
+    }
+  };
+  const join = async () => {
+    setJoining(true);
+    try {
+      const result = await request("join", {
+        name,
+        hostCode: hostCode || undefined,
+      });
+      credential.current = result.credential;
+      localStorage.setItem("sahra-identity", result.credential);
+      setError("");
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setJoining(false);
+    }
+  };
+  const playerName = (id: string) =>
+    room?.players.find((p: any) => p.id === id)?.name || "لاعب";
+  const host = room?.selfId && room.selfId === room.hostId;
+  const current = catalog.find((g) => g.id === room?.match?.game);
+  const matchKey = room?.match?.id;
+  const tieName = (p: string) =>
+    room?.match?.game === "career"
+      ? room.game.groups
+          .find((team: string[]) => team.includes(p))
+          .map(playerName)
+          .join(" و ")
+      : playerName(p);
+  const gameViews: any = {
+    quick: QuizView,
+    career: CareerView,
+    coins: CoinsView,
+    finger: QuizView,
+    bluff: BluffView,
+    bara: BaraView,
+    taboo: TabooView,
+    artist: ArtistView,
+    telephone: TelephoneView,
+    mafia: MafiaView,
+    thirty: ThirtyView,
+  };
+  const View = gameViews[current?.id || "quick"];
+  return (
+    <div className={display ? "app display" : "app"}>
+      <header className="topbar">
+        <a href="/" className="brand" aria-label="سهرة — الرئيسية">
+          <span className="brand-mark">س</span>
+          <b>
+            سهرة<span>اللعبة بتجمعنا</span>
+          </b>
+        </a>
+        <div className="top-actions">
+          <span className={`connection ${connected ? "online" : ""}`}>
+            <i />
+            {connected ? "متصلين" : "عم نرجع الاتصال"}
+          </span>
+          <button
+            className="icon-button"
+            aria-label={muted ? "شغّل الصوت" : "اكتم الصوت"}
+            onClick={() => {
+              localStorage.setItem("sahra-mute", String(!muted));
+              setMuted(!muted);
+              if (muted) tone();
+            }}
+          >
+            {muted ? <VolumeX size={19} /> : <Volume2 size={19} />}
+          </button>
+          {display && (
+            <button
+              className="icon-button"
+              aria-label="ملء الشاشة"
+              onClick={() =>
+                void document.documentElement.requestFullscreen?.()
+              }
+            >
+              <Expand size={19} />
+            </button>
+          )}
+          <label className="motion-toggle">
+            <input
+              type="checkbox"
+              checked={reduce}
+              onChange={(e) => setReduce(e.target.checked)}
+            />
+            حركة أقل
+          </label>
+        </div>
+      </header>
+      {!connected && (
+        <div className="connection-warning" role="status">
+          الاتصال فاصل. رح نرجعك تلقائياً بنفس هويتك. لا تسكّر الصفحة.
+        </div>
+      )}
+      {error && (
+        <div className="toast" role="alert">
+          <span>{error}</span>
+          <button aria-label="إغلاق الرسالة" onClick={() => setError("")}>
+            ×
+          </button>
+        </div>
+      )}
+      {room?.selfId &&
+        room.hostId !== room.selfId &&
+        !room.players.some((p: any) => p.id === room.hostId && p.connected) && (
+          <HostRecovery act={act} />
+        )}{" "}
+      {!room ? (
+        <div className="loading">عم نجهّز السهرة…</div>
+      ) : !room.selfId && !display ? (
+        <main className="join-page">
+          <div className="join-art" aria-hidden="true">
+            <span>يلّا</span>
+            <PartyPopper size={64} />
+          </div>
+          <div className="join-copy">
+            <span className="connection-label">
+              <Wifi size={15} /> ألعاب عالواي فاي
+            </span>
+            <h1>الرفقة ناطرتك.</h1>
+            <p>
+              عشر ألعاب. تلفونك بإيدك.
+              <br />
+              وسهرة ما بدها إنترنت.
+            </p>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void join();
+              }}
+            >
+              <label>
+                شو منناديلك؟
+                <input
+                  autoComplete="nickname"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  maxLength={28}
+                  placeholder="إسمك بالسهرة"
+                  required
+                  minLength={2}
+                />
+              </label>
+              {!room.hostId && (
+                <details>
+                  <summary>أنا مضيف السهرة</summary>
+                  <label>
+                    رمز المضيف من اللابتوب
+                    <input
+                      type="password"
+                      value={hostCode}
+                      onChange={(e) => setHostCode(e.target.value)}
+                      autoComplete="off"
+                      placeholder="افتح runtime/host-code.txt"
+                    />
+                  </label>
+                </details>
+              )}
+              <Button
+                className="full"
+                disabled={joining || !connected || name.trim().length < 2}
+              >
+                {joining ? "عم نفوّت…" : "فوت عالسهرة"}
+                <ArrowLeft size={18} />
+              </Button>
+            </form>
+            {credential.current && (
+              <Button
+                kind="quiet"
+                onClick={() => {
+                  credential.current = null;
+                  localStorage.removeItem("sahra-identity");
+                  setError(
+                    "هلق فيك تدخل باسم جديد. الاسم السابق بيضل محجوز للمضيف.",
+                  );
+                }}
+              >
+                استخدم هوية جديدة بهالمتصفح
+              </Button>
+            )}
+            <small className="muted">
+              خليك ع نفس المتصفح. هويتك بتضل محفوظة بين الألعاب.
+            </small>
+          </div>
+        </main>
+      ) : display && !room.displayEnabled ? (
+        <main className="waiting">
+          <h1>شاشة العرض مطفّاية</h1>
+          <p>المضيف فيه يشغّلها من تلفونه.</p>
+        </main>
+      ) : room.lastResult ? (
+        <main className="winner-page" ref={winnerRef}>
+          <div className="winner-symbol">
+            {room.lastResult.cancelled ? "↩" : "✦"}
+          </div>
+          <div className="winner-copy">
+            <span className="gold">
+              {catalog.find((g) => g.id === room.lastResult.game)?.name ??
+                "لعبة سابقة"}
+            </span>
+            <h1>
+              {room.lastResult.cancelled ? "منرجع عاللوبي" : "هيدي إلكن!"}
+            </h1>
+            <h2>{room.lastResult.winners.map(playerName).join("، ")}</h2>
+            <p>
+              {room.lastResult.cancelled
+                ? "المباراة انلغت. نقاط السهرة السابقة محفوظة، وما نضافت نقاط."
+                : "+1 نقطة سهرة لكل فائز. مبروك!"}
+            </p>
+            <ScoreList scores={room.lastResult.scores} name={playerName} />
+            {host && (
+              <Button onClick={() => void act({ type: "lobby" })}>
+                لعبة تانية؟ يلّا <ArrowLeft size={18} />
+              </Button>
+            )}
+            {!host && (
+              <p className="muted">ناطرين المضيف يختار اللعبة الجاية</p>
+            )}
+          </div>
+        </main>
+      ) : room.match ? (
+        <main
+          className={"match-shell"}
+          style={{ "--game-color": current?.color } as any}
+        >
+          <div className="match-heading">
+            <div>
+              <span className="gold">
+                {phases[room.game.phase] || room.game.phase}
+              </span>
+              <h1>{current?.name}</h1>
+              {room.match.game === "thirty" &&
+                ["auctionBid", "auctionAnswer"].includes(room.game.phase) && (
+                  <strong className="gold">العرض {room.game.bid || "—"}</strong>
+                )}
+              <span className="pill">
+                {room.selfId === room.match.judge
+                  ? "إنت الحكم"
+                  : room.match.participants.includes(room.selfId)
+                    ? "إنت مشارك"
+                    : "شاشة المتفرّجين"}
+              </span>
+            </div>
+            <Timer deadline={room.game.deadline} serverTime={room.serverTime} />
+          </div>
+          {room.paused && (
+            <div className="notice">
+              <h3>اللعبة موقوفة</h3>
+              <p>{room.pauseReason}</p>
+              {host && (
+                <Button onClick={() => void act({ type: "resume" })}>
+                  كمّل اللعبة
+                </Button>
+              )}
+            </div>
+          )}
+          <div
+            className={room.paused ? "game-content paused" : "game-content"}
+            aria-disabled={room.paused}
+          >
+            <Suspense fallback={<p>عم نحمّل اللعبة…</p>}>
+              <View
+                key={`${matchKey}-${room.game.round || ""}`}
+                room={room}
+                act={act}
+                name={playerName}
+              />
+            </Suspense>
+            {room.game.phase === "tie" && (
+              <div className="panel">
+                <h2>تعادل بالنقاط</h2>
+                <p>
+                  المضيف بيحسم بعد ما تتّفقوا عالفائز. ما توزّعت نقاط سهرة بعد.
+                </p>
+                {room.game.tied.map((p: string) =>
+                  host ? (
+                    <Button
+                      key={p}
+                      onClick={() => void act({ type: "decide", target: p })}
+                    >
+                      اعتمد فوز {tieName(p)}
+                    </Button>
+                  ) : (
+                    <p key={p}>{tieName(p)}</p>
+                  ),
+                )}
+              </div>
+            )}
+          </div>
+          {host && (
+            <details className="host-controls">
+              <summary>إدارة المباراة</summary>
+              <div className="actions">
+                <Button
+                  kind="secondary"
+                  onClick={() =>
+                    void act({ type: room.paused ? "resume" : "pause" })
+                  }
+                >
+                  {room.paused ? "كمّل" : "وقّف مؤقتاً"}
+                </Button>
+                <Button kind="danger" onClick={() => setCancel(true)}>
+                  إلغاء المباراة
+                </Button>
+              </div>
+              {room.match.judge && (
+                <label>
+                  نقل دور الحكم
+                  <select
+                    value={newJudge}
+                    onChange={(e) => setNewJudge(e.target.value)}
+                  >
+                    <option value="">اختار حكم جديد</option>
+                    {room.players
+                      .filter(
+                        (p: any) =>
+                          p.connected &&
+                          !room.match.participants.includes(p.id),
+                      )
+                      .map((p: any) => (
+                        <option key={p.id} value={p.id}>
+                          {p.name}
+                        </option>
+                      ))}
+                  </select>
+                  <Button
+                    kind="secondary"
+                    disabled={!newJudge}
+                    onClick={() =>
+                      void act({ type: "judgeTransfer", target: newJudge })
+                    }
+                  >
+                    انقل دور الحكم
+                  </Button>
+                </label>
+              )}
+            </details>
+          )}
+        </main>
+      ) : (
+        <main className="lobby-shell">
+          <Lobby room={room} act={act} info={info} display={display} />
+        </main>
+      )}
+      <footer>
+        سهرة ع نفس الشبكة <span>•</span> اللعبة بتتغيّر، الرفقة بتضلّ
+      </footer>
+      {cancel && (
+        <div className="modal-backdrop">
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cancel-title"
+          >
+            <h2 id="cancel-title">نلغي هالمباراة؟</h2>
+            <p>
+              رح نوقف اللعبة ونرجع عاللوبي بلا نقاط جديدة. نقاط المباريات
+              السابقة بتضلّ.
+            </p>
+            <div className="actions">
+              <Button
+                kind="danger"
+                onClick={() => {
+                  setCancel(false);
+                  void act({ type: "cancel", confirm: true });
+                }}
+              >
+                إيه، إلغي المباراة
+              </Button>
+              <Button kind="secondary" onClick={() => setCancel(false)}>
+                خلّينا نكمّل
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

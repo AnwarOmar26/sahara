@@ -1,0 +1,23 @@
+{
+  "sources": [
+    {
+      "file": "tahaddi_althalatheen_auction_open_2026_27-1.html",
+      "bytes": 129325,
+      "sha256": "b74e1910a1e97571b59b655716e303b3c75177288678df50a64522a8c27fc349"
+    },
+    {
+      "file": "bara_elsalfe_scores.html",
+      "bytes": 32393,
+      "sha256": "8ca623d99817dd9d9c5571aa947b694fe703275dc3783311f929952da8ce000b"
+    },
+    {
+      "file": "mafia_public_voting_updated.html",
+      "bytes": 15363,
+      "sha256": "b41801976c66d6ce7362bc6307d391126408b615e24230988d49fa9fa48dc329"
+    }
+  ],
+  "quizQuestions": 357,
+  "baraCategories": 10,
+  "baraWords": 671,
+  "note": "Source content preserved verbatim. Imported facts are not independently verified. AUCTION_LEVELS retains original final filters; A retains all original entries."
+}

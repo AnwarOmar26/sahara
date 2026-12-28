@@ -1,0 +1,70 @@
+﻿# Sahara (سهرة)
+
+**Active development · 11 mini-games · Lebanese Arabic · Local multiplayer**
+
+Sahara turns a group of phones into a party game. One laptop runs the session. Friends scan a QR code, choose a name and play from their browsers. The host can switch from a drawing game to a football quiz without asking everyone to join again.
+
+Each server runs **one room on a trusted local network**. The laptop can stay off the table while players host, judge and play from their phones. A TV or projector can show the public view.
+
+## In play
+
+<img src="docs/career-buzzer.png" alt="Two teams guessing a footballer from a club and year, with a countdown and a large Arabic buzzer" width="285">
+
+In **مين اللاعب؟**, clubs appear one at a time. A player can spend points on a hint or buzz in early for a chance at a higher score.
+
+## Games
+
+| Game | How to play |
+| --- | --- |
+| أسرع إصبع · Fastest Finger | Listen to the judge read a question and buzz in to answer aloud. |
+| ارسم الكارثة · Drawing Telephone | Alternate between drawing and guessing, then watch each chain unfold. |
+| الجواب الكذّاب · Bluffing Trivia | Submit a convincing lie and try to spot the real answer. |
+| ممنوع تقولها · Forbidden Words | Help teammates guess a word without using its forbidden clues. |
+| المزيف · Fake Artist | Take turns on a shared canvas and find the artist who never saw the word. |
+| برا السالفة · Out of the Loop | Question the group and vote on who is bluffing about the secret topic. |
+| مافيا · Mafia | Play hidden roles through judge-led nights, discussions and public votes. |
+| تحدّي الثلاثين · Challenge of Thirty | Compete across four rounds with auctions, buzzers and a separate judge. |
+| أسرع جواب · Fastest Correct Answer | Choose one of four answers before time runs out. Faster correct answers earn more. |
+| حطّ مصرياتك · Place Your Coins | Estimate a number and wager virtual coins on the closest answer. |
+| مين اللاعب؟ · Guess the Footballer | Identify a player from dated career clues, individually or in teams. |
+
+Each game has its own scoring rules. Every winner earns one session point when a match finishes, including each member of a winning team. Cancelled matches award no points.
+
+## Run locally
+
+Install [Node.js](https://nodejs.org/) 24 or newer. On Windows, run `setup.bat` once and then `start.bat` for each session. Alternatively, run these commands from the project directory.
+
+```sh
+npm ci
+npm run build
+npm start
+```
+
+Dependency installation requires internet access. The built game runs offline over Wi-Fi.
+
+1. Keep the terminal open and connect all phones to the laptop’s Wi-Fi network.
+2. Open the LAN address printed by the server on the host phone. The default port is **5050**.
+3. Select **أنا مضيف السهرة** and enter the private code from `runtime/host-code.txt` on the laptop.
+4. Open **جيب باقي الرفقة** to share the QR code. Players only need a display name.
+5. Select a game, participants and a judge where required. Press **بلّش اللعبة**.
+6. Optionally open `/display` at the same address for a shared screen.
+
+Keep the same browser and address to reconnect. A normal server restart clears the session, including players and scores. For Windows Firewall settings, Wi-Fi isolation and game rules, see the [local play guide](LOCAL-PLAY.md).
+
+## Architecture
+
+| Layer | Implementation |
+| --- | --- |
+| Interface | React 19, TypeScript, Vite and Tailwind CSS with right-to-left layouts and touch controls |
+| Transport | Express 5 serves the production build and Socket.IO on the same port |
+| Session | `server/room.ts` manages identities, permissions, match transitions and reconnects |
+| Game logic | `server/games/` validates actions, resolves timers and generates player-specific views |
+| Data | Local JSON banks and Node’s built-in SQLite, in memory by default |
+
+The server determines buzzer order and scoring. Each client receives a view tailored to its role. The shared drawing game streams stroke coordinates as players draw. SQLite transactions commit session rewards when a match finishes.
+
+## Development
+
+- `npm run check` builds the client and runs server and game tests.
+- `npm run test:browser` runs Playwright tests with Chrome and simulated phone screens.
+- [Testing notes](TESTING.md) · [Security notes](SECURITY.md) · [Career data and attribution](CAREER.md)

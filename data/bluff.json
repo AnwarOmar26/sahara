@@ -1,0 +1,452 @@
+[
+  {
+    "id": "bluff-1",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "أي حيوان بحري عنده ثلاثة قلوب وثماني أذرع بلا زعانف طويلة؟",
+    "answer": "الأخطبوط",
+    "source": {
+      "kind": "primary-reference",
+      "url": "https://www.mbl.edu/research/research-organisms/california-two-spot-octopus",
+      "checked": "2026-11-11",
+      "verification": "Answer checked against the cited primary reference during development; link is metadata only."
+    }
+  },
+  {
+    "id": "bluff-2",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "شو لون دم الأخطبوط؟",
+    "answer": "أزرق",
+    "source": {
+      "kind": "primary-reference",
+      "url": "https://www.mbl.edu/research/research-organisms/california-two-spot-octopus",
+      "checked": "2026-11-11",
+      "verification": "Answer checked against the cited primary reference during development; link is metadata only."
+    }
+  },
+  {
+    "id": "bluff-3",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "أي حيوان بيطلع براز مكعّب؟",
+    "answer": "الومبت",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-4",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "أي كوكب دورته حول محوره أطول من دورته حول الشمس؟",
+    "answer": "الزهرة",
+    "source": {
+      "kind": "primary-reference",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "checked": "2026-11-11",
+      "verification": "Answer checked against the cited primary reference during development; link is metadata only."
+    }
+  },
+  {
+    "id": "bluff-5",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "أي كوكب بيدور تقريباً عجنبه؟",
+    "answer": "أورانوس",
+    "source": {
+      "kind": "primary-reference",
+      "url": "https://science.nasa.gov/uranus/facts/",
+      "checked": "2026-11-11",
+      "verification": "Answer checked against the cited primary reference during development; link is metadata only."
+    }
+  },
+  {
+    "id": "bluff-6",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "شو الحيوان الثديي الوحيد القادر على طيران فعلي؟",
+    "answer": "الخفاش",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-7",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "شو اسم الطبقة الشفّافة اللي بتغطّي القزحيّة والبؤبؤ من قدّام وما فيها أوعية دمويّة بالحالة الطبيعيّة؟",
+    "answer": "قرنية العين",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-8",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "من وين بيشمّ الثعبان الجزيئات اللي بيلمّها بلسانه؟",
+    "answer": "عضو جاكوبسون",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-9",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "أي عنصر كيميائي سائل بحرارة الغرفة ورمزه Hg؟",
+    "answer": "الزئبق",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-10",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "أي معدن رمزه W؟",
+    "answer": "التنغستن",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-11",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "أي طائر معروف بقدرته على الطيران للخلف؟",
+    "answer": "الطنان",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-12",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "أي حيوان أسترالي بياكل ورق الأوكاليبتوس وبصمات أصابعه بتشبه بصمات البشر؟",
+    "answer": "الكوالا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-13",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "أي سمكة راسها بيشبه راس الحصان والذكر بيحمل البيض بكيس خاص؟",
+    "answer": "فرس البحر",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-14",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "شو أول غرض انمسح باركوده بمتجر عام 1974؟",
+    "answer": "علبة علكة",
+    "source": {
+      "kind": "primary-reference",
+      "url": "https://support.gs1.org/support/solutions/articles/43000734073-gs1-historical-timeline",
+      "checked": "2026-11-11",
+      "verification": "Answer checked against the cited primary reference during development; link is metadata only."
+    }
+  },
+  {
+    "id": "bluff-15",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "شو اسم أصغر عظمة بجسم الإنسان؟",
+    "answer": "الركاب",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-16",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "شو اسم المهمة اللي هبط فيها بشر عالقمر لأول مرة؟",
+    "answer": "أبولو 11",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-17",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "أي حيوان بيصهل وبيقدر يغفى واقف وبيتمدّد لينام نوم عميق؟",
+    "answer": "الحصان",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-18",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "شو الغاز الأكثر وجوداً بالغلاف الجوي للأرض؟",
+    "answer": "النيتروجين",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-19",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "بأي بلد نشأت لعبة الشطرنج بشكلها القديم شاتورانغا؟",
+    "answer": "الهند",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-20",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "شو المادة اللي بتعطي الجزر لونه البرتقالي؟",
+    "answer": "بيتا كاروتين",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-21",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "أي فاكهة نباتياً حبوبها الصغيرة عالسطح هي الثمار الحقيقية؟",
+    "answer": "الفراولة",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-22",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "أي كوكب عنده البقعة الحمراء العظيمة؟",
+    "answer": "المشتري",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-23",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "شو اسم أكبر قمر لزحل؟",
+    "answer": "تيتان",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-24",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "شو العنصر المعدني الأكتر وفرة باللبّ الخارجي السائل للأرض؟",
+    "answer": "الحديد",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-25",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "أي حيوان برّي زاحف من الرخويّات عنده صدفة لولبيّة وقدم عضليّة؟",
+    "answer": "الحلزون",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-26",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "شو اسم الظاهرة لما يطلع ضوء من تفاعل كيميائي بكائن حي؟",
+    "answer": "الإضاءة الحيوية",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-27",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "أي حشرة بتنتج الحرير التجاري التقليدي؟",
+    "answer": "دودة القز",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-28",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "شو اسم دراسة الفطريات؟",
+    "answer": "علم الفطريات",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-29",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "أي شجرة بيعطينا لحاؤها القرفة؟",
+    "answer": "شجرة القرفة",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-30",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "شو اسم الصوت المرتد عن سطح بعيد؟",
+    "answer": "الصدى",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-31",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "أي مخلوق بحري عنده ثمانية أذرع وممصات؟",
+    "answer": "الأخطبوط",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-32",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "شو اسم الحد الفاصل حول الثقب الأسود اللي الضوء ما بيقدر يهرب من داخله؟",
+    "answer": "أفق الحدث",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-33",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "شو أكبر عضو داخلي بجسم الإنسان؟",
+    "answer": "الكبد",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-34",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "أي عنصر اكتُشف بالشمس قبل اكتشافه على الأرض؟",
+    "answer": "الهيليوم",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-35",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "شو اسم تحويل الغاز لسائل؟",
+    "answer": "التكاثف",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-36",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "أي ثديي بحري معروف بمنقاره الشبيه بالقنينة وبيستعمل الصدى ليحدّد موقع فريستو؟",
+    "answer": "الدلفين",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-37",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "شو اسم علم رسم الخرائط؟",
+    "answer": "الكارتوغرافيا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-38",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "شو اسم أول كلب دار حول الأرض سنة 1957؟",
+    "answer": "لايكا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-39",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "شو الكوكب اللي أبعد عن الشمس من السبعة الباقيين؟",
+    "answer": "نبتون",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-40",
+    "category": "curiosities",
+    "difficulty": "medium",
+    "question": "أي حيوان عنده لسان أزرق وأسود وغالباً رقبة طويلة؟",
+    "answer": "الزرافة",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Static general knowledge; host may cancel disputed questions. No online fact generation."
+    }
+  }
+]

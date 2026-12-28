@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>مافيا | لعبة مع حكم</title>
+    <style>
+      :root {
+        font-family: system-ui, Tahoma;
+        background: #10121a;
+        color: #f5f5f7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 16px;
+      }
+      main {
+        max-width: 560px;
+        margin: auto;
+      }
+      .panel {
+        background: #1b1e2a;
+        border: 1px solid #333849;
+        border-radius: 18px;
+        padding: 18px;
+        margin: 12px 0;
+      }
+      h1 {
+        margin: 8px 0;
+        color: #f2a65a;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      p,
+      .muted {
+        color: #b7bbca;
+        line-height: 1.6;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        border-radius: 10px;
+        padding: 12px;
+      }
+      input,
+      select {
+        background: #111521;
+        color: white;
+        border: 1px solid #42475b;
+        max-width: 100%;
+        width: 100%;
+      }
+      button {
+        background: #e87731;
+        color: #16120f;
+        border: 0;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: #343b50;
+        color: white;
+      }
+      button:disabled {
+        opacity: 0.4;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin: 8px 0;
+      }
+      .row > * {
+        flex: 1;
+      }
+      .list {
+        display: grid;
+        gap: 9px;
+      }
+      .pill {
+        padding: 10px;
+        background: #292e3d;
+        border-radius: 10px;
+      }
+      .hidden {
+        display: none;
+      }
+      .warn {
+        color: #ffb0a5;
+      }
+      .good {
+        color: #9be6a8;
+      }
+      .center {
+        text-align: center;
+      }
+      .big {
+        font-size: 27px;
+        font-weight: 800;
+      }
+      .small {
+        font-size: 12px;
+      }
+      .vote {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        background: #282d3b;
+        padding: 9px;
+        border-radius: 10px;
+      }
+      .vote button {
+        flex: 0 0 auto;
+      }
+      .vote span {
+        flex: 1;
+      }
+      .tag {
+        color: #ffc28c;
+      }
+      label {
+        display: block;
+        margin: 10px 0 5px;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid #3b4154;
+        margin: 18px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="center">
+        <h1>🎭 مافيا</h1>
+        <p>الحكم بيدير اللعبة • تلفون واحد • من دون سيرفر</p>
+      </header>
+      <div id="app"></div>
+    </main>
+    <script>
+      const $ = document.getElementById("app");
+      let S = {
+        phase: "setup",
+        names: ["", "", "", "", "", ""],
+        mafia: 2,
+        doctor: true,
+        mayor: true,
+        vigilante: true,
+        players: [],
+        idx: 0,
+        night: 0,
+        round: 0,
+        kill: null,
+        save: null,
+        shot: null,
+        shotsLeft: 1,
+        mayorUsed: false,
+        votes: {},
+        voteIndex: 0,
+        ballots: [],
+        eligible: [],
+        tieRounds: 0,
+        announcements: [],
+        succession: null,
+        history: [],
+        pendingResult: null,
+      };
+      const esc = (x) =>
+        String(x).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const btn = (text, fn, cl = "") =>
+        `<button class="${cl}" onclick="${fn}">${text}</button>`;
+      const alive = () => S.players.filter((p) => p.alive);
+      const maf = () => alive().filter((p) => p.team === "mafia");
+      const civ = () => alive().filter((p) => p.team !== "mafia");
+      const shuffle = (a) => [...a].sort(() => Math.random() - 0.5);
+      const names = () => S.names.map((x) => x.trim()).filter(Boolean);
+      const player = (id) => S.players.find((p) => p.id === +id);
+      const choice = (arr, selected, fn, placeholder = "اختار لاعب") =>
+        `<select onchange="${fn}(this.value)"><option value="">${placeholder}</option>${arr.map((p) => `<option value="${p.id}" ${String(selected) === String(p.id) ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select>`;
+      const panel = (x) => `<section class="panel">${x}</section>`;
+      function save() {
+        try {
+          sessionStorage.setItem("mafia_game_v1", JSON.stringify(S));
+        } catch (e) {}
+      }
+      function render() {
+        save();
+        let h = "";
+        if (S.phase === "setup") {
+          h = panel(
+            `<h2>إعداد اللاعبين</h2><p>الحكم ما بينحسب لاعب. لازم 4 لاعبين عالأقل.</p><div class="list">${S.names.map((n, i) => `<div class="row"><input placeholder="اللاعب ${i + 1}" value="${esc(n)}" oninput="S.names[${i}]=this.value"><button class="secondary" onclick="S.names.splice(${i},1);render()">×</button></div>`).join("")}</div><div class="row">${btn("إضافة لاعب", "S.names.push('');render()", "secondary")}${btn("ابدأ توزيع الأدوار", "start()")}</div><label>عدد المافيا (العرّاب ضمن العدد)</label><input type="number" min="1" max="10" value="${S.mafia}" onchange="S.mafia=Number(this.value)"><label><input type="checkbox" style="width:auto" ${S.doctor ? "checked" : ""} onchange="S.doctor=this.checked"> دكتور</label><label><input type="checkbox" style="width:auto" ${S.mayor ? "checked" : ""} onchange="S.mayor=this.checked"> عمدة سري</label><label><input type="checkbox" style="width:auto" ${S.vigilante ? "checked" : ""} onchange="S.vigilante=this.checked"> قنّاص</label><p class="small">العمدة صوته 3 مرة واحدة. القنّاص طلقة واحدة بالليل. أول ليلة للتعارف فقط.</p>`,
+          );
+        } else if (S.phase === "reveal") {
+          let p = S.players[S.idx];
+          h = panel(
+            `<h2>توزيع الأدوار</h2><p>مرّر التلفون إلى <b>${esc(p.name)}</b> وحده.</p>${S.showRole ? `<div class="center"><p>دورك:</p><div class="big">${esc(p.role)}</div><p>${p.team === "mafia" ? "إنت مع فريق المافيا." : "إنت مع فريق المواطنين."}</p></div>${btn("خبّي الدور وكمّل", "nextReveal()")}` : btn("اكشف دوري", "S.showRole=true;render()")}`,
+          );
+        } else if (S.phase === "judge") {
+          h = panel(
+            `<h2>لوحة الحكم — سرّية</h2><p class="warn">هيدي الشاشة للحكم فقط. ما تفرجيها للاعبين.</p>${S.players.map((p) => `<div class="pill">${esc(p.name)} — ${esc(p.role)} ${p.killer ? "👑 القاتل الحالي" : ""} ${p.alive ? "" : "(ميت)"}</div>`).join("")}<hr>${btn("ليلة التعارف", "S.phase='intro';render()")}`,
+          );
+        } else if (S.phase === "intro") {
+          h = panel(
+            `<h2>🌙 ليلة التعارف</h2><p>الحكم بيطلب من الكل يسكّر عيونه. المافيا بتفتح عيونها لتتعرّف على بعضها، والعرّاب بيعرف إنه صاحب قرار القتل.</p><p>ما في قتل أو إنقاذ أو إطلاق نار بأول ليلة.</p>${btn("طلع النهار الأول", "S.phase='day';S.round=1;render()")}`,
+          );
+        } else if (S.phase === "day") {
+          h = panel(
+            `<h2>☀️ النهار ${S.round}</h2><p>${S.announcements.length ? S.announcements.map(esc).join("<br>") : "أول نهار: ناقشوا وشكّوا ببعض."}</p><h3>اللاعبون الأحياء</h3>${alive()
+              .map((p) => `<div class="pill">${esc(p.name)}</div>`)
+              .join("")}<hr>${btn("افتح التصويت العلني", "beginVote()")}`,
+          );
+        } else if (S.phase === "vote") {
+          let total = Object.values(S.votes).reduce((a, b) => a + b, 0),
+            eligible = S.eligible.length,
+            may = alive().find((p) => p.role === "العمدة");
+          let weighted = Object.fromEntries(
+            S.candidates.map((id) => [
+              id,
+              (S.votes[id] || 0) +
+                (S.useMayor && String(S.mayorTarget) === String(id) ? 2 : 0),
+            ]),
+          );
+          h = panel(
+            `<h2>🗳️ التصويت العلني</h2><p>الحكم بيعدّ أصوات اللاعبين قدام الكل. كل لاعب حي إله صوت واحد.</p><p class="tag">${total} / ${eligible} أصوات</p><div class="list">${S.candidates.map((id) => `<div class="vote"><span>${esc(player(id).name)}</span><button class="secondary" onclick="changeVote(${id},-1)" ${S.votes[id] > 0 ? "" : "disabled"}>−</button><b>${weighted[id]}</b><button onclick="changeVote(${id},1)" ${total >= eligible ? "disabled" : ""}>+</button></div>`).join("")}</div><hr><h3>👑 قدرة العمدة</h3>${!may ? "<p>العمدة مش موجود بين الأحياء.</p>" : S.mayorUsed ? "<p>العمدة استعمل قدرته سابقاً، وما بقى فيه يستعملها.</p>" : `<label><input type="checkbox" style="width:auto" ${S.useMayor ? "checked" : ""} onchange="S.useMayor=this.checked;render()"> العمدة كشف عن نفسه وبدّه يستخدم قوة 3 أصوات</label>${S.useMayor ? `<p class="tag">العمدة: ${esc(may.name)} — اختار الشخص اللي صوّتله العمدة:</p>${choice(S.candidates.map(player), S.mayorTarget, "setMayorTarget", "اختار مرشح العمدة")}<p class="small">لازم صوت العمدة العادي يكون محسوب بالعداد، ومنضيف صوتين لنفس المرشّح.</p>` : ""}`}<hr>${btn("احسب نتيجة التصويت", "finishPublicVote()")} ${btn("تصفير العدادات", "clearVotes()", "secondary")}<p class="small">إذا صار تعادل، الحكم بيختار إعادة التصويت أو تخطّي الإقصاء بهالجولة.</p>`,
+          );
+        } else if (S.phase === "voteResult") {
+          let counts = S.finalCounts || {},
+            max = Math.max(...Object.values(counts)),
+            winners = Object.keys(counts)
+              .filter((k) => counts[k] === max)
+              .map(Number);
+          h = panel(
+            `<h2>نتيجة التصويت</h2>${S.candidates.map((id) => `<div class="vote"><span>${esc(player(id).name)}</span><b>${counts[id] || 0} صوت</b></div>`).join("")}${winners.length > 1 ? `<p class="warn">تعادل بالأصوات! الحكم بيقرر إذا بدّه يعيد التصويت بين المتعادلين أو يتخطّى تصويت هالجولة من دون إقصاء.</p><div class="row">${btn("🔄 إعادة التصويت", "repeatVote(" + JSON.stringify(winners) + ")")}${btn("⏭️ تخطّي التصويت", "skipTiedVote()", "secondary")}</div>` : `<p class="good">الأعلى أصواتاً: ${esc(player(winners[0]).name)}</p>${btn("إقصاء اللاعب وكشف دوره", "eliminateVote(" + winners[0] + ")")}`}`,
+          );
+        } else if (S.phase === "eliminated") {
+          h = panel(
+            `<h2>نتيجة الإقصاء</h2><p>${S.announcements.map(esc).join("<br>")}</p>${S.winner ? `<h2 class="good">فاز فريق ${S.winner}!</h2>${btn("لعبة جديدة", "reset()")}` : btn("انتقل لليل التالي", "beginNight()")}`,
+          );
+        } else if (S.phase === "night") {
+          let killer = alive().find((p) => p.killer),
+            doctor = alive().find((p) => p.role === "الدكتور"),
+            sniper = alive().find((p) => p.role === "القنّاص");
+          h = panel(
+            `<h2>🌙 الليلة ${S.night}</h2><p class="warn">الحكم فقط يسجّل اختيارات الأدوار بعد ما يشوف إشارات اللاعبين.</p><h3>القاتل: ${killer ? esc(killer.name) : "لا يوجد"}</h3><label>ضحية المافيا</label>${choice(civ(), S.kill, "setKill", "اختار الضحية")}<h3>الدكتور ${doctor ? "(" + esc(doctor.name) + ")" : "(غير موجود)"}</h3>${doctor ? choice(alive(), S.save, "setSave", "اختار مين ينقذ") : "<p>ما في دكتور حي</p>"}<h3>القنّاص ${sniper ? "(" + esc(sniper.name) + ")" : "(غير موجود)"}</h3>${
+              sniper && S.shotsLeft > 0
+                ? choice(
+                    alive().filter((p) => p.id !== sniper.id),
+                    S.shot,
+                    "setShot",
+                    "ما بيطلق / اختار هدف",
+                  )
+                : "<p>ما في طلقة متاحة</p>"
+            }<hr>${btn("احسب نتيجة الليل", "resolveNight()")}`,
+          );
+        } else if (S.phase === "nightResult") {
+          h = panel(
+            `<h2>☀️ نتيجة الليل</h2>${S.announcements.map((a) => `<p>${esc(a)}</p>`).join("")}${S.winner ? `<h2 class="good">فاز فريق ${S.winner}!</h2>${btn("لعبة جديدة", "reset()")}` : btn("افتح النهار والتصويت", "S.phase='day';S.round++;render()")}`,
+          );
+        }
+        $.innerHTML = h;
+      }
+      function start() {
+        let n = names();
+        let extras = Number(S.doctor) + Number(S.mayor) + Number(S.vigilante);
+        if (
+          n.length < 4 ||
+          S.mafia < 1 ||
+          S.mafia + extras >= n.length ||
+          S.mafia >= n.length - S.mafia
+        ) {
+          alert(
+            "تأكد من عدد اللاعبين والمافيا والأدوار. لازم يكون في مواطن عادي واحد عالأقل، والمافيا أقل من باقي اللاعبين.",
+          );
+          return;
+        }
+        let roles = [
+          "العرّاب",
+          ...Array(S.mafia - 1).fill("مافيا"),
+          ...(S.doctor ? ["الدكتور"] : []),
+          ...(S.mayor ? ["العمدة"] : []),
+          ...(S.vigilante ? ["القنّاص"] : []),
+        ];
+        while (roles.length < n.length) roles.push("مواطن");
+        roles = shuffle(roles);
+        S.players = n.map((name, id) => ({
+          id,
+          name,
+          role: roles[id],
+          team: ["العرّاب", "مافيا"].includes(roles[id]) ? "mafia" : "town",
+          alive: true,
+          killer: roles[id] === "العرّاب",
+        }));
+        S.idx = 0;
+        S.showRole = false;
+        S.phase = "reveal";
+        S.night = 0;
+        S.round = 0;
+        S.mayorUsed = false;
+        S.shotsLeft = 1;
+        S.useMayor = false;
+        S.mayorTarget = "";
+        render();
+      }
+      function nextReveal() {
+        S.showRole = false;
+        S.idx++;
+        if (S.idx >= S.players.length) S.phase = "judge";
+        render();
+      }
+      function beginVote() {
+        S.candidates = alive().map((p) => p.id);
+        S.eligible = alive().map((p) => p.id);
+        S.votes = Object.fromEntries(S.candidates.map((id) => [id, 0]));
+        S.useMayor = false;
+        S.mayorTarget = "";
+        S.phase = "vote";
+        render();
+      }
+      function changeVote(id, delta) {
+        let total = Object.values(S.votes).reduce((a, b) => a + b, 0);
+        if (delta > 0 && total >= S.eligible.length) return;
+        S.votes[id] = Math.max(0, (S.votes[id] || 0) + delta);
+        render();
+      }
+      function setMayorTarget(id) {
+        S.mayorTarget = id;
+        render();
+      }
+      function clearVotes() {
+        S.votes = Object.fromEntries(S.candidates.map((id) => [id, 0]));
+        S.useMayor = false;
+        S.mayorTarget = "";
+        render();
+      }
+      function finishPublicVote() {
+        let total = Object.values(S.votes).reduce((a, b) => a + b, 0);
+        if (total !== S.eligible.length) {
+          alert(
+            "لازم عدد الأصوات يساوي عدد اللاعبين الأحياء: " + S.eligible.length,
+          );
+          return;
+        }
+        if (S.useMayor) {
+          if (S.mayorUsed || !alive().some((p) => p.role === "العمدة")) {
+            alert("قدرة العمدة مش متاحة");
+            return;
+          }
+          if (
+            S.mayorTarget === "" ||
+            !(S.mayorTarget in S.votes) ||
+            S.votes[S.mayorTarget] < 1
+          ) {
+            alert(
+              "حدّد الشخص اللي صوّتله العمدة، ولازم يكون إله صوت واحد عالأقل بالعداد",
+            );
+            return;
+          }
+        }
+        S.finalCounts = Object.fromEntries(
+          S.candidates.map((id) => [
+            id,
+            S.votes[id] +
+              (S.useMayor && String(S.mayorTarget) === String(id) ? 2 : 0),
+          ]),
+        );
+        if (S.useMayor) S.mayorUsed = true;
+        S.phase = "voteResult";
+        render();
+      }
+      function repeatVote(ids) {
+        S.candidates = ids;
+        S.eligible = alive().map((p) => p.id);
+        S.votes = Object.fromEntries(ids.map((id) => [id, 0]));
+        S.useMayor = false;
+        S.mayorTarget = "";
+        S.phase = "vote";
+        S.tieRounds++;
+        render();
+      }
+      function skipTiedVote() {
+        if (S.phase !== "voteResult") return;
+        let counts = S.finalCounts || {},
+          values = Object.values(counts),
+          max = Math.max(...values);
+        if (values.filter((v) => v === max).length < 2) return;
+        S.announcements = [
+          "انتهى تصويت النهار بالتعادل. الحكم قرّر تخطّي الإقصاء، وما حدا انقصى.",
+        ];
+        S.winner = checkWin();
+        S.phase = "eliminated";
+        render();
+      }
+      function eliminate(id) {
+        let p = player(id);
+        if (!p || !p.alive) return;
+        p.alive = false;
+        if (p.killer) {
+          p.killer = false;
+          let successors = maf();
+          if (successors.length) {
+            let next =
+              successors[Math.floor(Math.random() * successors.length)];
+            next.killer = true;
+            S.succession = next.name;
+          }
+        }
+      }
+      function checkWin() {
+        if (maf().length === 0) return "المواطنين";
+        if (maf().length >= civ().length) return "المافيا";
+        return null;
+      }
+      function eliminateVote(id) {
+        let p = player(id);
+        eliminate(id);
+        S.announcements = [`انقصى ${p.name} — دوره: ${p.role}`];
+        if (S.succession) {
+          S.announcements.push(
+            "ملاحظة سرية للحكم: القاتل الجديد هو " + S.succession,
+          );
+          S.succession = null;
+        }
+        S.winner = checkWin();
+        S.phase = "eliminated";
+        render();
+      }
+      function beginNight() {
+        S.night++;
+        S.kill = null;
+        S.save = null;
+        S.shot = null;
+        S.phase = "night";
+        render();
+      }
+      function setKill(v) {
+        S.kill = v === "" ? null : +v;
+      }
+      function setSave(v) {
+        S.save = v === "" ? null : +v;
+      }
+      function setShot(v) {
+        S.shot = v === "" ? null : +v;
+      }
+      function resolveNight() {
+        if (maf().length && S.kill === null) {
+          alert("اختار ضحية المافيا");
+          return;
+        }
+        let targets = new Set();
+        if (S.kill !== null && S.kill !== S.save) targets.add(S.kill);
+        if (S.shot !== null && S.shotsLeft > 0) {
+          S.shotsLeft--;
+          if (S.shot !== S.save) targets.add(S.shot);
+        }
+        let dead = [...targets].map(player).filter((p) => p && p.alive);
+        dead.forEach((p) => eliminate(p.id));
+        S.announcements = dead.length
+          ? dead.map((p) => `${p.name} مات بالليل — دوره: ${p.role}`)
+          : ["ما حدا مات هالليلة."];
+        if (S.succession) {
+          S.announcements.push(
+            "ملاحظة سرية للحكم: القاتل الجديد هو " + S.succession,
+          );
+          S.succession = null;
+        }
+        S.winner = checkWin();
+        S.phase = "nightResult";
+        render();
+      }
+      function reset() {
+        if (confirm("تبدأ لعبة جديدة؟")) {
+          let n = S.names;
+          S = {
+            phase: "setup",
+            names: n,
+            mafia: 2,
+            doctor: true,
+            mayor: true,
+            vigilante: true,
+            players: [],
+            idx: 0,
+            night: 0,
+            round: 0,
+            kill: null,
+            save: null,
+            shot: null,
+            shotsLeft: 1,
+            mayorUsed: false,
+            votes: {},
+            voteIndex: 0,
+            ballots: [],
+            eligible: [],
+            tieRounds: 0,
+            announcements: [],
+            succession: null,
+          };
+          render();
+        }
+      }
+      try {
+        let old = JSON.parse(sessionStorage.getItem("mafia_game_v1"));
+        if (old && old.phase) S = old;
+      } catch (e) {}
+      render();
+    </script>
+  </body>
+</html>

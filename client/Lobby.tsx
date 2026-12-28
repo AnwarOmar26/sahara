@@ -1,0 +1,699 @@
+import { useEffect, useState } from "react";
+import {
+  Shirt,
+  Coins,
+  Zap,
+  Pencil,
+  MessagesSquare,
+  MessageCircleOff,
+  Palette,
+  ScanFace,
+  VenetianMask,
+  Trophy,
+  Timer,
+  Check,
+  Users,
+  Wifi,
+  QrCode,
+  ArrowLeft,
+} from "lucide-react";
+import {
+  catalog,
+  defaultSettings,
+  needsJudge,
+  type GameId,
+  type Settings,
+} from "../shared/catalog";
+import { Button } from "./common";
+import type { Send } from "./net";
+const icons = {
+  Shirt,
+  Coins,
+  Zap,
+  Pencil,
+  MessagesSquare,
+  MessageCircleOff,
+  Palette,
+  ScanFace,
+  VenetianMask,
+  Trophy,
+  Timer,
+};
+export default function Lobby({
+  room,
+  act,
+  info,
+  display,
+}: {
+  room: any;
+  act: Send;
+  info: any;
+  display: boolean;
+}) {
+  const host = room.selfId === room.hostId;
+  const [selected, setSelected] = useState<GameId>("quick"),
+    [chosen, setChosen] = useState<string[]>([]),
+    [judge, setJudge] = useState(""),
+    [settings, setSettings] = useState<Settings>({ ...defaultSettings }),
+    [invite, setInvite] = useState(false);
+  const [management, setManagement] = useState<
+    "resetScores" | "removeAllUsers" | null
+  >(null);
+  const [managing, setManaging] = useState(false);
+  const game = catalog.find((g) => g.id === selected)!;
+  const withJudge = needsJudge(game, settings);
+  const careerTeams = selected === "career" && settings.careerTeams;
+  const online = room.players.filter((p: any) => p.connected);
+  const participants = chosen.filter(
+    (id) =>
+      (!withJudge || id !== judge) && online.some((p: any) => p.id === id),
+  );
+  useEffect(() => {
+    setChosen(online.map((p: any) => p.id));
+  }, [room.players.map((p: any) => p.id).join(",")]);
+  const choose = (id: GameId) => {
+    setSelected(id);
+    setSettings({
+      ...defaultSettings,
+      seconds:
+        id === "coins"
+          ? 20
+          : id === "thirty"
+            ? 30
+            : id === "taboo"
+              ? 60
+              : id === "bluff"
+                ? 30
+                : 10,
+      rounds: ["coins", "bluff"].includes(id) ? 5 : 10,
+    });
+  };
+  const field = (key: string, label: string, min: number, max: number) => (
+    <label>
+      {label}
+      <input
+        type="number"
+        value={Number(settings[key])}
+        min={min}
+        max={max}
+        onChange={(e) =>
+          setSettings((s) => ({ ...s, [key]: Number(e.target.value) }))
+        }
+      />
+    </label>
+  );
+  const toggle = (key: string, label: string) => (
+    <label className="check">
+      <input
+        type="checkbox"
+        checked={Boolean(settings[key])}
+        onChange={(e) =>
+          setSettings((s) => ({ ...s, [key]: e.target.checked }))
+        }
+      />
+      {label}
+    </label>
+  );
+  const countValid =
+    participants.length >= game.min &&
+    participants.length <= game.max &&
+    (selected !== "thirty" || participants.length % 2 === 0) &&
+    (!careerTeams ||
+      (participants.length >= 4 && participants.length % 2 === 0)) &&
+    (!withJudge || (judge && online.some((p: any) => p.id === judge)));
+  return (
+    <div className="lobby-layout">
+      <div className="lobby-main">
+        <section className="lobby-intro">
+          <div>
+            <span className="connection-label">
+              <i />
+              <Wifi size={14} /> عالواي فاي، سوا
+            </span>
+            <h1>
+              جمّع الرفقة.
+              <br />
+              خلّينا نلعب.
+            </h1>
+            <p>
+              {host
+                ? "اختار اللعبة، حضّر الفرق، وبلّش السهرة."
+                : "المضيف عم يحضّر اللعبة. إنت جاهز للسهرة."}
+            </p>
+          </div>
+          <div className="intro-mark" aria-hidden="true">
+            <span>س</span>
+            <span>ه</span>
+            <span>ر</span>
+            <span>ة</span>
+          </div>
+        </section>
+        <div className="section-heading">
+          <h2>شو منلعب الليلة؟</h2>
+          <span>{catalog.length} لعبة · سهرة وحدة</span>
+        </div>
+        <div className="game-grid">
+          {catalog.map((g) => {
+            const Icon = icons[g.icon];
+            return (
+              <button
+                key={g.id}
+                className={`game-card ${selected === g.id ? "selected" : ""}`}
+                style={{ "--game-color": g.color } as any}
+                onClick={() => choose(g.id)}
+                aria-pressed={selected === g.id}
+              >
+                <div className="game-card-top">
+                  <div className="game-icon">
+                    <Icon strokeWidth={1.6} />
+                  </div>
+                  {selected === g.id ? (
+                    <Check size={18} />
+                  ) : (
+                    <span className="game-count">
+                      {g.id === "thirty" ? "٢ أو ٤" : `${g.min}–${g.max}`}
+                      <Users size={12} />
+                    </span>
+                  )}
+                </div>
+                <h3>{g.name}</h3>
+                <p>{g.tag}</p>
+              </button>
+            );
+          })}
+        </div>
+        {host && (
+          <section
+            className="setup panel"
+            style={{ "--game-color": game.color } as any}
+          >
+            <div className="section-heading">
+              <div>
+                <small className="gold">حضّروا اللعبة</small>
+                <h2>{game.name}</h2>
+              </div>
+              <span className="pill">
+                {selected === "thirty" ? "٢ أو ٤" : `${game.min}–${game.max}`}{" "}
+                لاعبين{withJudge ? " + حكم" : ""}
+              </span>
+            </div>
+            <p>{game.description}</p>
+            {selected === "career" && (
+              <>
+                <label>
+                  طريقة الجواب
+                  <select
+                    value={String(settings.careerMode)}
+                    onChange={(e) =>
+                      setSettings({ ...settings, careerMode: e.target.value })
+                    }
+                  >
+                    <option value="type">كتابة — التصحيح تلقائي</option>
+                    <option value="buzz">جرس مع حكم مستقلّ</option>
+                    <option value="bet">رهان بقطع وهميّة</option>
+                  </select>
+                </label>
+                {toggle("careerTeams", "فريقين متساويين (٤ لاعبين أو أكتر)")}
+                <p className="muted">
+                  {settings.careerMode === "bet"
+                    ? "معك ١٠٠٠ قطعة. جواب واحد بكل جولة. الصح بيربّحك قيمة الرهان × المضاعف، والغلط بيخسّرك الرهان."
+                    : settings.careerMode === "buzz"
+                      ? "بعد كبسة الجرس، الجواب الغلط أو انتهاء وقت الجواب بيخصم ٥٠ نقطة وبيوقفك للمحطّة الجاية."
+                      : "أوّل جواب صح بيربح الجولة. الغلط بينطّرك للمحطّة الجاية."}{" "}
+                  {careerTeams ? "كل الفريق بيتشارك المحاولة والرصيد." : ""}
+                </p>
+              </>
+            )}
+            {withJudge && (
+              <label>
+                مين الحكم؟ (خارج المشاركين)
+                <select
+                  value={judge}
+                  onChange={(e) => setJudge(e.target.value)}
+                >
+                  <option value="">اختار حكم متصل</option>
+                  {online.map((p: any) => (
+                    <option value={p.id} key={p.id}>
+                      {p.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <h3>مين رح يلعب؟</h3>
+            <div className="participant-grid">
+              {room.players.map((p: any) => (
+                <label
+                  key={p.id}
+                  className={`participant ${participants.includes(p.id) ? "chosen" : ""}`}
+                >
+                  <input
+                    type="checkbox"
+                    disabled={!p.connected || (withJudge && p.id === judge)}
+                    checked={participants.includes(p.id)}
+                    onChange={(e) =>
+                      setChosen((ps) =>
+                        e.target.checked
+                          ? [...ps, p.id]
+                          : ps.filter((id) => id !== p.id),
+                      )
+                    }
+                  />
+                  <span>{p.name}</span>
+                  <small>
+                    {withJudge && p.id === judge
+                      ? "الحكم"
+                      : !p.connected
+                        ? "فاصل"
+                        : (selected === "taboo" ||
+                              selected === "thirty" ||
+                              careerTeams) &&
+                            participants.includes(p.id)
+                          ? `فريق ${(participants.indexOf(p.id) % 2) + 1}`
+                          : ""}
+                  </small>
+                </label>
+              ))}
+            </div>
+            <details className="settings" open>
+              <summary>إعدادات اللعبة</summary>
+              <div className="settings-grid">
+                {selected === "career" && (
+                  <>
+                    <label>
+                      مستوى اللاعبين
+                      <select
+                        value={String(settings.careerLevel)}
+                        onChange={(e) =>
+                          setSettings({
+                            ...settings,
+                            careerLevel: e.target.value,
+                          })
+                        }
+                      >
+                        <option value="easy">سهل · نجوم معروفين</option>
+                        <option value="medium">متوسّط</option>
+                        <option value="hard">صعب</option>
+                        <option value="expert">خبير</option>
+                        <option value="mixed">كلّ المستويات</option>
+                      </select>
+                    </label>
+                    {field("rounds", "عدد المسيرات", 1, 40)}
+                    {field(
+                      "careerInterval",
+                      "ثواني لكل كشف (الأخير ١٠ عالأقل)",
+                      3,
+                      30,
+                    )}
+                    <small>
+                      كل نادي بيظهر لحالو مع سنة من مسيرة اللاعب فيه.
+                    </small>
+                    {toggle("careerReverse", "بلّش من الأحدث")}
+                  </>
+                )}
+                {["coins", "quick", "finger", "bluff"].includes(selected) && (
+                  <label>
+                    نوع الأسئلة
+                    <select
+                      value={settings.partyQuestions ? "party" : "full"}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          partyQuestions: e.target.value === "party",
+                        })
+                      }
+                    >
+                      <option value="party">سهرة خفيفة — بلا علوم</option>
+                      <option value="full">كلّ الأسئلة</option>
+                    </select>
+                  </label>
+                )}
+                {["coins", "finger", "quick", "bluff"].includes(selected) &&
+                  field("rounds", "عدد الأسئلة / الجولات", 1, 40)}
+                {[
+                  "coins",
+                  "finger",
+                  "quick",
+                  "bluff",
+                  "taboo",
+                  "thirty",
+                ].includes(selected) &&
+                  field(
+                    "seconds",
+                    selected === "coins"
+                      ? "وقت كل مرحلة بالثواني"
+                      : selected === "finger"
+                        ? "وقت الجواب (ثانية)"
+                        : "وقت الدور (ثانية)",
+                    3,
+                    120,
+                  )}
+                {selected === "telephone" && (
+                  <>
+                    {field("drawSeconds", "وقت الرسم (ثانية)", 15, 180)}
+                    {field("guessSeconds", "وقت التخمين (ثانية)", 10, 90)}
+                  </>
+                )}
+                {selected === "artist" && (
+                  <>
+                    <label>
+                      طريقة الرسم
+                      <select
+                        value={String(settings.artistMode)}
+                        onChange={(e) =>
+                          setSettings({
+                            ...settings,
+                            artistMode: e.target.value,
+                          })
+                        }
+                      >
+                        <option value="classic">كلاسيكي — خط واحد</option>
+                        <option value="free">رسم حرّ</option>
+                      </select>
+                    </label>
+                    {field("turnSeconds", "وقت الرسم لكل دور", 3, 60)}
+                    {field("passes", "مرّات المرور لكل لاعب", 1, 4)}
+                  </>
+                )}
+                {selected === "taboo" &&
+                  field("turns", "مجموع الأدوار (عدد زوجي)", 2, 40)}
+                {selected === "bara" && (
+                  <>
+                    <label>
+                      الموضوع
+                      <select
+                        value={Number(settings.topic)}
+                        onChange={(e) =>
+                          setSettings((s) => ({ ...s, topic: +e.target.value }))
+                        }
+                      >
+                        {room.topics.map((t: any, i: number) => (
+                          <option key={i} value={i}>
+                            {t.name} ({t.count})
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    {field(
+                      "spies",
+                      "عدد اللي برا السالفة",
+                      1,
+                      Math.max(1, participants.length - 2),
+                    )}
+                  </>
+                )}
+                {selected === "mafia" && (
+                  <>
+                    {field("mafia", "عدد المافيا مع العرّاب", 1, 10)}
+                    <div>
+                      {toggle("doctor", "دكتور")}
+                      {toggle("mayor", "عمدة سري")}
+                      {toggle("vigilante", "قنّاص")}
+                    </div>
+                    <p className="muted">
+                      مننصح بستة لاعبين أو أكتر. الأدوار الافتراضية بدها ستة.
+                      قلّل الأدوار إذا العدد أقل.
+                    </p>
+                  </>
+                )}
+                {selected === "thirty" && (
+                  <>
+                    <label>
+                      الفئة
+                      <select
+                        value={String(settings.category)}
+                        onChange={(e) =>
+                          setSettings((s) => ({
+                            ...s,
+                            category: e.target.value,
+                          }))
+                        }
+                      >
+                        <option value="football">كرة قدم</option>
+                        <option value="clash">كلاش رويال</option>
+                        <option value="general">معلومات عامة</option>
+                      </select>
+                    </label>
+                    <label>
+                      الصعوبة
+                      <select
+                        value={String(settings.difficulty)}
+                        onChange={(e) =>
+                          setSettings((s) => ({
+                            ...s,
+                            difficulty: e.target.value,
+                          }))
+                        }
+                      >
+                        <option value="easy">سهل</option>
+                        <option value="medium">متوسط</option>
+                        <option value="hard">صعب</option>
+                      </select>
+                    </label>
+                    {field("know", "أسئلة ماذا تعرف؟ (5 ثوانٍ)", 1, 40)}
+                    {field("auction", "عدد المزادات", 1, 40)}
+                    {field("buzzer", "أسئلة الجرس", 1, 40)}
+                    {field("comeback", "أسئلة التعويض", 1, 40)}
+                  </>
+                )}
+              </div>
+            </details>
+            <div className="start-row">
+              <div>
+                <b>{participants.length} لاعبين مختارين</b>
+                <p className="muted">
+                  {careerTeams &&
+                  (participants.length < 4 || participants.length % 2)
+                    ? "اختار عدد زوجي من ٤ لاعبين وطالع، غير الحكم."
+                    : selected === "thirty" && !countValid
+                      ? "اختار حكم لحالو، ومعه فريقين متساويين: ١ ضدّ ١ أو ٢ ضدّ ٢."
+                      : !countValid
+                        ? "عدّل المشاركين أو اختار الحكم لنقدر نبلّش."
+                        : "الكل جاهز. يلّا نبلّش!"}
+                </p>
+              </div>
+              <Button
+                disabled={!countValid}
+                onClick={() =>
+                  void act({
+                    type: "start",
+                    game: selected,
+                    participants,
+                    judge: withJudge ? judge : null,
+                    settings,
+                  })
+                }
+              >
+                بلّش اللعبة <ArrowLeft size={18} />
+              </Button>
+            </div>
+          </section>
+        )}
+        {!host && (
+          <div className="panel waiting">
+            <h2>{game.name}</h2>
+            <p>{game.description}</p>
+            <p className="gold">ناطرين المضيف يبلّش اللعبة</p>
+          </div>
+        )}
+      </div>
+      <aside className="lobby-side">
+        <section className="panel players-panel">
+          <div className="section-heading">
+            <h2>الرفقة</h2>
+            <span className="pill">{online.length} متصلين</span>
+          </div>
+          {room.players.map((p: any, i: number) => (
+            <div className="player-row" key={p.id}>
+              <span className={`avatar avatar-${i % 5}`}>
+                {p.name.slice(0, 1)}
+              </span>
+              <div>
+                <b>
+                  {p.name}
+                  {p.id === room.selfId ? " (إنت)" : ""}
+                </b>
+                <small>
+                  <i className={`dot ${p.connected ? "online" : ""}`} />
+                  {p.id === room.hostId
+                    ? "المضيف"
+                    : p.connected
+                      ? "جاهز يلعب"
+                      : "الاتصال فاصل"}
+                </small>
+              </div>
+              {host && p.id !== room.selfId && (
+                <details className="player-menu">
+                  <summary aria-label={`إدارة ${p.name}`}>···</summary>
+                  <Button
+                    disabled={!p.connected}
+                    kind="quiet"
+                    onClick={() =>
+                      void act({ type: "transferHost", target: p.id })
+                    }
+                  >
+                    عيّنه مضيف
+                  </Button>
+                  <Button
+                    kind="quiet"
+                    onClick={() => {
+                      if (confirm(`نشيل ${p.name} من الغرفة؟`))
+                        void act({ type: "remove", target: p.id });
+                    }}
+                  >
+                    شيل اللاعب
+                  </Button>
+                </details>
+              )}
+            </div>
+          ))}
+          {room.players.length === 0 && (
+            <p>بعد ما حدا فات. امسح الرمز من تلفونك.</p>
+          )}
+          <Button
+            kind="secondary"
+            className="full"
+            onClick={() => setInvite((v) => !v)}
+          >
+            <QrCode size={18} /> جيب باقي الرفقة
+          </Button>
+          {host && (
+            <Button
+              kind="danger"
+              className="full"
+              onClick={() => setManagement("removeAllUsers")}
+            >
+              إزالة كل المستخدمين
+            </Button>
+          )}
+          {(invite || display) && info && (
+            <div className="invite">
+              <img
+                src={info.qr}
+                width="200"
+                height="200"
+                alt="رمز الانضمام عالشبكة المحلية"
+              />
+              <p>نفس الواي فاي. كاميرا التلفون. وصرت معنا.</p>
+              <a dir="ltr" href={info.url}>
+                {info.url}
+              </a>
+            </div>
+          )}
+        </section>
+        <section className="leaderboard panel">
+          <div className="section-heading">
+            <h2>
+              <Trophy size={19} /> ترتيب السهرة
+            </h2>
+            <span>نقاط</span>
+          </div>
+          {[...room.players]
+            .sort((a: any, b: any) => b.points - a.points)
+            .map((p: any, i: number) => (
+              <div className="leader-row" key={p.id}>
+                <span className="rank">{i + 1}</span>
+                <b>{p.name}</b>
+                <strong>{p.points}</strong>
+              </div>
+            ))}
+          <p className="muted">
+            كل فوز = نقطة سهرة.
+            <br />
+            نقاط كل لعبة لحالها.
+          </p>
+          {host && (
+            <Button
+              kind="secondary"
+              className="full"
+              onClick={() => setManagement("resetScores")}
+            >
+              صفّر نقاط السهرة
+            </Button>
+          )}
+        </section>
+        {host && (
+          <section className="panel">
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={room.displayEnabled}
+                onChange={(e) =>
+                  void act({ type: "display", enabled: e.target.checked })
+                }
+              />
+              الشاشة المشتركة
+            </label>
+            <a
+              className="text-link"
+              href="/display"
+              target="_blank"
+              rel="noreferrer"
+            >
+              افتح شاشة العرض
+            </a>
+            <details>
+              <summary>سجل المباريات</summary>
+              {room.history?.map((h: any) => (
+                <p key={h.id}>
+                  {catalog.find((g) => g.id === h.game)?.name ?? "لعبة سابقة"} —{" "}
+                  {h.status === "completed"
+                    ? "مكتملة"
+                    : h.status === "cancelled"
+                      ? "ملغاة"
+                      : "جارية"}
+                </p>
+              ))}
+            </details>
+          </section>
+        )}
+      </aside>
+      {management && (
+        <div className="modal-backdrop">
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="management-title"
+          >
+            <h2 id="management-title">
+              {management === "resetScores"
+                ? "نصفّر ترتيب السهرة؟"
+                : "نشيل كل المستخدمين؟"}
+            </h2>
+            <p>
+              {management === "resetScores"
+                ? "نقاط الكل بترجع صفر. المستخدمين وسجل المباريات بيضلّوا محفوظين."
+                : "كل المستخدمين بينشالوا، حتى إنت كمضيف. الهويات القديمة ما بترجع تشتغل، والكل لازم يفوت من جديد. رمز المضيف عاللابتوب بيضل نفسه."}
+            </p>
+            <div className="actions">
+              <Button
+                kind="danger"
+                disabled={managing}
+                onClick={() => {
+                  setManaging(true);
+                  void act({ type: management, confirm: true })
+                    .then((result) => {
+                      if (result?.ok !== false) setManagement(null);
+                    })
+                    .finally(() => setManaging(false));
+                }}
+              >
+                {management === "resetScores"
+                  ? "إيه، صفّر النقاط"
+                  : "إيه، شيل الكل"}
+              </Button>
+              <Button
+                kind="secondary"
+                disabled={managing}
+                onClick={() => setManagement(null)}
+              >
+                تراجع
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

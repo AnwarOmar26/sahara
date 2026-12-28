@@ -1,0 +1,402 @@
+[
+  {
+    "id": "bluff-party-1",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم القهوة اللي بيتجمّعوا فيها الرفقات بمسلسل Friends؟",
+    "answer": "سنترال بيرك",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-2",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المدينة اللي فيها برج إيفل؟",
+    "answer": "باريس",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-3",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي إجت منّو البيتزا النابوليتانيّة؟",
+    "answer": "إيطاليا",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-4",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المدينة اللبنانيّة اللي فيها صخرة الروشة؟",
+    "answer": "بيروت",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-5",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الرقصة الشعبيّة اللي منوقف فيها صفّ ومنشبك إيدينا بالأعراس اللبنانيّة؟",
+    "answer": "الدبكة",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-6",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الكلب اللي بيرافق تان تان بمغامراته بالنسخة الفرنسية؟",
+    "answer": "ميلو",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-7",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الحارة بمسلسل باب الحارة اللي فيها بيت أبو عصام؟",
+    "answer": "حارة الضبع",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-8",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم رفيق أسعد اللي بيلعب دورو باسم ياخور بمسلسل ضيعة ضايعة؟",
+    "answer": "جودة",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-9",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الضيعة الخياليّة بمسلسل ضيعة ضايعة؟",
+    "answer": "أم الطنافس الفوقا",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-10",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الشخصيّة اللي لعب دورها تيم حسن بمسلسل الهيبة؟",
+    "answer": "جبل شيخ الجبل",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-11",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الحلزون الأليف لسبونج بوب بالنسخة الإنكليزيّة؟",
+    "answer": "غاري",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-12",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم رفيق سبونج بوب الزهري بالدبلجة العربيّة؟",
+    "answer": "بسيط",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-13",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الفار اللي دايماً بيهرب من توم؟",
+    "answer": "جيري",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-14",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أبو سيمبا بفيلم الأسد الملك؟",
+    "answer": "موفاسا",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-15",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم راعي البقر بلعبة أندي بفيلم Toy Story؟",
+    "answer": "وودي",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-16",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أخت إلسا بفيلم Frozen؟",
+    "answer": "آنا",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-17",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المدرسة اللي بتعلّم فيها هاري بوتر السحر؟",
+    "answer": "هوغوورتس",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-18",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البطل اللي بيتحوّل لإلو بيتر باركر؟",
+    "answer": "سبايدرمان",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-19",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المدينة اللي بيحميها باتمان عادةً؟",
+    "answer": "غوثام",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-20",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم السفينة اللي بتغرق بفيلم جاك وروز الشهير؟",
+    "answer": "تايتانيك",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-21",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أداة المطبخ اللي منحضّر فيها القهوة اللبنانيّة عالنار وإلها إيد طويلة؟",
+    "answer": "ركوة",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-22",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الخبز الرقيق اللي بينخبز ع صفيحة حديد مدوّرة اسمها صاج؟",
+    "answer": "خبز الصاج",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-23",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الحلو اللبناني اللي بيعملوه عادةً وقت ينولد بيبي وبيزيّنوه بالمكسّرات وجوز الهند؟",
+    "answer": "مغلي",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-24",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الأكلة اللي منغطّس فيها أقراص عجين محشيّة لحمة بلبن مطبوخ؟",
+    "answer": "شيش برك",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-25",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الأكلة اللبنانيّة اللي بتنعمل من خبز وحمّص ولبن وبتتزيّن بالصنوبر؟",
+    "answer": "فتّة حمّص",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-26",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الصوص الأبيض المصنوع من الثوم والزيت اللي مناكلو مع الشاورما الدجاج؟",
+    "answer": "توم",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-27",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الشراب الحلو اللي بيحضّروه برمضان من مشمش مجفّف ع شكل رقائق؟",
+    "answer": "قمر الدين",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-28",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الأداة اللي منستعملها لنكبّ المي ونخلّي المعكرونة بعد السلق؟",
+    "answer": "مصفاية",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-29",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الحبوب اللي منفرقعها لنعمل بوشار؟",
+    "answer": "ذرة",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-30",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم العجينة الإيطاليّة الطويلة والرفيعة اللي منبرمها عالشوكة؟",
+    "answer": "سباغيتي",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-31",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المنتخب اللي بيلعب بقميص أصفر وبينقال عنّه منتخب السامبا؟",
+    "answer": "البرازيل",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-32",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم النادي الإسباني اللي ملعبه سانتياغو برنابيو؟",
+    "answer": "ريال مدريد",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-33",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي استضاف مونديال الرجال سنة ٢٠٢٢؟",
+    "answer": "قطر",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-34",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو لون البطاقة اللي بتطرد اللاعب مباشرة بكرة القدم؟",
+    "answer": "حمرا",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-35",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم اللاعب اللي بيقدر يمسك الطابة بإيديه ضمن منطقة الجزاء تبع فريقو خلال اللعب؟",
+    "answer": "حارس المرمى",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-36",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "بأي بلد موجود ملعب ويمبلي الشهير بلندن؟",
+    "answer": "إنكلترا",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-37",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم اللعبة اللي فيها قطع مستطيلة عليها نقط ومنطابق الأرقام على أطرافها؟",
+    "answer": "دومينو",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-38",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم القطعة الوحيدة بالشطرنج اللي بتمشي ع شكل حرف L؟",
+    "answer": "الحصان",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-39",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم اللعبة اللي منرمي فيها طابة تقيلة لنوقّع عشر قناني بآخر الممرّ؟",
+    "answer": "بولينغ",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  },
+  {
+    "id": "bluff-party-40",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم اللعبة اللي لازم تقول اسمها وقت تضلّ معك ورقة وحدة؟",
+    "answer": "أونو",
+    "source": {
+      "kind": "editorial-offline"
+    }
+  }
+]
