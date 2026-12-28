@@ -39,6 +39,7 @@ export class Room {
   lastResult: any = null;
   used: Record<string, string[]> = {};
   connections = new Map<string, string>();
+  private pointsCache = new Map<string, number>();
   paused = false;
   pauseReason = "";
   remaining: number | null = null;
@@ -56,6 +57,7 @@ export class Room {
       this.used = saved.used || {};
       this.lastResult = saved.lastResult;
       this.match = saved.match;
+      this.refreshPoints();
       if (this.match?.game === "mini") this.finalize("cancelled", [], {});
       if (this.match) {
         this.game = makeGame(this.match.game, this.context());
@@ -96,6 +98,19 @@ export class Room {
       },
       finish: (w: string[], s: Record<string, number>) => this.complete(w, s),
     };
+  }
+  private refreshPoints() {
+    const next = new Map<string, number>();
+    for (const player of this.players)
+      if (!player.removed) next.set(player.id, this.store.points(player.id));
+    this.pointsCache = next;
+  }
+  private pointsFor(id: string) {
+    const cached = this.pointsCache.get(id);
+    if (cached !== undefined) return cached;
+    const points = this.store.points(id);
+    this.pointsCache.set(id, points);
+    return points;
   }
   snapshot() {
     return {
@@ -170,6 +185,7 @@ export class Room {
       credential = randomBytes(32).toString("base64url");
       player = { id: randomUUID(), name, credentialHash: hash(credential) };
       this.players.push(player);
+      this.pointsCache.set(player.id, 0);
     }
     if (data.hostCode) {
       this.verifyHostCode(data.hostCode);
@@ -359,6 +375,12 @@ export class Room {
         this.snapshot(),
       );
       requireThat(changed, "المباراة خلصت من قبل");
+      if (status === "completed")
+        for (const winner of winners)
+          this.pointsCache.set(
+            winner,
+            (this.pointsCache.get(winner) ?? 0) + 1,
+          );
     } catch (error) {
       Object.assign(this, previous);
       throw error;
@@ -416,12 +438,15 @@ export class Room {
       };
       this.lastResult = null;
       try {
-        if (a.type === "resetScores") this.store.resetScores(this.snapshot());
-        else {
+        if (a.type === "resetScores") {
+          this.store.resetScores(this.snapshot());
+          this.refreshPoints();
+        } else {
           this.players = [];
           this.hostId = "";
           this.persist();
           this.connections.clear();
+          this.pointsCache.clear();
         }
       } catch (error) {
         Object.assign(this, previous);
@@ -455,6 +480,7 @@ export class Room {
         requireThat(p);
         p.removed = true;
         this.connections.delete(p.id);
+        this.pointsCache.delete(p.id);
       }
       if (a.type === "display") {
         requireThat(typeof a.enabled === "boolean");
@@ -515,7 +541,7 @@ export class Room {
           id: p.id,
           name: p.name,
           connected: this.connected(p.id),
-          points: this.store.points(p.id),
+          points: this.pointsFor(p.id),
         })),
       topics: baraBank.map((t) => ({ name: t.name, count: t.items.length })),
       match: canDisplay && this.match ? { ...this.match } : null,

@@ -17,6 +17,8 @@
     "shared",
     "client",
     "tests",
+    "scripts/benchmark.ts",
+    "scripts/benchmark-server.ts",
     "vite.config.ts",
     "playwright.config.ts"
   ]

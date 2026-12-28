@@ -1,6 +1,28 @@
 # Local performance baseline
 
-Historical measurements from the pre-optimization session. The temporary harness was removed. No raw trace, exact benchmark commit or controlled repeatability study is available. These numbers are not a new run or a hosting capacity guarantee.
+The sections below "Measured workload" through "Estimates only" are historical measurements from the pre-optimization session. No raw trace or exact benchmark commit is available for them. They are not a hosting capacity guarantee. The Phase 1 section is a newer controlled measurement.
+
+## Phase 1 results: room points cache (measured)
+
+Measured 2026-12-29 on Windows with Node 26.13.0, matching the existing stack. The reusable harness is [scripts/benchmark.ts](scripts/benchmark.ts) with [scripts/benchmark-server.ts](scripts/benchmark-server.ts); run `npm run benchmark -- --label before --players 6,10,20 --runs 3 --out output/benchmarks/before.json`, then rerun with a new label and compare with `npm run benchmark -- --compare before.json after.json`. Each run starts a fresh child server process with an in-memory store, then drives simulated Socket.IO clients over loopback WebSocket. The harness does not fetch frontend assets, so RSS is not directly comparable with the historical table.
+
+Workload (identical before and after): one Quick room with everyone playing, 10-second deadlines. **Normal** runs 4 rounds; each player submits one answer spread evenly over 2000 ms per round, then the host advances. **Burst** runs 8 rounds paced at 1000 ms; each player sends 10 nearly simultaneous answers with distinct request IDs per round, then the host advances. Player 0 answers correctly and the others answer wrong options so every match has the same deterministic winner. The measured window starts after the start broadcast, excluding joins and setup. Latency is successful command round-trip time (answers and host advances; rejected duplicates excluded). CPU is child `process.cpuUsage()` delta divided by wall time as percent of one core. Peak RAM is peak sampled child RSS (20 ms interval) during the measured window. SQL counts are executed SQLite statements, including the point SELECT (`FROM rewards WHERE player_id`) counted separately. Bandwidth is server TCP `bytesRead`/`bytesWritten` delta divided by elapsed time (decimal kB/s). Three fresh runs per condition; medians shown.
+
+| Players | Workload | CPU % | Peak RAM MiB | SQL queries | Point reads | p50 ms | p95 ms | In kB/s | Out kB/s |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 6 | normal | 2.52 → 0.77 | 94.3 → 88.5 | 1069 → 61 | 1008 → 0 | 1.714 → 1.693 | 3.187 → 2.478 | 0.62 → 0.63 | 53.61 → 53.49 |
+| 6 | burst | 2.92 → 2.32 | 112.3 → 104.9 | 2133 → 117 | 2016 → 0 | 7.306 → 7.552 | 16.456 → 18.628 | 11.10 → 11.10 | 112.23 → 111.89 |
+| 10 | normal | 3.30 → 0.58 | 120.4 → 91.6 | 4493 → 93 | 4400 → 0 | 1.435 → 2.013 | 2.800 → 2.995 | 0.99 → 0.99 | 178.11 → 177.32 |
+| 10 | burst | 4.87 → 3.51 | 133.1 → 110.0 | 8981 → 181 | 8800 → 0 | 18.194 → 11.558 | 39.365 → 25.270 | 18.35 → 18.36 | 363.52 → 364.79 |
+| 20 | normal | 11.96 → 2.13 | 141.4 → 104.8 | 33773 → 173 | 33600 → 0 | 1.930 → 1.765 | 4.175 → 2.414 | 1.88 → 1.89 | 1032.74 → 1038.70 |
+| 20 | burst | 19.06 → 5.22 | 211.8 → 117.2 | 67541 → 341 | 67200 → 0 | 72.001 → 20.616 | 170.237 → 38.050 | 36.54 → 36.61 | 2097.60 → 2100.67 |
+
+Reading the Phase 1 results:
+
+- Point SQL reads were eliminated from broadcasts (100% fewer; SQLite remains authoritative through the room cache). SQL counts were identical across all three runs per condition because the command schedule is fixed; the remaining SQL is one snapshot save per accepted command, the completion transaction, and one host `history()` SELECT per broadcast cycle.
+- Outbound and inbound bandwidth are effectively unchanged (within ±1%) because view payloads, broadcasts, history queries and recipient handling are out of Phase 1 scope.
+- CPU, peak RAM and high-load latency improved most at 10–20 players. All 20-player burst medians improved (CPU about 73% lower, p95 about 78% lower). Small-condition latency changes (for example 6-player burst and 10-player normal) are within observed run-to-run variation; ranges are preserved in the JSON reports.
+- The lower RSS is consistent with fewer transient SQLite statement allocations; it is a local observation, not a memory-leak or hosting guarantee.
 
 ## Measured workload
 
@@ -68,7 +90,7 @@ Render Free was considered against historical assumptions of 512 MB, 0.1 CPU and
 
 ## Suspected costs and proposed sequence
 
-1. **Measure and cache.** Each publish builds a view per socket and queries SQLite points for every registered player per view. Ten players can cause 100 point reads per broadcast. Count reads first. Cache committed scores, then consider roster, topics and host history. Investigate synchronous snapshot serialization on each accepted action, including strokes. Preserve atomic finish/reset and file-backed recovery.
+1. **Measure and cache (points cache landed).** Phase 1 added the reusable harness and cached session points in `Room`; see the Phase 1 results above for before/after measurements. Each publish still builds a view per socket and serializes full snapshots; one host `history()` SELECT per broadcast and roster/topics rebuilding remain. Investigate synchronous snapshot serialization on each accepted action, including strokes. Preserve atomic finish/reset and file-backed recovery.
 2. **Target recipients and send small changes.** Avoid repeating unchanged room data. Start with Quick progress. Preserve private views and full snapshots on join, recovery and major transitions. Detect revision gaps and clear revoked data. Check stroke visibility, growing canvas payloads and React rerenders.
 3. **Coalesce non-critical updates.** Try 50–100 ms for progress only. Validate, time, lock and acknowledge immediately. Flush or discard stale batches on transitions. Never delay buzzers, bidding, judge actions, deadlines or cancellations.
 4. **Retest before further decisions.** Repeat per change, add real 30-minute runs, drawing, reconnects, latency injection and restricted resources. Multi-room implementation and hosting remain deferred.

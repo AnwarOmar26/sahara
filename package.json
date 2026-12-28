@@ -13,6 +13,7 @@
     "start": "tsx server/index.ts",
     "test": "tsx --test tests/*.test.ts",
     "test:browser": "playwright test",
+    "benchmark": "tsx scripts/benchmark.ts",
     "check": "npm run build && npm test"
   },
   "dependencies": {
