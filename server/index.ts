@@ -104,19 +104,26 @@ export function createApp(
           allowedOrigin(req.headers.origin, req.headers.host),
       ),
   });
-  const sendView = (socket: Socket, force = false) => {
+  const sendView = (
+    socket: Socket,
+    force = false,
+    cache?: Map<object, any>,
+  ) => {
     const view = room.view(socket.data.playerId || null);
     const stream: ViewStream = socket.data.stream;
     const snapshotsOnly =
       socket.handshake.auth?.sync !== 1 ||
       view.match?.game === "artist" ||
       view.match?.game === "telephone";
-    const frame = stream.next(view, force, snapshotsOnly);
+    const frame = stream.next(view, force, snapshotsOnly, cache);
     if (!frame) return;
     if ("full" in frame) socket.emit("state", frame.full, frame.revision);
     else socket.emit("patch", frame.patch);
   };
   const publish = () => {
+    // Share detached copies of unchanged-by-recipient values within one
+    // broadcast, but never across broadcasts because live views mutate.
+    const cache = new Map<object, any>();
     for (const socket of io.sockets.sockets.values()) {
       if (
         socket.data.playerId &&
@@ -125,7 +132,7 @@ export function createApp(
         socket.data.playerId = null;
         socket.emit("identityCleared");
       }
-      sendView(socket);
+      sendView(socket, false, cache);
     }
   };
   room.onChange = publish;
@@ -211,8 +218,10 @@ export function createApp(
             append: true,
           };
           for (const recipient of io.sockets.sockets.values()) {
-            if (room.canViewGame(recipient.data.playerId || null))
+            if (room.canViewGame(recipient.data.playerId || null)) {
+              (recipient.data.stream as ViewStream | undefined)?.invalidate();
               recipient.emit("stroke", chunk);
+            }
           }
         } else publish();
       } catch (error) {

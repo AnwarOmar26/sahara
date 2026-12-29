@@ -10,26 +10,38 @@ export const socket = io({
 let receiver: ViewReceiver | undefined;
 export function listenForViews(publish: (view: any) => void) {
   let retry: ReturnType<typeof setInterval> | undefined;
+  const clearRetry = () => {
+    if (retry !== undefined) {
+      clearInterval(retry);
+      retry = undefined;
+    }
+  };
   const requestFull = () => {
     if (socket.connected) socket.emit("resync");
   };
   const views = new ViewReceiver(publish, () => {
     requestFull();
-    retry = setInterval(requestFull, 2000);
+    if (retry === undefined) retry = setInterval(requestFull, 2000);
   });
   receiver = views;
-  socket.on("state", (view, revision) => {
+  const onState = (view: any, revision: number) => {
     views.full(view, revision);
-    if (views.ready) clearInterval(retry);
-  });
-  socket.on("patch", (patch) => views.patch(patch));
-  socket.on("disconnect", () => {
-    clearInterval(retry);
+    if (views.ready) clearRetry();
+  };
+  const onPatch = (patch: any) => views.patch(patch);
+  const onDisconnect = () => {
+    clearRetry();
     views.reset();
-  });
+  };
+  socket.on("state", onState);
+  socket.on("patch", onPatch);
+  socket.on("disconnect", onDisconnect);
   return () => {
-    clearInterval(retry);
-    receiver = undefined;
+    clearRetry();
+    socket.off("state", onState);
+    socket.off("patch", onPatch);
+    socket.off("disconnect", onDisconnect);
+    if (receiver === views) receiver = undefined;
   };
 }
 export const uid = () =>

@@ -67,6 +67,160 @@ test("detached baselines distinguish deletion, null, array replacement and time-
   p.send(live);
 });
 
+test("snapshot-only streams suppress unchanged views and keep detached baselines", () => {
+  const stream = new ViewStream();
+  let state: any;
+  let requests = 0;
+  const receiver = new ViewReceiver(
+    (v) => (state = v),
+    () => requests++,
+  );
+  const send = (view: any, force = false) => {
+    const frame = wire(stream.next(view, force, true));
+    if (frame?.full) receiver.full(frame.full, frame.revision);
+    if (frame?.patch) receiver.patch(frame.patch);
+    assert.deepEqual(state, wire(view));
+    return frame;
+  };
+  const live: any = {
+    serverTime: 1,
+    selfId: "a",
+    hostId: "a",
+    displayEnabled: true,
+    match: { id: "m1", judge: null },
+    game: {
+      phase: "draw",
+      voted: false,
+      strokes: [{ id: "s1", points: [[0.1, 0.2]] }],
+    },
+  };
+  const first = send(live);
+  assert.ok(first.full);
+  assert.equal(first.revision, 1);
+
+  live.serverTime = 2;
+  assert.equal(stream.next(live, false, true), null);
+
+  // In-place stroke mutation must not be masked by a shared live baseline.
+  live.game.strokes[0].points.push([0.3, 0.4]);
+  live.serverTime = 3;
+  const mutated = send(live);
+  assert.ok(mutated.full);
+  assert.equal(mutated.revision, 2);
+  assert.deepEqual(mutated.full.game.strokes[0].points, [
+    [0.1, 0.2],
+    [0.3, 0.4],
+  ]);
+
+  // Returned snapshots stay detached from subsequent live mutations.
+  live.game.strokes[0].points.push([0.5, 0.6]);
+  live.serverTime = 4;
+  const next = send(live);
+  assert.ok(next.full);
+  assert.equal(next.revision, 3);
+  assert.deepEqual(mutated.full.game.strokes[0].points, [
+    [0.1, 0.2],
+    [0.3, 0.4],
+  ]);
+
+  live.game.voted = true;
+  live.serverTime = 5;
+  const voted = send(live);
+  assert.ok(voted.full);
+  assert.equal(voted.patch, undefined);
+  assert.equal(voted.revision, 4);
+
+  const forced = send(live, true);
+  assert.ok(forced.full);
+  assert.equal(forced.revision, 5);
+
+  live.game.voted = false;
+  live.serverTime = 6;
+  const patch = wire(stream.next(live, false, false));
+  assert.ok(patch.patch);
+  assert.equal(patch.patch.base, 5);
+  assert.equal(patch.patch.revision, 6);
+  receiver.patch(patch.patch);
+  assert.deepEqual(state, wire(live));
+  assert.equal(requests, 0);
+});
+
+test("snapshot-only streams keep full snapshots at access and recovery boundaries", () => {
+  const stream = new ViewStream();
+  let revision = 0;
+  const expectFull = (view: any, force = false) => {
+    const frame = wire(stream.next(view, force, true));
+    assert.ok(frame?.full);
+    assert.equal(frame.revision, ++revision);
+    return frame;
+  };
+  const view: any = {
+    serverTime: 1,
+    selfId: "a",
+    hostId: "a",
+    displayEnabled: true,
+    match: { id: "m1", judge: null },
+    game: { phase: "draw" },
+  };
+  expectFull(view);
+  view.serverTime++;
+  assert.equal(stream.next(view, false, true), null);
+  for (const change of [
+    { selfId: "b" },
+    { hostId: "b" },
+    { displayEnabled: false },
+    { match: { id: "m1", judge: "a" } },
+    { recovering: true },
+    { recovering: undefined },
+    { match: { id: "m2", judge: null } },
+    { game: null },
+  ]) {
+    Object.assign(view, change);
+    view.serverTime++;
+    expectFull(view);
+  }
+  view.serverTime++;
+  assert.equal(stream.next(view, false, true), null);
+  view.serverTime++;
+  Object.assign(view, { game: { phase: "vote" } });
+  expectFull(view);
+  expectFull(view, true);
+});
+
+test("listenForViews cleanup detaches only its own socket listeners", async () => {
+  const { socket, listenForViews } = await import("../client/net.ts");
+  const unrelated = {
+    state: () => {},
+    patch: () => {},
+    disconnect: () => {},
+    connect: () => {},
+  };
+  for (const [event, handler] of Object.entries(unrelated))
+    socket.on(event, handler);
+  const counts = () =>
+    Object.fromEntries(
+      Object.keys(unrelated).map((event) => [
+        event,
+        socket.listeners(event).length,
+      ]),
+    );
+  const base = counts();
+  const stop = listenForViews(() => {});
+  assert.deepEqual(counts(), {
+    ...base,
+    state: base.state + 1,
+    patch: base.patch + 1,
+    disconnect: base.disconnect + 1,
+  });
+  stop();
+  stop();
+  assert.deepEqual(counts(), base);
+  for (const [event, handler] of Object.entries(unrelated))
+    assert.ok(socket.listeners(event).includes(handler));
+  for (const [event, handler] of Object.entries(unrelated))
+    socket.off(event, handler);
+});
+
 test("a gap or invalid removal clears stale data and requests one fresh snapshot", () => {
   const p = pair();
   const first = p.send({ serverTime: 1, game: { secret: true } });

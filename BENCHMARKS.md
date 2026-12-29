@@ -17,11 +17,26 @@ Compared `8cbea6b` with the Phase 2B integration on Windows, Node 26.13.0. The s
 | 20 | normal | 8,364,733 → 328,111 | 96.08% | 1043.27 → 40.94 | 2.92 → 2.53 | 103.3 → 104.2 | 1.037 → 0.881 | 1.707 → 1.374 |
 | 20 | burst | 16,903,012 → 698,709 | 95.87% | 2111.93 → 87.30 | 7.22 → 6.05 | 118.0 → 114.9 | 17.600 → 13.261 | 36.511 → 31.432 |
 
-All conditions cleared 80%. Normal play cleared 90% at every size. The six-player burst fell short of 90% and six-player CPU increased by 0.37–0.39 percentage points. Small CPU, memory and latency differences on short local runs are noisy. Accepted and rejected command counts matched in all paired runs with zero timeouts or transport errors. The window excludes initial assets, joins, match startup and reconnects. These are local Quick measurements only. Artist and Telephone still use snapshots and no hosting capacity is implied.
+All conditions cleared 80%. Normal play cleared 90% at every size. The six-player burst fell short of 90% and six-player CPU increased by 0.37–0.39 percentage points. Small CPU, memory and latency differences on short local runs are noisy. Accepted and rejected command counts matched in all paired runs with zero timeouts or transport errors. The window excludes initial assets, joins, match startup and reconnects. These are local Quick measurements only. Artist and Telephone still use snapshot delivery (unchanged-snapshot suppression was added in the follow-up below) and no hosting capacity is implied.
 
 Run `npm run benchmark -- --label before --out output/benchmarks/sync-before.json` on the baseline and use `--label after --out output/benchmarks/sync-after.json` on the integration. Compare with `npm run benchmark -- --compare output/benchmarks/sync-before.json output/benchmarks/sync-after.json`. The ignored JSON reports contain per-run TCP byte totals.
 
 A separate 10-player, 40-round normal run lasted 80.13 seconds. All 440 commands succeeded. The server wrote 801,108 TCP bytes at 10.00 kB/s, used 0.92% of one CPU core and peaked at 102.1 MiB RSS. Median latency was 0.911 ms and p95 was 1.561 ms. This single extended check does not establish long-session memory stability.
+
+## Snapshot-only no-op suppression results (2026-12-29)
+
+Before testing, the realistic Artist and Telephone measurement driver (`output/review/measure-drawing.ts`, ignored) was run against the accepted Phase 2B baseline `b99d4f0` and again after the follow-up. Each scenario used one anonymous display socket plus 6 or 10 players, three uninstrumented clean child-server runs and one detailed run. Artist used classic 2 passes at 10-second turns with 64 points per turn (160 for the 10-player heavy case). Telephone used the default 60-second draw and 30-second guess timers with 200 points per drawing (400 for the 10-player heavy case). Timers ran compressed; TCP bytes are actual socket `bytesWritten` totals, CPU is child `process.cpuUsage()` divided by the nominal scenario duration, and RSS is peak sampled child RSS. The harness excludes joins and startup from measurement.
+
+| Scenario | TCP bytes before → after | Reduction | Out kB/s | CPU ms before → after (% of one core over nominal) | Peak RSS MiB | No-op state bytes |
+|---|---:|---:|---:|---:|---:|---:|
+| Artist 6p | 1,698,871 → 1,246,709 | 26.62% | 9.44 → 6.93 | 78 → 94 (0.043% → 0.052%) | 98.1 → 90.5 | 451,604 → 0 |
+| Artist 10p | 6,543,921 → 4,372,897 | 33.18% | 25.17 → 16.82 | 250 → 141 (0.096% → 0.054%) | 109.4 → 103.8 | 2,171,277 → 0 |
+| Artist 10p heavy | 13,218,708 → 8,666,355 | 34.44% | 50.84 → 33.33 | 437 → 220 (0.168% → 0.085%) | 111.4 → 109.4 | 4,552,070 → 0 |
+| Telephone 6p | 3,194,113 → 3,194,663 | ≈0% | 11.83 → 11.83 | 140 → 124 (0.052% → 0.046%) | 104.8 → 104.8 | 0 → 0 |
+| Telephone 10p | 18,663,838 → 18,665,148 | ≈0% | 41.48 → 41.48 | 625 → 547 (0.139% → 0.122%) | 126.0 → 123.8 | 0 → 0 |
+| Telephone 10p heavy | 29,135,697 → 29,140,151 | ≈0% | 64.75 → 64.76 | 1077 → 813 (0.239% → 0.181%) | 145.5 → 143.6 | 0 → 0 |
+
+Artist unchanged states (30 at 6 players, 90 at 10 players) dropped to zero, removing the vote snapshots that were identical except for `serverTime`. Telephone has no unchanged states in this workload. Each condition accepted the same commands as before (Artist 45, 73 and 133; Telephone 79, 211 and 211) with zero rejected commands, timeouts, transport errors or client resync requests. Mean bytes per recipient dropped for Artist from 242.4 to 178.0 kB, 594.6 to 397.2 kB and 1,201.1 to 787.1 kB. CPU and RSS differences on these short runs are noisy; absolute CPU stayed below 0.3% of one core over the nominal scenario duration and RSS below 146 MiB. These are loopback measurements, not a Render Free capacity guarantee.
 
 ## Phase 1 results: room points cache (measured)
 

@@ -214,6 +214,158 @@ test("judge and host changes, identity removal and display revocation erase old 
   }
 });
 
+test("drawing snapshots suppress unchanged viewers while preserving strokes, undo, reconnect and refresh", async () => {
+  const { connect, room, close } = await fixture();
+  const wire = (value: any) => JSON.parse(JSON.stringify(value));
+  try {
+    const host = await connect("Host");
+    const players = [
+      host,
+      await connect("Two"),
+      await connect("Three"),
+      await connect("Four"),
+    ];
+    const spectator = await connect("Spectator");
+    const display = await connect();
+    await host.command("start", {
+      game: "artist",
+      participants: players.map((c) => c.id),
+      judge: null,
+      settings: { artistMode: "free", turnSeconds: 30, passes: 1 },
+    });
+    const viewers = [...players, spectator, display];
+    await until(
+      () =>
+        viewers.every((c) => c.state?.game?.phase === "draw") &&
+        new Set(viewers.map((c) => c.state.game.current)).size === 1,
+    );
+
+    const patchBase = new Map(viewers.map((c) => [c, c.patches]));
+    let strokeEvents = 0;
+    for (let turn = 0; turn < players.length; turn++) {
+      const current = players.find((c) => c.id === host.state.game.current)!;
+      await current.command("stroke", {
+        strokeId: `t${turn}`,
+        points: [[0.12345, 0.98765]],
+      });
+      strokeEvents++;
+      await until(() =>
+        viewers.every((c) => c.strokes.length === strokeEvents),
+      );
+      if (turn === 0) {
+        // A stroke chunk updates clients without a published frame. The
+        // following undo must still send authoritative empty strokes.
+        const beforeUndo = new Map(viewers.map((c) => [c, c.full]));
+        await current.command("undo");
+        await until(() =>
+          viewers.every((c) => c.full > beforeUndo.get(c)!),
+        );
+        for (const c of viewers) {
+          assert.deepEqual(c.state.game.strokes, []);
+          assert.equal(c.patches, patchBase.get(c));
+        }
+        await current.command("stroke", {
+          strokeId: "t0-redraw",
+          points: [[0.1, 0.2]],
+        });
+        strokeEvents++;
+        await until(() =>
+          viewers.every((c) => c.strokes.length === strokeEvents),
+        );
+      }
+      const beforeEnd = new Map(viewers.map((c) => [c, c.full]));
+      await current.command("endTurn");
+      const expectedStrokes = turn + 1;
+      if (turn < players.length - 1) {
+        await until(() =>
+          viewers.every(
+            (c) =>
+              c.state?.game?.turn === turn + 1 &&
+              c.state.game.strokes.length === expectedStrokes &&
+              c.full > beforeEnd.get(c)!,
+          ),
+        );
+      } else {
+        await until(() =>
+          viewers.every(
+            (c) =>
+              c.state?.game?.phase === "vote" &&
+              c.state.game.strokes.length === expectedStrokes &&
+              c.full > beforeEnd.get(c)!,
+          ),
+        );
+      }
+    }
+    for (const c of viewers) {
+      assert.deepEqual(c.state, wire(room.view(c.id || null)));
+      assert.equal(c.patches, patchBase.get(c));
+      assert.equal(c.requests, 0);
+    }
+
+    const voteBase = new Map(viewers.map((c) => [c, c.full]));
+    const voter = players[1];
+    const target = players[0];
+    await voter.command("vote", { target: target.id });
+    await until(() => voter.state?.game?.voted === true);
+    await delay(60);
+    for (const c of viewers) {
+      const expected = c === voter ? 1 : 0;
+      assert.equal(c.full - voteBase.get(c)!, expected);
+      assert.equal(c.patches, patchBase.get(c));
+      assert.equal(c.requests, 0);
+      assert.deepEqual(c.state, wire(room.view(c.id || null)));
+    }
+
+    spectator.socket.disconnect();
+    await until(() => !room.connected(spectator.id));
+    const rejoined = await connect(undefined, spectator.credential);
+    assert.equal(rejoined.id, spectator.id);
+    assert.equal(rejoined.state.game.phase, "vote");
+    assert.deepEqual(rejoined.state, wire(room.view(spectator.id)));
+    assert.equal(rejoined.patches, 0);
+    assert.equal(rejoined.requests, 0);
+
+    const active = [...players, rejoined, display];
+    await until(() =>
+      active.every(
+        (c) =>
+          c.state?.players?.find((p: any) => p.id === spectator.id)
+            ?.connected === true,
+      ),
+    );
+    const secondBase = new Map(active.map((c) => [c, c.full]));
+    const secondVoter = players[2];
+    await secondVoter.command("vote", { target: target.id });
+    await until(() => secondVoter.state?.game?.voted === true);
+    await delay(60);
+    for (const c of active) {
+      const expected = c === secondVoter ? 1 : 0;
+      assert.equal(c.full - secondBase.get(c)!, expected);
+      assert.equal(c.patches, c === rejoined ? 0 : patchBase.get(c));
+      assert.deepEqual(c.state, wire(room.view(c.id || null)));
+    }
+
+    const pauseBase = new Map(active.map((c) => [c, c.full]));
+    await host.command("pause");
+    await until(() => active.every((c) => c.state?.paused === true));
+    for (const c of active) {
+      assert.equal(c.full - pauseBase.get(c)!, 1);
+      assert.equal(c.requests, 0);
+    }
+    await host.command("resume");
+    await until(() => active.every((c) => c.state?.paused === false));
+    await host.command("cancel", { confirm: true });
+    await until(() => active.every((c) => c.state?.match === null));
+    for (const c of active) {
+      assert.equal(c.patches, c === rejoined ? 0 : patchBase.get(c));
+      assert.equal(c.requests, 0);
+      assert.deepEqual(c.state, wire(room.view(c.id || null)));
+    }
+  } finally {
+    await close();
+  }
+});
+
 test("drawing uses snapshots, echoes canonical points only to authorized viewers and restores undo", async () => {
   const { connect, room, close } = await fixture();
   try {

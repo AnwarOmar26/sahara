@@ -13,10 +13,35 @@ type Frame = { revision: number; full: Fields } | { patch: Patch };
 
 const object = (value: any): value is Fields =>
   value !== null && typeof value === "object" && !Array.isArray(value);
-const detach = (value: any) =>
-  value !== null && typeof value === "object"
-    ? JSON.parse(JSON.stringify(value))
-    : value;
+function detach(value: any, cache?: Map<object, any>): any {
+  if (value === null || typeof value !== "object") return value;
+  const cached = cache?.get(value);
+  if (cached !== undefined) return cached;
+  let copy: any;
+  if (Array.isArray(value)) {
+    copy = new Array(value.length);
+    for (let i = 0; i < value.length; i++) {
+      const item = detach(value[i], cache);
+      copy[i] = item === undefined ? null : item;
+    }
+  } else {
+    copy = {};
+    for (const key of Object.keys(value)) {
+      const item = detach(value[key], cache);
+      if (item === undefined) continue;
+      if (key === "__proto__")
+        Object.defineProperty(copy, key, {
+          value: item,
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
+      else copy[key] = item;
+    }
+  }
+  cache?.set(value, copy);
+  return copy;
+}
 
 // Compare a detached JSON baseline with a live view. Object properties with
 // undefined values disappear on the wire, while undefined array slots are null.
@@ -38,14 +63,19 @@ function equal(old: any, live: any): boolean {
   return count === Object.keys(old).length;
 }
 
-function diff(old: Fields, live: Fields, room = false): Changes | undefined {
+function diff(
+  old: Fields,
+  live: Fields,
+  room = false,
+  cache?: Map<object, any>,
+): Changes | undefined {
   let changes: Changes | undefined;
   for (const key of Object.keys(live)) {
     if (room && (key === "serverTime" || key === "game")) continue;
     const value = live[key];
     if (value === undefined || equal(old[key], value)) continue;
     changes ??= {};
-    (changes.set ??= Object.create(null))[key] = detach(value);
+    (changes.set ??= Object.create(null))[key] = detach(value, cache);
   }
   for (const key of Object.keys(old)) {
     if (room && key === "game") continue;
@@ -85,10 +115,20 @@ export class ViewStream {
   private previous?: Fields;
   private revision = 0;
 
-  next(view: Fields, force = false, snapshotsOnly = false): Frame | null {
+  // Drop the baseline after an authorized out-of-band client update (Artist
+  // stroke chunks) so the next publish always restores a complete snapshot.
+  invalidate() {
+    this.previous = undefined;
+  }
+
+  next(
+    view: Fields,
+    force = false,
+    snapshotsOnly = false,
+    cache?: Map<object, any>,
+  ): Frame | null {
     const old = this.previous;
     if (
-      snapshotsOnly ||
       force ||
       !old ||
       old.selfId !== view.selfId ||
@@ -99,11 +139,12 @@ export class ViewStream {
       old.match?.judge !== view.match?.judge ||
       (old.game !== view.game && (!object(old.game) || !object(view.game)))
     ) {
-      this.previous = snapshotsOnly ? undefined : detach(view);
-      return { revision: ++this.revision, full: this.previous ?? view };
+      const next = detach(view, cache);
+      this.previous = next;
+      return { revision: ++this.revision, full: next };
     }
-    const room = diff(old, view, true);
-    const game = view.game ? diff(old.game, view.game) : undefined;
+    const room = diff(old, view, true, cache);
+    const game = view.game ? diff(old.game, view.game, false, cache) : undefined;
     if (!room && !game) return null;
     const patch: Patch = {
       base: this.revision,
@@ -112,9 +153,12 @@ export class ViewStream {
       room,
       game,
     };
-    this.previous = updated(old, patch);
+    // Snapshot-only views share the detached baseline: unchanged large arrays
+    // are reused, and changed views still receive a full snapshot.
+    const next = updated(old, patch);
+    this.previous = next;
     this.revision = patch.revision;
-    return { patch };
+    return snapshotsOnly ? { revision: this.revision, full: next } : { patch };
   }
 }
 

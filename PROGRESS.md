@@ -7,6 +7,15 @@
 - Recent gameplay included 2v2 Thirty, dated Career clues, judge replacements and a 50-point wrong-buzz penalty in Career. Fastest Finger questions are judge-only.
 - Environment re-verified on `dev`: Node 26.13.0, npm 11.20.0 (`npm.cmd`; `npm.ps1` blocked by PowerShell execution policy), Git 2.56.0, Chrome 159, Playwright 1.65, Python 3.14.5, ripgrep. All 9 project-local skills under `.agents/skills` are exposed by the current harness. GitHub CLI (`gh`) is absent from PATH; not required for local work. Physical phone coverage remains unverified. [TESTING.md](TESTING.md) records an older run.
 
+## Completed: Snapshot no-op suppression and view listener cleanup (2026-12-29)
+
+- Phase 2A and 2B were accepted after independent review. The deployment target is private cloud hosting on Render Free, not LAN-only play. The full Phase 2C drawing delta protocol is deferred.
+- `ViewStream` now keeps a detached baseline in snapshot-only mode and uses the same field diff to return only revisioned full snapshots for changed views, suppressing unchanged snapshots such as Artist votes. Copy-on-write reuses unchanged nested values, and a per-broadcast detach cache shares copied values (including large drawing arrays) between recipients without sharing across broadcasts. Artist stroke chunks invalidate recipient baselines so a later undo or other publish cannot be suppressed by stale local strokes. Authorization, display, recovery, reconnect and forced-resync boundaries still send full snapshots.
+- `listenForViews` cleanup now clears its retry timer and detaches only its own `state`, `patch` and `disconnect` listeners with `socket.off`, leaving unrelated listeners intact. A repeated resync gap no longer creates duplicate retry intervals.
+- Added focused tests in [tests/sync.test.ts](tests/sync.test.ts) and [tests/sync-network.test.ts](tests/sync-network.test.ts): snapshot-only suppression and detached baselines, access/recovery boundaries, listener cleanup, and real-socket Artist stroke/undo/vote/reconnect/pause/cancel behavior.
+- Repeated realistic Artist and Telephone measurements on the accepted baseline versus this change: Artist TCP bytes fell 26.62%, 33.18% and 34.44% at 6p, 10p and 10p heavy, with unchanged-state bytes reduced to zero; Telephone bandwidth stayed effectively unchanged because every reveal changes the view. All commands were accepted with zero rejected commands, timeouts, transport errors or resync requests. Details are in [BENCHMARKS.md](BENCHMARKS.md).
+- Verification: `npm run check` built the UI and passed 101/101 server/game tests; `npm run test:browser` passed 6/6 scenarios. Raw measurement JSON is left in ignored `output/review/`; only source, tests and docs are tracked.
+
 ## Completed: Performance Optimization Phase 1 with review corrections (2026-12-29)
 
 - `Room` caches session points in memory; SQLite stays authoritative. Cache loads committed points on restore, new joins start at 0, completed winners increment only after a successful finish transaction, removal drops the player, and `removeAllUsers` clears it. Cancellation, duplicate winner/already-finished transactions and failed transactions leave the cache and in-memory match state unchanged. `Room.view()` no longer queries `store.points()` for every player on every broadcast.
@@ -41,13 +50,13 @@
 
 ## Next task
 
-**Stop for independent review of Phase 2A and 2B.** No Phase 2C array or drawing protocol, batching, compression, hosting or UI redesign is approved. Follow-up phases in [BENCHMARKS.md](BENCHMARKS.md) remain proposals.
+**Stop for review of snapshot no-op suppression and view listener cleanup.** No Phase 2C array or drawing protocol, batching, compression, hosting or UI redesign is approved. Follow-up phases in [BENCHMARKS.md](BENCHMARKS.md) remain proposals.
 
 ## Open work and decisions
 
-- Preserve private, offline single-room play. Snapshot persistence, personalized view construction, host history queries and drawing payloads remain possible future work.
+- Preserve private single-room play. The deployment target is private cloud hosting on Render Free, not LAN-only gameplay; implementation and deployment remain separate, unapproved work. Snapshot persistence, personalized view construction, host history queries and drawing payloads remain possible future work.
 - Review question accuracy, ambiguous wording and difficulty. Verify quiz score visibility and drawing recipient boundaries before expanding access.
 - Future interests include a UI redesign, new games, selected removals and eventual public release of the playable service. No target games or designs selected. The source repository is public.
-- Multiple rooms deferred. Zero recurring cost is a priority. Render Free is one candidate. No hosting decision, deployment or public access changes authorized.
+- Multiple rooms deferred. Zero recurring cost is a priority. No hosting implementation, deployment or public access changes authorized.
 
 Replace this status after meaningful work. Record what changed, checks and failures, remaining risks and the next approved step.
