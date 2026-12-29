@@ -586,9 +586,15 @@ export class Room {
       this.onChange();
     }
   }
+  canViewGame(id: string | null) {
+    return (
+      !this.recovering &&
+      (this.displayEnabled || this.players.some((p) => p.id === id && !p.removed))
+    );
+  }
   view(id: string | null) {
     const player = this.players.find((p) => p.id === id && !p.removed);
-    const canDisplay = !this.recovering && (!!player || this.displayEnabled);
+    const canDisplay = this.canViewGame(id);
     return {
       serverTime: this.now(),
       selfId: player?.id || null,
@@ -605,7 +611,7 @@ export class Room {
       topics: baraBank.map((t) => ({ name: t.name, count: t.items.length })),
       match: canDisplay && this.match ? { ...this.match } : null,
       game: canDisplay ? this.game?.view(player?.id || null) : null,
-      key: this.key(),
+      key: canDisplay ? this.key() : "",
       recovering: this.recovering || undefined,
       paused: this.paused,
       pauseReason: this.pauseReason,

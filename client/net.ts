@@ -1,17 +1,44 @@
 import { io } from "socket.io-client";
+import { ViewReceiver } from "../shared/sync";
 export const socket = io({
+  auth: { sync: 1 },
   autoConnect: false,
   reconnection: true,
   reconnectionDelay: 500,
   reconnectionDelayMax: 3000,
 });
+let receiver: ViewReceiver | undefined;
+export function listenForViews(publish: (view: any) => void) {
+  let retry: ReturnType<typeof setInterval> | undefined;
+  const requestFull = () => {
+    if (socket.connected) socket.emit("resync");
+  };
+  const views = new ViewReceiver(publish, () => {
+    requestFull();
+    retry = setInterval(requestFull, 2000);
+  });
+  receiver = views;
+  socket.on("state", (view, revision) => {
+    views.full(view, revision);
+    if (views.ready) clearInterval(retry);
+  });
+  socket.on("patch", (patch) => views.patch(patch));
+  socket.on("disconnect", () => {
+    clearInterval(retry);
+    views.reset();
+  });
+  return () => {
+    clearInterval(retry);
+    receiver = undefined;
+  };
+}
 export const uid = () =>
   Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) =>
     b.toString(16).padStart(2, "0"),
   ).join("");
 export function request(event: string, data: any): Promise<any> {
   return new Promise((resolve, reject) => {
-    if (!socket.connected) {
+    if (!socket.connected || (event === "command" && !receiver?.ready)) {
       reject(new Error("الاتصال مقطوع. استنّى يرجع قبل الحركة"));
       return;
     }

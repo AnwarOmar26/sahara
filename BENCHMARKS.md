@@ -1,6 +1,27 @@
 # Local performance baseline
 
-The sections below "Measured workload" through "Estimates only" are historical measurements from the pre-optimization session. No raw trace or exact benchmark commit is available for them. They are not a hosting capacity guarantee. The Phase 1 section is a newer controlled measurement.
+The sections below "Measured workload" through "Estimates only" are historical measurements from the pre-optimization session. No raw trace or exact benchmark commit is available for them. They are not a hosting capacity guarantee.
+
+## Phase 2A and 2B results (2026-12-29)
+
+Before testing, the temporary Quick analyzer was corrected to detach each captured view with a JSON round trip. Previously, live score references could mutate earlier samples. Corrected simulated merge-patch payload shares were 2.03% for normal and 1.73% for burst at 20 players. Those estimates exclude production protocol costs. The results below use actual server TCP counters, independent of those simulations.
+
+Compared `8cbea6b` with the Phase 2B integration on Windows, Node 26.13.0. The same Quick schedules described under Phase 1 ran in both versions, with three fresh uninstrumented child servers per condition on each side (36 runs). Phase 2 clients requested revisioned updates and reconstructed complete views. Commands, pacing, deadlines, outcome accounting and server sampling were unchanged. Each column shows independent medians. Reductions use TCP bytes written including patches, completion snapshots, acknowledgements and framing.
+
+| Players | Load | TCP bytes before → after | Reduction | Out kB/s | CPU % of one core | Peak RSS MiB | p50 ms | p95 ms |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 6 | normal | 432,957 → 41,193 | 90.49% | 53.99 → 5.14 | 0.99 → 1.36 | 90.3 → 90.7 | 1.175 → 0.967 | 1.920 → 1.527 |
+| 6 | burst | 904,448 → 105,732 | 88.31% | 113.07 → 13.22 | 2.34 → 2.73 | 103.6 → 102.1 | 4.111 → 4.201 | 8.225 → 8.212 |
+| 10 | normal | 1,432,993 → 95,068 | 93.37% | 178.76 → 11.86 | 1.56 → 1.17 | 91.2 → 94.1 | 1.086 → 0.928 | 1.650 → 1.442 |
+| 10 | burst | 2,929,872 → 224,110 | 92.35% | 366.44 → 28.01 | 5.27 → 3.51 | 110.8 → 110.9 | 7.760 → 5.574 | 17.237 → 12.420 |
+| 20 | normal | 8,364,733 → 328,111 | 96.08% | 1043.27 → 40.94 | 2.92 → 2.53 | 103.3 → 104.2 | 1.037 → 0.881 | 1.707 → 1.374 |
+| 20 | burst | 16,903,012 → 698,709 | 95.87% | 2111.93 → 87.30 | 7.22 → 6.05 | 118.0 → 114.9 | 17.600 → 13.261 | 36.511 → 31.432 |
+
+All conditions cleared 80%. Normal play cleared 90% at every size. The six-player burst fell short of 90% and six-player CPU increased by 0.37–0.39 percentage points. Small CPU, memory and latency differences on short local runs are noisy. Accepted and rejected command counts matched in all paired runs with zero timeouts or transport errors. The window excludes initial assets, joins, match startup and reconnects. These are local Quick measurements only. Artist and Telephone still use snapshots and no hosting capacity is implied.
+
+Run `npm run benchmark -- --label before --out output/benchmarks/sync-before.json` on the baseline and use `--label after --out output/benchmarks/sync-after.json` on the integration. Compare with `npm run benchmark -- --compare output/benchmarks/sync-before.json output/benchmarks/sync-after.json`. The ignored JSON reports contain per-run TCP byte totals.
+
+A separate 10-player, 40-round normal run lasted 80.13 seconds. All 440 commands succeeded. The server wrote 801,108 TCP bytes at 10.00 kB/s, used 0.92% of one CPU core and peaked at 102.1 MiB RSS. Median latency was 0.911 ms and p95 was 1.561 ms. This single extended check does not establish long-session memory stability.
 
 ## Phase 1 results: room points cache (measured)
 
@@ -115,8 +136,8 @@ Render Free was considered against historical assumptions of 512 MB, 0.1 CPU and
 
 ## Suspected costs and proposed sequence
 
-1. **Measure and cache (points cache landed).** Phase 1 added the reusable harness and cached session points in `Room`; see the Phase 1 results above for before/after measurements. Each publish still builds a view per socket and serializes full snapshots; one host `history()` SELECT per broadcast and roster/topics rebuilding remain. Investigate synchronous snapshot serialization on each accepted action, including strokes. Preserve atomic finish/reset and file-backed recovery.
-2. **Target recipients and send small changes.** Avoid repeating unchanged room data. Start with Quick progress. Preserve private views and full snapshots on join, recovery and major transitions. Detect revision gaps and clear revoked data. Check stroke visibility, growing canvas payloads and React rerenders.
+1. **Measure and cache (completed).** Phase 1 added the reusable harness and cached session points. Each publish still builds a view per socket. Host history reads, roster/topics rebuilding and SQLite snapshot serialization remain.
+2. **Target recipients and send small changes (Phase 2A and 2B completed).** Ordinary games use revisioned field updates. Drawing snapshots and growing canvas payloads remain separate, deferred work.
 3. **Coalesce non-critical updates.** Try 50–100 ms for progress only. Validate, time, lock and acknowledge immediately. Flush or discard stale batches on transitions. Never delay buzzers, bidding, judge actions, deadlines or cancellations.
 4. **Retest before further decisions.** Repeat per change, add real 30-minute runs, drawing, reconnects, latency injection and restricted resources. Multi-room implementation and hosting remain deferred.
 

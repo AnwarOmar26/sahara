@@ -32,13 +32,20 @@
 - Verification: `npm run check` built the UI and passed 79/79 tests. `npm run test:browser` passed 6/6. A separate two-client Chromium check exercised the host-only recovery screen, resume and exactly-once team scoring. [Recovery tests](tests/recovery.test.ts) cover the real interval, failed reads, privacy, reconnect, cancellation, transaction state and remaining time.
 - Limitation: recovery stays blocked if SQLite cannot provide a consistent running match. Normal launches use an in-memory database. Restarting loses that session. See [LOCAL-PLAY.md](LOCAL-PLAY.md).
 
+## Completed: Phase 2A and 2B synchronization (2026-12-29)
+
+- Phase 2A (`ea2916b`) introduced the [field protocol](shared/sync.ts) and round-trip tests across all eleven games. Phase 2B integrated personalized revisions, unchanged-view suppression, explicit field removal, complete snapshots at access boundaries and rate-limited client refresh. A transport gap clears the client view and blocks commands until a fresh state arrives. Gameplay recovery remains independent.
+- Artist and Telephone retain full snapshots. Live Artist chunks now use server-normalized coordinates, reach only authorized viewers and still echo to the sender. Undo sends authoritative snapshots. Clients without protocol support continue receiving full states.
+- Corrected the ignored Quick analyzer to detach previous wire values before comparison. [Actual TCP measurements](BENCHMARKS.md) across 36 fresh runs showed 90.49%, 93.37% and 96.08% fewer normal Quick bytes at 6, 10 and 20 players. Burst reductions were 88.31%, 92.35% and 95.87%. Six-player CPU rose slightly. All command counts matched with no timeouts or transport errors.
+- Verification: `npm run check` built the UI and passed 97/97 tests. `npm run test:browser` passed 6/6 scenarios. A separate phone-sized Chromium check dropped a real patch, confirmed one full refresh and verified canvas rendering and undo. The benchmark comparison passed. Resource limits, physical phones, whole-session egress and drawing-heavy bandwidth remain unverified.
+
 ## Next task
 
-**Await approval before any further optimization.** Phase 1 points caching, gameplay rollback consistency and benchmark outcome accounting are complete and ready for independent review. Remaining hot paths are full snapshots per accepted command, per-socket full views, roster/topics rebuild, one host `history()` SQL SELECT per broadcast cycle, and stroke/canvas payloads. Follow-up phases in [BENCHMARKS.md](BENCHMARKS.md) are proposals only; request scope approval before implementing them.
+**Stop for independent review of Phase 2A and 2B.** No Phase 2C array or drawing protocol, batching, compression, hosting or UI redesign is approved. Follow-up phases in [BENCHMARKS.md](BENCHMARKS.md) remain proposals.
 
 ## Open work and decisions
 
-- Preserve private, offline single-room play. Investigate full broadcasts, snapshots and stroke payloads in [BENCHMARKS.md](BENCHMARKS.md) only after approval.
+- Preserve private, offline single-room play. Snapshot persistence, personalized view construction, host history queries and drawing payloads remain possible future work.
 - Review question accuracy, ambiguous wording and difficulty. Verify quiz score visibility and drawing recipient boundaries before expanding access.
 - Future interests include a UI redesign, new games, selected removals and eventual public release of the playable service. No target games or designs selected. The source repository is public.
 - Multiple rooms deferred. Zero recurring cost is a priority. Render Free is one candidate. No hosting decision, deployment or public access changes authorized.

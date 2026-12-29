@@ -8,7 +8,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import { catalog } from "../shared/catalog";
-import { socket, request, send, type Send } from "./net";
+import { listenForViews, socket, request, send, type Send } from "./net";
 import { Button, Timer, ScoreList, phases } from "./common";
 import Lobby from "./Lobby";
 const QuizView = lazy(() => import("./games/QuizView"));
@@ -106,7 +106,7 @@ export default function App() {
         }
       }
     };
-    const onState = (s: any) => setRoom(s);
+    const stopViews = listenForViews(setRoom);
     const onStroke = (data: any) =>
       setRoom((s: any) => {
         if (s?.match?.id !== data.matchId || !s.game?.strokes) return s;
@@ -122,7 +122,6 @@ export default function App() {
       });
     socket.on("connect", onConnect);
     socket.on("disconnect", () => setConnected(false));
-    socket.on("state", onState);
     socket.on("identityCleared", () => {
       credential.current = null;
       localStorage.removeItem("sahra-identity");
@@ -131,6 +130,7 @@ export default function App() {
     socket.on("stroke", onStroke);
     socket.connect();
     return () => {
+      stopViews();
       socket.removeAllListeners();
       socket.disconnect();
     };

@@ -10,6 +10,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { performance } from "node:perf_hooks";
 import { io, type Socket } from "socket.io-client";
 import { partyQuiz } from "../server/banks.ts";
+import { ViewReceiver } from "../shared/sync.ts";
 
 export type Workload = "normal" | "burst";
 export type Config = {
@@ -278,6 +279,7 @@ async function shutdown(child: ChildProcess) {
 function connectClient(url: string): Promise<Socket> {
   return new Promise((resolve, reject) => {
     const socket = io(url, {
+      auth: { sync: 1 },
       forceNew: true,
       transports: ["websocket"],
       reconnection: false,
@@ -430,7 +432,7 @@ function describeCommandFailure(result: CommandResult) {
   return result.error || "unknown error";
 }
 
-class HostState {
+class ClientState {
   state: any = null;
   private waiters: Array<{
     predicate: (state: any) => boolean;
@@ -441,10 +443,15 @@ class HostState {
   }> = [];
 
   constructor(socket: Socket) {
-    socket.on("state", (state: any) => {
-      this.state = state;
-      this.flush();
-    });
+    const views = new ViewReceiver(
+      (state) => {
+        this.state = state;
+        if (state) this.flush();
+      },
+      () => socket.emit("resync"),
+    );
+    socket.on("state", (state, revision) => views.full(state, revision));
+    socket.on("patch", (patch) => views.patch(patch));
   }
 
   wait(
@@ -528,7 +535,7 @@ export async function runOnce(
     const url = `http://127.0.0.1:${ready.port}`;
     const host = await connectClient(url);
     sockets.push(host);
-    const tracker = new HostState(host);
+    const tracker = new ClientState(host);
     const hostIdentity = await joinClient(host, {
       name: "Host",
       hostCode: "benchmark-host",
@@ -537,6 +544,7 @@ export async function runOnce(
     for (let i = 1; i < players; i++) {
       const socket = await connectClient(url);
       sockets.push(socket);
+      new ClientState(socket);
       const identity = await joinClient(socket, { name: `Player ${i}` });
       ids.push(identity.id);
     }

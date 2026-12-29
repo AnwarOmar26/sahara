@@ -5,7 +5,8 @@ import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { Server } from "socket.io";
+import { Server, type Socket } from "socket.io";
+import { ViewStream } from "../shared/sync.ts";
 import QRCode from "qrcode";
 import { Room } from "./room.ts";
 import { Store } from "./store.ts";
@@ -103,6 +104,18 @@ export function createApp(
           allowedOrigin(req.headers.origin, req.headers.host),
       ),
   });
+  const sendView = (socket: Socket, force = false) => {
+    const view = room.view(socket.data.playerId || null);
+    const stream: ViewStream = socket.data.stream;
+    const snapshotsOnly =
+      socket.handshake.auth?.sync !== 1 ||
+      view.match?.game === "artist" ||
+      view.match?.game === "telephone";
+    const frame = stream.next(view, force, snapshotsOnly);
+    if (!frame) return;
+    if ("full" in frame) socket.emit("state", frame.full, frame.revision);
+    else socket.emit("patch", frame.patch);
+  };
   const publish = () => {
     for (const socket of io.sockets.sockets.values()) {
       if (
@@ -112,13 +125,25 @@ export function createApp(
         socket.data.playerId = null;
         socket.emit("identityCleared");
       }
-      socket.emit("state", room.view(socket.data.playerId || null));
+      sendView(socket);
     }
   };
   room.onChange = publish;
   const joinAttempts = new Map<string, { at: number; n: number }>();
   io.on("connection", (socket) => {
-    socket.emit("state", room.view(null));
+    socket.data.stream = new ViewStream();
+    sendView(socket);
+    let nextResync = 0;
+    socket.on("resync", () => {
+      const now = Date.now();
+      if (now < nextResync) return;
+      nextResync = now + 1000;
+      try {
+        sendView(socket, true);
+      } catch {
+        console.error("Could not refresh a client view.");
+      }
+    });
     let counter = 0,
       windowAt = Date.now();
     const handled = new Map<string, any>();
@@ -180,11 +205,15 @@ export function createApp(
           const stroke = room.game.s.strokes.find(
             (s: any) => s.id === data.strokeId,
           );
-          io.emit("stroke", {
+          const chunk = {
             matchId: room.match.id,
-            stroke: { ...stroke, points: data.points },
+            stroke: { ...stroke, points: stroke.points.slice(-data.points.length) },
             append: true,
-          });
+          };
+          for (const recipient of io.sockets.sockets.values()) {
+            if (room.canViewGame(recipient.data.playerId || null))
+              recipient.emit("stroke", chunk);
+          }
         } else publish();
       } catch (error) {
         ack({
