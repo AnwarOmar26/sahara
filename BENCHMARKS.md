@@ -4,24 +4,47 @@ The sections below "Measured workload" through "Estimates only" are historical m
 
 ## Phase 1 results: room points cache (measured)
 
-Measured 2026-12-29 on Windows with Node 26.13.0, matching the existing stack. The reusable harness is [scripts/benchmark.ts](scripts/benchmark.ts) with [scripts/benchmark-server.ts](scripts/benchmark-server.ts); run `npm run benchmark -- --label before --players 6,10,20 --runs 3 --out output/benchmarks/before.json`, then rerun with a new label and compare with `npm run benchmark -- --compare before.json after.json`. Each run starts a fresh child server process with an in-memory store, then drives simulated Socket.IO clients over loopback WebSocket. The harness does not fetch frontend assets, so RSS is not directly comparable with the historical table.
+Measured 2026-12-29 on Windows with Node 26.13.0, matching the existing stack. **Before** is the server code at `ffe1f05` (pre-cache, same server code as `697629c`); **after** is Phase 1 with the review corrections on `dev`. Both sides used the same harness: [scripts/benchmark.ts](scripts/benchmark.ts) and [scripts/benchmark-server.ts](scripts/benchmark-server.ts). Each run starts a fresh child server process with an in-memory store, then drives simulated Socket.IO clients over loopback WebSocket. The harness does not fetch frontend assets, so RSS is not directly comparable with the historical table.
 
-Workload (identical before and after): one Quick room with everyone playing, 10-second deadlines. **Normal** runs 4 rounds; each player submits one answer spread evenly over 2000 ms per round, then the host advances. **Burst** runs 8 rounds paced at 1000 ms; each player sends 10 nearly simultaneous answers with distinct request IDs per round, then the host advances. Player 0 answers correctly and the others answer wrong options so every match has the same deterministic winner. The measured window starts after the start broadcast, excluding joins and setup. Latency is successful command round-trip time (answers and host advances; rejected duplicates excluded). CPU is child `process.cpuUsage()` delta divided by wall time as percent of one core. Peak RAM is peak sampled child RSS (20 ms interval) during the measured window. SQL counts are executed SQLite statements, including the point SELECT (`FROM rewards WHERE player_id`) counted separately. Bandwidth is server TCP `bytesRead`/`bytesWritten` delta divided by elapsed time (decimal kB/s). Three fresh runs per condition; medians shown.
+### Measurement modes
 
-| Players | Workload | CPU % | Peak RAM MiB | SQL queries | Point reads | p50 ms | p95 ms | In kB/s | Out kB/s |
-|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 6 | normal | 2.52 → 0.77 | 94.3 → 88.5 | 1069 → 61 | 1008 → 0 | 1.714 → 1.693 | 3.187 → 2.478 | 0.62 → 0.63 | 53.61 → 53.49 |
-| 6 | burst | 2.92 → 2.32 | 112.3 → 104.9 | 2133 → 117 | 2016 → 0 | 7.306 → 7.552 | 16.456 → 18.628 | 11.10 → 11.10 | 112.23 → 111.89 |
-| 10 | normal | 3.30 → 0.58 | 120.4 → 91.6 | 4493 → 93 | 4400 → 0 | 1.435 → 2.013 | 2.800 → 2.995 | 0.99 → 0.99 | 178.11 → 177.32 |
-| 10 | burst | 4.87 → 3.51 | 133.1 → 110.0 | 8981 → 181 | 8800 → 0 | 18.194 → 11.558 | 39.365 → 25.270 | 18.35 → 18.36 | 363.52 → 364.79 |
-| 20 | normal | 11.96 → 2.13 | 141.4 → 104.8 | 33773 → 173 | 33600 → 0 | 1.930 → 1.765 | 4.175 → 2.414 | 1.88 → 1.89 | 1032.74 → 1038.70 |
-| 20 | burst | 19.06 → 5.22 | 211.8 → 117.2 | 67541 → 341 | 67200 → 0 | 72.001 → 20.616 | 170.237 → 38.050 | 36.54 → 36.61 | 2097.60 → 2100.67 |
+The harness separates performance runs from SQL tracing:
+
+- **Uninstrumented performance (default):** SQL tracing and room-view wrapping are disabled. Only these runs are used for CPU, peak RAM, latency and bandwidth comparisons. Run with `npm run benchmark -- --label before --players 6,10,20 --runs 3 --out output/benchmarks/before.json`, then rerun with a new label and compare with `npm run benchmark -- --compare before.json after.json`.
+- **Instrumented SQL audit (`--instrument-sql`):** temporarily wraps `DatabaseSync` and room view calls to count executed SQLite statements. These runs are only for query counts; their CPU, RAM and latency are not performance measurements because the tracing overhead is especially large on the baseline, which executes many point queries. Run with `npm run benchmark -- --instrument-sql --runs 1 --out output/benchmarks/sql-audit.json`.
+
+The comparison command rejects reports from different harness schemas, measurement modes, workload schedules (rounds, submissions, pacing, deadlines) or missing conditions. The earlier draft mixed instrumented timing/CPU/RAM figures with separate independent uninstrumented checks; it is superseded by the separated tables below. The performance table is a fresh matched pair of uninstrumented before/after runs; an independent uninstrumented review check also confirmed the high-load speedup.
+
+Workload (identical before and after): one Quick room with everyone playing, 10-second deadlines. **Normal** runs 4 rounds; each player submits one answer spread evenly over 2000 ms per round, then the host advances. **Burst** runs 8 rounds paced at 1000 ms; each player sends 10 nearly simultaneous answers with distinct request IDs per round, then the host advances. Player 0 answers correctly and the others answer wrong options so every match has the same deterministic winner. The measured window starts after the start broadcast, excluding joins and setup. Latency is successful command round-trip time (answers and host advances; rejected duplicates excluded). CPU is child `process.cpuUsage()` delta divided by wall time as percent of one core. Peak RAM is peak sampled child RSS (20 ms interval) during the measured window. Bandwidth is server TCP `bytesRead`/`bytesWritten` delta divided by elapsed time (decimal kB/s). Performance uses three fresh runs per condition and shows medians; ranges are preserved in the ignored JSON reports. The SQL audit uses one fresh run per condition; counts are deterministic for this fixed command schedule.
+
+### Uninstrumented performance (median of 3 fresh runs)
+
+| Players | Workload | CPU % | Peak RAM MiB | p50 ms | p95 ms | In kB/s | Out kB/s |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 6 | normal | 1.94 → 0.97 | 90.8 → 88.9 | 1.174 → 1.050 | 2.039 → 1.703 | 0.63 → 0.63 | 53.90 → 53.87 |
+| 6 | burst | 2.34 → 1.96 | 107.6 → 104.4 | 5.996 → 4.847 | 17.366 → 9.885 | 11.14 → 11.14 | 112.57 → 112.38 |
+| 10 | normal | 2.91 → 1.17 | 103.8 → 92.4 | 1.090 → 1.058 | 2.403 → 1.640 | 0.99 → 0.99 | 178.84 → 179.52 |
+| 10 | burst | 5.26 → 3.73 | 119.7 → 111.4 | 13.482 → 8.025 | 32.480 → 18.131 | 18.46 → 18.46 | 364.81 → 366.03 |
+| 20 | normal | 10.84 → 3.30 | 138.1 → 104.5 | 0.998 → 1.001 | 1.765 → 1.815 | 1.89 → 1.90 | 1036.96 → 1045.17 |
+| 20 | burst | 18.94 → 6.64 | 183.8 → 118.7 | 69.734 → 17.620 | 160.890 → 35.078 | 36.75 → 36.75 | 2111.16 → 2111.52 |
+
+### Instrumented SQL audit (one fresh run per condition; counts only)
+
+| Players | Workload | SQL queries | Point SQL reads | Views (both) |
+|---:|---|---:|---:|---:|
+| 6 | normal | 1069 → 61 | 1008 → 0 | 168 |
+| 6 | burst | 2133 → 117 | 2016 → 0 | 336 |
+| 10 | normal | 4493 → 93 | 4400 → 0 | 440 |
+| 10 | burst | 8981 → 181 | 8800 → 0 | 880 |
+| 20 | normal | 33773 → 173 | 33600 → 0 | 1680 |
+| 20 | burst | 67541 → 341 | 67200 → 0 | 3360 |
 
 Reading the Phase 1 results:
 
-- Point SQL reads were eliminated from broadcasts (100% fewer; SQLite remains authoritative through the room cache). SQL counts were identical across all three runs per condition because the command schedule is fixed; the remaining SQL is one snapshot save per accepted command, the completion transaction, and one host `history()` SELECT per broadcast cycle.
-- Outbound and inbound bandwidth are effectively unchanged (within ±1%) because view payloads, broadcasts, history queries and recipient handling are out of Phase 1 scope.
-- CPU, peak RAM and high-load latency improved most at 10–20 players. All 20-player burst medians improved (CPU about 73% lower, p95 about 78% lower). Small-condition latency changes (for example 6-player burst and 10-player normal) are within observed run-to-run variation; ranges are preserved in the JSON reports.
+- Point SQL reads were eliminated from broadcasts (100% fewer; SQLite remains authoritative through the room cache). The remaining SQL is one snapshot save per accepted command, the completion transaction, and one host `history()` SELECT per broadcast cycle.
+- Uninstrumented high-load improvements are clear: 20-player burst CPU 18.94% → 6.64%, peak RAM 183.8 → 118.7 MiB, p50 69.734 → 17.620 ms and p95 160.890 → 35.078 ms; 10-player burst p50 13.482 → 8.025 ms and p95 32.480 → 18.131 ms; 20-player normal CPU 10.84% → 3.30% and peak RAM 138.1 → 104.5 MiB.
+- **Small-load latency changes are inconclusive.** At 6 players (both workloads), 10-player normal and 20-player normal, p50 run ranges overlap and p95 changes are small relative to run-to-run variance across three runs; treat those latency differences as inconclusive rather than confirmed gains. Likewise some low-load CPU/RAM differences (for example 6-player burst CPU) are small relative to observed variance.
+- Inbound and outbound bandwidth are effectively unchanged (within ±1%) because view payloads, full broadcasts, history queries and recipient handling are out of Phase 1 scope.
 - The lower RSS is consistent with fewer transient SQLite statement allocations; it is a local observation, not a memory-leak or hosting guarantee.
 
 ## Measured workload

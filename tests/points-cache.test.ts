@@ -133,6 +133,7 @@ test("cached points stay consistent after reset, removal, reconnect and failed r
   assert.equal(reconnected.id, ids[0]);
   assert.equal(pointsOf(ids[0]), 1);
 
+  const previousResult = room.lastResult;
   store.db.exec(
     "CREATE TRIGGER fail_cache_reset BEFORE UPDATE ON room BEGIN SELECT RAISE(ABORT,'fail'); END;",
   );
@@ -141,6 +142,7 @@ test("cached points stay consistent after reset, removal, reconnect and failed r
   );
   assert.equal(pointsOf(ids[0]), 1);
   assert.equal(store.points(ids[0]), 1);
+  assert.equal(room.lastResult, previousResult);
   store.db.exec("DROP TRIGGER fail_cache_reset");
 
   room.command(ids[0], { type: "resetScores", confirm: true });
@@ -159,6 +161,166 @@ test("cached points stay consistent after reset, removal, reconnect and failed r
   assert.deepEqual(room.view(null).players, []);
   const fresh = room.join("fresh", { name: "Fresh", hostCode: "test-host" });
   assert.equal(pointsOf(fresh.id), 0);
+  store.close();
+});
+
+test("successful reset updates cache without post-commit SQLite reads", () => {
+  const store = new Store(":memory:");
+  const { room, ids, start, pointsOf } = createRoom(store, 3);
+  start();
+  room.complete([ids[0]], {});
+  assert.equal(room.lastResult?.winners[0], ids[0]);
+
+  const originalPoints = store.points.bind(store);
+  let reads = 0;
+  store.points = () => {
+    reads++;
+    throw new Error("reset must not read SQLite after committing");
+  };
+  room.command(ids[0], { type: "resetScores", confirm: true });
+  assert.equal(reads, 0);
+  assert.equal(room.lastResult, null);
+  assert.deepEqual(ids.map(pointsOf), [0, 0, 0]);
+
+  store.points = originalPoints;
+  assert.deepEqual(
+    ids.map((id) => store.points(id)),
+    [0, 0, 0],
+  );
+  const restored = new Room(store, "test-host");
+  assert.equal(restored.lastResult, null);
+  assert.deepEqual(
+    ids.map(
+      (id) =>
+        restored
+          .view(id)
+          .players.find((player: any) => player.id === id)?.points,
+    ),
+    [0, 0, 0],
+  );
+  store.close();
+});
+
+test("duplicate winner and already-finished transactions roll back without cache changes", () => {
+  const store = new Store(":memory:");
+  const { room, ids, start, pointsOf } = createRoom(store, 3);
+  start();
+  const matchId = room.match.id;
+  assert.throws(() => room.complete([ids[0], ids[0]], {}));
+  assert.ok(room.match);
+  assert.equal(room.match.id, matchId);
+  assert.equal(room.lastResult, null);
+  assert.deepEqual(ids.map(pointsOf), [0, 0, 0]);
+  assert.equal(store.points(ids[0]), 0);
+  assert.equal(
+    (
+      store.db.prepare("SELECT COUNT(*) AS n FROM rewards").get() as any
+    ).n,
+    0,
+  );
+  assert.equal(
+    store.history().find((match) => match.id === matchId)?.status,
+    "running",
+  );
+
+  store.db
+    .prepare("UPDATE matches SET status='cancelled' WHERE id=?")
+    .run(matchId);
+  assert.throws(() => room.complete([ids[0]], {}));
+  assert.ok(room.match);
+  assert.deepEqual(ids.map(pointsOf), [0, 0, 0]);
+  store.db
+    .prepare("UPDATE matches SET status='running' WHERE id=?")
+    .run(matchId);
+
+  room.complete([ids[0]], {});
+  assert.deepEqual(ids.map(pointsOf), [1, 0, 0]);
+  assert.deepEqual(
+    ids.map((id) => store.points(id)),
+    [1, 0, 0],
+  );
+  store.close();
+});
+
+test("repeated wins, reset, subsequent win and file-backed restore stay consistent", () => {
+  const file = path.join(
+    os.tmpdir(),
+    `sahra-points-cycle-${process.pid}-${Date.now()}.sqlite`,
+  );
+  let store = new Store(file);
+  try {
+    const first = createRoom(store, 3);
+    first.start();
+    first.room.complete([first.ids[0]], {});
+    first.start();
+    first.room.complete([first.ids[0]], {});
+    assert.deepEqual(first.ids.map(first.pointsOf), [2, 0, 0]);
+
+    first.room.command(first.ids[0], { type: "resetScores", confirm: true });
+    assert.equal(first.room.lastResult, null);
+    assert.deepEqual(first.ids.map(first.pointsOf), [0, 0, 0]);
+    first.start();
+    first.room.complete([first.ids[1]], {});
+    assert.deepEqual(first.ids.map(first.pointsOf), [0, 1, 0]);
+
+    const credential = first.players[1].credential;
+    store.close();
+    store = new Store(file);
+    const restored = new Room(store, "test-host");
+    const restoredPoints = new Map<string, number>(
+      restored
+        .view(null)
+        .players.map((player: any) => [player.id, player.points]),
+    );
+    assert.deepEqual(
+      first.ids.map((id) => restoredPoints.get(id)),
+      [0, 1, 0],
+    );
+    assert.deepEqual(
+      first.ids.map((id) => store.points(id)),
+      [0, 1, 0],
+    );
+    assert.equal(restored.lastResult?.winners[0], first.ids[1]);
+    restored.join("restored-socket", { credential });
+    assert.equal(
+      restored
+        .view(first.ids[1])
+        .players.find((player: any) => player.id === first.ids[1])?.points,
+      1,
+    );
+  } finally {
+    store.close();
+    for (const suffix of ["", "-wal", "-shm"])
+      if (fs.existsSync(file + suffix)) fs.unlinkSync(file + suffix);
+  }
+});
+
+test("removing a previous winner and rejoining with a fresh identity stays isolated", () => {
+  const store = new Store(":memory:");
+  const { room, players, ids, start, pointsOf } = createRoom(store, 3);
+  start();
+  room.complete([ids[1]], {});
+  const removedId = ids[1];
+  const oldCredential = players[1].credential;
+  const oldName = "Player 1";
+  assert.equal(pointsOf(removedId), 1);
+
+  room.command(ids[0], { type: "remove", target: removedId });
+  assert.ok(!room.view(ids[0]).players.some((p: any) => p.id === removedId));
+  assert.equal((room as any).pointsCache.has(removedId), false);
+  assert.throws(() => room.join("old-phone", { credential: oldCredential }));
+
+  const fresh = room.join("fresh-phone", { name: oldName });
+  assert.notEqual(fresh.id, removedId);
+  assert.equal(pointsOf(fresh.id), 0);
+  assert.equal(store.points(fresh.id), 0);
+  assert.equal(store.points(removedId), 1);
+
+  room.command(ids[0], { type: "resetScores", confirm: true });
+  assert.equal((room as any).pointsCache.has(removedId), false);
+  assert.equal(pointsOf(fresh.id), 0);
+  assert.ok(!room.view(ids[0]).players.some((p: any) => p.id === removedId));
+  assert.equal(store.points(removedId), 0);
   store.close();
 });
 

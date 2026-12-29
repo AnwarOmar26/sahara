@@ -4,6 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import { performance } from "node:perf_hooks";
 import type { AddressInfo } from "node:net";
 
+const instrumentSql = process.env.BENCHMARK_SQL_INSTRUMENTATION === "1";
 let current = {
   queries: 0,
   sql: new Map<string, number>(),
@@ -15,25 +16,28 @@ const recordQuery = (sql: string) => {
   current.sql.set(key, (current.sql.get(key) || 0) + 1);
 };
 
-// Count actual statement executions (get/run/all/exec) without changing Store.
-const originalPrepare = DatabaseSync.prototype.prepare;
-const originalExec = DatabaseSync.prototype.exec;
-(DatabaseSync.prototype as any).prepare = function (sql: string) {
-  const statement = originalPrepare.call(this, sql);
-  for (const method of ["get", "run", "all", "iterate"] as const) {
-    const original = (statement as any)[method];
-    if (typeof original !== "function") continue;
-    (statement as any)[method] = (...args: any[]) => {
-      recordQuery(sql);
-      return original.apply(statement, args);
-    };
-  }
-  return statement;
-};
-(DatabaseSync.prototype as any).exec = function (sql: string) {
-  recordQuery(sql);
-  return originalExec.call(this, sql);
-};
+if (instrumentSql) {
+  // Count actual statement executions (get/run/all/exec) without changing Store.
+  // This mode is only for SQL auditing; keep performance runs uninstrumented.
+  const originalPrepare = DatabaseSync.prototype.prepare;
+  const originalExec = DatabaseSync.prototype.exec;
+  (DatabaseSync.prototype as any).prepare = function (sql: string) {
+    const statement = originalPrepare.call(this, sql);
+    for (const method of ["get", "run", "all", "iterate"] as const) {
+      const original = (statement as any)[method];
+      if (typeof original !== "function") continue;
+      (statement as any)[method] = (...args: any[]) => {
+        recordQuery(sql);
+        return original.apply(statement, args);
+      };
+    }
+    return statement;
+  };
+  (DatabaseSync.prototype as any).exec = function (sql: string) {
+    recordQuery(sql);
+    return originalExec.call(this, sql);
+  };
+}
 
 type Bytes = { read: number; written: number };
 
@@ -55,18 +59,19 @@ async function main() {
       { read: 0, written: 0 },
     );
 
-  const originalView = server.room.view.bind(server.room);
-  (server.room as any).view = (id: string | null) => {
-    current.views++;
-    return originalView(id);
-  };
+  if (instrumentSql) {
+    const originalView = server.room.view.bind(server.room);
+    (server.room as any).view = (id: string | null) => {
+      current.views++;
+      return originalView(id);
+    };
+  }
 
   await new Promise<void>((resolve) =>
     server.http.listen(0, "127.0.0.1", resolve),
   );
   const port = (server.http.address() as AddressInfo).port;
 
-  let measuring = false;
   let sampleTimer: NodeJS.Timeout | null = null;
   let bytesStart: Bytes = { read: 0, written: 0 };
   let cpuStart = process.cpuUsage();
@@ -90,12 +95,10 @@ async function main() {
       timeStart = performance.now();
       peakRss = 0;
       sampleRss();
-      measuring = true;
       if (sampleTimer) clearInterval(sampleTimer);
       sampleTimer = setInterval(sampleRss, 20);
       send({ type: "started" });
     } else if (message.type === "stop") {
-      measuring = false;
       if (sampleTimer) clearInterval(sampleTimer);
       sampleTimer = null;
       sampleRss();
@@ -110,15 +113,14 @@ async function main() {
           cpuSystemMs: cpu.system / 1000,
           cpuPct: ((cpu.user + cpu.system) / 1000 / elapsedMs) * 100,
           peakRssMiB: peakRss / (1024 * 1024),
-          queries: current.queries,
-          sql: Object.fromEntries(current.sql),
-          views: current.views,
+          queries: instrumentSql ? current.queries : null,
+          sql: instrumentSql ? Object.fromEntries(current.sql) : null,
+          views: instrumentSql ? current.views : null,
           bytesRead: Math.max(0, bytesEnd.read - bytesStart.read),
           bytesWritten: Math.max(0, bytesEnd.written - bytesStart.written),
         },
       });
     } else if (message.type === "shutdown") {
-      measuring = false;
       if (sampleTimer) clearInterval(sampleTimer);
       await server.close();
       process.exit(0);

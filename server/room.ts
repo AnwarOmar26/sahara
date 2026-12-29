@@ -440,7 +440,11 @@ export class Room {
       try {
         if (a.type === "resetScores") {
           this.store.resetScores(this.snapshot());
-          this.refreshPoints();
+          // resetScores sets every baseline to the committed reward total, so
+          // active session points are zero without re-reading SQLite.
+          this.pointsCache.clear();
+          for (const player of this.players)
+            if (!player.removed) this.pointsCache.set(player.id, 0);
         } else {
           this.players = [];
           this.hostId = "";

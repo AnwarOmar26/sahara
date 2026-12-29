@@ -6,13 +6,13 @@ import { fork, type ChildProcess } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { performance } from "node:perf_hooks";
 import { io, type Socket } from "socket.io-client";
 import { partyQuiz } from "../server/banks.ts";
 
-type Workload = "normal" | "burst";
-type Config = {
+export type Workload = "normal" | "burst";
+export type Config = {
   label: string;
   players: number[];
   workloads: Workload[];
@@ -23,10 +23,11 @@ type Config = {
   burstIntervalMs: number;
   burstSubmissions: number;
   seconds: number;
+  instrumentSql: boolean;
   out?: string;
   compare?: [string, string];
 };
-type RunMetrics = {
+export type RunMetrics = {
   label: string;
   players: number;
   workload: Workload;
@@ -37,9 +38,9 @@ type RunMetrics = {
   cpuUserMs: number;
   cpuSystemMs: number;
   peakRssMiB: number;
-  sqlQueries: number;
-  pointQueries: number;
-  views: number;
+  sqlQueries: number | null;
+  pointQueries: number | null;
+  views: number | null;
   p50LatencyMs: number;
   p95LatencyMs: number;
   acceptedCommands: number;
@@ -49,10 +50,11 @@ type RunMetrics = {
   bandwidthOutKBps: number;
   bytesRead: number;
   bytesWritten: number;
-  sqlBreakdown: Record<string, number>;
+  sqlBreakdown: Record<string, number> | null;
 };
-type Report = {
+export type Report = {
   meta: {
+    schemaVersion: number;
     label: string;
     startedAt: string;
     finishedAt: string;
@@ -72,20 +74,23 @@ type Report = {
   }>;
 };
 
+const REPORT_SCHEMA_VERSION = 2;
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
-const METRIC_KEYS = [
+const PERFORMANCE_METRIC_KEYS = [
   "durationMs",
   "cpuPct",
   "peakRssMiB",
-  "sqlQueries",
-  "pointQueries",
-  "views",
   "p50LatencyMs",
   "p95LatencyMs",
   "acceptedCommands",
   "rejectedCommands",
   "bandwidthInKBps",
   "bandwidthOutKBps",
+] as const;
+const SQL_METRIC_KEYS = ["sqlQueries", "pointQueries", "views"] as const;
+const METRIC_KEYS = [
+  ...PERFORMANCE_METRIC_KEYS,
+  ...SQL_METRIC_KEYS,
 ] as const;
 
 function usage() {
@@ -104,10 +109,15 @@ Options:
   --burst-interval <ms>          Burst pacing per round (default: 1000)
   --burst-submissions <n>        Submissions per player per burst round (default: 10)
   --seconds <n>                  Quick round deadline setting (default: 10)
-  --out <file>                   Write JSON report`);
+  --instrument-sql               Count SQL statements in a separate audit run
+  --out <file>                   Write JSON report
+
+Performance runs are uninstrumented by default. Use --instrument-sql only for a
+separate SQL-count audit; do not compare its CPU, RAM or latency with a
+performance run. Comparisons reject mismatched schedules, modes or conditions.`);
 }
 
-function parseArgs(argv: string[]): Config {
+export function parseArgs(argv: string[]): Config {
   const config: Config = {
     label: "run",
     players: [6, 10, 20],
@@ -119,6 +129,7 @@ function parseArgs(argv: string[]): Config {
     burstIntervalMs: 1000,
     burstSubmissions: 10,
     seconds: 10,
+    instrumentSql: false,
   };
   const numberValue = (name: string, value: string) => {
     const n = Number(value);
@@ -163,6 +174,7 @@ function parseArgs(argv: string[]): Config {
       config.burstSubmissions = Math.floor(numberValue(arg, next()));
     else if (arg === "--seconds")
       config.seconds = numberValue(arg, next());
+    else if (arg === "--instrument-sql") config.instrumentSql = true;
     else if (arg === "--out") config.out = next();
     else if (arg === "--compare") {
       const before = next();
@@ -381,16 +393,21 @@ const round = (value: number, digits = 3) => {
   return Math.round(value * factor) / factor;
 };
 
-async function runOnce(
+export async function runOnce(
   config: Config,
   players: number,
   workload: Workload,
   run: number,
+  metricsTimeoutMs = 30000,
 ): Promise<RunMetrics> {
   const child = fork(path.join(scriptDir, "benchmark-server.ts"), [], {
     execArgv: ["--import", "tsx"],
     stdio: ["ignore", "pipe", "pipe", "ipc"],
-    env: { ...process.env, FORCE_COLOR: "0" },
+    env: {
+      ...process.env,
+      FORCE_COLOR: "0",
+      BENCHMARK_SQL_INSTRUMENTATION: config.instrumentSql ? "1" : "0",
+    },
   });
   let childStderr = "";
   child.stderr?.on("data", (chunk) => {
@@ -448,21 +465,6 @@ async function runOnce(
     const latencies: number[] = [];
     let accepted = 0;
     let rejected = 0;
-    const metricsPromise = waitMessage<{
-      metrics: {
-        elapsedMs: number;
-        cpuPct: number;
-        cpuUserMs: number;
-        cpuSystemMs: number;
-        peakRssMiB: number;
-        queries: number;
-        sql: Record<string, number>;
-        views: number;
-        bytesRead: number;
-        bytesWritten: number;
-      };
-    }>(child, "metrics", 30000, () => childStderr);
-    metricsPromise.catch(() => {});
     child.send({ type: "start" });
     await waitMessage(child, "started", 5000, () => childStderr);
 
@@ -574,13 +576,31 @@ async function runOnce(
       }
     }
 
+    // Start the metrics timeout only now, after gameplay has finished.
+    const metricsPromise = waitMessage<{
+      metrics: {
+        elapsedMs: number;
+        cpuPct: number;
+        cpuUserMs: number;
+        cpuSystemMs: number;
+        peakRssMiB: number;
+        queries: number | null;
+        sql: Record<string, number> | null;
+        views: number | null;
+        bytesRead: number;
+        bytesWritten: number;
+      };
+    }>(child, "metrics", metricsTimeoutMs, () => childStderr);
+    metricsPromise.catch(() => {});
     child.send({ type: "stop" });
     const { metrics } = await metricsPromise;
     const sorted = [...latencies].sort((a, b) => a - b);
-    const sqlBreakdown = metrics.sql || {};
-    const pointQueries = Object.entries(sqlBreakdown)
-      .filter(([sql]) => sql.includes("FROM rewards WHERE player_id"))
-      .reduce((total, [, count]) => total + count, 0);
+    const sqlBreakdown = metrics.sql;
+    const pointQueries = sqlBreakdown
+      ? Object.entries(sqlBreakdown)
+          .filter(([sql]) => sql.includes("FROM rewards WHERE player_id"))
+          .reduce((total, [, count]) => total + count, 0)
+      : null;
     return {
       label: config.label,
       players,
@@ -632,7 +652,11 @@ function summarize(runs: RunMetrics[], config: Config): Report["summary"] {
     const minValues: Record<string, number> = {};
     const maxValues: Record<string, number> = {};
     for (const key of METRIC_KEYS) {
-      const values = group.map((item) => item[key]);
+      const raw = group.map((item) => item[key]);
+      const values = raw.filter((value): value is number => value !== null);
+      if (!values.length) continue;
+      if (values.length !== raw.length)
+        throw new Error(`Inconsistent ${key} values in benchmark run group`);
       medianValues[key] = round(median(values), 3);
       minValues[key] = round(Math.min(...values), 3);
       maxValues[key] = round(Math.max(...values), 3);
@@ -649,18 +673,30 @@ function summarize(runs: RunMetrics[], config: Config): Report["summary"] {
 }
 
 function printSummary(report: Report) {
+  const instrumented = report.meta.config.instrumentSql;
   console.log(
-    `\nBenchmark "${report.meta.label}" (runs per condition: ${report.meta.config.runs}, median shown)`,
+    `\nBenchmark "${report.meta.label}" (${instrumented ? "instrumented SQL audit; counts only" : "uninstrumented performance"}; runs per condition: ${report.meta.config.runs}, median shown)`,
   );
-  console.log(
-    "| Players | Workload | CPU % | Peak RAM MiB | SQL queries | Point reads | p50 ms | p95 ms | In kB/s | Out kB/s |",
-  );
-  console.log("|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|");
-  for (const row of report.summary) {
-    const m = row.median;
+  if (instrumented) {
+    console.log("| Players | Workload | SQL queries | Point reads | Views |");
+    console.log("|---:|---|---:|---:|---:|");
+    for (const row of report.summary) {
+      const m = row.median;
+      console.log(
+        `| ${row.players} | ${row.workload} | ${m.sqlQueries} | ${m.pointQueries} | ${m.views} |`,
+      );
+    }
+  } else {
     console.log(
-      `| ${row.players} | ${row.workload} | ${m.cpuPct} | ${m.peakRssMiB} | ${m.sqlQueries} | ${m.pointQueries} | ${m.p50LatencyMs} | ${m.p95LatencyMs} | ${m.bandwidthInKBps} | ${m.bandwidthOutKBps} |`,
+      "| Players | Workload | CPU % | Peak RAM MiB | p50 ms | p95 ms | In kB/s | Out kB/s |",
     );
+    console.log("|---:|---|---:|---:|---:|---:|---:|---:|");
+    for (const row of report.summary) {
+      const m = row.median;
+      console.log(
+        `| ${row.players} | ${row.workload} | ${m.cpuPct} | ${m.peakRssMiB} | ${m.p50LatencyMs} | ${m.p95LatencyMs} | ${m.bandwidthInKBps} | ${m.bandwidthOutKBps} |`,
+      );
+    }
   }
 }
 
@@ -676,41 +712,134 @@ function formatChange(before: number, after: number) {
   return `${sign}${round(delta, 3)} (${pctText})`;
 }
 
-function compareReports(beforeFile: string, afterFile: string) {
+const COMPARISON_SCHEDULE_KEYS = [
+  ["normalRounds", "normal rounds"],
+  ["normalSpreadMs", "normal pacing"],
+  ["burstRounds", "burst rounds"],
+  ["burstIntervalMs", "burst pacing"],
+  ["burstSubmissions", "burst submissions"],
+  ["seconds", "deadlines"],
+] as const;
+
+function conditionKey(row: { players: number; workload: string }) {
+  return `${row.players}:${row.workload}`;
+}
+
+export function validateComparison(before: Report, after: Report) {
+  for (const [name, report] of [
+    ["before", before],
+    ["after", after],
+  ] as const) {
+    if (report.meta?.schemaVersion !== REPORT_SCHEMA_VERSION)
+      throw new Error(
+        `Incompatible ${name} report: expected schema version ${REPORT_SCHEMA_VERSION}, got ${report.meta?.schemaVersion ?? "none"}; rerun the benchmark with this harness`,
+      );
+    if (
+      !report.meta.config ||
+      !Array.isArray(report.meta.config.players) ||
+      !Array.isArray(report.meta.config.workloads) ||
+      !Array.isArray(report.summary)
+    )
+      throw new Error(`Invalid ${name} report`);
+  }
+  const bc = before.meta.config;
+  const ac = after.meta.config;
+  if (
+    typeof bc.instrumentSql !== "boolean" ||
+    typeof ac.instrumentSql !== "boolean"
+  )
+    throw new Error("Invalid benchmark report: missing instrumentation mode");
+  if (bc.instrumentSql !== ac.instrumentSql)
+    throw new Error(
+      `Incompatible benchmark reports: cannot compare ${bc.instrumentSql ? "instrumented SQL audit" : "uninstrumented performance"} with ${ac.instrumentSql ? "instrumented SQL audit" : "uninstrumented performance"}`,
+    );
+  for (const [key, label] of COMPARISON_SCHEDULE_KEYS) {
+    if (bc[key] !== ac[key])
+      throw new Error(
+        `Incompatible benchmark reports: ${label} (${key}) differs (${bc[key]} vs ${ac[key]})`,
+      );
+  }
+  const checkConditions = (report: Report, role: string) => {
+    const expected = new Set<string>();
+    for (const players of report.meta.config.players)
+      for (const workload of report.meta.config.workloads)
+        expected.add(`${players}:${workload}`);
+    const seen = new Set<string>();
+    for (const row of report.summary) {
+      const key = conditionKey(row);
+      if (seen.has(key))
+        throw new Error(`Duplicate condition in ${role} report: ${key}`);
+      if (!expected.has(key))
+        throw new Error(`Unexpected condition in ${role} report: ${key}`);
+      seen.add(key);
+    }
+    for (const key of expected)
+      if (!seen.has(key))
+        throw new Error(`Missing condition in ${role} report: ${key}`);
+  };
+  checkConditions(before, "before");
+  checkConditions(after, "after");
+  const afterKeys = new Set(after.summary.map(conditionKey));
+  for (const row of before.summary) {
+    const key = conditionKey(row);
+    if (!afterKeys.has(key))
+      throw new Error(`Missing condition in after report: ${key}`);
+  }
+  const beforeKeys = new Set(before.summary.map(conditionKey));
+  for (const row of after.summary) {
+    const key = conditionKey(row);
+    if (!beforeKeys.has(key))
+      throw new Error(`Missing condition in before report: ${key}`);
+  }
+}
+
+export function compareReports(beforeFile: string, afterFile: string) {
   const before = readReport(beforeFile);
   const after = readReport(afterFile);
-  const metrics: Array<[string, string, keyof Report["runs"][number]]> = [
-    ["CPU %", "cpuPct", "cpuPct"],
-    ["Peak RAM MiB", "peakRssMiB", "peakRssMiB"],
-    ["SQL queries", "sqlQueries", "sqlQueries"],
-    ["Point SQL reads", "pointQueries", "pointQueries"],
-    ["p50 ms", "p50LatencyMs", "p50LatencyMs"],
-    ["p95 ms", "p95LatencyMs", "p95LatencyMs"],
-    ["In kB/s", "bandwidthInKBps", "bandwidthInKBps"],
-    ["Out kB/s", "bandwidthOutKBps", "bandwidthOutKBps"],
-  ];
-  console.log(
-    `\nComparison: "${before.meta.label}" (before) vs "${after.meta.label}" (after)`,
-  );
-  console.log(
+  validateComparison(before, after);
+  const instrumented = before.meta.config.instrumentSql;
+  const metrics: Array<[string, string]> = instrumented
+    ? [
+        ["SQL queries", "sqlQueries"],
+        ["Point SQL reads", "pointQueries"],
+        ["Instrumented views", "views"],
+      ]
+    : [
+        ["CPU %", "cpuPct"],
+        ["Peak RAM MiB", "peakRssMiB"],
+        ["p50 ms", "p50LatencyMs"],
+        ["p95 ms", "p95LatencyMs"],
+        ["In kB/s", "bandwidthInKBps"],
+        ["Out kB/s", "bandwidthOutKBps"],
+      ];
+  const lines = [
+    `\nComparison: "${before.meta.label}" (before) vs "${after.meta.label}" (after) [${instrumented ? "instrumented SQL audit" : "uninstrumented performance"}]`,
     "| Players | Workload | Metric | Before | After | Change |",
-  );
-  console.log("|---:|---|---|---:|---:|---:|");
+    "|---:|---|---|---:|---:|---:|",
+  ];
   for (const beforeRow of before.summary) {
     const afterRow = after.summary.find(
       (row) =>
         row.players === beforeRow.players &&
         row.workload === beforeRow.workload,
     );
-    if (!afterRow) continue;
-    for (const [label, key, property] of metrics) {
+    if (!afterRow)
+      throw new Error(
+        `Missing condition in after report: ${conditionKey(beforeRow)}`,
+      );
+    for (const [label, key] of metrics) {
       const a = beforeRow.median[key];
       const b = afterRow.median[key];
-      console.log(
+      if (typeof a !== "number" || typeof b !== "number")
+        throw new Error(
+          `Missing ${key} metric for ${beforeRow.players}p ${beforeRow.workload}`,
+        );
+      lines.push(
         `| ${beforeRow.players} | ${beforeRow.workload} | ${label} | ${a} | ${b} | ${formatChange(a, b)} |`,
       );
     }
   }
+  return lines.join("\n");
 }
 
 async function main() {
@@ -723,7 +852,7 @@ async function main() {
     process.exit(1);
   }
   if (config.compare) {
-    compareReports(config.compare[0], config.compare[1]);
+    console.log(compareReports(config.compare[0], config.compare[1]));
     return;
   }
   const startedAt = new Date().toISOString();
@@ -737,14 +866,18 @@ async function main() {
         const sorted = runs.filter(
           (item) => item.players === players && item.workload === workload,
         );
+        const sqlText = config.instrumentSql
+          ? ` sql=${result.sqlQueries} (points=${result.pointQueries})`
+          : "";
         console.log(
-          `[${config.label}] run ${run}/${config.runs} ${players}p ${workload}: cpu=${result.cpuPct}% rss=${result.peakRssMiB}MiB sql=${result.sqlQueries} (points=${result.pointQueries}) p50=${result.p50LatencyMs}ms p95=${result.p95LatencyMs}ms out=${result.bandwidthOutKBps}kB/s (${sorted.length} sample${sorted.length === 1 ? "" : "s"})`,
+          `[${config.label}] run ${run}/${config.runs} ${players}p ${workload}: cpu=${result.cpuPct}% rss=${result.peakRssMiB}MiB${sqlText} p50=${result.p50LatencyMs}ms p95=${result.p95LatencyMs}ms out=${result.bandwidthOutKBps}kB/s (${sorted.length} sample${sorted.length === 1 ? "" : "s"})`,
         );
       }
     }
   }
   const report: Report = {
     meta: {
+      schemaVersion: REPORT_SCHEMA_VERSION,
       label: config.label,
       startedAt,
       finishedAt: new Date().toISOString(),
@@ -765,7 +898,15 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(error instanceof Error ? error.stack || error.message : String(error));
-  process.exit(1);
-});
+const isDirectRun =
+  !!process.argv[1] &&
+  pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
+
+if (isDirectRun) {
+  main().catch((error) => {
+    console.error(
+      error instanceof Error ? error.stack || error.message : String(error),
+    );
+    process.exit(1);
+  });
+}
