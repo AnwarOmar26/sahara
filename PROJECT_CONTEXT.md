@@ -44,6 +44,10 @@ The quiz engines mix categories automatically. The lighter party pool is the def
 
 Normal launch uses in-memory SQLite by design so each gathering starts clean. Reconnect works within that process. An explicit file-backed store can recover an active game paused. The snapshot schema assumes one room. The retired `mini` recovery path cancels old matches and is not a current game.
 
+### View synchronization contract
+
+[shared/sync.ts](shared/sync.ts) compares only authorized JSON views. One stream owns one detached baseline and a monotonic connection-local revision. Room fields and direct game fields use explicit set and remove operations. Nested values and arrays are replaced whole. Null is data, while omitted or undefined properties disappear. Time alone produces no update. Every real update carries server time. The receiver applies a complete revision atomically, ignores old revisions and clears its view on a gap until a fresh full snapshot arrives. This transport revision is independent of request IDs, action keys and SQLite recovery.
+
 ## Boundaries and technical debt
 
 - Maximum 40 registered identities, at most 24 active participants depending on game. LAN HTTP assumes trusted Wi-Fi. See [SECURITY.md](SECURITY.md).
