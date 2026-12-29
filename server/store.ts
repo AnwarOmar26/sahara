@@ -19,6 +19,17 @@ export class Store {
       .get() as any;
     return row ? JSON.parse(row.snapshot) : null;
   }
+  loadRunning(id: string) {
+    // A failed rollback may leave this connection reading uncommitted writes.
+    if (this.db.isTransaction) return null;
+    const saved = this.load();
+    if (saved?.match?.id !== id) return null;
+    return this.db
+      .prepare("SELECT 1 FROM matches WHERE id=? AND status='running'")
+      .get(id)
+      ? saved
+      : null;
+  }
   save(snapshot: any) {
     this.db
       .prepare(

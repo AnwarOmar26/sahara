@@ -30,6 +30,8 @@ type Player = {
   credentialHash: string;
   removed?: boolean;
 };
+const recoveryMessage =
+  "وقفنا اللعبة بسبب مشكلة تقنية. المضيف فيّه يسترجع آخر وضع محفوظ.";
 export class Room {
   players: Player[] = [];
   hostId = "";
@@ -40,6 +42,10 @@ export class Room {
   used: Record<string, string[]> = {};
   connections = new Map<string, string>();
   private pointsCache = new Map<string, number>();
+  private recoveryAt: number | null = null;
+  get recovering() {
+    return this.recoveryAt !== null;
+  }
   paused = false;
   pauseReason = "";
   remaining: number | null = null;
@@ -73,12 +79,12 @@ export class Room {
       }
     }
   }
-  context() {
+  context(match = this.match) {
     return {
-      participants: this.match.participants,
-      judge: this.match.judge,
+      participants: match.participants,
+      judge: match.judge,
       host: () => this.hostId,
-      settings: this.match.settings,
+      settings: match.settings,
       now: () => this.now(),
       connected: (id: string) => this.connections.has(id),
       pick: <T>(key: string, items: T[]): T => {
@@ -126,6 +132,7 @@ export class Room {
     };
   }
   persist() {
+    requireThat(!this.recovering, recoveryMessage);
     this.store.save(this.snapshot());
   }
   connected(id: string) {
@@ -154,6 +161,8 @@ export class Room {
       .parse(input);
     let player: Player | undefined;
     let credential = data.credential;
+    if (this.recovering)
+      requireThat(credential && !data.hostCode, recoveryMessage);
     if (credential) {
       const digest = hash(credential);
       player = this.players.find(
@@ -198,7 +207,7 @@ export class Room {
       this.hostId = player.id;
     }
     this.connections.set(player.id, socketId);
-    this.persist();
+    if (!this.recovering) this.persist();
     return { id: player.id, credential };
   }
   disconnect(id: string, socketId: string) {
@@ -206,7 +215,7 @@ export class Room {
     this.connections.delete(id);
     if (this.match?.judge === id && !this.paused)
       this.pause("الحكم فصل. منكمّل لما يرجع أو يتعيّن حكم جديد");
-    this.persist();
+    if (!this.recovering) this.persist();
     this.onChange();
   }
   pause(reason: string) {
@@ -346,27 +355,15 @@ export class Room {
     winners: string[],
     scores: Record<string, number>,
   ) {
-    const previous = {
-      match: this.match,
-      game: this.game,
-      lastResult: this.lastResult,
-      paused: this.paused,
-      pauseReason: this.pauseReason,
-      remaining: this.remaining,
-      used: this.used,
-    };
+    requireThat(!this.recovering, recoveryMessage);
     const old = this.match;
-    this.lastResult = {
+    const lastResult = {
       matchId: old.id,
       game: old.game,
       winners,
       scores,
       cancelled: status === "cancelled",
     };
-    this.match = null;
-    this.game = null;
-    this.paused = false;
-    this.remaining = null;
     try {
       const changed = this.store.finish(
         old.id,
@@ -374,38 +371,64 @@ export class Room {
         winners,
         scores,
         this.now(),
-        this.snapshot(),
+        {
+          ...this.snapshot(),
+          match: null,
+          game: undefined,
+          lastResult,
+          remaining: null,
+        },
       );
       requireThat(changed, "المباراة خلصت من قبل");
-      if (status === "completed")
-        for (const winner of winners)
-          this.pointsCache.set(
-            winner,
-            (this.pointsCache.get(winner) ?? 0) + 1,
-          );
     } catch (error) {
-      Object.assign(this, previous);
       try {
-        // The failed transaction rolled back to the last committed snapshot.
-        // Restore game state from SQLite so pre-finish mutations inside the
-        // action or timer cannot survive in memory.
-        const committed = this.store.load();
-        if (
-          committed?.match &&
-          committed.match.id === old.id &&
-          committed.game
-        ) {
-          this.match = committed.match;
-          this.used = committed.used || {};
-          this.lastResult = committed.lastResult ?? null;
-          const game = makeGame(committed.match.game, this.context());
-          game.s = committed.game;
-          this.game = game;
-        }
+        this.restoreMatch();
       } catch {
-        Object.assign(this, previous);
+        this.enterRecovery();
       }
       throw error;
+    }
+    this.lastResult = lastResult;
+    this.match = null;
+    this.game = null;
+    this.paused = false;
+    this.remaining = null;
+    if (status === "completed")
+      for (const winner of winners)
+        this.pointsCache.set(winner, (this.pointsCache.get(winner) ?? 0) + 1);
+  }
+  private restoreMatch() {
+    const saved = this.store.loadRunning(this.match.id);
+    requireThat(
+      saved?.match.game === this.match.game &&
+        typeof saved.game?.phase === "string",
+      recoveryMessage,
+    );
+    const game = makeGame(saved.match.game, this.context(saved.match));
+    game.s = saved.game;
+    if (this.recoveryAt !== null) {
+      this.remaining =
+        saved.remaining ??
+        (game.s.deadline ? Math.max(0, game.s.deadline - this.recoveryAt) : null);
+      this.pauseReason = "رجعنا آخر وضع محفوظ. المضيف فيّه يكمّل اللعبة.";
+    }
+    if (this.paused) game.s.deadline = null;
+    this.match = saved.match;
+    this.game = game;
+    this.used = saved.used || {};
+    this.lastResult = saved.lastResult ?? null;
+    this.recoveryAt = null;
+  }
+  enterRecovery() {
+    if (this.recovering || !this.match) return;
+    this.recoveryAt = this.now();
+    this.game = null;
+    this.paused = true;
+    this.pauseReason = recoveryMessage;
+    try {
+      this.onChange();
+    } catch {
+      console.error("Could not broadcast room recovery status.");
     }
   }
   key() {
@@ -435,6 +458,15 @@ export class Room {
       .passthrough()
       .parse(input) as Action;
     requireThat(this.players.some((p) => p.id === id && !p.removed));
+    if (this.recovering && a.type !== "claimHost") {
+      requireThat(id === this.hostId && a.type === "recover", recoveryMessage);
+      try {
+        this.restoreMatch();
+      } catch {
+        throw new Error("ما قدرنا نسترجع اللعبة. جرّب مرّة تانية بعد شوي.");
+      }
+      return;
+    }
     if (a.type === "claimHost") {
       this.verifyHostCode(a.hostCode);
       requireThat(
@@ -442,7 +474,7 @@ export class Room {
         "في مضيف متصل موجود",
       );
       this.hostId = id;
-      this.persist();
+      if (!this.recovering) this.persist();
       return;
     }
     if (a.type === "start") {
@@ -549,13 +581,14 @@ export class Room {
   }
   tick() {
     if (!this.paused && this.game?.tick()) {
-      this.persist();
+      // Finalization already committed its snapshot with the rewards.
+      if (this.match) this.persist();
       this.onChange();
     }
   }
   view(id: string | null) {
     const player = this.players.find((p) => p.id === id && !p.removed);
-    const canDisplay = !!player || this.displayEnabled;
+    const canDisplay = !this.recovering && (!!player || this.displayEnabled);
     return {
       serverTime: this.now(),
       selfId: player?.id || null,
@@ -573,10 +606,14 @@ export class Room {
       match: canDisplay && this.match ? { ...this.match } : null,
       game: canDisplay ? this.game?.view(player?.id || null) : null,
       key: this.key(),
+      recovering: this.recovering || undefined,
       paused: this.paused,
       pauseReason: this.pauseReason,
       lastResult: canDisplay ? this.lastResult : null,
-      history: player && id === this.hostId ? this.store.history() : undefined,
+      history:
+        !this.recovering && player && id === this.hostId
+          ? this.store.history()
+          : undefined,
     };
   }
 }

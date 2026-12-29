@@ -16,6 +16,12 @@ The server binds to `0.0.0.0`; request and Socket.IO guards accept loopback and 
 
 Optional display: open **`http://<laptop-IP>:5050/display`** on a TV/browser/projector. It is read-only and does not consume a player identity. The host can switch it off and on. Fullscreen is available through the topbar icon. Private roles, words, unrevealed truths and judge panels are excluded from the server's display projection.
 
+## If a match stops for recovery
+
+Keep the server running. A normal restart starts a fresh party and loses the in-memory session. Existing players can reconnect from the same browser while gameplay and new joins are blocked.
+
+On the host phone, tap **استرجع اللعبة** to reload the last saved turn. If recovery fails, leave the game stopped and check the laptop and storage before trying again. Once the saved game appears, check the turn and tap **كمّل اللعبة**. An expired turn can advance immediately. A failed finish awards no points.
+
 ## The games
 
 

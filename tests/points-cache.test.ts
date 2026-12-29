@@ -229,10 +229,14 @@ test("duplicate winner and already-finished transactions roll back without cache
   assert.throws(() => room.complete([ids[0]], {}));
   assert.ok(room.match);
   assert.deepEqual(ids.map(pointsOf), [0, 0, 0]);
+  assert.ok(room.recovering);
+  assert.throws(() => room.command(ids[0], { type: "recover" }));
   store.db
     .prepare("UPDATE matches SET status='running' WHERE id=?")
     .run(matchId);
 
+  room.command(ids[0], { type: "recover" });
+  room.command(ids[0], { type: "resume" });
   room.complete([ids[0]], {});
   assert.deepEqual(ids.map(pointsOf), [1, 0, 0]);
   assert.deepEqual(

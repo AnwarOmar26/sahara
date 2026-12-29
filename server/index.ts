@@ -189,7 +189,10 @@ export function createApp(
       } catch (error) {
         ack({
           ok: false,
-          error: error instanceof Error ? error.message : "صار خطأ",
+          error:
+            room.recovering || !(error instanceof Error) || "code" in error
+              ? "ما قدرنا نكمّل هالخطوة. جرّب مرّة تانية بعد شوي."
+              : error.message,
         });
       }
     });
@@ -218,7 +221,14 @@ export function createApp(
   app.use((_err: any, _req: any, res: any, _next: any) =>
     res.status(500).json({ error: "Server error" }),
   );
-  const timer = setInterval(() => room.tick(), 100);
+  const timer = setInterval(() => {
+    try {
+      room.tick();
+    } catch {
+      console.error("Room timer failed. Check storage and room recovery status.");
+      room.enterRecovery();
+    }
+  }, 100);
   return {
     app,
     http,

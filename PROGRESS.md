@@ -19,11 +19,18 @@
 
 ## Completed: Rollback consistency and benchmark outcome accounting (2026-12-29)
 
-- `Room.finalize()` now restores match, game state, used content history and persisted result from the last committed SQLite snapshot when completion fails (failed reward trigger or duplicate/already-finished transaction). Recovery runs only on the failure path, preserves paused state, timers, settings and the points cache, rebuilds game context from the restored match, and never masks the original error if recovery itself fails. No per-action state cloning was added.
+- `Room.finalize()` restores the game and context from the committed snapshot after a failed reward transaction. The follow-up below covers failed reads and timer exceptions.
 - Regression tests in [tests/platform.test.ts](tests/platform.test.ts) reproduced the original defect before the fix: a failed Taboo final-turn reward insertion left in-memory phase `between`, assigned scores and `deadline: null` while SQLite still held the running turn. Tests now verify Taboo restores the committed turn, card privacy, used history and persists nothing until the retry succeeds; a Telephone final-scoring failure verifies score rollback and successful retry across another game.
 - Benchmark command accounting in [scripts/benchmark.ts](scripts/benchmark.ts): `sendCommand`/`emitAck` now distinguish accepted, server-rejected, timed-out and transport-error commands (offline socket, disconnect while awaiting acknowledgement, or emit failure). Burst tallying counts each outcome separately instead of treating timeouts as rejections; only accepted commands feed latency samples. Reports use schema version 3 and add `timedOutCommands` and `transportErrors` to run metrics, medians/min/max, console summaries and comparisons. Schema-2 reports are rejected by `--compare`.
 - Added benchmark tests for outcome classification, tallying mixed outcomes, a real 2-player burst run (`3 accepted, 4 rejected, 0 timed out, 0 transport errors`), comparison output of all four counters, and schema-2 rejection.
 - Verification: `npm run check` built the UI and passed 76/76 server/game tests; `npm run test:browser` passed 6/6 scenarios; a CLI smoke benchmark and self-comparison succeeded with schema 3 outcome tables; comparing schema-2 Phase 1 reports was rejected as expected.
+
+## Completed: Gameplay recovery safeguards (2026-12-29)
+
+- Reproduced both failures on `1d2a955`. The real server interval let a Taboo reward exception escape, and a simultaneous snapshot read failure left mutated gameplay active.
+- The interval now catches failures and stops automatic retries. Failed snapshot recovery discards the live engine and blocks gameplay, new identities and snapshot writes. Existing players can reconnect. Views omit game data and history. The host can restore a matching, running SQLite snapshot outside a transaction and then explicitly resume. No per-action cloning or benchmark changes.
+- Verification: `npm run check` built the UI and passed 79/79 tests. `npm run test:browser` passed 6/6. A separate two-client Chromium check exercised the host-only recovery screen, resume and exactly-once team scoring. [Recovery tests](tests/recovery.test.ts) cover the real interval, failed reads, privacy, reconnect, cancellation, transaction state and remaining time.
+- Limitation: recovery stays blocked if SQLite cannot provide a consistent running match. Normal launches use an in-memory database. Restarting loses that session. See [LOCAL-PLAY.md](LOCAL-PLAY.md).
 
 ## Next task
 

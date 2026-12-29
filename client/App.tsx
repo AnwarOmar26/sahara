@@ -293,6 +293,16 @@ export default function App() {
         )}{" "}
       {!room ? (
         <div className="loading">عم نجهّز السهرة…</div>
+      ) : room.recovering ? (
+        <main className="match-shell notice" role="alert">
+          <h1>اللعبة موقوفة</h1>
+          <p>{room.pauseReason}</p>
+          {host && (
+            <Button onClick={() => void act({ type: "recover" })}>
+              استرجع اللعبة
+            </Button>
+          )}
+        </main>
       ) : !room.selfId && !display ? (
         <main className="join-page">
           <div className="join-art" aria-hidden="true">
