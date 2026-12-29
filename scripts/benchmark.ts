@@ -27,6 +27,22 @@ export type Config = {
   out?: string;
   compare?: [string, string];
 };
+export type CommandOutcome =
+  | "accepted"
+  | "rejected"
+  | "timeout"
+  | "transport_error";
+export type CommandResult = {
+  outcome: CommandOutcome;
+  ms: number;
+  error?: string;
+};
+export type CommandOutcomeCounts = {
+  accepted: number;
+  rejected: number;
+  timeouts: number;
+  transportErrors: number;
+};
 export type RunMetrics = {
   label: string;
   players: number;
@@ -45,6 +61,8 @@ export type RunMetrics = {
   p95LatencyMs: number;
   acceptedCommands: number;
   rejectedCommands: number;
+  timedOutCommands: number;
+  transportErrors: number;
   latencySamples: number;
   bandwidthInKBps: number;
   bandwidthOutKBps: number;
@@ -74,7 +92,7 @@ export type Report = {
   }>;
 };
 
-const REPORT_SCHEMA_VERSION = 2;
+const REPORT_SCHEMA_VERSION = 3;
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const PERFORMANCE_METRIC_KEYS = [
   "durationMs",
@@ -84,6 +102,8 @@ const PERFORMANCE_METRIC_KEYS = [
   "p95LatencyMs",
   "acceptedCommands",
   "rejectedCommands",
+  "timedOutCommands",
+  "transportErrors",
   "bandwidthInKBps",
   "bandwidthOutKBps",
 ] as const;
@@ -279,26 +299,60 @@ function connectClient(url: string): Promise<Socket> {
   });
 }
 
+type AckResult =
+  | { status: "ack"; response: any; ms: number }
+  | { status: "timeout"; ms: number }
+  | { status: "transport_error"; ms: number; error: string };
+
 function emitAck(
   socket: Socket,
   event: string,
   data: any,
   timeoutMs = 15000,
-): Promise<{ response: any; ms: number; timedOut: boolean }> {
+): Promise<AckResult> {
   const started = performance.now();
+  if (!socket.connected)
+    return Promise.resolve({
+      status: "transport_error",
+      ms: performance.now() - started,
+      error: "socket disconnected",
+    });
   return new Promise((resolve) => {
     let settled = false;
-    const timer = setTimeout(() => {
-      if (settled) return;
-      settled = true;
-      resolve({ response: null, ms: performance.now() - started, timedOut: true });
-    }, timeoutMs);
-    socket.emit(event, data, (response: any) => {
+    let timer: NodeJS.Timeout;
+    const finish = (result: AckResult) => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
-      resolve({ response, ms: performance.now() - started, timedOut: false });
-    });
+      socket.off("disconnect", onDisconnect);
+      resolve(result);
+    };
+    const onDisconnect = (reason: string) => {
+      finish({
+        status: "transport_error",
+        ms: performance.now() - started,
+        error: `socket disconnected: ${reason}`,
+      });
+    };
+    timer = setTimeout(() => {
+      finish({ status: "timeout", ms: performance.now() - started });
+    }, timeoutMs);
+    socket.once("disconnect", onDisconnect);
+    try {
+      socket.emit(event, data, (response: any) => {
+        finish({
+          status: "ack",
+          response,
+          ms: performance.now() - started,
+        });
+      });
+    } catch (error) {
+      finish({
+        status: "transport_error",
+        ms: performance.now() - started,
+        error: error instanceof Error ? error.message : String(error),
+      });
+    }
   });
 }
 
@@ -306,24 +360,74 @@ async function joinClient(
   socket: Socket,
   data: Record<string, unknown>,
 ): Promise<any> {
-  const { response, timedOut } = await emitAck(socket, "join", data);
-  if (timedOut || !response?.ok)
-    throw new Error(`Join failed: ${timedOut ? "timeout" : response?.error || "unknown"}`);
-  return response;
+  const result = await emitAck(socket, "join", data);
+  if (result.status !== "ack" || !result.response?.ok)
+    throw new Error(
+      `Join failed: ${
+        result.status === "timeout"
+          ? "timeout"
+          : result.status === "transport_error"
+            ? result.error
+            : result.response?.error || "unknown"
+      }`,
+    );
+  return result.response;
 }
 
-async function sendCommand(
+export async function sendCommand(
   socket: Socket,
   payload: Record<string, unknown>,
-): Promise<{ ok: boolean; ms: number; error?: string }> {
-  const { response, ms, timedOut } = await emitAck(socket, "command", {
-    requestId: randomUUID(),
-    ...payload,
-  });
-  if (timedOut) return { ok: false, ms, error: "timeout" };
-  if (!response?.ok)
-    return { ok: false, ms, error: response?.error || "unknown error" };
-  return { ok: true, ms };
+  timeoutMs = 15000,
+): Promise<CommandResult> {
+  const result = await emitAck(
+    socket,
+    "command",
+    {
+      requestId: randomUUID(),
+      ...payload,
+    },
+    timeoutMs,
+  );
+  if (result.status === "timeout")
+    return { outcome: "timeout", ms: result.ms, error: "timeout" };
+  if (result.status === "transport_error")
+    return {
+      outcome: "transport_error",
+      ms: result.ms,
+      error: result.error,
+    };
+  if (!result.response?.ok)
+    return {
+      outcome: "rejected",
+      ms: result.ms,
+      error: result.response?.error || "unknown error",
+    };
+  return { outcome: "accepted", ms: result.ms };
+}
+
+export function tallyCommandOutcomes(
+  results: Array<Pick<CommandResult, "outcome">>,
+): CommandOutcomeCounts {
+  const counts: CommandOutcomeCounts = {
+    accepted: 0,
+    rejected: 0,
+    timeouts: 0,
+    transportErrors: 0,
+  };
+  for (const result of results) {
+    if (result.outcome === "accepted") counts.accepted++;
+    else if (result.outcome === "rejected") counts.rejected++;
+    else if (result.outcome === "timeout") counts.timeouts++;
+    else counts.transportErrors++;
+  }
+  return counts;
+}
+
+function describeCommandFailure(result: CommandResult) {
+  if (result.outcome === "timeout") return "timed out";
+  if (result.outcome === "transport_error")
+    return `transport error (${result.error})`;
+  return result.error || "unknown error";
 }
 
 class HostState {
@@ -452,7 +556,8 @@ export async function runOnce(
       judge: null,
       settings: { rounds, seconds: config.seconds },
     });
-    if (!start.ok) throw new Error(`Start failed: ${start.error}`);
+    if (start.outcome !== "accepted")
+      throw new Error(`Start failed: ${describeCommandFailure(start)}`);
     await tracker.wait(
       (state) =>
         !!state.match &&
@@ -465,6 +570,8 @@ export async function runOnce(
     const latencies: number[] = [];
     let accepted = 0;
     let rejected = 0;
+    let timeouts = 0;
+    let transportErrors = 0;
     child.send({ type: "start" });
     await waitMessage(child, "started", 5000, () => childStderr);
 
@@ -504,9 +611,9 @@ export async function runOnce(
         );
         const results = await Promise.all(sends);
         for (const result of results) {
-          if (!result.ok)
+          if (result.outcome !== "accepted")
             throw new Error(
-              `Normal answer failed in round ${roundNumber}: ${result.error}`,
+              `Normal answer failed in round ${roundNumber}: ${describeCommandFailure(result)}`,
             );
           latencies.push(result.ms);
           accepted++;
@@ -526,14 +633,17 @@ export async function runOnce(
           ),
         );
         for (const group of groups) {
-          const ok = group.filter((result) => result.ok);
-          rejected += group.length - ok.length;
-          if (ok.length !== 1)
+          const counts = tallyCommandOutcomes(group);
+          accepted += counts.accepted;
+          rejected += counts.rejected;
+          timeouts += counts.timeouts;
+          transportErrors += counts.transportErrors;
+          if (counts.accepted !== 1)
             throw new Error(
-              `Burst expected one accepted answer per player in round ${roundNumber}, got ${ok.length}`,
+              `Burst expected one accepted answer per player in round ${roundNumber}, got ${counts.accepted} accepted, ${counts.timeouts} timed out, ${counts.transportErrors} transport errors`,
             );
-          latencies.push(ok[0].ms);
-          accepted++;
+          const ok = group.find((result) => result.outcome === "accepted")!;
+          latencies.push(ok.ms);
         }
       }
       const reveal = await tracker.wait(
@@ -548,8 +658,10 @@ export async function runOnce(
         key: reveal.key,
         type: "next",
       });
-      if (!next.ok)
-        throw new Error(`Host next failed in round ${roundNumber}: ${next.error}`);
+      if (next.outcome !== "accepted")
+        throw new Error(
+          `Host next failed in round ${roundNumber}: ${describeCommandFailure(next)}`,
+        );
       latencies.push(next.ms);
       accepted++;
       if (roundNumber < rounds) {
@@ -619,6 +731,8 @@ export async function runOnce(
       p95LatencyMs: round(percentile(sorted, 0.95), 3),
       acceptedCommands: accepted,
       rejectedCommands: rejected,
+      timedOutCommands: timeouts,
+      transportErrors,
       latencySamples: latencies.length,
       bandwidthInKBps: round(metrics.bytesRead / metrics.elapsedMs, 2),
       bandwidthOutKBps: round(metrics.bytesWritten / metrics.elapsedMs, 2),
@@ -697,6 +811,17 @@ function printSummary(report: Report) {
         `| ${row.players} | ${row.workload} | ${m.cpuPct} | ${m.peakRssMiB} | ${m.p50LatencyMs} | ${m.p95LatencyMs} | ${m.bandwidthInKBps} | ${m.bandwidthOutKBps} |`,
       );
     }
+  }
+  console.log("\nCommand outcomes (median per run):");
+  console.log(
+    "| Players | Workload | Accepted | Rejected | Timed out | Transport errors |",
+  );
+  console.log("|---:|---|---:|---:|---:|---:|");
+  for (const row of report.summary) {
+    const m = row.median;
+    console.log(
+      `| ${row.players} | ${row.workload} | ${m.acceptedCommands} | ${m.rejectedCommands} | ${m.timedOutCommands} | ${m.transportErrors} |`,
+    );
   }
 }
 
@@ -798,20 +923,26 @@ export function compareReports(beforeFile: string, afterFile: string) {
   const after = readReport(afterFile);
   validateComparison(before, after);
   const instrumented = before.meta.config.instrumentSql;
-  const metrics: Array<[string, string]> = instrumented
-    ? [
-        ["SQL queries", "sqlQueries"],
-        ["Point SQL reads", "pointQueries"],
-        ["Instrumented views", "views"],
-      ]
-    : [
-        ["CPU %", "cpuPct"],
-        ["Peak RAM MiB", "peakRssMiB"],
-        ["p50 ms", "p50LatencyMs"],
-        ["p95 ms", "p95LatencyMs"],
-        ["In kB/s", "bandwidthInKBps"],
-        ["Out kB/s", "bandwidthOutKBps"],
-      ];
+  const metrics: Array<[string, string]> = [
+    ...(instrumented
+      ? [
+          ["SQL queries", "sqlQueries"] as [string, string],
+          ["Point SQL reads", "pointQueries"] as [string, string],
+          ["Instrumented views", "views"] as [string, string],
+        ]
+      : [
+          ["CPU %", "cpuPct"] as [string, string],
+          ["Peak RAM MiB", "peakRssMiB"] as [string, string],
+          ["p50 ms", "p50LatencyMs"] as [string, string],
+          ["p95 ms", "p95LatencyMs"] as [string, string],
+          ["In kB/s", "bandwidthInKBps"] as [string, string],
+          ["Out kB/s", "bandwidthOutKBps"] as [string, string],
+        ]),
+    ["Accepted commands", "acceptedCommands"],
+    ["Rejected commands", "rejectedCommands"],
+    ["Timed-out commands", "timedOutCommands"],
+    ["Transport errors", "transportErrors"],
+  ];
   const lines = [
     `\nComparison: "${before.meta.label}" (before) vs "${after.meta.label}" (after) [${instrumented ? "instrumented SQL audit" : "uninstrumented performance"}]`,
     "| Players | Workload | Metric | Before | After | Change |",
@@ -870,7 +1001,7 @@ async function main() {
           ? ` sql=${result.sqlQueries} (points=${result.pointQueries})`
           : "";
         console.log(
-          `[${config.label}] run ${run}/${config.runs} ${players}p ${workload}: cpu=${result.cpuPct}% rss=${result.peakRssMiB}MiB${sqlText} p50=${result.p50LatencyMs}ms p95=${result.p95LatencyMs}ms out=${result.bandwidthOutKBps}kB/s (${sorted.length} sample${sorted.length === 1 ? "" : "s"})`,
+          `[${config.label}] run ${run}/${config.runs} ${players}p ${workload}: cpu=${result.cpuPct}% rss=${result.peakRssMiB}MiB${sqlText} p50=${result.p50LatencyMs}ms p95=${result.p95LatencyMs}ms out=${result.bandwidthOutKBps}kB/s acc=${result.acceptedCommands} rej=${result.rejectedCommands} timeout=${result.timedOutCommands} transport=${result.transportErrors} (${sorted.length} sample${sorted.length === 1 ? "" : "s"})`,
         );
       }
     }

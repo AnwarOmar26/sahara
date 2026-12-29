@@ -7,6 +7,8 @@ import {
   compareReports,
   parseArgs,
   runOnce,
+  sendCommand,
+  tallyCommandOutcomes,
   validateComparison,
   type Config,
   type Report,
@@ -32,6 +34,10 @@ function makeReport(
 ): Report {
   const config = { ...baseConfig, ...overrides };
   const metric = (key: string): number => {
+    if (key === "acceptedCommands") return 10;
+    if (key === "rejectedCommands") return 2;
+    if (key === "timedOutCommands") return 0;
+    if (key === "transportErrors") return 0;
     if (config.instrumentSql) {
       if (key === "pointQueries") return 132;
       if (key === "views") return 11;
@@ -45,7 +51,7 @@ function makeReport(
   };
   return {
     meta: {
-      schemaVersion: 2,
+      schemaVersion: 3,
       label: config.label,
       startedAt: "2026-12-29T00:00:00.000Z",
       finishedAt: "2026-12-29T00:00:01.000Z",
@@ -61,17 +67,22 @@ function makeReport(
         workload,
         runs: config.runs,
         median: Object.fromEntries(
-          (config.instrumentSql
-            ? ["sqlQueries", "pointQueries", "views"]
-            : [
-                "cpuPct",
-                "peakRssMiB",
-                "p50LatencyMs",
-                "p95LatencyMs",
-                "bandwidthInKBps",
-                "bandwidthOutKBps",
-              ]
-          ).map((key) => [key, metric(key)]),
+          [
+            ...(config.instrumentSql
+              ? ["sqlQueries", "pointQueries", "views"]
+              : [
+                  "cpuPct",
+                  "peakRssMiB",
+                  "p50LatencyMs",
+                  "p95LatencyMs",
+                  "bandwidthInKBps",
+                  "bandwidthOutKBps",
+                ]),
+            "acceptedCommands",
+            "rejectedCommands",
+            "timedOutCommands",
+            "transportErrors",
+          ].map((key) => [key, metric(key)]),
         ),
         min: {},
         max: {},
@@ -176,6 +187,122 @@ test("benchmark comparison rejects incompatible schedules, modes and conditions"
   const legacy = makeReport();
   delete (legacy.meta as any).schemaVersion;
   assert.throws(() => validateComparison(legacy, makeReport()), /schema version/);
+  const oldSchema = makeReport();
+  oldSchema.meta.schemaVersion = 2;
+  assert.throws(() => validateComparison(oldSchema, makeReport()), /schema version/);
+});
+
+function stubSocket(
+  send: (
+    event: string,
+    data: any,
+    ack?: (response: any) => void,
+    fire?: (event: string, ...args: any[]) => void,
+  ) => void,
+) {
+  const listeners = new Map<string, Array<(...args: any[]) => void>>();
+  const fire = (event: string, ...args: any[]) => {
+    for (const listener of [...(listeners.get(event) || [])])
+      listener(...args);
+  };
+  const socket = {
+    connected: true,
+    once(event: string, listener: (...args: any[]) => void) {
+      const wrapped = (...args: any[]) => {
+        const list = listeners.get(event) || [];
+        const index = list.indexOf(wrapped);
+        if (index >= 0) list.splice(index, 1);
+        listener(...args);
+      };
+      (wrapped as any).original = listener;
+      listeners.set(event, [...(listeners.get(event) || []), wrapped]);
+    },
+    off(event: string, listener: (...args: any[]) => void) {
+      const list = listeners.get(event) || [];
+      listeners.set(
+        event,
+        list.filter(
+          (item) => item !== listener && (item as any).original !== listener,
+        ),
+      );
+    },
+    emit(event: string, data: any, ack?: (response: any) => void) {
+      send(event, data, ack, fire);
+    },
+  };
+  return { socket: socket as any, fire };
+}
+
+test("benchmark command outcomes separate rejected, timeout and transport errors", async () => {
+  const accepted = stubSocket((_event, _data, ack) => ack?.({ ok: true }));
+  assert.equal(
+    (await sendCommand(accepted.socket, { type: "answer" })).outcome,
+    "accepted",
+  );
+
+  const rejected = stubSocket((_event, _data, ack) =>
+    ack?.({ ok: false, error: "stale turn" }),
+  );
+  const rejectedResult = await sendCommand(rejected.socket, { type: "answer" });
+  assert.equal(rejectedResult.outcome, "rejected");
+  assert.equal(rejectedResult.error, "stale turn");
+
+  const timedOut = stubSocket(() => {});
+  const timeoutResult = await sendCommand(timedOut.socket, { type: "answer" }, 10);
+  assert.equal(timeoutResult.outcome, "timeout");
+
+  const disconnected = stubSocket((_event, _data, _ack, fire) => {
+    fire?.("disconnect", "transport close");
+  });
+  const transportResult = await sendCommand(disconnected.socket, {
+    type: "answer",
+  });
+  assert.equal(transportResult.outcome, "transport_error");
+  assert.match(transportResult.error || "", /transport close/);
+
+  const offline = stubSocket(() => {});
+  offline.socket.connected = false;
+  assert.equal(
+    (await sendCommand(offline.socket, { type: "answer" })).outcome,
+    "transport_error",
+  );
+
+  const throwing = stubSocket(() => {
+    throw new Error("write failed");
+  });
+  const throwResult = await sendCommand(throwing.socket, { type: "answer" });
+  assert.equal(throwResult.outcome, "transport_error");
+  assert.match(throwResult.error || "", /write failed/);
+
+  assert.deepEqual(
+    tallyCommandOutcomes([
+      { outcome: "accepted" },
+      { outcome: "rejected" },
+      { outcome: "rejected" },
+      { outcome: "timeout" },
+      { outcome: "transport_error" },
+    ]),
+    { accepted: 1, rejected: 2, timeouts: 1, transportErrors: 1 },
+  );
+});
+
+test("burst benchmark accounts for rejections separately from timeouts and transport errors", async () => {
+  const config: Config = {
+    ...baseConfig,
+    label: "burst-accounting",
+    players: [2],
+    workloads: ["burst"],
+    burstRounds: 1,
+    burstIntervalMs: 100,
+    burstSubmissions: 3,
+  };
+  const result = await runOnce(config, 2, "burst", 1);
+  assert.equal(result.rounds, 1);
+  assert.equal(result.acceptedCommands, 3);
+  assert.equal(result.rejectedCommands, 4);
+  assert.equal(result.timedOutCommands, 0);
+  assert.equal(result.transportErrors, 0);
+  assert.equal(result.latencySamples, 3);
 });
 
 test("compareReports prints mode-appropriate metrics only", () => {
@@ -195,6 +322,10 @@ test("compareReports prints mode-appropriate metrics only", () => {
     );
     assert.match(performanceOutput, /uninstrumented performance/);
     assert.match(performanceOutput, /CPU %/);
+    assert.match(performanceOutput, /Accepted commands/);
+    assert.match(performanceOutput, /Rejected commands/);
+    assert.match(performanceOutput, /Timed-out commands/);
+    assert.match(performanceOutput, /Transport errors/);
     assert.doesNotMatch(performanceOutput, /SQL queries/);
 
     const auditBefore = makeReport({
@@ -212,6 +343,8 @@ test("compareReports prints mode-appropriate metrics only", () => {
     );
     assert.match(auditOutput, /instrumented SQL audit/);
     assert.match(auditOutput, /Point SQL reads/);
+    assert.match(auditOutput, /Timed-out commands/);
+    assert.match(auditOutput, /Transport errors/);
     assert.doesNotMatch(auditOutput, /CPU %/);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });

@@ -351,7 +351,9 @@ export class Room {
       game: this.game,
       lastResult: this.lastResult,
       paused: this.paused,
+      pauseReason: this.pauseReason,
       remaining: this.remaining,
+      used: this.used,
     };
     const old = this.match;
     this.lastResult = {
@@ -383,6 +385,26 @@ export class Room {
           );
     } catch (error) {
       Object.assign(this, previous);
+      try {
+        // The failed transaction rolled back to the last committed snapshot.
+        // Restore game state from SQLite so pre-finish mutations inside the
+        // action or timer cannot survive in memory.
+        const committed = this.store.load();
+        if (
+          committed?.match &&
+          committed.match.id === old.id &&
+          committed.game
+        ) {
+          this.match = committed.match;
+          this.used = committed.used || {};
+          this.lastResult = committed.lastResult ?? null;
+          const game = makeGame(committed.match.game, this.context());
+          game.s = committed.game;
+          this.game = game;
+        }
+      } catch {
+        Object.assign(this, previous);
+      }
       throw error;
     }
   }

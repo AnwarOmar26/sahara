@@ -173,6 +173,122 @@ test("failed reward transaction rolls back points, match status, snapshot and li
   assert.equal(db.points(ids[1]), 1);
   db.close();
 });
+test("failed Taboo completion restores committed turn state, private card and rewards", () => {
+  const { room, db, ids, start, advance } = setup();
+  start("taboo", { turns: 2 });
+  const matchId = room.match.id;
+  const act = (type: string) =>
+    room.command(ids[0], { type, matchId, key: room.key() });
+  act("next");
+  act("correct");
+  advance(10000);
+  assert.equal(room.game!.s.phase, "between");
+  assert.deepEqual(room.game!.s.teamScores, [1, 0]);
+  act("next");
+  assert.equal(room.game!.s.phase, "turn");
+  assert.equal(room.game!.s.turn, 1);
+  const beforeState = structuredClone(room.game!.s);
+  const beforeUsed = structuredClone(room.used);
+  const card = beforeState.card;
+  db.db.exec(
+    "CREATE TRIGGER fail_taboo_reward BEFORE INSERT ON rewards BEGIN SELECT RAISE(ABORT,'simulated disk failure'); END;",
+  );
+  assert.throws(() => advance(10000), /simulated disk failure/);
+  assert.equal(room.match.id, matchId);
+  assert.equal(room.lastResult, null);
+  assert.deepEqual(room.game!.s, beforeState);
+  assert.deepEqual(room.used, beforeUsed);
+  assert.deepEqual(db.load().game, beforeState);
+  assert.deepEqual(db.load().used, beforeUsed);
+  assert.equal(db.load().match.id, matchId);
+  assert.equal(
+    db.history().find((match) => match.id === matchId)?.status,
+    "running",
+  );
+  assert.equal(room.game!.c.settings.turns, 2);
+  assert.equal(room.game!.c.settings, room.match.settings);
+  const speaker = (room.game as any).speaker();
+  assert.equal(speaker, ids[1]);
+  assert.deepEqual(room.view(speaker).game.card, card);
+  const guesser = room.game!.s.teams[room.game!.s.turn % 2].find(
+    (id: string) => id !== speaker,
+  )!;
+  assert.ok(!JSON.stringify(room.view(guesser).game).includes(card.word));
+  db.db.exec("DROP TRIGGER fail_taboo_reward");
+  room.tick();
+  assert.equal(room.match, null);
+  assert.equal(room.game, null);
+  assert.equal(room.lastResult!.cancelled, false);
+  assert.deepEqual(room.lastResult!.winners, [ids[0], ids[2]]);
+  assert.deepEqual(
+    ids.slice(0, 4).map((id) => db.points(id)),
+    [1, 0, 1, 0],
+  );
+  assert.equal(
+    db.history().find((match) => match.id === matchId)?.status,
+    "completed",
+  );
+  assert.equal(db.load().match, null);
+  assert.deepEqual(db.load().lastResult.winners, [ids[0], ids[2]]);
+  db.close();
+});
+test("failed Telephone final scoring rolls back scores and keeps reveal state", () => {
+  const { room, db, ids, start, advance } = setup();
+  start("telephone", {});
+  const matchId = room.match.id;
+  for (let i = 0; i < 4; i++) advance(90000);
+  assert.equal(room.game!.s.phase, "reveal");
+  const lastChain = room.game!.s.chains.length - 1;
+  const lastStep = room.game!.s.chains[0].steps.length - 1;
+  while (
+    room.game!.s.revealChain !== lastChain ||
+    room.game!.s.revealStep !== lastStep
+  )
+    room.command(ids[0], { type: "revealNext", matchId, key: room.key() });
+  db.db.exec(
+    "CREATE TRIGGER fail_telephone_reward BEFORE INSERT ON rewards BEGIN SELECT RAISE(ABORT,'simulated disk failure'); END;",
+  );
+  assert.throws(
+    () =>
+      room.command(ids[0], {
+        type: "finish",
+        winners: [ids[0], ids[1]],
+        matchId,
+        key: room.key(),
+      }),
+    /simulated disk failure/,
+  );
+  assert.equal(room.match.id, matchId);
+  assert.equal(room.lastResult, null);
+  assert.equal(room.game!.s.phase, "reveal");
+  assert.deepEqual(
+    ids.slice(0, 4).map((id) => room.game!.s.scores[id]),
+    [0, 0, 0, 0],
+  );
+  assert.deepEqual(
+    ids.slice(0, 4).map((id) => db.load().game.scores[id]),
+    [0, 0, 0, 0],
+  );
+  assert.equal(
+    db.history().find((match) => match.id === matchId)?.status,
+    "running",
+  );
+  db.db.exec("DROP TRIGGER fail_telephone_reward");
+  room.command(ids[0], {
+    type: "finish",
+    winners: [ids[0], ids[1]],
+    matchId,
+    key: room.key(),
+  });
+  assert.equal(room.match, null);
+  assert.deepEqual(room.lastResult!.winners, [ids[0], ids[1]]);
+  assert.deepEqual(
+    ids.slice(0, 4).map((id) => db.points(id)),
+    [1, 1, 0, 0],
+  );
+  assert.deepEqual(db.load().lastResult.winners, [ids[0], ids[1]]);
+  db.close();
+});
 
 test("wrong host code leaves no orphan player; offline host recovery requires laptop code", () => {
   const { room, ids, db } = setup();
