@@ -37,7 +37,15 @@ export class SessionStateError extends Error {
   }
 }
 
-const roomCode = () => {
+export class SessionDisposedError extends Error {
+  readonly code = "SESSION_DISPOSED";
+  constructor() {
+    super("The session manager has been disposed.");
+    this.name = "SessionDisposedError";
+  }
+}
+
+export const createRoomCode = () => {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const bytes = randomBytes(8);
   return Array.from(bytes, (byte) => alphabet[byte % alphabet.length]).join("");
@@ -48,6 +56,8 @@ export class SingleSessionManager {
   private current: ManagedSession | null = null;
   private transition: SessionState = "closed";
   private closing: Promise<void> | null = null;
+  private disposal: Promise<void> | null = null;
+  private disposed = false;
   private readonly timer: NodeJS.Timeout | null;
   private readonly now: () => number;
   private readonly onError: (error: unknown) => void;
@@ -64,20 +74,37 @@ export class SingleSessionManager {
     this.timer?.unref();
   }
 
+  private expireCurrent() {
+    const session = this.current;
+    if (
+      this.disposed ||
+      this.transition !== "active" ||
+      !session ||
+      session.expiresAt === null ||
+      this.now() < session.expiresAt
+    )
+      return;
+    // Deny access and enter closing before asynchronous resource cleanup starts.
+    void this.closeSession(session, "expired").catch(this.onError);
+  }
+
   get state(): SessionState {
+    this.expireCurrent();
     return this.transition;
   }
 
   get active(): ManagedSession | null {
-    return this.transition === "active" ? this.current : null;
+    this.expireCurrent();
+    return !this.disposed && this.transition === "active" ? this.current : null;
   }
 
-  create(): ManagedSession {
+  create(code = createRoomCode()): ManagedSession {
+    if (this.disposed) throw new SessionDisposedError();
+    this.expireCurrent();
     if (this.transition !== "closed") throw new SessionStateError();
     // The factory is synchronous. No other creation can interleave before the
     // active record is installed, including Promise-based concurrent callers.
     const createdAt = this.now();
-    const code = roomCode();
     const resources = this.options.factory(code);
     const session: ManagedSession = {
       ...resources,
@@ -92,42 +119,46 @@ export class SingleSessionManager {
     return session;
   }
 
-  touch(session: ManagedSession) {
-    if (this.active === session) session.lastActivityAt = this.now();
+  touch(session: ManagedSession): boolean {
+    if (this.active !== session) return false;
+    session.lastActivityAt = this.now();
+    return true;
   }
 
-  connectionOpened(session: ManagedSession) {
-    if (this.active !== session) return;
+  connectionOpened(session: ManagedSession): boolean {
+    if (!this.touch(session)) return false;
     session.connections++;
-    this.touch(session);
+    return true;
   }
 
-  connectionClosed(session: ManagedSession) {
-    if (this.active !== session) return;
+  connectionClosed(session: ManagedSession): boolean {
+    if (!this.touch(session)) return false;
     session.connections = Math.max(0, session.connections - 1);
-    this.touch(session);
+    return true;
   }
 
   sweep(): Promise<void> {
+    if (this.disposed) return Promise.resolve();
+    // Reading active also starts expiration cleanup at the exact TTL boundary.
     const session = this.active;
-    if (!session) return Promise.resolve();
-    const now = this.now();
-    if (session.expiresAt !== null && now >= session.expiresAt)
-      return this.close("expired");
+    if (!session) return this.closing ?? Promise.resolve();
     if (
       this.options.idleMs > 0 &&
       session.connections === 0 &&
-      now - session.lastActivityAt >= this.options.idleMs
+      this.now() - session.lastActivityAt >= this.options.idleMs
     )
-      return this.close("abandoned");
+      return this.closeSession(session, "abandoned");
     return Promise.resolve();
   }
 
-  close(reason: SessionCloseReason = "shutdown"): Promise<void> {
+  private closeSession(
+    session: ManagedSession,
+    reason: SessionCloseReason,
+  ): Promise<void> {
     void reason;
-    if (this.transition === "closed") return Promise.resolve();
+    if (this.current !== session) return Promise.resolve();
     if (this.transition === "closing") return this.closing!;
-    const session = this.current!;
+    if (this.transition === "closed") return Promise.resolve();
     this.transition = "closing";
     this.closing = (async () => {
       try {
@@ -141,8 +172,16 @@ export class SingleSessionManager {
     return this.closing;
   }
 
-  async dispose() {
+  close(reason: SessionCloseReason = "shutdown"): Promise<void> {
+    const session = this.current;
+    return session ? this.closeSession(session, reason) : Promise.resolve();
+  }
+
+  dispose(): Promise<void> {
+    if (this.disposal) return this.disposal;
+    this.disposed = true;
     if (this.timer) clearInterval(this.timer);
-    await this.close("shutdown");
+    this.disposal = this.close("shutdown");
+    return this.disposal;
   }
 }

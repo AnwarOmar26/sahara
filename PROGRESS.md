@@ -7,13 +7,23 @@
 - Recent gameplay included 2v2 Thirty, dated Career clues, judge replacements and a 50-point wrong-buzz penalty in Career. Fastest Finger questions are judge-only.
 - Environment re-verified on `dev`: Node 26.13.0, npm 11.20.0 (`npm.cmd`; `npm.ps1` blocked by PowerShell execution policy), Git 2.56.0, Chrome 159, Playwright 1.65, Python 3.14.5, ripgrep. All 9 project-local skills under `.agents/skills` are exposed by the current harness. GitHub CLI (`gh`) is absent from PATH; not required for local work. Physical phone coverage remains unverified. [TESTING.md](TESTING.md) records an older run.
 
+## Completed: Phase 3A independent-review corrections (2026-12-31)
+
+- Reproduced the independent review against `f7150d6` with isolated tests: all eight initial regressions failed for the expected reasons (orphaned QR session, stale delayed response, lazy expiration, non-terminal/non-identical disposal, fixed cloud host-code override, missing bounded/global limiter, unverified proxy trust and over-broad Origin rejection). A ninth regression now guards against forwarded-header spoofing without proxy trust.
+- QR generation now finishes before session installation. QR failure leaves the manager closed, a concurrent winner causes a stale request to return `409`, and no asynchronous work follows installation. Cleanup is identity-checked so old work cannot close or mutate a replacement.
+- Absolute TTL is checked by `active` and `state` at lifecycle, transport and activity boundaries. Expiration synchronously enters `closing`, denies activity and blocks creation until cleanup completes; periodic sweeps remain responsible for unattended cleanup. Manager disposal is idempotent, stops its timer and permanently rejects further creation.
+- Every cloud factory now generates a fresh 192-bit random host credential and ignores the LAN `hostCode` override. LAN development/test behavior is unchanged.
+- Added `AuthenticationAttempts`: expiring fixed-window per-IP and global budgets, a 1,000-entry cap with eviction, and successful per-client reset without resetting the global budget. Defaults are 10/client and 100/global per minute. Forwarded addresses are ignored unless `SAHARA_TRUST_PROXY=render` and platform-provided `RENDER=true` are both present, in which case Express one-hop `req.ip` handling is enabled.
+- Cloud Host validation remains global. Health, static assets and read-only discovery allow missing/foreign Origin headers; sensitive session creation requires the exact configured HTTPS Origin. Cloud Socket.IO gameplay remains fully disabled pending Phase 3B.
+- Verification: `npm run check` built the UI and passed 121/121 server/game tests; `npm run test:browser` passed 6/6 scenarios on the fresh build. No deployment or Render resource/public-network test was performed.
+
 ## Completed: Cloud hosting foundation and session lifecycle — Phase 3A (2026-12-31)
 
 - Added explicit `lan` and `cloud` modes with LAN still the default. Centralized validation covers Render's `PORT`, a required canonical HTTPS public origin (`RENDER_EXTERNAL_URL` fallback), a required SHA-256 Access Code hash, absolute session TTL, abandoned-session timeout and cleanup frequency. Cloud startup fails before listening when security configuration is missing or invalid. Placeholder-only examples and operator guidance are in [.env.example](.env.example) and [CLOUD.md](CLOUD.md); no credentials or deployment configuration were added.
 - `SingleSessionManager` owns `closed`, `active` and `closing` states. Synchronous resource construction/installation makes creation atomic under concurrent callers. Closing is idempotent and blocks replacement until cleanup finishes. Every creation receives a fresh Room, in-memory Store, random host credential and temporary Room Code. Cloud process restart starts closed; file-backed cloud stores are rejected.
 - Cloud `POST /api/session` accepts the shared Access Code only while closed, rate-limits attempts, and returns a `no-store` creator response with Room Code, HTTPS invitation, QR, per-session host bootstrap credential and expiration. The shared code cannot replace or claim an active session. `GET /health` returns only `{ "status": "ok" }`.
 - Session teardown stops room timers, detaches room callbacks, disconnects only that session's sockets, clears request/join-attempt state and synchronization baselines, disposes identities/host credentials and closes SQLite. Absolute expiration applies with connected players; abandoned cleanup applies only after inactivity with no sockets. Existing LAN gameplay, scoring, synchronization, recovery and file-backed development behavior remain intact.
-- Cloud HTTP Host/Origin checks use the configured public origin and do not reuse the LAN private-IP boundary. All cloud Socket.IO gameplay connections are denied in both transport and connection guards until Phase 3B. No Room Code authentication, creator browser binding, cloud UI, Android hosting, multiple rooms or deployment was implemented.
+- Cloud HTTP Host checks use the configured public origin and do not reuse the LAN private-IP boundary. Public health/static/discovery resources do not require Origin; sensitive creation requires the exact configured Origin. All cloud Socket.IO gameplay connections are denied in both transport and connection guards until Phase 3B. No Room Code authentication, creator browser binding, cloud UI, Android hosting, multiple rooms or deployment was implemented.
 - Added 11 focused regressions in [tests/hosting.test.ts](tests/hosting.test.ts) for mode/configuration validation, atomic and concurrent creation, asynchronous closing, resource/identity isolation, expiration, abandonment, minimal health, Access Code creation/takeover rejection, cloud socket denial, real socket/SQLite cleanup and in-memory enforcement.
 - Verification: `npm run check` built the UI and passed 112/112 server/game tests; `npm run test:browser` passed 6/6 scenarios on the fresh build. No Render Free resource or public-network measurement was performed.
 
@@ -60,7 +70,7 @@
 
 ## Next task
 
-**Stop for independent review of Phase 3A cloud hosting foundation and session lifecycle.** Do not start Phase 3B authentication, enable cloud gameplay, deploy, add multiple rooms or implement Android hosting yet. Phase 2C drawing protocol work also remains deferred.
+**Stop for independent follow-up review of the Phase 3A corrections.** Do not start Phase 3B authentication, enable cloud gameplay, deploy, add multiple rooms or implement Android hosting yet. Phase 2C drawing protocol work also remains deferred.
 
 ## Open work and decisions
 

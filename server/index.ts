@@ -12,10 +12,13 @@ import { Room } from "./room.ts";
 import { Store } from "./store.ts";
 import { ConfigError, loadConfig, type AppConfig } from "./config.ts";
 import {
+  createRoomCode,
+  SessionDisposedError,
   SessionStateError,
   SingleSessionManager,
   type ManagedSession,
 } from "./session.ts";
+import { AuthenticationAttempts } from "./auth-attempts.ts";
 
 export function privateIP(value: string) {
   const ip = value.replace(/^::ffff:/, "");
@@ -83,6 +86,8 @@ export function createApp(options: CreateAppOptions = {}) {
   const publicOrigin = config.publicOrigin;
   const app = express();
   app.disable("x-powered-by");
+  // Express parses forwarded addresses only for an explicitly verified Render deployment.
+  if (config.trustProxy) app.set("trust proxy", 1);
   const http = createServer(app);
   const runtimes = new Map<Room, SessionRuntime>();
   let manager: SingleSessionManager;
@@ -121,8 +126,7 @@ export function createApp(options: CreateAppOptions = {}) {
   app.use((req, res, next) => {
     if (
       (!cloud && !privateIP(req.socket.remoteAddress || "")) ||
-      !allowedHost(req.headers.host || "") ||
-      (cloud && !allowedOrigin(req.headers.origin, req.headers.host))
+      !allowedHost(req.headers.host || "")
     )
       return res.status(403).send(cloud ? "Forbidden" : "LAN only");
     res.setHeader(
@@ -201,9 +205,7 @@ export function createApp(options: CreateAppOptions = {}) {
       try {
         room = new Room(
           store,
-          cloud
-            ? (options.hostCode ?? randomBytes(24).toString("base64url"))
-            : lanHostCode(),
+          cloud ? randomBytes(24).toString("base64url") : lanHostCode(),
         );
       } catch (error) {
         store.close();
@@ -390,37 +392,43 @@ export function createApp(options: CreateAppOptions = {}) {
     });
   });
 
-  const accessAttempts = new Map<string, { at: number; n: number }>();
+  const accessAttempts = new AuthenticationAttempts();
   app.post(
     "/api/session",
+    (req, res, next) => {
+      if (!cloud) return res.status(404).json({ error: "Not found" });
+      // Health, static assets and read-only discovery are public. Creation is a
+      // sensitive browser operation and requires the exact configured Origin.
+      if (req.headers.origin !== publicOrigin)
+        return res.status(403).send("Forbidden");
+      next();
+    },
     express.json({ limit: "4kb", strict: true }),
     async (req, res, next) => {
-      if (!cloud) return res.status(404).json({ error: "Not found" });
       res.set("Cache-Control", "no-store");
       if (manager.state !== "closed")
         return res.status(409).json({ error: "Session already active" });
-      const ip = req.socket.remoteAddress || "unknown";
-      let attempts = accessAttempts.get(ip);
-      if (!attempts || Date.now() - attempts.at > 60000) {
-        attempts = { at: Date.now(), n: 0 };
-        accessAttempts.set(ip, attempts);
-      }
-      if (++attempts.n > 10)
+      // req.ip ignores forwarded headers unless verified Render trust was set above.
+      const ip = req.ip || req.socket.remoteAddress || "unknown";
+      if (!accessAttempts.check(ip))
         return res.status(429).json({ error: "Too many attempts" });
       if (!accessCodeMatches(req.body?.accessCode, config.accessCodeHash!))
         return res.status(401).json({ error: "Unauthorized" });
       try {
-        // Creation and its state transition are synchronous; concurrent HTTP
-        // requests cannot reserve or construct two sessions.
-        const session = manager.create();
-        accessAttempts.delete(ip);
+        const roomCode = createRoomCode();
         const invitation = new URL(publicOrigin!);
-        invitation.searchParams.set("room", session.roomCode);
+        invitation.searchParams.set("room", roomCode);
         const url = invitation.toString();
+        // A QR failure cannot orphan a session. While awaiting, another request
+        // may win creation; this request then conflicts without touching it.
+        const qr = await QRCode.toDataURL(url, { margin: 2, width: 240 });
+        const session = manager.create(roomCode);
+        accessAttempts.accepted(ip);
+        // No await follows installation, so this response cannot become stale.
         res.status(201).json({
           roomCode: session.roomCode,
           url,
-          qr: await QRCode.toDataURL(url, { margin: 2, width: 240 }),
+          qr,
           hostCode: session.room.hostCode,
           expiresAt: session.expiresAt
             ? new Date(session.expiresAt).toISOString()
@@ -429,6 +437,8 @@ export function createApp(options: CreateAppOptions = {}) {
       } catch (error) {
         if (error instanceof SessionStateError)
           return res.status(409).json({ error: "Session already active" });
+        if (error instanceof SessionDisposedError)
+          return res.status(503).json({ error: "Server shutting down" });
         next(error);
       }
     },

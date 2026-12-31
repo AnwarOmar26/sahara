@@ -317,8 +317,8 @@ test("cloud health is minimal and creation requires the shared Access Code", asy
     ...headers,
     Origin: "https://untrusted.example.com",
   });
-  assert.equal(wrongOrigin.status, 403);
-  assert.equal(wrongOrigin.body, "Forbidden");
+  assert.equal(wrongOrigin.status, 200);
+  assert.deepEqual(wrongOrigin.body, { status: "ok" });
   assert.equal(app.manager.state, "closed");
   assert.throws(() => app.room, /No active session/);
 

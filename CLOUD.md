@@ -16,6 +16,7 @@ Configuration is parsed and validated once by `server/config.ts`; invalid cloud 
 | `PORT`                            |         `5050` | Uses Render's assigned port; must be an integer from 1 to 65535.                                                                              |
 | `SAHARA_PUBLIC_ORIGIN`            |          unset | Required canonical HTTPS origin, without a path/query. `RENDER_EXTERNAL_URL` is a fallback.                                                   |
 | `SAHARA_ACCESS_CODE_HASH`         |          unset | Required 64-character SHA-256 hex digest; an optional `sha256:` prefix is accepted. Plaintext Access Codes are not accepted as configuration. |
+| `SAHARA_TRUST_PROXY`              |          unset | Optional `render` only. Also requires cloud mode and Render's own `RENDER=true`; enables Express one-hop proxy parsing for per-client limits. |
 | `SAHARA_SESSION_TTL_MINUTES`      | `0` (disabled) | Default `720`; required to be positive in cloud mode. Absolute maximum session lifetime.                                                      |
 | `SAHARA_SESSION_IDLE_MINUTES`     | `0` (disabled) | Default `60`; required to be positive in cloud mode. Closes only sessions with no connected sockets after inactivity.                         |
 | `SAHARA_CLEANUP_INTERVAL_SECONDS` |           `30` | Cleanup sweep frequency, from 1 to 3600 seconds.                                                                                              |
@@ -40,20 +41,26 @@ Share the generated Access Code only through a trusted private channel. Configur
 
 It does not reveal the operating mode, session state, codes, players or configuration.
 
-In cloud mode, `POST /api/session` with JSON `{ "accessCode": "…" }` creates the sole session while the manager is `closed`. The route uses a small in-memory per-IP attempt limit and returns `401` for an invalid code, `409` while a session is `active` or `closing`, and `201` after creation. A successful response has `Cache-Control: no-store` and contains:
+In cloud mode, `POST /api/session` with JSON `{ "accessCode": "…" }` creates the sole session while the manager is `closed`. This sensitive operation requires an exact `Origin` matching the public HTTPS origin; health, static assets and read-only `/api/info` remain public behind Host validation. The route returns `401` for an invalid code, `403` for a missing/wrong Origin, `409` while a session is `active` or `closing`, and `201` after creation. A successful response has `Cache-Control: no-store` and contains:
 
 - `roomCode`: temporary public joining identifier, not an authorization credential;
 - `url` and `qr`: the public HTTPS invitation with that Room Code;
 - `hostCode`: a newly random per-session bootstrap credential for the creator;
 - `expiresAt`: the absolute expiration timestamp.
 
-The shared Access Code authorizes **creation only while closed**. It cannot replace, inspect or claim an existing session, and it is never used as the host credential. The creator response and invitation are not yet a complete joining flow; Phase 3B must authenticate the creator as host, authorize Room Code joins and host transfer, and protect browser credential storage before gameplay is enabled.
+The shared Access Code authorizes **creation only while closed**. It cannot replace, inspect or claim an existing session, and it is never used as the host credential. Cloud session factories always generate a fresh 192-bit random host credential; the LAN `hostCode` test/development override is never honored in cloud mode.
+
+QR generation completes before session installation. Failure therefore leaves no orphaned session. If another request creates a session while QR generation is pending, the older request returns conflict without exposing stale credentials or closing/modifying the replacement. No asynchronous work occurs after installation.
+
+Authentication uses fixed-window budgets of 10 attempts per client IP and 100 attempts globally per minute. At most 1,000 client entries are retained; expired entries are pruned and the oldest entry is evicted if the cap is reached. Successful authentication clears only that client's per-IP counter, not the global budget. Forwarded headers are ignored by default. On Render, setting `SAHARA_TRUST_PROXY=render` with the platform's own `RENDER=true` enables Express's one-hop proxy handling; the application never parses `X-Forwarded-For` directly.
+
+The creator response and invitation are not yet a complete joining flow; Phase 3B must authenticate the creator as host, authorize Room Code joins and host transfer, and protect browser credential storage before gameplay is enabled.
 
 ## Lifecycle and cleanup
 
-`server/session.ts` owns `closed`, `active` and `closing` states. Creation is synchronous through resource construction and installation, so concurrent callers cannot construct two sessions. `closing` rejects new creation until asynchronous resource cleanup finishes. A close is idempotent while in progress.
+`server/session.ts` owns `closed`, `active` and `closing` states. Creation is synchronous through resource construction and installation, so concurrent callers cannot construct two sessions. `closing` rejects new creation until asynchronous resource cleanup finishes. A close is idempotent while in progress. Disposal is also idempotent but terminal: it stops future sweeps and permanently rejects new creation on that manager.
 
-A periodic sweep closes a session at its absolute TTL even when players are connected. The abandoned-session timeout applies only when there are no connected sockets; connections, disconnections, joins, commands and resyncs update activity. Process shutdown and normal replacement use the same cleanup path. Restarting a cloud process always starts `closed`, with no restored players or scores.
+A periodic sweep closes a session at its absolute TTL even when players are connected. In addition, every `active`/`state` access checks the TTL synchronously: an expired session immediately enters `closing`, denies joins, commands, views, timers and activity updates, and cannot be replaced until cleanup finishes. Cleanup is tied to the expected session identity so stale asynchronous work cannot close a replacement. The abandoned-session timeout applies only when there are no connected sockets; connections, disconnections, joins, commands and resyncs update activity only for an unexpired active session. Process shutdown and normal replacement use the same cleanup path. Restarting a cloud process always starts `closed`, with no restored players or scores.
 
 `server/index.ts` owns the transport-facing session resources. It binds room callbacks and sockets to the specific session that created them, preventing stale events from affecting a replacement. LAN startup still creates its room immediately. Cloud startup does not create a room until an authorized request arrives.
 

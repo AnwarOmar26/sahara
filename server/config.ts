@@ -5,6 +5,7 @@ export type AppConfig = Readonly<{
   port: number;
   publicOrigin: string | null;
   accessCodeHash: string | null;
+  trustProxy: boolean;
   sessionTtlMs: number;
   sessionIdleMs: number;
   cleanupIntervalMs: number;
@@ -117,6 +118,13 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     throw new ConfigError(
       "Cloud session TTL and abandoned-session timeout must be greater than zero.",
     );
+  const proxy = value(env, "SAHARA_TRUST_PROXY");
+  if (proxy && proxy !== "render")
+    throw new ConfigError("SAHARA_TRUST_PROXY may only be set to render.");
+  if (proxy && (!cloud || value(env, "RENDER") !== "true"))
+    throw new ConfigError(
+      "Render proxy trust requires cloud mode and Render's verified RENDER=true environment.",
+    );
   return Object.freeze({
     mode,
     port,
@@ -125,6 +133,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
       cloud,
     ),
     accessCodeHash: accessHash(value(env, "SAHARA_ACCESS_CODE_HASH"), cloud),
+    trustProxy: proxy === "render",
     sessionTtlMs,
     sessionIdleMs,
     cleanupIntervalMs,
