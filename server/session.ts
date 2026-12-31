@@ -54,6 +54,7 @@ export const createRoomCode = () => {
 /** Owns the only session and makes every lifecycle transition synchronous. */
 export class SingleSessionManager {
   private current: ManagedSession | null = null;
+  private installations = 0;
   private transition: SessionState = "closed";
   private closing: Promise<void> | null = null;
   private disposal: Promise<void> | null = null;
@@ -98,10 +99,19 @@ export class SingleSessionManager {
     return !this.disposed && this.transition === "active" ? this.current : null;
   }
 
-  create(code = createRoomCode()): ManagedSession {
+  get generation() {
+    return this.installations;
+  }
+
+  create(
+    code = createRoomCode(),
+    expectedGeneration = this.generation,
+  ): ManagedSession {
     if (this.disposed) throw new SessionDisposedError();
     this.expireCurrent();
-    if (this.transition !== "closed") throw new SessionStateError();
+    // A new session may have opened and closed while a creator awaited its QR.
+    if (this.transition !== "closed" || expectedGeneration !== this.generation)
+      throw new SessionStateError();
     // The factory is synchronous. No other creation can interleave before the
     // active record is installed, including Promise-based concurrent callers.
     const createdAt = this.now();
@@ -115,6 +125,7 @@ export class SingleSessionManager {
       connections: 0,
     };
     this.current = session;
+    this.installations++;
     this.transition = "active";
     return session;
   }
@@ -175,6 +186,10 @@ export class SingleSessionManager {
   close(reason: SessionCloseReason = "shutdown"): Promise<void> {
     const session = this.current;
     return session ? this.closeSession(session, reason) : Promise.resolve();
+  }
+
+  discardUndelivered(session: ManagedSession) {
+    void this.closeSession(session, "abandoned").catch(this.onError);
   }
 
   dispose(): Promise<void> {

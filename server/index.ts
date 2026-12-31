@@ -414,6 +414,12 @@ export function createApp(options: CreateAppOptions = {}) {
         return res.status(429).json({ error: "Too many attempts" });
       if (!accessCodeMatches(req.body?.accessCode, config.accessCodeHash!))
         return res.status(401).json({ error: "Unauthorized" });
+      const generation = manager.generation;
+      let installed: ManagedSession | undefined;
+      const discard = () => {
+        if (installed) manager.discardUndelivered(installed);
+        installed = undefined;
+      };
       try {
         const roomCode = createRoomCode();
         const invitation = new URL(publicOrigin!);
@@ -422,9 +428,17 @@ export function createApp(options: CreateAppOptions = {}) {
         // A QR failure cannot orphan a session. While awaiting, another request
         // may win creation; this request then conflicts without touching it.
         const qr = await QRCode.toDataURL(url, { margin: 2, width: 240 });
-        const session = manager.create(roomCode);
+        if (res.destroyed || res.writableEnded || req.socket.destroyed) return;
+        const session = manager.create(roomCode, generation);
+        installed = session;
+        // A normal response also emits close. Only an unfinished write owns
+        // cleanup, and only for the session installed by this request.
+        res.once("close", discard);
+        res.once("error", discard);
+        res.once("finish", () => {
+          installed = undefined;
+        });
         accessAttempts.accepted(ip);
-        // No await follows installation, so this response cannot become stale.
         res.status(201).json({
           roomCode: session.roomCode,
           url,
@@ -435,8 +449,11 @@ export function createApp(options: CreateAppOptions = {}) {
             : null,
         });
       } catch (error) {
+        discard();
+        if (res.destroyed || req.socket.destroyed) return;
+        if (res.headersSent) return res.destroy();
         if (error instanceof SessionStateError)
-          return res.status(409).json({ error: "Session already active" });
+          return res.status(409).json({ error: "Session changed" });
         if (error instanceof SessionDisposedError)
           return res.status(503).json({ error: "Server shutting down" });
         next(error);

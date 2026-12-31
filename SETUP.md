@@ -4,7 +4,7 @@
 
 Use Git and [Node.js](https://nodejs.org/) 24+ with bundled npm. Windows is the verified environment. Install [Git](https://git-scm.com/downloads) and Node from their official distributions if missing. The original machine reported Git 2.56.0.windows.4, Node 26.13.0 and npm 11.20.0. These are observed versions, not exact pins. No separate database service is required.
 
-From the project root, check for uncommitted work before switching branches.
+From the project root, check for uncommitted work before switching branches. Use `dev` for all development and fixes. Preserve `main` permanently at the original LAN release `v0.1.0`. The future `production` branch will be created from an approved `dev` commit for Render Auto-Deploy only when deployment is authorized. See [CLOUD.md](CLOUD.md).
 
 ```sh
 git status -sb

@@ -63,11 +63,12 @@ async function launch(options: Parameters<typeof createApp>[0] = {}) {
     route: string,
     body?: unknown,
     requestHeaders: Record<string, string> = headers,
+    signal?: AbortSignal,
   ) =>
     new Promise<{ status: number; body: any }>((resolve, reject) => {
       const req = httpRequest(
         new URL(route, address),
-        { method, headers: requestHeaders },
+        { method, headers: requestHeaders, signal },
         (res) => {
           let text = "";
           res.setEncoding("utf8");
@@ -106,35 +107,156 @@ test("QR generation failure does not orphan a newly created session", async () =
   }
 });
 
-test("a delayed QR response cannot expose a stale session or alter its replacement", async () => {
+function delayQR() {
   let markStarted!: () => void;
   const started = new Promise<void>((resolve) => (markStarted = resolve));
   let release!: (qr: string) => void;
   const qr = new Promise<string>((resolve) => (release = resolve));
   const originalQr = QRCode.toDataURL;
   QRCode.toDataURL = (() => {
+    QRCode.toDataURL = originalQr;
     markStarted();
     return qr;
   }) as any;
+  return {
+    started,
+    release: () => {
+      QRCode.toDataURL = originalQr;
+      release("data:image/png;base64,delayed");
+    },
+  };
+}
+
+test("a delayed QR response cannot expose a stale session or alter its replacement", async () => {
   const { app, call } = await launch();
-  let replacement: any;
+  const qr = delayQR();
   try {
     const pending = call("POST", "/api/session", { accessCode });
-    await started;
-    const original = app.manager.active;
-    if (original) await app.manager.close();
-    replacement = app.manager.create();
-    release("data:image/png;base64,delayed");
+    await qr.started;
+    const replacement = app.manager.create();
+    qr.release();
     const response = await pending;
     assert.equal(response.status, 409);
     assert.equal(app.manager.active, replacement);
     assert.equal(response.body.hostCode, undefined);
   } finally {
-    if (release) release("data:image/png;base64,cleanup");
-    QRCode.toDataURL = originalQr;
+    qr.release();
     await app.close();
   }
 });
+
+test("a delayed creator cannot reopen the room after a winner creates and closes", async () => {
+  const { app, call } = await launch();
+  const qr = delayQR();
+  try {
+    const create = () => call("POST", "/api/session", { accessCode });
+    const pending = create();
+    await qr.started;
+    assert.equal((await create()).status, 201);
+    await app.manager.close();
+    qr.release();
+    const stale = await pending;
+    assert.equal(stale.status, 409);
+    assert.equal(stale.body.hostCode, undefined);
+    assert.equal(app.manager.state, "closed");
+    assert.equal((await create()).status, 201);
+  } finally {
+    qr.release();
+    await app.close();
+  }
+});
+
+test("creator disconnect during QR generation leaves the slot available", async () => {
+  const { app, call, headers } = await launch();
+  const qr = delayQR();
+  const abort = new AbortController();
+  const closed = new Promise<void>((resolve) =>
+    app.http.prependOnceListener("request", (_, res) =>
+      res.once("close", resolve),
+    ),
+  );
+  try {
+    const failed = assert.rejects(
+      call("POST", "/api/session", { accessCode }, headers, abort.signal),
+      { name: "AbortError" },
+    );
+    await qr.started;
+    abort.abort();
+    await Promise.all([failed, closed]);
+    qr.release();
+    await new Promise<void>((resolve) => setImmediate(resolve));
+    assert.equal(app.manager.state, "closed");
+    assert.equal(
+      (await call("POST", "/api/session", { accessCode })).status,
+      201,
+    );
+  } finally {
+    abort.abort();
+    qr.release();
+    await app.close();
+  }
+});
+
+test("a synchronous creator response failure releases the room for retry", async () => {
+  const { app, call } = await launch();
+  app.http.prependOnceListener("request", (_, res) => {
+    const end = res.end;
+    res.end = () => {
+      res.end = end;
+      throw new Error("simulated response failure");
+    };
+  });
+  try {
+    const create = () => call("POST", "/api/session", { accessCode });
+    const failed = await create();
+    assert.equal(failed.status, 500);
+    assert.equal(failed.body.hostCode, undefined);
+    assert.equal(app.manager.state, "closed");
+    assert.equal((await create()).status, 201);
+    assert.ok(app.manager.active);
+  } finally {
+    await app.close();
+  }
+});
+
+for (const replace of [false, true]) {
+  test(`unfinished creator response cleans up only its session (replacement: ${replace})`, async () => {
+    const { app, call, headers } = await launch();
+    const abort = new AbortController();
+    let writing!: () => void;
+    const started = new Promise<void>((resolve) => (writing = resolve));
+    const closed = new Promise<void>((resolve) => {
+      app.http.prependOnceListener("request", (_, res) => {
+        res.once("close", resolve);
+        // Stall the HTTP write after installation, before the finish event.
+        res.end = () => {
+          writing();
+          return res;
+        };
+      });
+    });
+    try {
+      const failed = assert.rejects(
+        call("POST", "/api/session", { accessCode }, headers, abort.signal),
+        { name: "AbortError" },
+      );
+      await started;
+      const original = app.manager.active!;
+      assert.ok(original.room.hostCode);
+      if (replace) await app.manager.close();
+      const replacement = replace ? app.manager.create() : null;
+      abort.abort();
+      await Promise.all([failed, closed]);
+      assert.equal(app.manager.active, replacement);
+      assert.equal(original.room.hostCode, "");
+      assert.throws(() => original.store.history());
+      if (replacement) assert.ok(replacement.room.hostCode);
+    } finally {
+      abort.abort();
+      await app.close();
+    }
+  });
+}
 
 test("absolute expiration is enforced at active and activity boundaries", async () => {
   const { manager, advance } = managerFixture(100);

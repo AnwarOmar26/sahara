@@ -3,9 +3,16 @@
 ## Baseline
 
 - One public baseline commit `697629c` introduced all 11 games, LAN joining, phone hosting and judging, optional display, reconnects, session scoring, local content and automated tests. Earlier development predates Git history.
-- `main` is stable at annotated tag `v0.1.0`. `dev` started there and carries this documentation handover. The package metadata version is separate from Git releases.
+- Permanently preserve `main` at `v0.1.0` for the original LAN game. All ongoing development and fixes belong on `dev`. Reserve `production` for stable online releases via Render Auto-Deploy. Create it from the approved `dev` commit only when deployment is authorized. It has not been created.
 - Recent gameplay included 2v2 Thirty, dated Career clues, judge replacements and a 50-point wrong-buzz penalty in Career. Fastest Finger questions are judge-only.
 - Environment re-verified on `dev`: Node 26.13.0, npm 11.20.0 (`npm.cmd`; `npm.ps1` blocked by PowerShell execution policy), Git 2.56.0, Chrome 159, Playwright 1.65, Python 3.14.5, ripgrep. All 9 project-local skills under `.agents/skills` are exposed by the current harness. GitHub CLI (`gh`) is absent from PATH; not required for local work. Physical phone coverage remains unverified. [TESTING.md](TESTING.md) records an older run.
+
+## Completed: Phase 3A asynchronous creation safeguards (2026-12-31)
+
+- Reproduced three failures on `24422f5` before editing the implementation. A disconnected QR requester or interrupted HTTP write could orphan a session. A delayed creator could reopen the room after an intervening session closed.
+- Creation now checks connection liveness after QR generation and verifies the lifecycle generation synchronously at installation. An intervening installation makes a pending request stale even after closure. A failed response discards only its own session through identity-checked teardown.
+- Added five [regression tests](tests/hosting-review.test.ts) covering delayed creation after closure, disconnect during QR generation, a synchronous write failure, interrupted delivery and replacement isolation. `npm run check` built the UI and passed 126/126 tests. `npm run test:browser` passed 6/6.
+- HTTP completion cannot confirm browser receipt beyond the transport handoff. The abandoned-session timeout still covers that case. No Phase 3B work or deployment was performed.
 
 ## Completed: Phase 3A independent-review corrections (2026-12-31)
 
@@ -70,7 +77,7 @@
 
 ## Next task
 
-**Stop for independent follow-up review of the Phase 3A corrections.** Do not start Phase 3B authentication, enable cloud gameplay, deploy, add multiple rooms or implement Android hosting yet. Phase 2C drawing protocol work also remains deferred.
+**Stop for approval before Phase 3B authentication.** Keep cloud gameplay disabled. Do not create `production`, deploy, add multiple rooms or implement Android hosting. Phase 2C drawing protocol work also remains deferred.
 
 ## Open work and decisions
 

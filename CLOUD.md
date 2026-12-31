@@ -1,5 +1,9 @@
 # Cloud hosting foundation — Phase 3A
 
+## Release workflow
+
+Permanently preserve `main` at `v0.1.0` for the original LAN game. Develop and verify every change on `dev`. Once deployment is approved, create `production` from the approved `dev` commit and connect Render Auto-Deploy only to `production`. Future updates to that branch will publish stable online releases. No production branch or deployment is configured in Phase 3A.
+
 ## Current boundary
 
 Sahara now has explicit `lan` and `cloud` modes. **LAN remains the default and retains the existing trusted-Wi-Fi behavior.** Cloud mode is a lifecycle foundation, not a playable deployment: all cloud Socket.IO gameplay connections are rejected until Phase 3B adds creator, player and reconnection authentication. Do not bypass that guard.
@@ -50,7 +54,9 @@ In cloud mode, `POST /api/session` with JSON `{ "accessCode": "…" }` creates t
 
 The shared Access Code authorizes **creation only while closed**. It cannot replace, inspect or claim an existing session, and it is never used as the host credential. Cloud session factories always generate a fresh 192-bit random host credential; the LAN `hostCode` test/development override is never honored in cloud mode.
 
-QR generation completes before session installation. Failure therefore leaves no orphaned session. If another request creates a session while QR generation is pending, the older request returns conflict without exposing stale credentials or closing/modifying the replacement. No asynchronous work occurs after installation.
+Each authorized request records the manager's generation before awaiting QR generation. A failed QR or a detected disconnect leaves the slot free. Every successful installation advances the generation. A delayed request returns `409` if another session was installed in the meantime, even if it has already closed.
+
+If writing the creator response throws, emits an error or closes before HTTP `finish`, cleanup discards only the session created by that request. After `finish`, a normal connection close leaves the session active. This boundary confirms handoff to the server's transport. It cannot prove the browser received the credentials. The abandoned-session timeout remains the fallback for loss after handoff.
 
 Authentication uses fixed-window budgets of 10 attempts per client IP and 100 attempts globally per minute. At most 1,000 client entries are retained; expired entries are pruned and the oldest entry is evicted if the cap is reached. Successful authentication clears only that client's per-IP counter, not the global budget. Forwarded headers are ignored by default. On Render, setting `SAHARA_TRUST_PROXY=render` with the platform's own `RENDER=true` enables Express's one-hop proxy handling; the application never parses `X-Forwarded-For` directly.
 
