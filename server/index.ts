@@ -1,7 +1,7 @@
 import express from "express";
 import { createServer } from "node:http";
 import { networkInterfaces } from "node:os";
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,6 +10,13 @@ import { ViewStream } from "../shared/sync.ts";
 import QRCode from "qrcode";
 import { Room } from "./room.ts";
 import { Store } from "./store.ts";
+import { ConfigError, loadConfig, type AppConfig } from "./config.ts";
+import {
+  SessionStateError,
+  SingleSessionManager,
+  type ManagedSession,
+} from "./session.ts";
+
 export function privateIP(value: string) {
   const ip = value.replace(/^::ffff:/, "");
   return (
@@ -21,6 +28,7 @@ export function privateIP(value: string) {
     /^169\.254\./.test(ip)
   );
 }
+
 export function lanAddresses(interfaces = networkInterfaces()) {
   const rank = (name: string) =>
     /(wi-?fi|wlan|wireless)/i.test(name)
@@ -44,72 +52,115 @@ export function lanAddresses(interfaces = networkInterfaces()) {
     .sort((a, b) => a.rank - b.rank)
     .map((i) => i.address);
 }
-export function createApp(
-  options: { db?: string; hostCode?: string; port?: number } = {},
-) {
-  const port = options.port ?? 5050;
+
+type CreateAppOptions = {
+  db?: string;
+  hostCode?: string;
+  port?: number;
+  config?: AppConfig;
+};
+
+type SessionRuntime = {
+  sockets: Set<Socket>;
+  joinAttempts: Map<string, { at: number; n: number }>;
+  timer: NodeJS.Timeout;
+};
+
+const accessCodeMatches = (candidate: unknown, expectedHex: string) => {
+  if (typeof candidate !== "string" || candidate.length > 256) return false;
+  const actual = createHash("sha256").update(candidate).digest();
+  const expected = Buffer.from(expectedHex, "hex");
+  return timingSafeEqual(actual, expected);
+};
+
+export function createApp(options: CreateAppOptions = {}) {
+  const config = options.config ?? loadConfig();
+  const cloud = config.mode === "cloud";
+  if (cloud && options.db && options.db !== ":memory:")
+    throw new ConfigError("Cloud sessions always use in-memory SQLite.");
+  const port = options.port ?? config.port;
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-  // A normal launch starts a new party. Only explicit database paths restore a room.
-  const store = new Store(options.db ?? ":memory:");
-  let hostCode = options.hostCode;
-  if (!hostCode) {
+  const publicOrigin = config.publicOrigin;
+  const app = express();
+  app.disable("x-powered-by");
+  const http = createServer(app);
+  const runtimes = new Map<Room, SessionRuntime>();
+  let manager: SingleSessionManager;
+
+  const lanHostCode = () => {
+    if (options.hostCode) return options.hostCode;
     const file = path.join(root, "runtime/host-code.txt");
     fs.mkdirSync(path.dirname(file), { recursive: true });
     if (!fs.existsSync(file))
       fs.writeFileSync(file, randomBytes(6).toString("hex"));
-    hostCode = fs.readFileSync(file, "utf8").trim();
-  }
-  const room = new Room(store, hostCode);
-  const app = express();
-  app.disable("x-powered-by");
-  const http = createServer(app);
-  const allowedHost = (host: string) =>
-    host.split(":")[0] === "localhost" ||
-    lanAddresses().includes(host.split(":")[0]) ||
-    host.split(":")[0] === "127.0.0.1";
+    return fs.readFileSync(file, "utf8").trim();
+  };
+
+  const allowedHost = (host: string) => {
+    if (cloud) return host === new URL(publicOrigin!).host;
+    const name = host.split(":")[0];
+    return (
+      name === "localhost" ||
+      lanAddresses().includes(name) ||
+      name === "127.0.0.1"
+    );
+  };
   const allowedOrigin = (
     origin: string | undefined,
     host: string | undefined,
   ) => {
     if (!origin) return true;
     try {
+      if (cloud) return new URL(origin).origin === publicOrigin;
       return new URL(origin).host === host;
     } catch {
       return false;
     }
   };
+
   app.use((req, res, next) => {
     if (
-      !privateIP(req.socket.remoteAddress || "") ||
-      !allowedHost(req.headers.host || "")
+      (!cloud && !privateIP(req.socket.remoteAddress || "")) ||
+      !allowedHost(req.headers.host || "") ||
+      (cloud && !allowedOrigin(req.headers.origin, req.headers.host))
     )
-      return res.status(403).send("LAN only");
+      return res.status(403).send(cloud ? "Forbidden" : "LAN only");
     res.setHeader(
       "Content-Security-Policy",
-      "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ws:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+      `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ${cloud ? "wss:" : "ws:"}; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`,
     );
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("X-Frame-Options", "DENY");
     res.setHeader("Referrer-Policy", "no-referrer");
     next();
   });
+  app.get("/health", (_req, res) => {
+    res.set("Cache-Control", "no-store");
+    res.json({ status: "ok" });
+  });
+
   const io = new Server(http, {
     maxHttpBufferSize: 64000,
     serveClient: false,
     allowRequest: (req, callback) =>
       callback(
         null,
-        privateIP(req.socket.remoteAddress || "") &&
+        !cloud &&
+          !!manager?.active &&
+          privateIP(req.socket.remoteAddress || "") &&
           allowedHost(req.headers.host || "") &&
           allowedOrigin(req.headers.origin, req.headers.host),
       ),
   });
+
   const sendView = (
+    session: ManagedSession,
     socket: Socket,
     force = false,
     cache?: Map<object, any>,
   ) => {
-    const view = room.view(socket.data.playerId || null);
+    if (manager.active !== session) return;
+    const view = session.room.view(socket.data.playerId || null);
     const stream: ViewStream = socket.data.stream;
     const snapshotsOnly =
       socket.handshake.auth?.sync !== 1 ||
@@ -120,33 +171,119 @@ export function createApp(
     if ("full" in frame) socket.emit("state", frame.full, frame.revision);
     else socket.emit("patch", frame.patch);
   };
-  const publish = () => {
-    // Share detached copies of unchanged-by-recipient values within one
-    // broadcast, but never across broadcasts because live views mutate.
+  const publish = (session: ManagedSession) => {
+    if (manager.active !== session) return;
+    // Share detached copies within one broadcast, never across sessions.
     const cache = new Map<object, any>();
-    for (const socket of io.sockets.sockets.values()) {
+    for (const socket of runtimes.get(session.room)!.sockets) {
       if (
         socket.data.playerId &&
-        !room.players.some((p) => p.id === socket.data.playerId && !p.removed)
+        !session.room.players.some(
+          (p) => p.id === socket.data.playerId && !p.removed,
+        )
       ) {
         socket.data.playerId = null;
         socket.emit("identityCleared");
       }
-      sendView(socket, false, cache);
+      sendView(session, socket, false, cache);
     }
   };
-  room.onChange = publish;
-  const joinAttempts = new Map<string, { at: number; n: number }>();
+
+  manager = new SingleSessionManager({
+    ttlMs: config.sessionTtlMs,
+    idleMs: config.sessionIdleMs,
+    cleanupIntervalMs: config.cleanupIntervalMs,
+    onError: (error) => console.error("Session cleanup failed.", error),
+    factory: () => {
+      // Every creation gets independent state, credentials and SQLite storage.
+      const store = new Store(cloud ? ":memory:" : (options.db ?? ":memory:"));
+      let room: Room;
+      try {
+        room = new Room(
+          store,
+          cloud
+            ? (options.hostCode ?? randomBytes(24).toString("base64url"))
+            : lanHostCode(),
+        );
+      } catch (error) {
+        store.close();
+        throw error;
+      }
+      const runtime: SessionRuntime = {
+        sockets: new Set(),
+        joinAttempts: new Map(),
+        timer: setInterval(() => {
+          const session = manager.active;
+          if (!session || session.room !== room) return;
+          try {
+            room.tick();
+          } catch {
+            console.error(
+              "Room timer failed. Check storage and room recovery status.",
+            );
+            room.enterRecovery();
+          }
+        }, 100),
+      };
+      runtimes.set(room, runtime);
+      room.onChange = () => {
+        const session = manager.active;
+        if (session?.room === room) publish(session);
+      };
+      return {
+        room,
+        store,
+        close: () => {
+          clearInterval(runtime.timer);
+          room.onChange = () => {};
+          let failure: unknown;
+          for (const socket of [...runtime.sockets]) {
+            try {
+              socket.data.playerId = null;
+              delete socket.data.stream;
+              socket.disconnect(true);
+            } catch (error) {
+              failure ??= error;
+            }
+          }
+          runtime.sockets.clear();
+          runtime.joinAttempts.clear();
+          try {
+            room.dispose();
+          } finally {
+            runtimes.delete(room);
+            try {
+              store.close();
+            } catch (error) {
+              failure ??= error;
+            }
+          }
+          if (failure) throw failure;
+        },
+      };
+    },
+  });
+
   io.on("connection", (socket) => {
+    const session = manager.active;
+    // Defense in depth: cloud gameplay authentication arrives in Phase 3B.
+    if (cloud || !session) {
+      socket.disconnect(true);
+      return;
+    }
+    const runtime = runtimes.get(session.room)!;
+    runtime.sockets.add(socket);
+    manager.connectionOpened(session);
     socket.data.stream = new ViewStream();
-    sendView(socket);
+    sendView(session, socket);
     let nextResync = 0;
     socket.on("resync", () => {
       const now = Date.now();
-      if (now < nextResync) return;
+      if (now < nextResync || manager.active !== session) return;
       nextResync = now + 1000;
+      manager.touch(session);
       try {
-        sendView(socket, true);
+        sendView(session, socket, true);
       } catch {
         console.error("Could not refresh a client view.");
       }
@@ -155,21 +292,22 @@ export function createApp(
       windowAt = Date.now();
     const handled = new Map<string, any>();
     socket.on("join", (data, ack) => {
-      if (typeof ack !== "function") return;
+      if (typeof ack !== "function" || manager.active !== session) return;
+      manager.touch(session);
       try {
         if (socket.data.playerId) throw new Error("إنت فاتح بالغرفة");
         const ip = socket.handshake.address;
-        let attempts = joinAttempts.get(ip);
+        let attempts = runtime.joinAttempts.get(ip);
         if (!attempts || Date.now() - attempts.at > 60000) {
           attempts = { at: Date.now(), n: 0 };
-          joinAttempts.set(ip, attempts);
+          runtime.joinAttempts.set(ip, attempts);
         }
         if (++attempts.n > 60) throw new Error("جرّب بعد دقيقة");
-        const identity = room.join(socket.id, data);
+        const identity = session.room.join(socket.id, data);
         handled.clear();
         socket.data.playerId = identity.id;
         ack({ ok: true, ...identity });
-        publish();
+        publish(session);
       } catch (error) {
         ack({
           ok: false,
@@ -178,7 +316,8 @@ export function createApp(
       }
     });
     socket.on("command", (data, ack) => {
-      if (typeof ack !== "function") return;
+      if (typeof ack !== "function" || manager.active !== session) return;
+      manager.touch(session);
       try {
         if (Date.now() - windowAt > 1000) {
           windowAt = Date.now();
@@ -186,7 +325,7 @@ export function createApp(
         }
         if (++counter > 70) throw new Error("خفّف سرعة الحركات");
         const id = socket.data.playerId;
-        if (!id || room.connections.get(id) !== socket.id)
+        if (!id || session.room.connections.get(id) !== socket.id)
           throw new Error("فوت عالغرفة أول");
         if (
           !data ||
@@ -200,54 +339,114 @@ export function createApp(
         }
         if (
           ["cancel", "pause", "resume", "judgeTransfer"].includes(data.type) &&
-          data.matchId !== room.match?.id
+          data.matchId !== session.room.match?.id
         )
           throw new Error("هالمباراة تغيّرت. حدّث الشاشة");
-        room.command(id, data);
+        session.room.command(id, data);
         const response = { ok: true };
         handled.set(data.requestId, response);
         if (handled.size > 500) handled.delete(handled.keys().next().value!);
         ack(response);
-        if (data.type === "stroke" && room.game?.id === "artist") {
-          const stroke = room.game.s.strokes.find(
+        if (data.type === "stroke" && session.room.game?.id === "artist") {
+          const stroke = session.room.game.s.strokes.find(
             (s: any) => s.id === data.strokeId,
           );
           const chunk = {
-            matchId: room.match.id,
-            stroke: { ...stroke, points: stroke.points.slice(-data.points.length) },
+            matchId: session.room.match.id,
+            stroke: {
+              ...stroke,
+              points: stroke.points.slice(-data.points.length),
+            },
             append: true,
           };
-          for (const recipient of io.sockets.sockets.values()) {
-            if (room.canViewGame(recipient.data.playerId || null)) {
+          for (const recipient of runtime.sockets) {
+            if (session.room.canViewGame(recipient.data.playerId || null)) {
               (recipient.data.stream as ViewStream | undefined)?.invalidate();
               recipient.emit("stroke", chunk);
             }
           }
-        } else publish();
+        } else publish(session);
       } catch (error) {
         ack({
           ok: false,
           error:
-            room.recovering || !(error instanceof Error) || "code" in error
+            session.room.recovering ||
+            !(error instanceof Error) ||
+            "code" in error
               ? "ما قدرنا نكمّل هالخطوة. جرّب مرّة تانية بعد شوي."
               : error.message,
         });
       }
     });
     socket.on("disconnect", () => {
-      if (socket.data.playerId)
-        room.disconnect(socket.data.playerId, socket.id);
+      handled.clear();
+      runtime.sockets.delete(socket);
+      manager.connectionClosed(session);
+      const id = socket.data.playerId;
+      socket.data.playerId = null;
+      delete socket.data.stream;
+      if (id && manager.active === session)
+        session.room.disconnect(id, socket.id);
     });
   });
+
+  const accessAttempts = new Map<string, { at: number; n: number }>();
+  app.post(
+    "/api/session",
+    express.json({ limit: "4kb", strict: true }),
+    async (req, res, next) => {
+      if (!cloud) return res.status(404).json({ error: "Not found" });
+      res.set("Cache-Control", "no-store");
+      if (manager.state !== "closed")
+        return res.status(409).json({ error: "Session already active" });
+      const ip = req.socket.remoteAddress || "unknown";
+      let attempts = accessAttempts.get(ip);
+      if (!attempts || Date.now() - attempts.at > 60000) {
+        attempts = { at: Date.now(), n: 0 };
+        accessAttempts.set(ip, attempts);
+      }
+      if (++attempts.n > 10)
+        return res.status(429).json({ error: "Too many attempts" });
+      if (!accessCodeMatches(req.body?.accessCode, config.accessCodeHash!))
+        return res.status(401).json({ error: "Unauthorized" });
+      try {
+        // Creation and its state transition are synchronous; concurrent HTTP
+        // requests cannot reserve or construct two sessions.
+        const session = manager.create();
+        accessAttempts.delete(ip);
+        const invitation = new URL(publicOrigin!);
+        invitation.searchParams.set("room", session.roomCode);
+        const url = invitation.toString();
+        res.status(201).json({
+          roomCode: session.roomCode,
+          url,
+          qr: await QRCode.toDataURL(url, { margin: 2, width: 240 }),
+          hostCode: session.room.hostCode,
+          expiresAt: session.expiresAt
+            ? new Date(session.expiresAt).toISOString()
+            : null,
+        });
+      } catch (error) {
+        if (error instanceof SessionStateError)
+          return res.status(409).json({ error: "Session already active" });
+        next(error);
+      }
+    },
+  );
+
   app.get("/api/info", async (req, res) => {
-    const addresses = lanAddresses().map((ip) => `http://${ip}:${port}`);
-    const url = addresses[0] || `http://127.0.0.1:${port}`;
+    const session = manager.active;
+    const addresses = cloud ? [] : lanAddresses();
+    const url = cloud
+      ? publicOrigin!
+      : addresses.map((ip) => `http://${ip}:${port}`)[0] ||
+        `http://127.0.0.1:${port}`;
     res.set("Cache-Control", "no-store");
     res.json({
       url,
-      addresses,
+      addresses: cloud ? [] : addresses.map((ip) => `http://${ip}:${port}`),
       qr: await QRCode.toDataURL(url, { margin: 2, width: 240 }),
-      hostClaimed: !!room.hostId,
+      hostClaimed: !!session?.room.hostId,
     });
   });
   app.use(express.static(path.join(root, "dist"), { index: false }));
@@ -256,50 +455,76 @@ export function createApp(
     if (fs.existsSync(file)) res.sendFile(file);
     else res.status(503).send("Build the frontend first: npm run build");
   });
-  app.use((_err: any, _req: any, res: any, _next: any) =>
-    res.status(500).json({ error: "Server error" }),
-  );
-  const timer = setInterval(() => {
-    try {
-      room.tick();
-    } catch {
-      console.error("Room timer failed. Check storage and room recovery status.");
-      room.enterRecovery();
-    }
-  }, 100);
+  app.use((err: any, _req: any, res: any, next: any) => {
+    void next;
+    if (err?.type === "entity.parse.failed" || err?.type === "entity.too.large")
+      return res.status(400).json({ error: "Invalid request" });
+    console.error("Request failed.");
+    res.status(500).json({ error: "Server error" });
+  });
+
+  // LAN starts immediately as before. Cloud stays closed until an authorized
+  // creation request; neither mode ever restores another session implicitly.
+  if (!cloud) manager.create();
   return {
     app,
     http,
     io,
-    room,
-    store,
+    manager,
+    config,
+    get room() {
+      const session = manager.active;
+      if (!session) throw new Error("No active session.");
+      return session.room;
+    },
+    get store() {
+      const session = manager.active;
+      if (!session) throw new Error("No active session.");
+      return session.store;
+    },
     close: async () => {
-      clearInterval(timer);
-      await new Promise<void>((resolve) => io.close(() => resolve()));
-      store.close();
+      try {
+        await manager.dispose();
+      } finally {
+        await new Promise<void>((resolve) => io.close(() => resolve()));
+      }
     },
   };
 }
+
 if (
   process.argv[1] &&
   path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
-  const port = Number(process.env.PORT || 5050);
-  const server = createApp({ port });
-  server.http.listen(port, "0.0.0.0", () => {
-    console.log(
-      `Sahra LAN: ${
-        `http://${lanAddresses()[0] || "localhost"}:${port}`
-      }`,
-    );
-    console.log(
-      "Host code: open runtime/host-code.txt on this laptop, then enter it on your phone.",
-    );
+  const config = loadConfig();
+  const server = createApp({ config, port: config.port });
+  server.http.listen(config.port, "0.0.0.0", () => {
+    if (config.mode === "cloud") {
+      console.log(`Sahra cloud: ${config.publicOrigin}`);
+      console.log("Cloud gameplay is disabled until Phase 3B authentication.");
+    } else {
+      console.log(
+        `Sahra LAN: http://${lanAddresses()[0] || "localhost"}:${config.port}`,
+      );
+      console.log(
+        "Host code: open runtime/host-code.txt on this laptop, then enter it on your phone.",
+      );
+    }
   });
+  let stopping = false;
   const stop = async () => {
-    server.room.persist();
-    await server.close();
-    process.exit(0);
+    if (stopping) return;
+    stopping = true;
+    try {
+      server.manager.active?.room.persist();
+    } catch {
+      console.error("Could not save the final room snapshot before shutdown.");
+    }
+    try {
+      await server.close();
+    } finally {
+      process.exit(0);
+    }
   };
   process.on("SIGINT", stop);
   process.on("SIGTERM", stop);

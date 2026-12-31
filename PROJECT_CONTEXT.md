@@ -2,11 +2,11 @@
 
 ## Product decisions
 
-Friends join once on shared Wi-Fi, use their own phones and keep a session leaderboard across games. The laptop can remain server-only. The interface is Lebanese Arabic, RTL and mobile-first. A read-only display is optional. Local fonts, data, QR generation and synthesized effects allow offline play after installation. One process owns one room. Keep that design for now to simplify private play and avoid recurring costs.
+Friends join once on shared Wi-Fi in the default LAN mode, use their own phones and keep a session leaderboard across games. The laptop can remain server-only. The interface is Lebanese Arabic, RTL and mobile-first. A read-only display is optional. Local fonts, data, QR generation and synthesized effects allow offline play after installation. One process owns one room in both operating modes. Phase 3A adds a private cloud lifecycle foundation for Render Free, but cloud gameplay remains disabled until Phase 3B authentication. See [CLOUD.md](CLOUD.md).
 
 ## Where behavior lives
 
-- [server/index.ts](server/index.ts) creates Express, Socket.IO, the store and room. It serves the Vite build and LAN address/QR information on the same port, applies network and event guards, acknowledges commands and publishes updates.
+- [server/config.ts](server/config.ts) validates LAN/cloud environment, Render port/public origin, Access Code hash and lifecycle limits. [server/session.ts](server/session.ts) owns the single closed/active/closing lifecycle and expiration. [server/index.ts](server/index.ts) creates Express and Socket.IO, constructs isolated per-session stores/rooms, serves the Vite build and QR information, applies mode/network/event guards, acknowledges commands and publishes updates. Cloud Socket.IO connections are rejected until Phase 3B.
 - [server/room.ts](server/room.ts) owns identities, connections, host, judge, selection, settings, question history, pause, timers, match lifecycle and the in-memory session points cache. [server/store.ts](server/store.ts) uses synchronous Node SQLite and remains authoritative for committed points and rewards.
 - [server/games/base.ts](server/games/base.ts) defines context, timers, permissions, scores and tie helpers. [server/games/index.ts](server/games/index.ts) constructs engines. [shared/catalog.ts](shared/catalog.ts) defines IDs, limits, settings and defaults.
 - [server/banks.ts](server/banks.ts) loads local JSON from `data/`. Three original HTML games at the root provide source rules and content for Bara, Mafia and Thirty. `scripts/` contains import, content generation and smoke tools. Review generated diffs carefully. [LOCAL-PLAY.md](LOCAL-PLAY.md) covers provenance and adaptations.
@@ -42,7 +42,7 @@ The quiz engines mix categories automatically. The lighter party pool is the def
 5. Internal scores select winners according to game rules. Use game-specific revotes, tiebreaks or host decisions. SQLite finalization checks running status and commits the snapshot and unique +1 reward per winning player atomically. Confirmed cancellation returns to the lobby with no rewards. Session reset changes score baselines separately from removing identities. The room's points cache loads committed values on restore, sets active players to zero after a committed reset without re-reading SQLite, drops removed players, clears on all-user removal, and increments winners only after successful atomic finalization; failed, cancelled or duplicate transactions leave the cache unchanged.
 6. On failed finalization, rebuild the game from SQLite only if the transaction has ended and the snapshot matches the running match. A failed restore or an exception from the server interval during play puts the room in recovery. The server discards the live engine, hides match, game, action key, result and history, and blocks gameplay and snapshot writes. Existing identities can reconnect and the existing host-code takeover rules still apply. Only the host can issue `recover`. A valid reload leaves the game paused, with time remaining at failure. Explicit `resume` restarts the clock. An already expired timer can then finish once. See [tests/recovery.test.ts](tests/recovery.test.ts).
 
-Normal launch uses in-memory SQLite by design so each gathering starts clean. Reconnect works within that process. An explicit file-backed store can recover an active game paused. The snapshot schema assumes one room. The retired `mini` recovery path cancels old matches and is not a current game.
+Normal launch uses in-memory SQLite by design so each gathering starts clean. Reconnect works within that process. An explicit file-backed store can recover an active game paused in LAN mode; cloud mode always rejects file-backed stores and starts closed after restart. The snapshot schema assumes one room. Session replacement clears identities, credentials, socket streams, timers and SQLite before constructing fresh resources. The retired `mini` recovery path cancels old matches and is not a current game.
 
 ### View synchronization contract
 
@@ -54,7 +54,7 @@ Socket.IO clients advertise `auth.sync = 1`. A full `state(view, revision)` repl
 
 ## Boundaries and technical debt
 
-- Maximum 40 registered identities, at most 24 active participants depending on game. LAN HTTP assumes trusted Wi-Fi. See [SECURITY.md](SECURITY.md).
+- Maximum 40 registered identities, at most 24 active participants depending on game. LAN HTTP assumes trusted Wi-Fi. Cloud Phase 3A exposes lifecycle creation but no gameplay transport. See [SECURITY.md](SECURITY.md) and [CLOUD.md](CLOUD.md).
 - Repeated synchronous queries, snapshot persistence and personalized view construction still cost CPU. See [BENCHMARKS.md](BENCHMARKS.md). Live Quick scores can reveal correctness early.
 - Imported facts and career milestones need human review. Preserve source baselines and distinguish individual from league totals. Several views and action payloads use loose types. Some game-specific logic remains in the shared room and app shell.
 
@@ -66,4 +66,4 @@ Socket.IO clients advertise `auth.sync = 1`. A full `state(view, revision)` repl
 
 **Redesign independently.** Keep network payloads, action names, timer inputs and permissions stable. Change React components and CSS using [DESIGN.md](DESIGN.md). Preserve touch targets, RTL, visible timers, mute, reduced motion and private/display layouts. Test real gameplay at phone sizes. New gameplay data requires a server contract review.
 
-**Deferred multi-room work.** A future manager would isolate room codes, credentials, stores, history, timers and socket recipients, including strokes. Scope browser storage and QR links by room and test cross-room isolation and cleanup. No such manager exists today.
+**Deferred multi-room work.** `SingleSessionManager` deliberately supports only one active session; it is not a multi-room router. Any future multi-room design would need to isolate room codes, credentials, stores, history, timers and socket recipients, including strokes. Scope browser storage and QR links by room and test cross-room isolation and cleanup. Multiple rooms remain unapproved.

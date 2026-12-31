@@ -7,6 +7,16 @@
 - Recent gameplay included 2v2 Thirty, dated Career clues, judge replacements and a 50-point wrong-buzz penalty in Career. Fastest Finger questions are judge-only.
 - Environment re-verified on `dev`: Node 26.13.0, npm 11.20.0 (`npm.cmd`; `npm.ps1` blocked by PowerShell execution policy), Git 2.56.0, Chrome 159, Playwright 1.65, Python 3.14.5, ripgrep. All 9 project-local skills under `.agents/skills` are exposed by the current harness. GitHub CLI (`gh`) is absent from PATH; not required for local work. Physical phone coverage remains unverified. [TESTING.md](TESTING.md) records an older run.
 
+## Completed: Cloud hosting foundation and session lifecycle — Phase 3A (2026-12-31)
+
+- Added explicit `lan` and `cloud` modes with LAN still the default. Centralized validation covers Render's `PORT`, a required canonical HTTPS public origin (`RENDER_EXTERNAL_URL` fallback), a required SHA-256 Access Code hash, absolute session TTL, abandoned-session timeout and cleanup frequency. Cloud startup fails before listening when security configuration is missing or invalid. Placeholder-only examples and operator guidance are in [.env.example](.env.example) and [CLOUD.md](CLOUD.md); no credentials or deployment configuration were added.
+- `SingleSessionManager` owns `closed`, `active` and `closing` states. Synchronous resource construction/installation makes creation atomic under concurrent callers. Closing is idempotent and blocks replacement until cleanup finishes. Every creation receives a fresh Room, in-memory Store, random host credential and temporary Room Code. Cloud process restart starts closed; file-backed cloud stores are rejected.
+- Cloud `POST /api/session` accepts the shared Access Code only while closed, rate-limits attempts, and returns a `no-store` creator response with Room Code, HTTPS invitation, QR, per-session host bootstrap credential and expiration. The shared code cannot replace or claim an active session. `GET /health` returns only `{ "status": "ok" }`.
+- Session teardown stops room timers, detaches room callbacks, disconnects only that session's sockets, clears request/join-attempt state and synchronization baselines, disposes identities/host credentials and closes SQLite. Absolute expiration applies with connected players; abandoned cleanup applies only after inactivity with no sockets. Existing LAN gameplay, scoring, synchronization, recovery and file-backed development behavior remain intact.
+- Cloud HTTP Host/Origin checks use the configured public origin and do not reuse the LAN private-IP boundary. All cloud Socket.IO gameplay connections are denied in both transport and connection guards until Phase 3B. No Room Code authentication, creator browser binding, cloud UI, Android hosting, multiple rooms or deployment was implemented.
+- Added 11 focused regressions in [tests/hosting.test.ts](tests/hosting.test.ts) for mode/configuration validation, atomic and concurrent creation, asynchronous closing, resource/identity isolation, expiration, abandonment, minimal health, Access Code creation/takeover rejection, cloud socket denial, real socket/SQLite cleanup and in-memory enforcement.
+- Verification: `npm run check` built the UI and passed 112/112 server/game tests; `npm run test:browser` passed 6/6 scenarios on the fresh build. No Render Free resource or public-network measurement was performed.
+
 ## Completed: Snapshot no-op suppression and view listener cleanup (2026-12-29)
 
 - Phase 2A and 2B were accepted after independent review. The deployment target is private cloud hosting on Render Free, not LAN-only play. The full Phase 2C drawing delta protocol is deferred.
@@ -50,13 +60,13 @@
 
 ## Next task
 
-**Stop for review of snapshot no-op suppression and view listener cleanup.** No Phase 2C array or drawing protocol, batching, compression, hosting or UI redesign is approved. Follow-up phases in [BENCHMARKS.md](BENCHMARKS.md) remain proposals.
+**Stop for independent review of Phase 3A cloud hosting foundation and session lifecycle.** Do not start Phase 3B authentication, enable cloud gameplay, deploy, add multiple rooms or implement Android hosting yet. Phase 2C drawing protocol work also remains deferred.
 
 ## Open work and decisions
 
-- Preserve private single-room play. The deployment target is private cloud hosting on Render Free, not LAN-only gameplay; implementation and deployment remain separate, unapproved work. Snapshot persistence, personalized view construction, host history queries and drawing payloads remain possible future work.
+- Preserve private single-room play. The deployment target is private cloud hosting on Render Free, not LAN-only gameplay. Phase 3A lifecycle work is complete pending review; Phase 3B authentication and deployment remain separate, unapproved work. Snapshot persistence, personalized view construction, host history queries and drawing payloads remain possible future work.
 - Review question accuracy, ambiguous wording and difficulty. Verify quiz score visibility and drawing recipient boundaries before expanding access.
 - Future interests include a UI redesign, new games, selected removals and eventual public release of the playable service. No target games or designs selected. The source repository is public.
-- Multiple rooms deferred. Zero recurring cost is a priority. No hosting implementation, deployment or public access changes authorized.
+- Multiple rooms deferred. Zero recurring cost is a priority. Cloud gameplay remains inaccessible until Phase 3B authentication; no deployment or public gameplay access is authorized.
 
 Replace this status after meaningful work. Record what changed, checks and failures, remaining risks and the next approved step.

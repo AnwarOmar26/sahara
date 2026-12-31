@@ -18,7 +18,7 @@ Use `npm.cmd` on Windows if needed. The Windows equivalents are `setup.bat` for 
 
 - `npm run dev` runs the TypeScript server via tsx on port 5050. It does not watch files or start Vite. Restart for server edits using an isolated test session.
 - For optional UI hot reload, run `npx --no-install vite` in a second terminal. [vite.config.ts](vite.config.ts) proxies API and socket traffic. Check host/origin guards if the proxy fails. The verified phone path uses the built frontend on the server.
-- `npm run build` runs strict TypeScript checking then Vite into `dist/`. `npm start` serves that build with the same tsx backend. Keep development dependencies installed for tsx. No public hosting configuration exists.
+- `npm run build` runs strict TypeScript checking then Vite into `dist/`. `npm start` serves that build with the same tsx backend. Keep development dependencies installed for tsx. LAN is the default. Phase 3A cloud lifecycle configuration is documented in [CLOUD.md](CLOUD.md); cloud gameplay remains disabled pending Phase 3B authentication.
 
 ## Project-local packages
 

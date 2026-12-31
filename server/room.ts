@@ -135,6 +135,20 @@ export class Room {
     requireThat(!this.recovering, recoveryMessage);
     this.store.save(this.snapshot());
   }
+  dispose() {
+    this.onChange = () => {};
+    this.connections.clear();
+    this.pointsCache.clear();
+    this.players = [];
+    this.hostId = "";
+    this.hostCode = "";
+    this.used = {};
+    this.game = null;
+    this.match = null;
+    this.lastResult = null;
+    this.recoveryAt = null;
+    this.remaining = null;
+  }
   connected(id: string) {
     return this.connections.has(id);
   }

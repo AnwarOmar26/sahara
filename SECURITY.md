@@ -1,6 +1,8 @@
-# Local threat boundary
+# Threat boundaries
 
-This application is for a trusted home LAN, with HTTP and a single persistent room. No router port forwarding or public reverse proxy is supported. The private-IP check is a boundary check, not proof that a person is trusted. Someone who can observe or control the network can attack unencrypted traffic. No TLS/security guarantees beyond that setting are claimed.
+## Trusted LAN (default)
+
+The default application mode is for a trusted home LAN, with HTTP and a single persistent room. Do not expose LAN mode through router port forwarding or a public reverse proxy. The private-IP check is a boundary check, not proof that a person is trusted. Someone who can observe or control the network can attack unencrypted traffic. No TLS/security guarantees beyond that setting are claimed.
 
 Server controls include private IPv4/loopback checks for HTTP and Socket.IO, Host and same-origin validation, cryptographically random IDs and credentials, hashed stored reconnection credentials, host bootstrap/recovery code, active-identity exclusion, permission/turn/phase/deadline validation, stale-match keys, duplicate request IDs, text cleanup, request/payload limits, drawing-point validation and ownership, read-only anonymous display projections, a self-only script policy and security headers. No client can send arbitrary score deltas except the explicitly authorized Thirty judge's source-preserved score-correction control.
 
@@ -14,3 +16,12 @@ Do not share `runtime/host-code.txt`, `runtime/session.sqlite`, browser identity
 
 Installed official security skill guidance was applied to React and Express. Browser verification confirms offline assets and secret projection behavior; tests cannot prove the absence of every vulnerability. Dependencies are locked and `npm audit` reported zero known vulnerabilities at installation. Import scripts evaluate trusted original files for extraction and must not be used on arbitrary downloaded HTML.
 
+## Private cloud lifecycle (Phase 3A)
+
+Cloud mode fails before startup unless a canonical HTTPS public origin and a SHA-256 Access Code hash are configured. The shared plaintext Access Code is never accepted as server configuration. It authorizes session creation only while the lifecycle is closed; active/closing sessions return conflict without a host credential. Every new session receives a separate cryptographically random host credential and temporary Room Code. Creation responses are `no-store`; health responses reveal only `status: ok`.
+
+Cloud HTTP requests must use the configured public Host and browser Origin. The LAN private-IP bypass is not reused in cloud mode. All cloud Socket.IO gameplay connections are denied in both the transport guard and connection handler until Phase 3B, even if a caller supplies an Access Code or Room Code. Static UI and non-sensitive discovery may be visible, but they cannot join, command, recover or view a room through Socket.IO.
+
+Cloud sessions always use isolated in-memory SQLite. Absolute expiration applies even with connected players; abandoned cleanup applies after inactivity with no sockets. Cleanup revokes room identities and host state, closes sockets, discards per-socket view baselines/request histories and join-attempt state, stops timers and closes SQLite. A closing session cannot be replaced until cleanup finishes. A process restart starts with no session.
+
+These controls establish lifecycle boundaries only. Room Code joining, creator-host binding, browser authentication, authenticated host transfer and public-network testing are Phase 3B work. No deployment or Render resource measurement has occurred. See [CLOUD.md](CLOUD.md) for configuration and API details.
