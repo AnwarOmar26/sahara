@@ -59,4 +59,10 @@ export class AuthenticationAttempts {
   accepted(key: string) {
     this.entries.delete(key);
   }
+
+  clear() {
+    this.entries.clear();
+    this.globalAt = 0;
+    this.globalCount = 0;
+  }
 }

@@ -19,6 +19,12 @@ import {
   type ManagedSession,
 } from "./session.ts";
 import { AuthenticationAttempts } from "./auth-attempts.ts";
+import {
+  authorizeInvitation,
+  invitationUrl,
+  makeInvitation,
+  type CloudInvitation,
+} from "./invitations.ts";
 
 export function privateIP(value: string) {
   const ip = value.replace(/^::ffff:/, "");
@@ -61,11 +67,14 @@ type CreateAppOptions = {
   hostCode?: string;
   port?: number;
   config?: AppConfig;
+  now?: () => number;
 };
 
 type SessionRuntime = {
   sockets: Set<Socket>;
   joinAttempts: Map<string, { at: number; n: number }>;
+  cloudAttempts: AuthenticationAttempts;
+  invitation: CloudInvitation | null;
   timer: NodeJS.Timeout;
 };
 
@@ -79,6 +88,7 @@ const accessCodeMatches = (candidate: unknown, expectedHex: string) => {
 export function createApp(options: CreateAppOptions = {}) {
   const config = options.config ?? loadConfig();
   const cloud = config.mode === "cloud";
+  const now = options.now ?? Date.now;
   if (cloud && options.db && options.db !== ":memory:")
     throw new ConfigError("Cloud sessions always use in-memory SQLite.");
   const port = options.port ?? config.port;
@@ -149,11 +159,12 @@ export function createApp(options: CreateAppOptions = {}) {
     allowRequest: (req, callback) =>
       callback(
         null,
-        !cloud &&
-          !!manager?.active &&
-          privateIP(req.socket.remoteAddress || "") &&
+        (cloud || !!manager?.active) &&
           allowedHost(req.headers.host || "") &&
-          allowedOrigin(req.headers.origin, req.headers.host),
+          (cloud
+            ? !req.headers.origin || req.headers.origin === publicOrigin
+            : privateIP(req.socket.remoteAddress || "") &&
+              allowedOrigin(req.headers.origin, req.headers.host)),
       ),
   });
 
@@ -164,7 +175,21 @@ export function createApp(options: CreateAppOptions = {}) {
     cache?: Map<object, any>,
   ) => {
     if (manager.active !== session) return;
-    const view = session.room.view(socket.data.playerId || null);
+    const view: any = session.room.view(socket.data.playerId || null);
+    if (cloud && view.selfId && view.selfId === view.hostId) {
+      const invitation = runtimes.get(session.room)!.invitation;
+      view.invitation = invitation
+        ? {
+            code: invitation.code,
+            url: invitation.url,
+            displayUrl: invitation.displayUrl,
+            qr: invitation.qr,
+            expiresAt: invitation.expiresAt,
+            revoked: invitation.revoked,
+            expired: now() >= invitation.expiresAt,
+          }
+        : null;
+    }
     const stream: ViewStream = socket.data.stream;
     const snapshotsOnly =
       socket.handshake.auth?.sync !== 1 ||
@@ -197,6 +222,7 @@ export function createApp(options: CreateAppOptions = {}) {
     ttlMs: config.sessionTtlMs,
     idleMs: config.sessionIdleMs,
     cleanupIntervalMs: config.cleanupIntervalMs,
+    now,
     onError: (error) => console.error("Session cleanup failed.", error),
     factory: () => {
       // Every creation gets independent state, credentials and SQLite storage.
@@ -214,6 +240,11 @@ export function createApp(options: CreateAppOptions = {}) {
       const runtime: SessionRuntime = {
         sockets: new Set(),
         joinAttempts: new Map(),
+        cloudAttempts: new AuthenticationAttempts({
+          perIp: 60,
+          globalBudget: 200,
+        }),
+        invitation: null,
         timer: setInterval(() => {
           const session = manager.active;
           if (!session || session.room !== room) return;
@@ -241,6 +272,7 @@ export function createApp(options: CreateAppOptions = {}) {
           let failure: unknown;
           for (const socket of [...runtime.sockets]) {
             try {
+              if (cloud) socket.emit("sessionClosed");
               socket.data.playerId = null;
               delete socket.data.stream;
               socket.disconnect(true);
@@ -250,6 +282,8 @@ export function createApp(options: CreateAppOptions = {}) {
           }
           runtime.sockets.clear();
           runtime.joinAttempts.clear();
+          runtime.cloudAttempts.clear();
+          runtime.invitation = null;
           try {
             room.dispose();
           } finally {
@@ -266,10 +300,56 @@ export function createApp(options: CreateAppOptions = {}) {
     },
   });
 
+  io.use((socket, next) => {
+    if (!cloud) return next();
+    const session = manager.active;
+    if (!session) return next(new Error("NO_SESSION"));
+    const runtime = runtimes.get(session.room)!;
+    const auth = socket.handshake.auth || {};
+    try {
+      if (auth.credential) {
+        const identity = session.room.join(socket.id, {
+          credential: auth.credential,
+        });
+        socket.data.playerId = identity.id;
+        return next();
+      }
+      const ip = socket.handshake.address || "unknown";
+      if (!runtime.cloudAttempts.check(ip))
+        return next(new Error("RATE_LIMIT"));
+      const access = authorizeInvitation(
+        runtime.invitation,
+        auth.roomCode,
+        now(),
+      );
+      if (access !== "ok")
+        return next(
+          new Error(access === "expired" ? "INVITE_EXPIRED" : "INVITE_INVALID"),
+        );
+      if (auth.display === true) {
+        socket.data.cloudDisplay = true;
+      } else {
+        const identity = session.room.join(socket.id, { name: auth.name });
+        socket.data.playerId = identity.id;
+        socket.data.cloudCredential = identity.credential;
+      }
+      runtime.cloudAttempts.accepted(ip);
+      next();
+    } catch (error) {
+      if (auth.credential) return next(new Error("IDENTITY_INVALID"));
+      next(
+        new Error(
+          error instanceof Error && !("code" in error)
+            ? error.message
+            : "JOIN_FAILED",
+        ),
+      );
+    }
+  });
+
   io.on("connection", (socket) => {
     const session = manager.active;
-    // Defense in depth: cloud gameplay authentication arrives in Phase 3B.
-    if (cloud || !session) {
+    if (!session) {
       socket.disconnect(true);
       return;
     }
@@ -277,7 +357,15 @@ export function createApp(options: CreateAppOptions = {}) {
     runtime.sockets.add(socket);
     manager.connectionOpened(session);
     socket.data.stream = new ViewStream();
+    if (socket.data.cloudCredential) {
+      socket.emit("cloudIdentity", {
+        id: socket.data.playerId,
+        credential: socket.data.cloudCredential,
+      });
+      delete socket.data.cloudCredential;
+    }
     sendView(session, socket);
+    if (cloud) publish(session);
     let nextResync = 0;
     socket.on("resync", () => {
       const now = Date.now();
@@ -317,7 +405,7 @@ export function createApp(options: CreateAppOptions = {}) {
         });
       }
     });
-    socket.on("command", (data, ack) => {
+    socket.on("command", async (data, ack) => {
       if (typeof ack !== "function" || manager.active !== session) return;
       manager.touch(session);
       try {
@@ -344,6 +432,57 @@ export function createApp(options: CreateAppOptions = {}) {
           data.matchId !== session.room.match?.id
         )
           throw new Error("هالمباراة تغيّرت. حدّث الشاشة");
+        if (cloud && data.type === "claimHost")
+          throw new Error("استرجاع المضيف برمز محلي غير متاح أونلاين");
+        if (
+          cloud &&
+          ["renewInvitation", "revokeInvitation", "endSession"].includes(
+            data.type,
+          )
+        ) {
+          if (id !== session.room.hostId) throw new Error("هيدا القرار للمضيف");
+          if (data.type === "endSession") {
+            if (data.confirm !== true)
+              throw new Error("أكّد إنهاء السهرة قبل ما نكمّل");
+            const response = { ok: true };
+            handled.set(data.requestId, response);
+            ack(response);
+            setImmediate(() => {
+              void manager
+                .close()
+                .catch((error) =>
+                  console.error("Session cleanup failed.", error),
+                );
+            });
+            return;
+          }
+          if (data.type === "revokeInvitation") {
+            if (!runtime.invitation) throw new Error("ما في دعوة متاحة");
+            runtime.invitation.revoked = true;
+          } else {
+            const code = createRoomCode();
+            const qr = await QRCode.toDataURL(
+              invitationUrl(publicOrigin!, code),
+              { margin: 2, width: 240 },
+            );
+            if (manager.active !== session || id !== session.room.hostId)
+              throw new Error("السهرة أو صلاحيات المضيف تغيّرت");
+            runtime.invitation = makeInvitation(
+              code,
+              publicOrigin!,
+              qr,
+              now(),
+              config.invitationTtlMs,
+            );
+          }
+          manager.touch(session);
+          const response = { ok: true };
+          handled.set(data.requestId, response);
+          if (handled.size > 500) handled.delete(handled.keys().next().value!);
+          ack(response);
+          publish(session);
+          return;
+        }
         session.room.command(id, data);
         const response = { ok: true };
         handled.set(data.requestId, response);
@@ -388,7 +527,7 @@ export function createApp(options: CreateAppOptions = {}) {
       socket.data.playerId = null;
       delete socket.data.stream;
       if (id && manager.active === session)
-        session.room.disconnect(id, socket.id);
+        session.room.disconnect(id, socket.id, cloud);
     });
   });
 
@@ -414,6 +553,12 @@ export function createApp(options: CreateAppOptions = {}) {
         return res.status(429).json({ error: "Too many attempts" });
       if (!accessCodeMatches(req.body?.accessCode, config.accessCodeHash!))
         return res.status(401).json({ error: "Unauthorized" });
+      if (
+        typeof req.body?.name !== "string" ||
+        req.body.name.trim().length < 2 ||
+        req.body.name.length > 80
+      )
+        return res.status(400).json({ error: "Invalid display name" });
       const generation = manager.generation;
       let installed: ManagedSession | undefined;
       const discard = () => {
@@ -431,6 +576,14 @@ export function createApp(options: CreateAppOptions = {}) {
         if (res.destroyed || res.writableEnded || req.socket.destroyed) return;
         const session = manager.create(roomCode, generation);
         installed = session;
+        runtimes.get(session.room)!.invitation = makeInvitation(
+          roomCode,
+          publicOrigin!,
+          qr,
+          now(),
+          config.invitationTtlMs,
+        );
+        const identity = session.room.createCloudHost(req.body.name);
         // A normal response also emits close. Only an unfinished write owns
         // cleanup, and only for the session installed by this request.
         res.once("close", discard);
@@ -440,10 +593,11 @@ export function createApp(options: CreateAppOptions = {}) {
         });
         accessAttempts.accepted(ip);
         res.status(201).json({
+          id: identity.id,
+          credential: identity.credential,
           roomCode: session.roomCode,
           url,
           qr,
-          hostCode: session.room.hostCode,
           expiresAt: session.expiresAt
             ? new Date(session.expiresAt).toISOString()
             : null,
@@ -470,10 +624,12 @@ export function createApp(options: CreateAppOptions = {}) {
         `http://127.0.0.1:${port}`;
     res.set("Cache-Control", "no-store");
     res.json({
+      mode: config.mode,
       url,
       addresses: cloud ? [] : addresses.map((ip) => `http://${ip}:${port}`),
       qr: await QRCode.toDataURL(url, { margin: 2, width: 240 }),
-      hostClaimed: !!session?.room.hostId,
+      hostClaimed: cloud ? false : !!session?.room.hostId,
+      sessionActive: cloud ? manager.state !== "closed" : undefined,
     });
   });
   app.use(express.static(path.join(root, "dist"), { index: false }));
@@ -528,7 +684,7 @@ if (
   server.http.listen(config.port, "0.0.0.0", () => {
     if (config.mode === "cloud") {
       console.log(`Sahra cloud: ${config.publicOrigin}`);
-      console.log("Cloud gameplay is disabled until Phase 3B authentication.");
+      console.log("Cloud mode: authenticated single-session gameplay.");
     } else {
       console.log(
         `Sahra LAN: http://${lanAddresses()[0] || "localhost"}:${config.port}`,

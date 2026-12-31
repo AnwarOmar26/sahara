@@ -308,7 +308,11 @@ test("cloud health is minimal and creation requires the shared Access Code", asy
       if (body !== undefined) req.write(JSON.stringify(body));
       req.end();
     });
-  const request = (body: unknown) => call("POST", "/api/session", body);
+  const request = (body: unknown) =>
+    call("POST", "/api/session", {
+      name: "Cloud Host",
+      ...(body as Record<string, unknown>),
+    });
 
   const health = await call("GET", "/health");
   assert.equal(health.status, 200);
@@ -337,15 +341,18 @@ test("cloud health is minimal and creation requires the shared Access Code", asy
   assert.match(body.roomCode, /^[A-Z2-9]{8}$/);
   assert.equal(body.url, `https://party.example.com/?room=${body.roomCode}`);
   assert.match(body.qr, /^data:image\/png;base64,/);
-  assert.ok(body.hostCode.length >= 32);
+  assert.ok(body.credential.length >= 32);
+  assert.equal(body.hostCode, undefined);
   assert.ok(Date.parse(body.expiresAt) > Date.now());
   const active = app.manager.active!;
-  assert.equal(active.room.hostCode, body.hostCode);
+  assert.equal(active.room.hostId, body.id);
+  assert.equal(active.room.players.length, 1);
+  assert.equal(active.room.connections.size, 0);
   const info = await call("GET", "/api/info");
   assert.equal(info.status, 200);
   assert.deepEqual(info.body.addresses, []);
   assert.equal(info.body.hostClaimed, false);
-  assert.ok(!JSON.stringify(info.body).includes(body.hostCode));
+  assert.ok(!JSON.stringify(info.body).includes(body.credential));
   assert.ok(!JSON.stringify(info.body).includes(app.config.accessCodeHash!));
 
   // The shared creation code cannot replace or claim an existing session.
@@ -366,14 +373,15 @@ test("cloud health is minimal and creation requires the shared Access Code", asy
   socket.close();
 
   const oldCode = active.roomCode;
-  const oldHostCode = active.room.hostCode;
+  const oldCredential = body.credential;
   await app.manager.close();
   const replacement = await request({ accessCode: "test-access-code" });
   assert.equal(replacement.status, 201);
   const next = replacement.body;
   assert.notEqual(next.roomCode, oldCode);
-  assert.notEqual(next.hostCode, oldHostCode);
-  assert.equal(app.manager.active!.room.players.length, 0);
+  assert.notEqual(next.credential, oldCredential);
+  assert.equal(app.manager.active!.room.players.length, 1);
+  assert.notEqual(app.manager.active!.room.hostId, body.id);
 });
 
 test("closing a real LAN session disconnects sockets and clears SQLite and credentials", async (t) => {

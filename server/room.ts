@@ -165,6 +165,25 @@ export class Room {
       "رمز المضيف مش صحيح",
     );
   }
+  createCloudHost(input: unknown) {
+    requireThat(
+      !this.hostId && this.players.length === 0,
+      "الغرفة عندها مضيف بالفعل",
+    );
+    const name = clean(input, 28);
+    requireThat(name.length >= 2, "اكتب اسم من حرفين عالأقل");
+    const credential = randomBytes(32).toString("base64url");
+    const player: Player = {
+      id: randomUUID(),
+      name,
+      credentialHash: hash(credential),
+    };
+    this.players.push(player);
+    this.hostId = player.id;
+    this.pointsCache.set(player.id, 0);
+    this.persist();
+    return { id: player.id, credential };
+  }
   join(socketId: string, input: any) {
     const data = z
       .object({
@@ -224,11 +243,23 @@ export class Room {
     if (!this.recovering) this.persist();
     return { id: player.id, credential };
   }
-  disconnect(id: string, socketId: string) {
+  disconnect(id: string, socketId: string, failoverHost = false) {
     if (this.connections.get(id) !== socketId) return;
+    const hostDisconnected = this.hostId === id;
     this.connections.delete(id);
     if (this.match?.judge === id && !this.paused)
       this.pause("الحكم فصل. منكمّل لما يرجع أو يتعيّن حكم جديد");
+    if (failoverHost && hostDisconnected) {
+      const replacement = this.players.find(
+        (player) =>
+          !player.removed &&
+          player.id !== id &&
+          this.connections.has(player.id),
+      );
+      // Keep the disconnected host when nobody can take over, allowing normal
+      // credential reconnection without making the Access Code a host secret.
+      if (replacement) this.hostId = replacement.id;
+    }
     if (!this.recovering) this.persist();
     this.onChange();
   }

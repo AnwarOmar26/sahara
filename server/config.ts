@@ -8,6 +8,7 @@ export type AppConfig = Readonly<{
   trustProxy: boolean;
   sessionTtlMs: number;
   sessionIdleMs: number;
+  invitationTtlMs: number;
   cleanupIntervalMs: number;
 }>;
 
@@ -106,6 +107,14 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
       0,
       1440,
     ) * 60000;
+  const invitationTtlMs =
+    integer(
+      value(env, "SAHARA_INVITATION_TTL_MINUTES"),
+      15,
+      "SAHARA_INVITATION_TTL_MINUTES",
+      1,
+      1440,
+    ) * 60000;
   const cleanupIntervalMs =
     integer(
       value(env, "SAHARA_CLEANUP_INTERVAL_SECONDS"),
@@ -136,6 +145,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     trustProxy: proxy === "render",
     sessionTtlMs,
     sessionIdleMs,
+    invitationTtlMs,
     cleanupIntervalMs,
   });
 }

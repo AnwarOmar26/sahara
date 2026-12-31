@@ -84,7 +84,14 @@ async function launch(options: Parameters<typeof createApp>[0] = {}) {
         },
       );
       req.on("error", reject);
-      if (body !== undefined) req.write(JSON.stringify(body));
+      const payload =
+        method === "POST" &&
+        route === "/api/session" &&
+        body &&
+        typeof body === "object"
+          ? { name: "Review Host", ...body }
+          : body;
+      if (payload !== undefined) req.write(JSON.stringify(payload));
       req.end();
     });
   return { app, call, headers };
