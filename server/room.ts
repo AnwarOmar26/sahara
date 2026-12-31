@@ -332,7 +332,15 @@ export class Room {
         this.ownerId = replacement.id;
       }
     }
-    if (!this.recovering) this.persist();
+    // A transport disconnect cannot be rolled back. Keep the live election
+    // and block mutations until an administrator can persist it safely.
+    try {
+      if (!this.recovering) this.persist();
+    } catch {
+      console.error("Disconnect save failed. Room recovery required.");
+      this.enterRecovery();
+      return;
+    }
     this.onChange();
   }
   pause(reason: string) {
@@ -537,7 +545,7 @@ export class Room {
     this.recoveryAt = null;
   }
   enterRecovery() {
-    if (this.recovering || !this.match) return;
+    if (this.recovering) return;
     this.recoveryAt = this.now();
     this.game = null;
     this.paused = true;
@@ -578,8 +586,17 @@ export class Room {
     if (this.recovering && a.type !== "claimHost") {
       requireThat(id === this.hostId && a.type === "recover", recoveryMessage);
       try {
-        this.restoreMatch();
+        if (this.match) {
+          this.restoreMatch();
+          this.persist();
+        } else {
+          this.store.save(this.snapshot());
+          this.recoveryAt = null;
+          this.paused = false;
+          this.pauseReason = "";
+        }
       } catch {
+        this.enterRecovery();
         throw new Error("ما قدرنا نسترجع اللعبة. جرّب مرّة تانية بعد شوي.");
       }
       return;

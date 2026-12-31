@@ -2,6 +2,8 @@
 
 ## Baseline
 
+- Disconnect persistence correction on dev. Failed saves retain live membership and host election, pause play or lobby administration, and require explicit recovery. All 23 targeted ownership, cloud authentication, recovery and network synchronization tests passed, including real SQLite write failures in lobby and match disconnect callbacks.
+
 - One public baseline commit `697629c` introduced all 11 games, LAN joining, phone hosting and judging, optional display, reconnects, session scoring, local content and automated tests. Earlier development predates Git history.
 - Permanently preserve `main` at `v0.1.0` for the original LAN game. All ongoing development and fixes belong on `dev`. Reserve `production` for stable online releases via Render Auto-Deploy. Create it from the approved `dev` commit only when deployment is authorized. It has not been created.
 - Recent gameplay included 2v2 Thirty, dated Career clues, judge replacements and a 50-point wrong-buzz penalty in Career. Fastest Finger questions are judge-only.

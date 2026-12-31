@@ -604,6 +604,40 @@ test("temporary host can run and recover games but cannot perform owner-only act
   }
 });
 
+for (const playing of [false, true]) {
+  test(`disconnect save failure locks ${playing ? "match" : "lobby"} until explicit recovery`, async () => {
+    const { app, create, connect, close } = await launch();
+    try {
+      const c = await create();
+      const owner = await connect({ credential: c.credential });
+      const guest = await connect({ roomCode: c.roomCode, name: "Guest" });
+      await until(() => !!guest.identity);
+      if (playing) assert.ok((await owner.command("start", {
+        game: "quick", participants: [c.id, guest.identity.id], judge: null,
+      })).ok);
+      app.store.db.exec("CREATE TRIGGER fail_save BEFORE UPDATE ON room BEGIN SELECT RAISE(ABORT,'save failed'); END");
+      owner.socket.disconnect();
+      await until(() => guest.state?.recovering);
+      assert.equal(guest.state.hostId, guest.identity.id);
+      assert.equal(guest.state.ownerId, c.id);
+      assert.equal(guest.state.invitation, undefined);
+      assert.equal(app.room.connected(c.id), false);
+      assert.equal((await guest.command("endSession", {confirm:true})).ok, false);
+      assert.equal((await guest.command("recover")).ok, false);
+      assert.ok(app.room.recovering);
+      app.store.db.exec("DROP TRIGGER fail_save");
+      await new Promise(resolve => setTimeout(resolve, 220));
+      assert.ok(app.room.recovering);
+      assert.ok((await guest.command("recover")).ok);
+      assert.equal(app.store.load().hostId, guest.identity.id);
+      assert.equal(app.room.paused, playing);
+      const back = await connect({credential:c.credential});
+      await until(() => back.state?.hostId === c.id && guest.state.hostId === c.id);
+      assert.equal(app.store.load().ownerId, c.id);
+    } finally { await close(); }
+  });
+}
+
 test("cloud snapshots preserve ownership across restart, rollback and reconnect ordering", () => {
   const store = new Store(":memory:");
   try {
