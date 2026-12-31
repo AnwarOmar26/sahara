@@ -1,3 +1,4 @@
+import { createServer as httpsServer, type ServerOptions } from "node:https";
 import express from "express";
 import { createServer } from "node:http";
 import { networkInterfaces } from "node:os";
@@ -63,6 +64,7 @@ export function lanAddresses(interfaces = networkInterfaces()) {
 }
 
 type CreateAppOptions = {
+  tls?: ServerOptions;
   db?: string;
   hostCode?: string;
   port?: number;
@@ -99,7 +101,7 @@ export function createApp(options: CreateAppOptions = {}) {
   app.disable("x-powered-by");
   // Express parses forwarded addresses only for an explicitly verified Render deployment.
   if (config.trustProxy) app.set("trust proxy", 1);
-  const http = createServer(app);
+  const http = options.tls ? httpsServer(options.tls, app) : createServer(app);
   const runtimes = new Map<Room, SessionRuntime>();
   let manager: SingleSessionManager;
 
@@ -162,12 +164,28 @@ export function createApp(options: CreateAppOptions = {}) {
         null,
         (cloud || !!manager?.active) &&
           allowedHost(req.headers.host || "") &&
-          (cloud
-            ? !req.headers.origin || req.headers.origin === publicOrigin
-            : privateIP(req.socket.remoteAddress || "") &&
-              allowedOrigin(req.headers.origin, req.headers.host)),
+          (cloud ||
+            (privateIP(req.socket.remoteAddress || "") &&
+              allowedOrigin(req.headers.origin, req.headers.host))),
       ),
   });
+
+  // Engine middleware also covers upgrades and subsequent polling requests.
+  if (cloud)
+    io.engine.use((req: import("node:http").IncomingMessage, _res: unknown, next: (err?: Error) => void) => {
+      const headers = req.headers;
+      const sameOriginPoll =
+        req.method === "GET" &&
+        !headers.upgrade &&
+        headers.origin === undefined &&
+        headers["sec-fetch-site"] === "same-origin";
+      if (
+        !allowedHost(headers.host || "") ||
+        (headers.origin !== publicOrigin && !sameOriginPoll)
+      )
+        return next(new Error("Forbidden"));
+      next();
+    });
 
   const sendView = (
     session: ManagedSession,
@@ -176,7 +194,10 @@ export function createApp(options: CreateAppOptions = {}) {
     cache?: Map<object, any>,
   ) => {
     if (manager.active !== session) return;
-    const view: any = session.room.view(socket.data.playerId || null);
+    const view: any =
+      cloud && socket.data.cloudDisplay && !session.room.displayEnabled
+        ? { serverTime: now(), displayEnabled: false }
+        : session.room.view(socket.data.playerId || null);
     if (cloud && view.selfId && view.selfId === view.ownerId) {
       const invitation = runtimes.get(session.room)!.invitation;
       view.invitation = invitation
@@ -307,51 +328,62 @@ export function createApp(options: CreateAppOptions = {}) {
     },
   });
 
+  const cookieName = "__Host-sahara";
+  const cookieOptions = {
+    secure: true,
+    httpOnly: true,
+    sameSite: "strict",
+    path: "/",
+  } as const;
+  const token = (header?: string) =>
+    header
+      ?.split(";")
+      .map((v) => v.trim())
+      .find((v) => v.startsWith(cookieName + "="))
+      ?.slice(cookieName.length + 1) ?? "";
+  const issue = (
+    res: express.Response,
+    credential: string,
+    session: ManagedSession,
+  ) => {
+    res.cookie(cookieName, credential, {
+      ...cookieOptions,
+      expires: new Date(session.expiresAt!),
+    });
+  };
   io.use((socket, next) => {
     if (!cloud) return next();
     const session = manager.active;
     if (!session) return next(new Error("NO_SESSION"));
     const runtime = runtimes.get(session.room)!;
     const auth = socket.handshake.auth || {};
-    if (auth.display === true && auth.credential !== undefined)
-      return next(new Error("INVITE_INVALID"));
-    try {
-      if (auth.credential !== undefined) {
-        if (
-          typeof auth.credential !== "string" ||
-          !auth.credential ||
-          auth.credential.length > 100
-        )
-          return next(new Error("IDENTITY_INVALID"));
-        const identity = session.room.join(socket.id, {
-          credential: auth.credential,
-        });
-        socket.data.playerId = identity.id;
-        return next();
-      }
-      const ip = socket.handshake.address || "unknown";
+    if (auth.credential !== undefined)
+      return next(new Error("IDENTITY_INVALID"));
+    if (auth.display === true) {
+      const ip = socket.handshake.address;
       if (!runtime.cloudAttempts.check(ip))
         return next(new Error("RATE_LIMIT"));
       const access = authorizeInvitation(
         runtime.invitation,
         auth.roomCode,
         now(),
+        true,
       );
       if (access !== "ok")
         return next(
           new Error(access === "expired" ? "INVITE_EXPIRED" : "INVITE_INVALID"),
         );
-      if (auth.display === true) {
-        socket.data.cloudDisplay = true;
-      } else {
-        const identity = session.room.join(socket.id, { name: auth.name });
-        socket.data.playerId = identity.id;
-        socket.data.cloudCredential = identity.credential;
-      }
+      socket.data.cloudDisplay = true;
       runtime.cloudAttempts.accepted(ip);
-      next();
-    } catch (error) {
-      if (auth.credential !== undefined)
+    } else {
+      const credential = token(socket.request.headers.cookie);
+      const id = session.room.cloudIdentity(credential);
+      if (!id || auth.playerId !== id || auth.roomCode !== undefined)
+        return next(new Error("IDENTITY_INVALID"));
+      try {
+        session.room.join(socket.id, { credential });
+        socket.data.playerId = id;
+      } catch (error) {
         return next(
           new Error(
             error instanceof IdentityError
@@ -359,19 +391,15 @@ export function createApp(options: CreateAppOptions = {}) {
               : "IDENTITY_UNAVAILABLE",
           ),
         );
-      next(
-        new Error(
-          error instanceof Error && !("code" in error)
-            ? error.message
-            : "JOIN_FAILED",
-        ),
-      );
+      }
     }
+    socket.data.session = session;
+    next();
   });
 
   io.on("connection", (socket) => {
     const session = manager.active;
-    if (!session) {
+    if (!session || (cloud && socket.data.session !== session)) {
       socket.disconnect(true);
       return;
     }
@@ -379,13 +407,7 @@ export function createApp(options: CreateAppOptions = {}) {
     runtime.sockets.add(socket);
     manager.connectionOpened(session);
     socket.data.stream = new ViewStream();
-    if (socket.data.cloudCredential) {
-      socket.emit("cloudIdentity", {
-        id: socket.data.playerId,
-        credential: socket.data.cloudCredential,
-      });
-      delete socket.data.cloudCredential;
-    }
+    delete socket.data.session;
     sendView(session, socket);
     if (cloud) publish(session);
     let nextResync = 0;
@@ -518,7 +540,8 @@ export function createApp(options: CreateAppOptions = {}) {
           return;
         }
         session.room.command(id, data);
-        if (cloud && data.type === "transferHost") runtime.invitationGeneration++;
+        if (cloud && data.type === "transferHost")
+          runtime.invitationGeneration++;
         const response = { ok: true };
         handled.set(data.requestId, response);
         if (handled.size > 500) handled.delete(handled.keys().next().value!);
@@ -566,6 +589,75 @@ export function createApp(options: CreateAppOptions = {}) {
     });
   });
 
+  app.post(
+    ["/api/join", "/api/logout"],
+    (req, res, next) => {
+      res.set("Cache-Control", "no-store");
+      if (!cloud) return res.sendStatus(404);
+      if (req.headers.origin !== publicOrigin || !req.is("application/json"))
+        return res.status(403).json({ error: "FORBIDDEN" });
+      next();
+    },
+    express.json({ limit: "4kb", strict: true }),
+    (req, res) => {
+      const session = manager.active;
+      if (!session) return res.status(409).json({ error: "NO_SESSION" });
+      const room = session.room;
+      const existing = room.cloudIdentity(token(req.headers.cookie));
+      if (req.path === "/api/logout") {
+        if (!existing || existing !== req.body?.id)
+          return res.status(409).json({ error: "IDENTITY_INVALID" });
+        try {
+          room.logout(existing);
+        } catch {
+          return res.status(409).json({ error: "LOGOUT_UNAVAILABLE" });
+        }
+        res.clearCookie(cookieName, cookieOptions);
+        publish(session);
+        return res.sendStatus(204);
+      }
+      if (existing) return res.status(409).json({ error: "IDENTITY_ACTIVE" });
+      const runtime = runtimes.get(room)!;
+      const ip = req.ip || req.socket.remoteAddress || "unknown";
+      if (!runtime.cloudAttempts.check(ip))
+        return res.status(429).json({ error: "RATE_LIMIT" });
+      const access = authorizeInvitation(
+        runtime.invitation,
+        req.body?.roomCode,
+        now(),
+      );
+      if (access !== "ok")
+        return res
+          .status(403)
+          .json({
+            error: access === "expired" ? "INVITE_EXPIRED" : "INVITE_INVALID",
+          });
+      let identity;
+      try {
+        identity = room.join(null, { name: req.body?.name });
+      } catch {
+        return res.status(400).json({ error: "JOIN_FAILED" });
+      }
+      const { id, credential } = identity;
+      runtime.cloudAttempts.accepted(ip);
+      manager.touch(session);
+      res.once("close", () => {
+        if (
+          !res.writableFinished &&
+          manager.active === session &&
+          !room.connected(id)
+        ) {
+          try {
+            room.logout(id);
+          } catch {
+            console.error("Could not discard unfinished join.");
+          }
+        }
+      });
+      issue(res, credential, session);
+      res.status(201).json({ id });
+    },
+  );
   const accessAttempts = new AuthenticationAttempts();
   app.post(
     "/api/session",
@@ -627,9 +719,9 @@ export function createApp(options: CreateAppOptions = {}) {
           installed = undefined;
         });
         accessAttempts.accepted(ip);
+        issue(res, identity.credential, session);
         res.status(201).json({
           id: identity.id,
-          credential: identity.credential,
           roomCode: session.roomCode,
           url,
           qr,
@@ -664,6 +756,9 @@ export function createApp(options: CreateAppOptions = {}) {
       addresses: cloud ? [] : addresses.map((ip) => `http://${ip}:${port}`),
       qr: await QRCode.toDataURL(url, { margin: 2, width: 240 }),
       hostClaimed: cloud ? false : !!session?.room.hostId,
+      playerId: cloud
+        ? session?.room.cloudIdentity(token(req.headers.cookie))
+        : undefined,
       sessionActive: cloud ? manager.state !== "closed" : undefined,
     });
   });

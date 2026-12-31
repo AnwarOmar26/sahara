@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import type { AddressInfo } from "node:net";
-import { request as httpRequest } from "node:http";
+import { cloudClient,displayCode } from "./cloud-client.ts";
 import { io, type Socket } from "socket.io-client";
 import { createApp } from "../server/index.ts";
 import { loadConfig } from "../server/config.ts";
@@ -45,31 +45,16 @@ async function launch() {
   };
   const sockets: Socket[] = [];
   let sequence = 0;
-  const create = async (name = "Owner") => {
-    const response = await new Promise<{ status: number; body: any }>(
-      (resolve, reject) => {
-        const req = httpRequest(
-          `${address}/api/session`,
-          { method: "POST", headers },
-          (res) => {
-            let text = "";
-            res.on("data", (chunk) => (text += chunk));
-            res.on("end", () =>
-              resolve({ status: res.statusCode!, body: JSON.parse(text) }),
-            );
-          },
-        );
-        req.on("error", reject);
-        req.end(JSON.stringify({ name, accessCode }));
-      },
-    );
-    assert.equal(response.status, 201, JSON.stringify(response.body));
-    return response.body;
+  const {post,prepare}=cloudClient(address,headers);
+  const create=async(name="Owner")=>{
+    const response=await post("session",{name,accessCode});
+    assert.equal(response.status,201);
+    return response;
   };
-  const connect = (auth: Record<string, unknown>) => {
+  const connect = async (auth: Record<string, unknown>) => {
+    const options=await prepare(auth);
     const socket = io(address, {
-      auth: { sync: 1, ...auth },
-      extraHeaders: headers,
+      ...options,
       transports: ["websocket"],
       reconnection: false,
       timeout: 2000,
@@ -78,7 +63,7 @@ async function launch() {
     const client = {
       socket,
       state: null as any,
-      identity: null as any,
+      identity: options.identity as any,
       frames: 0,
       fulls: 0,
       closed: 0,
@@ -105,7 +90,7 @@ async function launch() {
       client.frames++;
       views.patch(patch);
     });
-    socket.on("cloudIdentity", (identity) => (client.identity = identity));
+
     socket.on("sessionClosed", () => client.closed++);
     return new Promise<typeof client>((resolve, reject) => {
       socket.once("connect", () => resolve(client));
@@ -114,6 +99,7 @@ async function launch() {
   };
   return {
     app,
+    post,
     create,
     connect,
     advanceTime: (ms: number) => (time += ms),
@@ -144,7 +130,7 @@ test("owner failover follows join order, skips removed players and displays, and
     const p3 = await connect({ roomCode: created.roomCode, name: "Removed" });
     await until(() => p3.state?.selfId === p3.identity?.id);
     const display = await connect({
-      roomCode: created.roomCode,
+      roomCode: displayCode(owner),
       display: true,
     });
     await until(() => !!display.state);

@@ -29,8 +29,8 @@ export default function CloudEntry({
   initialCode: string;
   status: string;
   hasCredential: boolean;
-  onCreated: (identity: { credential: string }) => void;
-  onJoin: (name: string, code: string) => void;
+  onCreated: (identity: { id: string }) => void;
+  onJoin: (name: string, code: string) => Promise<void>;
   onForget: () => void;
   onStatus: (status: string) => void;
 }) {
@@ -182,7 +182,9 @@ export default function CloudEntry({
               event.preventDefault();
               setLocalError("");
               setBusy(true);
-              onJoin(name, roomCode.trim().toUpperCase());
+              void onJoin(name, roomCode.trim().toUpperCase()).finally(() =>
+                setBusy(false),
+              );
             }}
           >
             <label>

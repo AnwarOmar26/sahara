@@ -3,7 +3,7 @@ import QRCode from "qrcode";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import type { AddressInfo } from "node:net";
-import { request as httpRequest } from "node:http";
+import { cloudClient, displayCode } from "./cloud-client.ts";
 import { io, type Socket } from "socket.io-client";
 import { createApp } from "../server/index.ts";
 import { loadConfig } from "../server/config.ts";
@@ -44,31 +44,16 @@ async function launch() {
   };
   const sockets: Socket[] = [];
   let sequence = 0;
-  const create = async (name = "Host") => {
-    const response = await new Promise<{ status: number; body: any }>(
-      (resolve, reject) => {
-        const req = httpRequest(
-          `${address}/api/session`,
-          { method: "POST", headers },
-          (res) => {
-            let text = "";
-            res.on("data", (chunk) => (text += chunk));
-            res.on("end", () =>
-              resolve({ status: res.statusCode!, body: JSON.parse(text) }),
-            );
-          },
-        );
-        req.on("error", reject);
-        req.end(JSON.stringify({ name, accessCode }));
-      },
-    );
-    assert.equal(response.status, 201, JSON.stringify(response.body));
-    return response.body;
+  const { post, prepare } = cloudClient(address, headers);
+  const create = async (name = "Owner") => {
+    const response = await post("session", { name, accessCode });
+    assert.equal(response.status, 201);
+    return response;
   };
-  const connect = (auth: Record<string, unknown>) => {
+  const connect = async (auth: Record<string, unknown>) => {
+    const options = await prepare(auth);
     const socket = io(address, {
-      auth: { sync: 1, ...auth },
-      extraHeaders: headers,
+      ...options,
       transports: ["websocket"],
       reconnection: false,
       timeout: 2000,
@@ -77,7 +62,7 @@ async function launch() {
     const client = {
       socket,
       state: null as any,
-      identity: null as any,
+      identity: options.identity as any,
       frames: 0,
       closed: 0,
       async command(type: string, data: any = {}) {
@@ -102,7 +87,7 @@ async function launch() {
       client.frames++;
       views.patch(patch);
     });
-    socket.on("cloudIdentity", (identity) => (client.identity = identity));
+
     socket.on("sessionClosed", () => client.closed++);
     return new Promise<typeof client>((resolve, reject) => {
       socket.once("connect", () => resolve(client));
@@ -110,9 +95,14 @@ async function launch() {
     });
   };
   const connectError = async (auth: Record<string, unknown>) => {
+    let options;
+    try {
+      options = await prepare(auth);
+    } catch (error) {
+      return error as Error;
+    }
     const socket = io(address, {
-      auth: { sync: 1, ...auth },
-      extraHeaders: headers,
+      ...options,
       transports: ["websocket"],
       reconnection: false,
       timeout: 2000,
@@ -130,6 +120,9 @@ async function launch() {
   };
   return {
     app,
+    address,
+    headers,
+    post,
     create,
     connect,
     connectError,
@@ -150,7 +143,7 @@ test("creator is host/player and invited friends receive isolated credentials an
     assert.equal(app.room.hostId, created.id);
     assert.equal(app.room.players.length, 1);
     assert.equal(app.room.connections.size, 0);
-    assert.equal((await connectError({})).message, "INVITE_INVALID");
+    assert.equal((await connectError({})).message, "IDENTITY_INVALID");
     assert.equal(
       (await connectError({ roomCode: accessCode, name: "Intruder" })).message,
       "INVITE_INVALID",
@@ -190,7 +183,10 @@ test("cloud sockets cannot use LAN admission or erase the host, and removal deta
   try {
     const { credential, roomCode } = await create();
     const host = await connect({ credential });
-    const display = await connect({ roomCode, display: true });
+    const display = await connect({
+      roomCode: displayCode(host),
+      display: true,
+    });
     const guest = await connect({ roomCode, name: "Guest" });
     await until(() => !!guest.state && !!guest.identity);
     for (const client of [host, display, guest])
@@ -328,7 +324,7 @@ test("newer invitation decisions supersede delayed QR work, including failed ren
     const failed = await host.command("renewInvitation");
     assert.equal(failed.ok, false);
     assert.doesNotMatch(failed.error, /private/);
-    await connect({ roomCode: current, display: true });
+    await connect({ roomCode: displayCode(host), display: true });
   } finally {
     QRCode.toDataURL = original;
     await close();
@@ -400,11 +396,120 @@ test("invitation renewal, revocation and expiration affect only new joins", asyn
     assert.equal((await host.command("renewInvitation")).ok, true);
     await until(() => !host.state?.invitation?.revoked);
     const display = await connect({
-      roomCode: host.state.invitation.code,
+      roomCode: displayCode(host),
       display: true,
     });
     await until(() => !!display.state);
     assert.equal(display.state.selfId, null);
+  } finally {
+    await close();
+  }
+});
+
+test("Socket.IO requires the same origin, actual cookie and matching identity", async () => {
+  const { create, address, headers, close } = await launch();
+  try {
+    const c = await create();
+    for (const [origin, cookie, auth] of [
+      ["https://other.example.com", c.credential, { playerId: c.id }],
+      ["", c.credential, { playerId: c.id }],
+      [
+        headers.Origin,
+        "",
+        { playerId: c.id, credential: c.credential.split("=")[1] },
+      ],
+      [headers.Origin, c.credential, { playerId: "other" }],
+    ] as const) {
+      const socket = io(address, {
+        auth,
+        extraHeaders: { ...headers, Origin: origin, Cookie: cookie },
+        transports: ["websocket"],
+        reconnection: false,
+        timeout: 1500,
+      });
+      try {
+        await new Promise<void>((resolve, reject) => {
+          socket.once("connect_error", () => resolve());
+          socket.once("connect", () =>
+            reject(new Error("unexpected admission")),
+          );
+        });
+      } finally {
+        socket.close();
+      }
+    }
+  } finally {
+    await close();
+  }
+});
+
+test("cookie scope, origin, logout and display separation survive host failover", async () => {
+  const { app, create, post, connect, connectError, close, expireInvitations } =
+    await launch();
+  try {
+    const c = await create();
+    const owner = await connect({ credential: c.credential });
+    await until(() => !!owner.state?.invitation);
+    const code = displayCode(owner);
+    const join = { name: "First", roomCode: c.roomCode };
+    assert.equal(
+      (await post("join", join, "", "https://other.example.com")).status,
+      403,
+    );
+    assert.equal((await post("join", join, "", "")).status, 403);
+    assert.equal((await post("join", { ...join, roomCode: code })).status, 403);
+    assert.equal(
+      (await connectError({ display: true, roomCode: c.roomCode })).message,
+      "INVITE_INVALID",
+    );
+    const display = await connect({
+      display: true,
+      roomCode: code,
+      credential: c.credential,
+    });
+    await until(() => !!display.state);
+    assert.equal(display.state.selfId, null);
+    assert.equal(display.state.invitation, undefined);
+    assert.equal(
+      (await post("logout", { id: c.id }, c.credential)).status,
+      409,
+    );
+    const first = await connect(join);
+    const second = await connect({ ...join, name: "Second" });
+    const { id, credential } = first.identity;
+    assert.equal(first.identity.cookieExpiry, c.cookieExpiry);
+    assert.ok(c.cookieExpiry <= Date.parse(c.expiresAt));
+    assert.ok(Date.parse(c.expiresAt) - c.cookieExpiry < 1000);
+    assert.equal(
+      (await post("logout", { id }, credential, "https://other.example.com"))
+        .status,
+      403,
+    );
+    assert.ok((await owner.command("renewInvitation")).ok);
+    await until(() => displayCode(owner) !== code);
+    assert.equal(
+      (await connectError({ display: true, roomCode: code })).message,
+      "INVITE_INVALID",
+    );
+    expireInvitations();
+    assert.equal(
+      (await connectError({ display: true, roomCode: displayCode(owner) }))
+        .message,
+      "INVITE_EXPIRED",
+    );
+    owner.socket.disconnect();
+    await until(() => app.room.hostId === id);
+    assert.equal((await post("logout", { id }, credential)).status, 204);
+    await until(
+      () =>
+        !first.socket.connected && second.state.hostId === second.identity.id,
+    );
+    assert.equal(
+      (await connectError({ credential })).message,
+      "IDENTITY_INVALID",
+    );
+    await connect({ credential: c.credential });
+    await until(() => app.room.hostId === c.id);
   } finally {
     await close();
   }
@@ -417,7 +522,7 @@ test("authorized display is read-only and preserves display visibility controls"
     const host = await connect({ credential: created.credential });
     const guest = await connect({ roomCode: created.roomCode, name: "Guest" });
     const display = await connect({
-      roomCode: created.roomCode,
+      roomCode: displayCode(host),
       display: true,
     });
     await until(() => display.state?.players?.length === 2);
@@ -445,6 +550,10 @@ test("authorized display is read-only and preserves display visibility controls"
       () => display.state && !display.state.game && !display.state.match,
     );
     assert.equal(display.socket.connected, true);
+    assert.deepEqual(Object.keys(display.state).sort(), [
+      "displayEnabled",
+      "serverTime",
+    ]);
   } finally {
     await close();
   }

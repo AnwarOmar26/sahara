@@ -86,20 +86,16 @@ export default function App() {
   const display = location.pathname === "/display";
   const winnerRef = useRef<HTMLDivElement>(null);
   const credential = useRef(localStorage.getItem("sahra-identity"));
-  const cloudCredential = useRef(localStorage.getItem("sahra-cloud-identity"));
+  const cloudPlayerId = useRef<string | null>(null);
   const [mode, setMode] = useState<"lan" | "cloud" | null>(null);
   const [cloudStatus, setCloudStatus] = useState("");
-  const [hasCloudCredential, setHasCloudCredential] = useState(
-    !!cloudCredential.current,
+  const [hasCloudIdentity, setHasCloudIdentity] = useState(
+    !!cloudPlayerId.current,
   );
   const [joining, setJoining] = useState(false);
-  const saveCloudCredential = (value: string | null) => {
-    const previous = cloudCredential.current;
-    cloudCredential.current = value;
-    setHasCloudCredential(!!value);
-    if (value) localStorage.setItem("sahra-cloud-identity", value);
-    else if (localStorage.getItem("sahra-cloud-identity") === previous)
-      localStorage.removeItem("sahra-cloud-identity");
+  const saveCloudPlayerId = (value: string | null) => {
+    cloudPlayerId.current = value;
+    setHasCloudIdentity(!!value);
   };
   const initialRoomCode =
     new URLSearchParams(location.search).get("room")?.toUpperCase() || "";
@@ -131,17 +127,12 @@ export default function App() {
       const code = cause.message;
       if (code === "IDENTITY_ACTIVE" || code === "IDENTITY_UNAVAILABLE") {
         const auth = socket.auth;
-        const saved = cloudCredential.current;
+        const saved = cloudPlayerId.current;
         setRoom(null);
         setCloudStatus(code);
         window.clearTimeout(retry);
         retry = window.setTimeout(() => {
-          if (
-            saved &&
-            saved === cloudCredential.current &&
-            auth === socket.auth &&
-            saved === localStorage.getItem("sahra-cloud-identity")
-          )
+          if (saved && saved === cloudPlayerId.current && auth === socket.auth)
             socket.connect();
         }, retryDelay);
         retryDelay = Math.min(5000, retryDelay * 2);
@@ -159,10 +150,10 @@ export default function App() {
         socket.disconnect();
         setRoom(null);
         if (code === "NO_SESSION") {
-          if (!display) saveCloudCredential(null);
+          if (!display) saveCloudPlayerId(null);
           setCloudStatus("SESSION_CLOSED");
         } else {
-          if (code === "IDENTITY_INVALID") saveCloudCredential(null);
+          if (code === "IDENTITY_INVALID") saveCloudPlayerId(null);
           setCloudStatus(code);
         }
       } else if (
@@ -192,19 +183,15 @@ export default function App() {
     socket.on("connect", onConnect);
     socket.on("connect_error", onConnectError);
     socket.on("disconnect", () => setConnected(false));
-    socket.on("cloudIdentity", (identity: { credential: string }) => {
-      saveCloudCredential(identity.credential);
-      socket.auth = { sync: 1, credential: identity.credential };
-    });
     socket.on("sessionClosed", () => {
-      if (!display) saveCloudCredential(null);
+      if (!display) saveCloudPlayerId(null);
       setCloudStatus("SESSION_CLOSED");
       setRoom(null);
       socket.disconnect();
     });
     socket.on("identityCleared", () => {
       if (currentMode === "cloud") {
-        saveCloudCredential(null);
+        saveCloudPlayerId(null);
         setRoom(null);
         socket.disconnect();
       } else {
@@ -220,6 +207,8 @@ export default function App() {
         setInfo(data);
         currentMode = data.mode === "cloud" ? "cloud" : "lan";
         setMode(currentMode);
+        if (currentMode === "cloud")
+          localStorage.removeItem("sahra-cloud-identity");
         if (currentMode === "lan") {
           socket.auth = { sync: 1 };
           socket.connect();
@@ -231,8 +220,9 @@ export default function App() {
             display: true,
           };
           socket.connect();
-        } else if (cloudCredential.current) {
-          socket.auth = { sync: 1, credential: cloudCredential.current };
+        } else if (data.playerId) {
+          saveCloudPlayerId(data.playerId);
+          socket.auth = { sync: 1, playerId: data.playerId };
           socket.connect();
         }
       })
@@ -313,24 +303,44 @@ export default function App() {
       setJoining(false);
     }
   };
-  const cloudCreated = (identity: { credential: string }) => {
-    saveCloudCredential(identity.credential);
-    socket.auth = { sync: 1, credential: identity.credential };
+  const cloudCreated = (identity: { id: string }) => {
+    saveCloudPlayerId(identity.id);
+    socket.auth = { sync: 1, playerId: identity.id };
     setCloudStatus("");
     socket.connect();
   };
-  const cloudJoin = (playerName: string, code: string) => {
-    socket.disconnect();
-    setRoom(null);
+  const cloudJoin = async (name: string, roomCode: string) => {
     setCloudStatus("");
-    socket.auth = { sync: 1, roomCode: code, name: playerName };
-    socket.connect();
+    try {
+      const response = await fetch("/api/join", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, roomCode }),
+      });
+      const data = await response.json();
+      if (!response.ok) return setCloudStatus(data.error);
+      cloudCreated(data);
+    } catch {
+      setCloudStatus("SERVER_UNAVAILABLE");
+    }
   };
-  const forgetCloudIdentity = () => {
-    saveCloudCredential(null);
-    setCloudStatus("");
-    setRoom(null);
-    socket.disconnect();
+  const forgetCloudIdentity = async () => {
+    if (!confirm("بدّك تطلع من السهرة وتلغي هويتك؟")) return;
+    try {
+      const response = await fetch("/api/logout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: cloudPlayerId.current }),
+      });
+      if (!response.ok) throw new Error();
+      saveCloudPlayerId(null);
+      setCloudStatus("");
+      setRoom(null);
+      socket.disconnect();
+      setError("");
+    } catch {
+      setError("ما قدرنا نطلّعك. خلّص اللعبة وسلّم الإدارة بالأول.");
+    }
   };
   const playerName = (id: string) =>
     room?.players.find((p: any) => p.id === id)?.name || "لاعب";
@@ -343,9 +353,7 @@ export default function App() {
     mode === "cloud" && !!room?.ownerId && room.hostId !== room.ownerId;
   const judgeConnected =
     !!room?.match?.judge &&
-    room.players.some(
-      (p: any) => p.id === room.match.judge && p.connected,
-    );
+    room.players.some((p: any) => p.id === room.match.judge && p.connected);
   const current = catalog.find((g) => g.id === room?.match?.game);
   const matchKey = room?.match?.id;
   const tieName = (p: string) =>
@@ -383,7 +391,7 @@ export default function App() {
             <i />
             {connected
               ? "متصلين"
-              : mode === "cloud" && !hasCloudCredential
+              : mode === "cloud" && !hasCloudIdentity
                 ? "سهرة أونلاين"
                 : "عم نرجع الاتصال"}
           </span>
@@ -398,6 +406,15 @@ export default function App() {
           >
             {muted ? <VolumeX size={19} /> : <Volume2 size={19} />}
           </button>
+          {mode === "cloud" &&
+            room?.selfId &&
+            !owner &&
+            !room.match &&
+            !room.recovering && (
+              <Button kind="quiet" onClick={forgetCloudIdentity}>
+                تسجيل خروج
+              </Button>
+            )}
           {display && (
             <button
               className="icon-button"
@@ -442,10 +459,10 @@ export default function App() {
         <div className="notice temporary-host" role="status">
           {temporaryHost ? (
             <>
-              <strong>إنت مضيف مؤقت.</strong> صاحب السهرة فاصل، فهالإدارة
-              مؤقتة: فيك تختار اللعبة، تبلّشها، توقّفها، تكمّلها، تبدّل الحكم
-              الفاصل وتلغي المباراة. الدعوات، شاشة العرض، إزالة اللاعبين، تصفير
-              النقاط، نقل الملكية وإنهاء السهرة لصاحب السهرة بس.
+              <strong>إنت مضيف مؤقت.</strong> صاحب السهرة فاصل، فهالإدارة مؤقتة:
+              فيك تختار اللعبة، تبلّشها، توقّفها، تكمّلها، تبدّل الحكم الفاصل وتلغي
+              المباراة. الدعوات، شاشة العرض، إزالة اللاعبين، تصفير النقاط، نقل
+              الملكية وإنهاء السهرة لصاحب السهرة بس.
             </>
           ) : (
             <>
@@ -469,7 +486,7 @@ export default function App() {
           sessionActive={!!info?.sessionActive}
           initialCode={initialRoomCode}
           status={cloudStatus}
-          hasCredential={hasCloudCredential}
+          hasCredential={hasCloudIdentity}
           onCreated={cloudCreated}
           onJoin={cloudJoin}
           onForget={forgetCloudIdentity}
@@ -700,8 +717,7 @@ export default function App() {
                   إلغاء المباراة
                 </Button>
               </div>
-              {room.match.judge &&
-                (!temporaryHost || !judgeConnected) && (
+              {room.match.judge && (!temporaryHost || !judgeConnected) && (
                 <label>
                   نقل دور الحكم
                   <select

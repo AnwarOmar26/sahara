@@ -9,6 +9,12 @@
 - Recent gameplay included 2v2 Thirty, dated Career clues, judge replacements and a 50-point wrong-buzz penalty in Career. Fastest Finger questions are judge-only.
 - Environment re-verified on `dev`: Node 26.13.0, npm 11.20.0 (`npm.cmd`; `npm.ps1` blocked by PowerShell execution policy), Git 2.56.0, Chrome 159, Playwright 1.65, Python 3.14.5, ripgrep. All 9 project-local skills under `.agents/skills` are exposed by the current harness. GitHub CLI (`gh`) is absent from PATH; not required for local work. Physical phone coverage remains unverified. [TESTING.md](TESTING.md) records an older run.
 
+## Completed: Phase 3B.3 cloud cookies and display authorization
+
+- Cloud creation and joining issue a host-only Secure, HttpOnly, SameSite=Strict cookie bounded by session expiry. Socket.IO verifies the cookie and expected ID. LAN storage is unchanged. Server revocation covers removal, lobby logout and closure. Owners transfer ownership or end the session before leaving permanently.
+- Display links use a separate secret. Displays ignore player cookies and receive only the waiting flag and time while disabled. Mutation and transport Origin checks include polling and WebSocket upgrades.
+- Verification on dev passed the build, 143/143 server tests and 8/8 browser scenarios. The two cloud scenarios use a temporary local HTTPS certificate and independent browser contexts. The initial HTTPS probe needed test-only certificate handling and the display checkbox test now waits for server state. Real phones, Render proxy behavior and production traffic remain unverified.
+
 ## Completed: Phase 3B.2 permanent ownership and temporary host administration (2026-12-31)
 
 - Cloud sessions now separate permanent `ownerId` from current gameplay `hostId`. The creator owns and hosts initially. LAN mode keeps its existing behavior, including local host-code recovery and code-when-host-offline failover, while mirroring both fields for consistency.
@@ -105,11 +111,11 @@
 
 ## Next task
 
-**Stop for review of Phase 3B.2.** HttpOnly browser credentials (3B.3) and any deployment await approval. Do not create `production` or deploy.
+**Stop for review of Phase 3B.3.** Phase 3C and deployment await approval. Do not create `production` or deploy.
 
 ## Open work and decisions
 
-- Preserve private single-room play. Cloud credentials remain in localStorage and display links share the player invitation. Deployment remains separate, unapproved work. Snapshot persistence, personalized view construction, host history queries and drawing payloads remain possible future work.
+- Preserve private single-room play. Verify physical mobile browsers and the real proxy before deployment. Deployment remains separate, unapproved work. Snapshot persistence, personalized view construction, host history queries and drawing payloads remain possible future work.
 - Review question accuracy, ambiguous wording and difficulty. Verify quiz score visibility and drawing recipient boundaries before expanding access.
 - Future interests include a UI redesign, new games, selected removals and eventual public release of the playable service. No target games or designs selected. The source repository is public.
 - Multiple rooms deferred. Zero recurring cost is a priority. Cloud gameplay is implemented and locally verified, but no deployment or public gameplay access is authorized.

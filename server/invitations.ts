@@ -1,8 +1,9 @@
-import { createHash, timingSafeEqual } from "node:crypto";
+import { randomBytes, createHash, timingSafeEqual } from "node:crypto";
 
 export type CloudInvitation = {
   code: string;
   hash: string;
+  displayHash: string;
   url: string;
   displayUrl: string;
   qr: string;
@@ -32,11 +33,13 @@ export function makeInvitation(
   now: number,
   ttlMs: number,
 ): CloudInvitation {
+  const displayCode = randomBytes(16).toString("hex").toUpperCase();
   return {
     code,
+    displayHash: digest(displayCode),
     hash: digest(code),
     url: invitationUrl(origin, code),
-    displayUrl: invitationUrl(origin, code, true),
+    displayUrl: invitationUrl(origin, displayCode, true),
     qr,
     expiresAt: now + ttlMs,
     revoked: false,
@@ -47,6 +50,7 @@ export function authorizeInvitation(
   invitation: CloudInvitation | null,
   candidate: unknown,
   now: number,
+  display = false,
 ): InvitationAccess {
   if (
     !invitation ||
@@ -56,7 +60,10 @@ export function authorizeInvitation(
   )
     return "invalid";
   const actual = Buffer.from(digest(candidate.trim().toUpperCase()), "hex");
-  const expected = Buffer.from(invitation.hash, "hex");
+  const expected = Buffer.from(
+    display ? invitation.displayHash : invitation.hash,
+    "hex",
+  );
   if (!timingSafeEqual(actual, expected)) return "invalid";
   return now >= invitation.expiresAt ? "expired" : "ok";
 }

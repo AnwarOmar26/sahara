@@ -341,7 +341,7 @@ test("cloud health is minimal and creation requires the shared Access Code", asy
   assert.match(body.roomCode, /^[A-Z2-9]{8}$/);
   assert.equal(body.url, `https://party.example.com/?room=${body.roomCode}`);
   assert.match(body.qr, /^data:image\/png;base64,/);
-  assert.ok(body.credential.length >= 32);
+  assert.equal(body.credential, undefined);
   assert.equal(body.hostCode, undefined);
   assert.ok(Date.parse(body.expiresAt) > Date.now());
   const active = app.manager.active!;
@@ -352,7 +352,7 @@ test("cloud health is minimal and creation requires the shared Access Code", asy
   assert.equal(info.status, 200);
   assert.deepEqual(info.body.addresses, []);
   assert.equal(info.body.hostClaimed, false);
-  assert.ok(!JSON.stringify(info.body).includes(body.credential));
+  assert.equal(info.body.playerId,undefined);
   assert.ok(!JSON.stringify(info.body).includes(app.config.accessCodeHash!));
 
   // The shared creation code cannot replace or claim an existing session.
@@ -373,13 +373,13 @@ test("cloud health is minimal and creation requires the shared Access Code", asy
   socket.close();
 
   const oldCode = active.roomCode;
-  const oldCredential = body.credential;
+
   await app.manager.close();
   const replacement = await request({ accessCode: "test-access-code" });
   assert.equal(replacement.status, 201);
   const next = replacement.body;
   assert.notEqual(next.roomCode, oldCode);
-  assert.notEqual(next.credential, oldCredential);
+  assert.equal(next.credential,undefined);
   assert.equal(app.manager.active!.room.players.length, 1);
   assert.notEqual(app.manager.active!.room.hostId, body.id);
 });

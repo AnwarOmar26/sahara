@@ -1,7 +1,7 @@
 import { test, expect, type Browser, type Page } from "@playwright/test";
 import fs from "node:fs";
 
-const base = "http://127.0.0.1:5058";
+const base = "https://127.0.0.1:5058";
 const bank = ["quiz-curated", "quiz-party"].flatMap((file) =>
   JSON.parse(fs.readFileSync("data/" + file + ".json", "utf8")),
 );
@@ -9,6 +9,7 @@ const pages: Page[] = [];
 
 async function phone(browser: Browser, path = "/") {
   const context = await browser.newContext({
+    ignoreHTTPSErrors: true,
     viewport: { width: 390, height: 844 },
     hasTouch: true,
     isMobile: true,
@@ -68,12 +69,24 @@ test.describe.serial("authenticated cloud phones", () => {
       fullPage: true,
     });
     await join(guest, "رفيق أونلاين");
+    const cookie = (await guest.context().cookies(base)).find(
+      (c) => c.name === "__Host-sahara",
+    );
+    expect(cookie).toMatchObject({
+      secure: true,
+      httpOnly: true,
+      sameSite: "Strict",
+      path: "/",
+    });
+    expect(cookie!.expires).toBeGreaterThan(Date.now() / 1000);
     const duplicate = await guest.context().newPage();
     await duplicate.goto(base);
     await expect(duplicate.getByRole("alert")).toContainText("بتبويب تاني");
     expect(
       await guest.evaluate(
-        () => !!localStorage.getItem("sahra-cloud-identity"),
+        () =>
+          !localStorage.getItem("sahra-cloud-identity") &&
+          !document.cookie.includes("__Host-sahara"),
       ),
     ).toBe(true);
     await guest.close();
@@ -128,7 +141,12 @@ test.describe.serial("authenticated cloud phones", () => {
       "الدعوة غير صالحة",
     );
 
-    const display = await phone(browser, `/display?room=${renewedCode}`);
+    const display = await host.context().newPage();
+    const displayUrl = await host
+      .locator('a[href*="/display?"]')
+      .first()
+      .getAttribute("href");
+    await display.goto(displayUrl!);
     await expect(display.getByText("ترتيب السهرة")).toBeVisible();
     await expect(
       display.getByText("مضيف أونلاين", { exact: true }).first(),
@@ -136,6 +154,24 @@ test.describe.serial("authenticated cloud phones", () => {
     await expect(
       display.getByRole("button", { name: "بلّش اللعبة" }),
     ).toHaveCount(0);
+    await host.getByRole("checkbox", { name: "الشاشة المشتركة" }).click();
+    await expect(display.getByText("شاشة العرض مطفّاية")).toBeVisible();
+    await expect(display.getByText("مضيف أونلاين")).toHaveCount(0);
+    await host.getByRole("checkbox", { name: "الشاشة المشتركة" }).click();
+    await expect(display.getByText("ترتيب السهرة")).toBeVisible();
+    const leaving = await phone(browser, `/?room=${renewedCode}`);
+    await join(leaving, "زائر");
+    leaving.once("dialog", (dialog) => dialog.accept());
+    await leaving.getByRole("button", { name: "تسجيل خروج" }).click();
+    await expect
+      .poll(async () =>
+        (await leaving.context().cookies(base)).some(
+          (c) => c.name === "__Host-sahara",
+        ),
+      )
+      .toBe(false);
+    await leaving.reload();
+    await expect(leaving.getByLabel("رمز الدعوة")).toBeVisible();
 
     await host
       .getByRole("button", { name: "إلغاء الدعوة", exact: true })
@@ -165,10 +201,13 @@ test.describe.serial("authenticated cloud phones", () => {
 
   test("temporary host failover, limits, game controls and owner restoration with isolated identities", async ({
     browser,
+    request,
   }) => {
     await expect
       .poll(async () => {
-        const response = await fetch(base + "/api/info");
+        const response = await request.get(base + "/api/info", {
+          ignoreHTTPSErrors: true,
+        });
         return (await response.json()).sessionActive;
       })
       .toBe(false);
@@ -177,9 +216,7 @@ test.describe.serial("authenticated cloud phones", () => {
     const ownerContext = owner.context();
     await owner.getByLabel("شو منناديلك؟").fill("ريما");
     await owner.getByLabel("رمز الوصول المشترك").fill("browser-cloud-access");
-    await owner
-      .getByRole("button", { name: "افتح السهرة وكن المضيف" })
-      .click();
+    await owner.getByRole("button", { name: "افتح السهرة وكن المضيف" }).click();
     await expect(
       owner.getByRole("heading", { name: "جمّع الرفقة. خلّينا نلعب." }),
     ).toBeVisible();
@@ -194,12 +231,8 @@ test.describe.serial("authenticated cloud phones", () => {
     await expect(
       owner.locator(".players-panel").getByText("صاحب السهرة", { exact: true }),
     ).toBeVisible();
-    await expect(
-      guest1.getByText("كارم (إنت)", { exact: true }),
-    ).toBeVisible();
-    await expect(
-      guest2.getByText("ليلى (إنت)", { exact: true }),
-    ).toBeVisible();
+    await expect(guest1.getByText("كارم (إنت)", { exact: true })).toBeVisible();
+    await expect(guest2.getByText("ليلى (إنت)", { exact: true })).toBeVisible();
     await expect(
       owner.getByRole("button", { name: "إنهاء السهرة", exact: true }),
     ).toBeVisible();
@@ -209,9 +242,7 @@ test.describe.serial("authenticated cloud phones", () => {
       "إنت مضيف مؤقت",
     );
     await expect(
-      guest1
-        .locator(".players-panel")
-        .getByText("مضيف مؤقت", { exact: true }),
+      guest1.locator(".players-panel").getByText("مضيف مؤقت", { exact: true }),
     ).toBeVisible();
     await expect(
       guest1
@@ -230,9 +261,9 @@ test.describe.serial("authenticated cloud phones", () => {
     await expect(
       guest1.getByRole("checkbox", { name: "الشاشة المشتركة" }),
     ).toHaveCount(0);
-    await expect(guest1.getByText("افتح شاشة العرض", { exact: true })).toHaveCount(
-      0,
-    );
+    await expect(
+      guest1.getByText("افتح شاشة العرض", { exact: true }),
+    ).toHaveCount(0);
     await expect(guest1.locator(".player-menu")).toHaveCount(0);
     await expect(
       guest1.getByRole("button", { name: "بلّش اللعبة" }),
@@ -245,9 +276,7 @@ test.describe.serial("authenticated cloud phones", () => {
       "الإدارة المؤقتة عند كارم",
     );
     await expect(
-      guest2
-        .locator(".players-panel")
-        .getByText("مضيف مؤقت", { exact: true }),
+      guest2.locator(".players-panel").getByText("مضيف مؤقت", { exact: true }),
     ).toBeVisible();
     await expect(
       guest2.getByRole("button", { name: "بلّش اللعبة" }),

@@ -46,27 +46,25 @@ Share the generated Access Code only through a trusted private channel. Configur
 { "name": "Creator display name", "accessCode": "…" }
 ```
 
-The route returns `401` for a bad Access Code, `400` for an invalid name, `403` for a missing/wrong Origin, `409` while a session is active/closing or a pending creator is stale, and `201` after creation. A `no-store` success response contains the creator's player `id` and random 256-bit `credential`, initial `roomCode`, invitation `url`/`qr`, and session `expiresAt`. It never returns the internal host value or a reusable shared host credential.
+The route returns `401` for a bad Access Code, `400` for an invalid name, `403` for a missing/wrong Origin, `409` while a session is active/closing or a pending creator is stale, and `201` after creation. The no-store response contains the creator ID, invitation details and expiration. Creation and POST /api/join issue a random 256-bit __Host-sahara cookie over HTTPS. It is Secure, HttpOnly and SameSite=Strict with path /, no Domain, and an absolute expiry rounded down to the session deadline. The room stores only the hash. The browser removes legacy cloud localStorage credentials. LAN credentials are unchanged.
 
-The browser stores that player credential only in origin-specific local storage and sends it in Socket.IO authentication. The server stores only its SHA-256 hash in the room snapshot. Player credentials are random per session and cannot reconnect to a replacement session. They never appear in application logs, invitation URLs or frontend source bundles.
+One browser profile shares a player identity across tabs. Only one player socket can be active. A duplicate retries with capped backoff. Use separate browser profiles for different players. POST /api/logout accepts the current player ID, revokes that membership and expires the cookie. Logout is available in the lobby outside recovery. The owner must first transfer ownership or end the session. Removal and closure immediately invalidate credentials server-side. An inert cookie can remain until expiry or replacement.
 
 Phase 3A creation safeguards remain authoritative: QR generation precedes installation; generation and connection-liveness checks reject stale creators; an interrupted unfinished response discards only its own session. HTTP completion cannot prove browser receipt, so an undelivered creator can still require the abandoned-session timeout before retrying creation.
 
 ## Invitations and Socket.IO authentication
 
-The initial invitation code is an eight-character temporary secret independent of host privileges. `server/invitations.ts` stores its SHA-256 hash, public join/display URLs, QR, expiry and revocation state in session runtime memory.
+The owner receives a player QR, link and eight-character code and a separate display link containing an independent 128-bit code. Renewal replaces both. Revocation and expiry apply to both for new admissions. Keep both links private.
 
-Cloud Socket.IO clients authenticate in middleware before any room view or drawing event:
+- POST /api/join accepts a player code and name. The private cookie is issued only through HTTP. The JSON response contains the player ID.
+- Socket.IO player admission checks the cookie against the requested player ID. Discovery returns the current browser's own ID only for a valid cookie. The ID alone grants no access.
+- Display admission requires the display code and an explicit display request. It ignores player cookies, including the owner's. A disabled screen receives only serverTime and displayEnabled. A reconnecting display needs a still-valid display link.
 
-- Existing player: `{ credential }` reconnects the same identity, scores and authorized role.
-- New player: `{ roomCode, name }` validates the invitation and issues a new player credential through a one-time `cloudIdentity` event. Subsequent reconnects use only that credential.
-- Read-only display: `{ roomCode, display: true }` receives the anonymous filtered display projection and cannot join or command.
-
-Cloud sockets never register the LAN `join` handler. A display request with a player credential is rejected. A removed player loses credential access and is disconnected before further broadcasts. A valid invitation can still create a new identity. Cloud hosts must use confirmed `endSession` instead of LAN `removeAllUsers`. Deferred closure targets only the originating session.
+Cloud sockets never register the LAN `join` handler. Explicit legacy bearer credentials in Socket.IO authentication are rejected for every role. A removed player loses credential access and is disconnected before further broadcasts. A valid invitation can still create a new identity. Cloud hosts must use confirmed `endSession` instead of LAN `removeAllUsers`. Deferred closure targets only the originating session.
 
 The browser retains credentials on `IDENTITY_ACTIVE` (another connection) and `IDENTITY_UNAVAILABLE` (temporary failure). It retries after 500 ms, doubling up to five seconds while the same identity is selected. Invalid or removed credentials return `IDENTITY_INVALID`. A failed admission write rolls back the connection and any newly allocated player.
 
-Missing/invalid/revoked invitations, expired invitations, invalid credentials and closed sessions receive no room state. Host and Origin guards still apply. Headerless initial transport handshakes are allowed because browsers may omit Origin on same-origin polling GETs; any supplied Origin must exactly match, and authentication is still mandatory before views. HTTP creation always requires an exact Origin.
+All cloud mutation endpoints require the configured Origin and JSON. Socket.IO validates Host and Origin including upgrades. Only polling GETs with same-origin Fetch Metadata may omit Origin. No room data is emitted before admission.
 
 Only the current session owner receives invitation details in their authorized view. The owner can issue `renewInvitation` or `revokeInvitation` commands. Renewal generates a fresh code/QR/expiry and invalidates the previous code. Revocation blocks new joins until renewal. Expiry/revocation/renewal never disconnects existing authenticated players or displays. Invitation QR generation revalidates session identity, ownership and socket generation before installation.
 
@@ -88,11 +86,13 @@ The current session owner can issue `endSession` only with explicit confirmation
 
 ## Lifecycle and cleanup
 
+A failed disconnect save preserves actual connections, permanent ownership and the live host election. The room stops gameplay and waits for explicit host recovery. Recovery writes the current administration state and leaves restored matches paused.
+
 `server/session.ts` owns `closed`, `active` and `closing` states. Creation is synchronous through resource construction/installation. Closing blocks replacement until cleanup finishes. Disposal is idempotent and terminal.
 
 Absolute TTL is enforced at lifecycle, transport and activity boundaries, with periodic sweeps for unattended cleanup. Abandoned cleanup applies after inactivity with no connected sockets. Cleanup is identity-checked so stale asynchronous work cannot close a replacement. A cloud process restart starts `closed` with no restored players, scores or invitations.
 
-`/health` returns only `{ "status": "ok" }`. `/api/info` exposes only mode, public base URL/QR and whether a session exists; it never exposes players, host identity, credentials or the current invitation.
+`/health` returns only `{ "status": "ok" }`. `/api/info` returns mode, public base URL/QR, session availability and the authenticated browser's own ID when present. It never exposes the roster, credentials or current invitation.
 
 ## Verification and remaining limits
 

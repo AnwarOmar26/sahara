@@ -229,7 +229,33 @@ export class Room {
     this.persist();
     return { id: player.id, credential };
   }
-  join(socketId: string, input: any) {
+  cloudIdentity(token: string) {
+    if (!this.cloudMode || !token) return;
+    const digest = hash(token);
+    return this.players.find(p => !p.removed && p.credentialHash === digest)?.id;
+  }
+  logout(id:string) {
+    requireThat(this.cloudMode && id !== this.ownerId && !this.match && !this.recovering);
+    this.removePlayer(id);
+  }
+  private removePlayer(id:string) {
+        const p = this.players.find((p) => p.id === id);
+        requireThat(p && !p.removed);
+        const previousHost = this.hostId;
+        p.removed = true;
+        this.reconcileHost();
+        try {
+          this.persist();
+        } catch {
+          this.hostId = previousHost;
+          delete p.removed;
+          throw new Error("ما قدرنا نشيل اللاعب. جرّب مرّة تانية.");
+        }
+        this.connections.delete(p.id);
+        this.pointsCache.delete(p.id);
+
+  }
+  join(socketId: string | null, input: any) {
     const data = z
       .object({
         name: z.string().max(80).optional(),
@@ -294,7 +320,7 @@ export class Room {
       this.hostId = player.id;
       this.ownerId = player.id;
     }
-    this.connections.set(player.id, socketId);
+    if (socketId) this.connections.set(player.id, socketId);
     if (this.cloudMode) this.reconcileHost();
     try {
       if (!this.recovering) this.persist();
@@ -681,17 +707,7 @@ export class Room {
           !this.match && a.target !== id,
           "فينا نشيل لاعب من اللوبي بس",
         );
-        const p = this.players.find((p) => p.id === a.target);
-        requireThat(p && !p.removed);
-        p.removed = true;
-        try {
-          this.persist();
-        } catch {
-          delete p.removed;
-          throw new Error("ما قدرنا نشيل اللاعب. جرّب مرّة تانية.");
-        }
-        this.connections.delete(p.id);
-        this.pointsCache.delete(p.id);
+        this.removePlayer(a.target);
         return;
       }
       if (a.type === "display") {
