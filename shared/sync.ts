@@ -132,6 +132,7 @@ export class ViewStream {
       force ||
       !old ||
       old.selfId !== view.selfId ||
+      old.ownerId !== view.ownerId ||
       old.hostId !== view.hostId ||
       old.displayEnabled !== view.displayEnabled ||
       old.recovering !== view.recovering ||

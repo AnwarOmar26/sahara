@@ -8,7 +8,7 @@ Permanently preserve `main` at `v0.1.0` for the original LAN game. Develop and v
 
 Sahara has explicit `lan` and `cloud` modes. **LAN remains the default and retains the existing trusted-Wi-Fi behavior.** Cloud mode supports one private online session with the same eleven games, server-authoritative scoring/recovery and personalized delta synchronization. There are no permanent accounts, external services, file-backed cloud databases or multiple rooms.
 
-A trusted friend can create a session with a display name and the shared Access Code. The creator immediately becomes host and player. Each new session has a fresh `Room`, in-memory `Store`, internal random host value, player credentials and temporary invitation. Closing destroys identities and credential hashes, invitations, socket synchronization baselines, request histories, timers and SQLite before another session can be created.
+A trusted friend can create a session with a display name and the shared Access Code. The creator immediately becomes the permanent session owner and current host/player. Each new session has a fresh `Room`, in-memory `Store`, internal random host value, player credentials and temporary invitation. Closing destroys identities and credential hashes, invitations, socket synchronization baselines, request histories, timers and SQLite before another session can be created.
 
 The mobile Arabic RTL interface provides Create Session and Join Session flows, invitation QR/link/code sharing, invalid/expired/revoked invitation states, reconnecting, closed session, disconnected host and unavailable server states. Existing game screens and visual language are unchanged.
 
@@ -68,19 +68,23 @@ The browser retains credentials on `IDENTITY_ACTIVE` (another connection) and `I
 
 Missing/invalid/revoked invitations, expired invitations, invalid credentials and closed sessions receive no room state. Host and Origin guards still apply. Headerless initial transport handshakes are allowed because browsers may omit Origin on same-origin polling GETs; any supplied Origin must exactly match, and authentication is still mandatory before views. HTTP creation always requires an exact Origin.
 
-Only the current host receives invitation details in their authorized view. The host can issue `renewInvitation` or `revokeInvitation` commands. Renewal generates a fresh code/QR/expiry and invalidates the previous code. Revocation blocks new joins until renewal. Expiry/revocation/renewal never disconnects existing authenticated players or displays. Invitation QR generation revalidates session identity and host permission before installation.
+Only the current session owner receives invitation details in their authorized view. The owner can issue `renewInvitation` or `revokeInvitation` commands. Renewal generates a fresh code/QR/expiry and invalidates the previous code. Revocation blocks new joins until renewal. Expiry/revocation/renewal never disconnects existing authenticated players or displays. Invitation QR generation revalidates session identity, ownership and socket generation before installation.
 
 New-join attempts have bounded per-address/global budgets in addition to existing command/request limits. Direct socket addresses fail closed behind an untrusted proxy; no raw forwarded header is trusted. HTTP creation retains the 10/client and 100/global per-minute budgets and verified Render proxy behavior from Phase 3A.
 
-## Host and session management
+## Ownership, host failover and session management
 
-Each invitation renewal or revocation supersedes earlier pending QR work. Completion also requires the original host socket and session, with no intervening host transfer. QR failure leaves the installed invitation unchanged.
+Each invitation renewal or revocation supersedes earlier pending QR work. Completion also requires the original owner socket and session, with no intervening ownership transfer. QR failure leaves the installed invitation unchanged.
 
-The creator and any explicitly transferred host can configure/start games and use existing host permissions. The shared Access Code cannot claim an existing session, and cloud `claimHost` recovery is disabled. Invitation credentials never grant host privileges.
+Cloud sessions distinguish permanent ownership (`ownerId`) from current gameplay administration (`hostId`). Both start with the creator. The server authorizes every action: the owner controls ownership and session-level settings, while the current host controls active gameplay.
 
-Explicit `transferHost` uses the existing server authorization. In cloud mode, if the current host disconnects, the server immediately selects another connected active player as host. If nobody else is connected, the disconnected host retains the role for normal credential reconnection. Judge-disconnect pause and host-only resume/recovery rules remain unchanged.
+If the owner disconnects, the server immediately assigns temporary host administration to the first eligible connected player in deterministic join order (skipping removed players, disconnected identities and read-only displays). Repeated temporary-host disconnects pick the next eligible player. If no eligible player is connected, ownership is preserved and `hostId` falls back to the owner. An eligible player reconnecting before the owner receives temporary administration; owner reconnection automatically restores `hostId` to the owner. Judge-disconnect pause and host resume/recovery rules remain unchanged. Ownership changes and host failover send fresh full authorized snapshots.
 
-The current host can issue `endSession` only with explicit confirmation. Closure notifies connected clients, disconnects sockets, revokes all player credentials/invitations and destroys the room/store. Ending during a match awards no result or points. Old credentials and invitations are rejected by a replacement session.
+Temporary hosts can configure/start games, pause/resume, replace a disconnected judge, recover interrupted gameplay, advance games, return to lobby and cancel an active match with confirmation. Temporary hosts cannot transfer ownership, remove players, reset session scores, view/renew/revoke invitations, change display authorization, view session history or end the session; these owner-only operations are rejected by the server.
+
+Explicit cloud `transferHost` is owner-only and permanently transfers both `ownerId` and `hostId`; a failed persistence write rolls back with an Arabic error. Former owners never regain ownership automatically, though they may act as temporary hosts while the new owner is offline with the same temporary restrictions. The shared Access Code cannot claim an existing session, and cloud `claimHost` and `removeAllUsers` are disabled. Invitation credentials never grant host or owner privileges.
+
+The current session owner can issue `endSession` only with explicit confirmation. Closure notifies connected clients, disconnects sockets, revokes all player credentials/invitations and destroys the room/store. Ending during a match awards no result or points. Old credentials and invitations are rejected by a replacement session.
 
 ## Lifecycle and cleanup
 
@@ -92,6 +96,6 @@ Absolute TTL is enforced at lifecycle, transport and activity boundaries, with p
 
 ## Verification and remaining limits
 
-`tests/cloud-auth.test.ts` covers real Socket.IO creation, unauthorized visitors, player/host authorization, quick-game startup, invitation renewal/revocation/expiry, read-only displays, reconnect scoring, host transfer/failover, end-session revocation and replacement isolation. `tests/cloud-browser.spec.ts` runs create/join/quick scoring/reconnect/invitation/display/closure across isolated phone browser contexts and captures reviewed local screenshots.
+`tests/cloud-auth.test.ts` covers real Socket.IO creation, unauthorized visitors, player/host authorization, quick-game startup, invitation renewal/revocation/expiry, read-only displays, reconnect scoring, host transfer/failover, end-session revocation and replacement isolation. `tests/cloud-owner.test.ts` covers permanent ownership, join-order failover, repeated disconnects, owner restoration, explicit transfer/rollback, former-owner denial, temporary-host allowed/forbidden operations and snapshot/restart ownership. `tests/cloud-browser.spec.ts` runs create/join/quick scoring/reconnect/invitation/display/closure plus a multi-context temporary-host failover, limits, game controls, owner restoration and permanent-transfer scenario across isolated phone browser contexts.
 
 All existing LAN server and browser suites remain required. No physical-phone, public reverse-proxy, Render Free resource or real Internet latency test has occurred. HTTP delivery acknowledgment cannot prove browser receipt as noted above. Phase 3B does not create `production`, deploy, add multiple rooms, add Android hosting, or change game rules/content/design.

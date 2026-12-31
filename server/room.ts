@@ -40,7 +40,9 @@ export class IdentityError extends Error {
 
 export class Room {
   players: Player[] = [];
+  ownerId = "";
   hostId = "";
+  private cloudMode: boolean;
   displayEnabled = true;
   game: Game | null = null;
   match: any = null;
@@ -60,11 +62,14 @@ export class Room {
   constructor(
     public store: Store,
     public hostCode: string,
+    cloud = false,
   ) {
+    this.cloudMode = cloud;
     const saved = store.load();
     if (saved) {
       this.players = saved.players;
       this.hostId = saved.hostId;
+      this.ownerId = saved.ownerId || saved.hostId || "";
       this.displayEnabled = saved.displayEnabled;
       this.used = saved.used || {};
       this.lastResult = saved.lastResult;
@@ -127,6 +132,7 @@ export class Room {
   snapshot() {
     return {
       players: this.players,
+      ownerId: this.ownerId,
       hostId: this.hostId,
       displayEnabled: this.displayEnabled,
       used: this.used,
@@ -146,6 +152,7 @@ export class Room {
     this.connections.clear();
     this.pointsCache.clear();
     this.players = [];
+    this.ownerId = "";
     this.hostId = "";
     this.hostCode = "";
     this.used = {};
@@ -157,6 +164,36 @@ export class Room {
   }
   connected(id: string) {
     return this.connections.has(id);
+  }
+  private reconcileHost() {
+    if (!this.cloudMode || !this.ownerId) return;
+    if (this.connected(this.ownerId)) {
+      this.hostId = this.ownerId;
+      return;
+    }
+    if (
+      this.hostId &&
+      this.hostId !== this.ownerId &&
+      this.connected(this.hostId) &&
+      this.players.some((p) => p.id === this.hostId && !p.removed)
+    )
+      return;
+    const replacement = this.players.find(
+      (p) => !p.removed && p.id !== this.ownerId && this.connected(p.id),
+    );
+    this.hostId = replacement ? replacement.id : this.ownerId;
+  }
+  private isSessionOwner(id: string) {
+    return this.cloudMode ? id === this.ownerId : id === this.hostId;
+  }
+  private requireOwner(id: string) {
+    requireThat(
+      this.isSessionOwner(id),
+      this.cloudMode ? "هيدا القرار لصاحب السهرة بس" : "هيدا القرار للمضيف",
+    );
+  }
+  private isTemporaryHost(id: string) {
+    return this.cloudMode && id === this.hostId && id !== this.ownerId;
   }
   verifyHostCode(code: unknown) {
     requireThat(
@@ -173,9 +210,10 @@ export class Room {
   }
   createCloudHost(input: unknown) {
     requireThat(
-      !this.hostId && this.players.length === 0,
+      !this.hostId && !this.ownerId && this.players.length === 0,
       "الغرفة عندها مضيف بالفعل",
     );
+    this.cloudMode = true;
     const name = clean(input, 28);
     requireThat(name.length >= 2, "اكتب اسم من حرفين عالأقل");
     const credential = randomBytes(32).toString("base64url");
@@ -185,6 +223,7 @@ export class Room {
       credentialHash: hash(credential),
     };
     this.players.push(player);
+    this.ownerId = player.id;
     this.hostId = player.id;
     this.pointsCache.set(player.id, 0);
     this.persist();
@@ -199,6 +238,7 @@ export class Room {
       })
       .parse(input);
     const previousHost = this.hostId;
+    const previousOwner = this.ownerId;
     let player: Player | undefined;
     let credential = data.credential;
     if (this.recovering)
@@ -214,6 +254,10 @@ export class Room {
         throw new IdentityError("IDENTITY_ACTIVE", "هالهوية فاتحة بتلفون أو تبويب تاني");
     } else {
       if (data.hostCode) {
+        requireThat(
+          !this.cloudMode,
+          "استرجاع المضيف برمز محلي غير متاح أونلاين",
+        );
         this.verifyHostCode(data.hostCode);
         requireThat(
           !this.hostId || !this.connected(this.hostId),
@@ -236,6 +280,10 @@ export class Room {
       this.pointsCache.set(player.id, 0);
     }
     if (data.hostCode) {
+      requireThat(
+        !this.cloudMode,
+        "استرجاع المضيف برمز محلي غير متاح أونلاين",
+      );
       this.verifyHostCode(data.hostCode);
       requireThat(
         !this.hostId ||
@@ -244,13 +292,16 @@ export class Room {
         "في مضيف متصل موجود",
       );
       this.hostId = player.id;
+      this.ownerId = player.id;
     }
     this.connections.set(player.id, socketId);
+    if (this.cloudMode) this.reconcileHost();
     try {
       if (!this.recovering) this.persist();
     } catch {
       this.connections.delete(player.id);
       this.hostId = previousHost;
+      this.ownerId = previousOwner;
       if (!data.credential) {
         this.players.pop();
         this.pointsCache.delete(player.id);
@@ -265,7 +316,9 @@ export class Room {
     this.connections.delete(id);
     if (this.match?.judge === id && !this.paused)
       this.pause("الحكم فصل. منكمّل لما يرجع أو يتعيّن حكم جديد");
-    if (failoverHost && hostDisconnected) {
+    if (this.cloudMode) {
+      this.reconcileHost();
+    } else if (failoverHost && hostDisconnected) {
       const replacement = this.players.find(
         (player) =>
           !player.removed &&
@@ -274,7 +327,10 @@ export class Room {
       );
       // Keep the disconnected host when nobody can take over, allowing normal
       // credential reconnection without making the Access Code a host secret.
-      if (replacement) this.hostId = replacement.id;
+      if (replacement) {
+        this.hostId = replacement.id;
+        this.ownerId = replacement.id;
+      }
     }
     if (!this.recovering) this.persist();
     this.onChange();
@@ -529,12 +585,17 @@ export class Room {
       return;
     }
     if (a.type === "claimHost") {
+      requireThat(
+        !this.cloudMode,
+        "استرجاع المضيف برمز محلي غير متاح أونلاين",
+      );
       this.verifyHostCode(a.hostCode);
       requireThat(
         !this.hostId || !this.connected(this.hostId) || this.hostId === id,
         "في مضيف متصل موجود",
       );
       this.hostId = id;
+      this.ownerId = id;
       if (!this.recovering) this.persist();
       return;
     }
@@ -543,11 +604,14 @@ export class Room {
       return;
     }
     if (a.type === "resetScores" || a.type === "removeAllUsers") {
-      requireThat(id === this.hostId, "هيدا القرار للمضيف");
+      if (a.type === "removeAllUsers")
+        requireThat(!this.cloudMode, "هالخطوة مش متاحة أونلاين");
+      this.requireOwner(id);
       requireThat(!this.match, "خلّص المباراة أو إلغيها قبل إدارة السهرة");
       requireThat(a.confirm === true, "أكّد هالخطوة قبل ما نكمّل");
       const previous = {
         players: this.players,
+        ownerId: this.ownerId,
         hostId: this.hostId,
         lastResult: this.lastResult,
       };
@@ -562,6 +626,7 @@ export class Room {
             if (!player.removed) this.pointsCache.set(player.id, 0);
         } else {
           this.players = [];
+          this.ownerId = "";
           this.hostId = "";
           this.persist();
           this.connections.clear();
@@ -573,22 +638,26 @@ export class Room {
       }
       return;
     }
-    if (
-      [
-        "transferHost",
-        "remove",
-        "display",
-        "cancel",
-        "pause",
-        "resume",
-        "judgeTransfer",
-        "lobby",
-      ].includes(a.type)
-    ) {
-      requireThat(id === this.hostId, "هيدا القرار للمضيف");
+    if (["transferHost", "remove", "display"].includes(a.type)) {
+      this.requireOwner(id);
       if (a.type === "transferHost") {
-        requireThat(this.connected(a.target));
+        requireThat(
+          this.connected(a.target) &&
+            this.players.some((p) => p.id === a.target && !p.removed),
+          "اللاعب مش متصل",
+        );
+        const previousOwner = this.ownerId;
+        const previousHost = this.hostId;
+        this.ownerId = a.target;
         this.hostId = a.target;
+        try {
+          this.persist();
+        } catch {
+          this.ownerId = previousOwner;
+          this.hostId = previousHost;
+          throw new Error("ما قدرنا ننقل الملكية. جرّب مرّة تانية.");
+        }
+        return;
       }
       if (a.type === "remove") {
         requireThat(
@@ -610,8 +679,21 @@ export class Room {
       }
       if (a.type === "display") {
         requireThat(typeof a.enabled === "boolean");
+        const previous = this.displayEnabled;
         this.displayEnabled = a.enabled;
+        try {
+          this.persist();
+        } catch {
+          this.displayEnabled = previous;
+          throw new Error("ما قدرنا نحدّث الشاشة. جرّب مرّة تانية.");
+        }
+        return;
       }
+    }
+    if (
+      ["cancel", "pause", "resume", "judgeTransfer", "lobby"].includes(a.type)
+    ) {
+      requireThat(id === this.hostId, "هيدا القرار للمضيف");
       if (a.type === "pause") {
         requireThat(this.game);
         this.pause("اللعبة موقوفة من المضيف");
@@ -622,6 +704,10 @@ export class Room {
           this.match?.judge &&
             this.connected(a.target) &&
             !this.match.participants.includes(a.target),
+        );
+        requireThat(
+          !this.isTemporaryHost(id) || !this.connected(this.match.judge),
+          "المضيف المؤقت فيّه يبدّل الحكم الفاصل بس",
         );
         this.match.judge = a.target;
         this.game!.c.judge = a.target;
@@ -666,6 +752,7 @@ export class Room {
     return {
       serverTime: this.now(),
       selfId: player?.id || null,
+      ownerId: this.ownerId,
       hostId: this.hostId,
       displayEnabled: this.displayEnabled,
       players: this.players
@@ -685,7 +772,7 @@ export class Room {
       pauseReason: this.pauseReason,
       lastResult: canDisplay ? this.lastResult : null,
       history:
-        !this.recovering && player && id === this.hostId
+        !this.recovering && player && this.isSessionOwner(id || "")
           ? this.store.history()
           : undefined,
     };

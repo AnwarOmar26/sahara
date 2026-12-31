@@ -1006,6 +1006,12 @@ footer span {
   color: #ead5ae;
   margin-bottom: 20px;
 }
+.notice.temporary-host {
+  border-color: var(--gold);
+}
+.notice.temporary-host strong {
+  color: #fff1d1;
+}
 .secret,
 .private-panel {
   background: #20263e;

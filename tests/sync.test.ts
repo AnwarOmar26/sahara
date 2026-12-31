@@ -157,6 +157,7 @@ test("snapshot-only streams keep full snapshots at access and recovery boundarie
   const view: any = {
     serverTime: 1,
     selfId: "a",
+    ownerId: "a",
     hostId: "a",
     displayEnabled: true,
     match: { id: "m1", judge: null },
@@ -167,6 +168,7 @@ test("snapshot-only streams keep full snapshots at access and recovery boundarie
   assert.equal(stream.next(view, false, true), null);
   for (const change of [
     { selfId: "b" },
+    { ownerId: "b" },
     { hostId: "b" },
     { displayEnabled: false },
     { match: { id: "m1", judge: "a" } },
@@ -256,6 +258,8 @@ test("authorization and lifecycle boundaries replace the entire view", () => {
   const p = pair();
   const v: any = {
     serverTime: 1,
+    ownerId: "a",
+    hostId: "a",
     game: {},
     match: { id: "m", judge: "a" },
     history: [1],
@@ -264,6 +268,7 @@ test("authorization and lifecycle boundaries replace the entire view", () => {
   delete v.history;
   for (const change of [
     { selfId: "a" },
+    { ownerId: "b" },
     { hostId: "b" },
     { match: { id: "m", judge: "b" } },
     { displayEnabled: false },

@@ -177,7 +177,7 @@ export function createApp(options: CreateAppOptions = {}) {
   ) => {
     if (manager.active !== session) return;
     const view: any = session.room.view(socket.data.playerId || null);
-    if (cloud && view.selfId && view.selfId === view.hostId) {
+    if (cloud && view.selfId && view.selfId === view.ownerId) {
       const invitation = runtimes.get(session.room)!.invitation;
       view.invitation = invitation
         ? {
@@ -237,6 +237,7 @@ export function createApp(options: CreateAppOptions = {}) {
         room = new Room(
           store,
           cloud ? randomBytes(24).toString("base64url") : lanHostCode(),
+          cloud,
         );
       } catch (error) {
         store.close();
@@ -464,7 +465,8 @@ export function createApp(options: CreateAppOptions = {}) {
             data.type,
           )
         ) {
-          if (id !== session.room.hostId) throw new Error("هيدا القرار للمضيف");
+          if (id !== session.room.ownerId)
+            throw new Error("هيدا القرار لصاحب السهرة بس");
           if (data.type === "endSession") {
             if (data.confirm !== true)
               throw new Error("أكّد إنهاء السهرة قبل ما نكمّل");
@@ -495,7 +497,7 @@ export function createApp(options: CreateAppOptions = {}) {
             if (
               manager.active !== session ||
               generation !== runtime.invitationGeneration ||
-              id !== session.room.hostId ||
+              id !== session.room.ownerId ||
               session.room.connections.get(id) !== socket.id
             )
               throw new Error("السهرة أو صلاحيات المضيف تغيّرت");

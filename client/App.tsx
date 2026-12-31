@@ -335,6 +335,17 @@ export default function App() {
   const playerName = (id: string) =>
     room?.players.find((p: any) => p.id === id)?.name || "لاعب";
   const host = room?.selfId && room.selfId === room.hostId;
+  const owner =
+    room?.selfId &&
+    room.selfId === (mode === "cloud" ? room.ownerId : room.hostId);
+  const temporaryHost = mode === "cloud" && host && !owner;
+  const temporaryHostActive =
+    mode === "cloud" && !!room?.ownerId && room.hostId !== room.ownerId;
+  const judgeConnected =
+    !!room?.match?.judge &&
+    room.players.some(
+      (p: any) => p.id === room.match.judge && p.connected,
+    );
   const current = catalog.find((g) => g.id === room?.match?.game);
   const matchKey = room?.match?.id;
   const tieName = (p: string) =>
@@ -427,13 +438,30 @@ export default function App() {
         !room.players.some((p: any) => p.id === room.hostId && p.connected) && (
           <HostRecovery act={act} />
         )}
+      {mode === "cloud" && room?.selfId && temporaryHostActive && (
+        <div className="notice temporary-host" role="status">
+          {temporaryHost ? (
+            <>
+              <strong>إنت مضيف مؤقت.</strong> صاحب السهرة فاصل، فهالإدارة
+              مؤقتة: فيك تختار اللعبة، تبلّشها، توقّفها، تكمّلها، تبدّل الحكم
+              الفاصل وتلغي المباراة. الدعوات، شاشة العرض، إزالة اللاعبين، تصفير
+              النقاط، نقل الملكية وإنهاء السهرة لصاحب السهرة بس.
+            </>
+          ) : (
+            <>
+              <strong>صاحب السهرة فاصل.</strong> الإدارة المؤقتة عند{" "}
+              {playerName(room.hostId)}.
+            </>
+          )}
+        </div>
+      )}
       {mode === "cloud" &&
         room?.selfId &&
         room.hostId !== room.selfId &&
         !room.players.some((p: any) => p.id === room.hostId && p.connected) && (
           <div className="notice" role="status">
-            المضيف فاصل. بنرجعه تلقائياً، أو بتنتقل الإدارة للاعب متصل حتى تكمّل
-            السهرة.
+            صاحب السهرة فاصل. بنرجعه تلقائياً، أو بتنتقل الإدارة للاعب متصل حتى
+            تكمّل السهرة.
           </div>
         )}
       {mode === "cloud" && !display && !room?.selfId ? (
@@ -579,7 +607,11 @@ export default function App() {
               </Button>
             )}
             {!host && (
-              <p className="muted">ناطرين المضيف يختار اللعبة الجاية</p>
+              <p className="muted">
+                {temporaryHostActive
+                  ? "ناطرين المضيف المؤقت يختار اللعبة الجاية"
+                  : "ناطرين المضيف يختار اللعبة الجاية"}
+              </p>
             )}
           </div>
         </main>
@@ -668,7 +700,8 @@ export default function App() {
                   إلغاء المباراة
                 </Button>
               </div>
-              {room.match.judge && (
+              {room.match.judge &&
+                (!temporaryHost || !judgeConnected) && (
                 <label>
                   نقل دور الحكم
                   <select

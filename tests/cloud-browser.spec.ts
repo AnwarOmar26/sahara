@@ -162,4 +162,212 @@ test.describe.serial("authenticated cloud phones", () => {
       fullPage: true,
     });
   });
+
+  test("temporary host failover, limits, game controls and owner restoration with isolated identities", async ({
+    browser,
+  }) => {
+    await expect
+      .poll(async () => {
+        const response = await fetch(base + "/api/info");
+        return (await response.json()).sessionActive;
+      })
+      .toBe(false);
+
+    const owner = await phone(browser);
+    const ownerContext = owner.context();
+    await owner.getByLabel("شو منناديلك؟").fill("ريما");
+    await owner.getByLabel("رمز الوصول المشترك").fill("browser-cloud-access");
+    await owner
+      .getByRole("button", { name: "افتح السهرة وكن المضيف" })
+      .click();
+    await expect(
+      owner.getByRole("heading", { name: "جمّع الرفقة. خلّينا نلعب." }),
+    ).toBeVisible();
+    await owner.getByRole("button", { name: "جيب باقي الرفقة" }).click();
+    await expect(owner.locator(".invite-code")).toBeVisible();
+    const roomCode = (await owner.locator(".invite-code").innerText()).trim();
+
+    const guest1 = await phone(browser, `/?room=${roomCode}`);
+    await join(guest1, "كارم");
+    const guest2 = await phone(browser, `/?room=${roomCode}`);
+    await join(guest2, "ليلى");
+    await expect(
+      owner.locator(".players-panel").getByText("صاحب السهرة", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      guest1.getByText("كارم (إنت)", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      guest2.getByText("ليلى (إنت)", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      owner.getByRole("button", { name: "إنهاء السهرة", exact: true }),
+    ).toBeVisible();
+
+    await owner.close();
+    await expect(guest1.locator(".temporary-host")).toContainText(
+      "إنت مضيف مؤقت",
+    );
+    await expect(
+      guest1
+        .locator(".players-panel")
+        .getByText("مضيف مؤقت", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      guest1
+        .locator(".players-panel")
+        .getByText("صاحب السهرة · فاصل", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      guest1.getByRole("button", { name: "إنهاء السهرة", exact: true }),
+    ).toHaveCount(0);
+    await expect(
+      guest1.getByRole("button", { name: "جيب باقي الرفقة", exact: true }),
+    ).toHaveCount(0);
+    await expect(
+      guest1.getByRole("button", { name: "صفّر نقاط السهرة", exact: true }),
+    ).toHaveCount(0);
+    await expect(
+      guest1.getByRole("checkbox", { name: "الشاشة المشتركة" }),
+    ).toHaveCount(0);
+    await expect(guest1.getByText("افتح شاشة العرض", { exact: true })).toHaveCount(
+      0,
+    );
+    await expect(guest1.locator(".player-menu")).toHaveCount(0);
+    await expect(
+      guest1.getByRole("button", { name: "بلّش اللعبة" }),
+    ).toBeVisible();
+
+    await expect(guest2.locator(".temporary-host")).toContainText(
+      "صاحب السهرة فاصل",
+    );
+    await expect(guest2.locator(".temporary-host")).toContainText(
+      "الإدارة المؤقتة عند كارم",
+    );
+    await expect(
+      guest2
+        .locator(".players-panel")
+        .getByText("مضيف مؤقت", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      guest2.getByRole("button", { name: "بلّش اللعبة" }),
+    ).toHaveCount(0);
+    await expect(
+      guest2.getByText("ناطرين المضيف المؤقت يبلّش اللعبة", { exact: true }),
+    ).toBeVisible();
+
+    await guest1.getByLabel("عدد الأسئلة / الجولات").fill("1");
+    await guest1.getByRole("button", { name: "بلّش اللعبة" }).click();
+    await expect(guest1.locator(".question h2")).toBeVisible();
+    await expect(guest2.locator(".question h2")).toBeVisible();
+    await expect(guest1.locator(".temporary-host")).toContainText(
+      "إنت مضيف مؤقت",
+    );
+
+    await guest1.getByText("إدارة المباراة", { exact: true }).click();
+    await guest1
+      .getByRole("button", { name: "وقّف مؤقتاً", exact: true })
+      .click();
+    await expect(
+      guest2.getByRole("heading", { name: "اللعبة موقوفة" }),
+    ).toBeVisible();
+    await guest1.getByRole("button", { name: "كمّل اللعبة" }).click();
+    await expect(
+      guest2.getByRole("heading", { name: "اللعبة موقوفة" }),
+    ).toHaveCount(0);
+    const hostControls = guest1.locator("details.host-controls");
+    if (!(await hostControls.evaluate((el: HTMLDetailsElement) => el.open))) {
+      await hostControls.locator("summary").click();
+    }
+    await hostControls
+      .getByRole("button", { name: "إلغاء المباراة", exact: true })
+      .click();
+    await expect(guest1.getByRole("dialog")).toBeVisible();
+    await guest1.getByRole("button", { name: "إيه، إلغي المباراة" }).click();
+    await expect(
+      guest1.getByRole("heading", { name: "منرجع عاللوبي" }),
+    ).toBeVisible();
+    await expect(
+      guest2.getByText("ناطرين المضيف المؤقت يختار اللعبة الجاية", {
+        exact: true,
+      }),
+    ).toBeVisible();
+    await guest1.getByRole("button", { name: "لعبة تانية؟ يلّا" }).click();
+    await expect(
+      guest1.getByRole("button", { name: "بلّش اللعبة" }),
+    ).toBeVisible();
+
+    const ownerBack = await ownerContext.newPage();
+    pages.push(ownerBack);
+    await ownerBack.goto(base);
+    await expect(
+      ownerBack.getByRole("heading", { name: "جمّع الرفقة. خلّينا نلعب." }),
+    ).toBeVisible();
+    await expect(ownerBack.locator(".temporary-host")).toHaveCount(0);
+    await expect(
+      ownerBack
+        .locator(".players-panel")
+        .getByText("صاحب السهرة", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      ownerBack
+        .locator(".players-panel")
+        .getByText("مضيف مؤقت", { exact: true }),
+    ).toHaveCount(0);
+    await expect(
+      ownerBack.getByRole("button", { name: "إنهاء السهرة", exact: true }),
+    ).toBeVisible();
+    await expect(
+      ownerBack.getByRole("button", { name: "صفّر نقاط السهرة", exact: true }),
+    ).toBeVisible();
+    await expect(
+      ownerBack.getByRole("checkbox", { name: "الشاشة المشتركة" }),
+    ).toBeVisible();
+    await expect(
+      guest1.getByRole("button", { name: "بلّش اللعبة" }),
+    ).toHaveCount(0);
+    await expect(guest1.locator(".temporary-host")).toHaveCount(0);
+    await expect(guest2.locator(".temporary-host")).toHaveCount(0);
+    await expect(
+      guest1.getByText("ناطرين المضيف يبلّش اللعبة", { exact: true }),
+    ).toBeVisible();
+
+    const guest1Row = ownerBack
+      .locator(".player-row")
+      .filter({ hasText: "كارم" });
+    await guest1Row.locator("summary").click();
+    await guest1Row.getByRole("button", { name: "سلّمه السهرة" }).click();
+    await expect(
+      guest1.getByRole("button", { name: "إنهاء السهرة", exact: true }),
+    ).toBeVisible();
+    await expect(
+      guest1
+        .locator(".players-panel")
+        .getByText("صاحب السهرة", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      guest1.getByRole("button", { name: "جيب باقي الرفقة" }),
+    ).toBeVisible();
+    await expect(
+      ownerBack.getByRole("button", { name: "إنهاء السهرة", exact: true }),
+    ).toHaveCount(0);
+    await expect(ownerBack.locator(".player-menu")).toHaveCount(0);
+    await expect(
+      ownerBack.getByRole("checkbox", { name: "الشاشة المشتركة" }),
+    ).toHaveCount(0);
+    await expect(
+      ownerBack
+        .locator(".players-panel")
+        .getByText("جاهز يلعب", { exact: true })
+        .first(),
+    ).toBeVisible();
+
+    await guest1
+      .getByRole("button", { name: "إنهاء السهرة", exact: true })
+      .click();
+    await expect(guest1.getByRole("dialog")).toBeVisible();
+    await guest1.getByRole("button", { name: "إيه، إنهي السهرة" }).click();
+    await expect(guest1.getByRole("alert")).toContainText("السهرة انقفلت");
+    await expect(ownerBack.getByRole("alert")).toContainText("السهرة انقفلت");
+  });
 });

@@ -7,6 +7,17 @@
 - Recent gameplay included 2v2 Thirty, dated Career clues, judge replacements and a 50-point wrong-buzz penalty in Career. Fastest Finger questions are judge-only.
 - Environment re-verified on `dev`: Node 26.13.0, npm 11.20.0 (`npm.cmd`; `npm.ps1` blocked by PowerShell execution policy), Git 2.56.0, Chrome 159, Playwright 1.65, Python 3.14.5, ripgrep. All 9 project-local skills under `.agents/skills` are exposed by the current harness. GitHub CLI (`gh`) is absent from PATH; not required for local work. Physical phone coverage remains unverified. [TESTING.md](TESTING.md) records an older run.
 
+## Completed: Phase 3B.2 permanent ownership and temporary host administration (2026-12-31)
+
+- Cloud sessions now separate permanent `ownerId` from current gameplay `hostId`. The creator owns and hosts initially. LAN mode keeps its existing behavior, including local host-code recovery and code-when-host-offline failover, while mirroring both fields for consistency.
+- When the cloud owner disconnects, the server immediately grants temporary host administration to the first eligible connected player in join order, skipping removed players, disconnected identities and displays. Repeated temporary-host disconnects choose the next eligible player. If nobody eligible is connected, ownership is preserved and `hostId` falls back to the owner. The first eligible player reconnecting before the owner receives temporary administration; owner reconnection automatically restores host control. Privilege changes deliver fresh full authorized snapshots.
+- Explicit cloud `transferHost` is owner-only and permanently moves both `ownerId` and `hostId`; a failed persistence write rolls back with an Arabic error. Former owners never regain ownership automatically. A former owner may become temporary host while the new owner is offline but remains restricted to temporary-host permissions.
+- Temporary hosts can configure/start games, pause/resume, replace only a disconnected judge, recover interrupted gameplay, advance games, return to lobby and confirm match cancellation. Owner-only operations are enforced on the server: ownership transfer, removing players, resetting session scores, viewing/renewing/revoking invitations, changing display authorization, viewing session history and ending the session. Cloud `claimHost` and `removeAllUsers` remain unavailable.
+- `ownerId` is persisted in room snapshots, restored for recovery/restart and cleared on disposal or LAN all-user removal. Invitation details are projected only when the recipient is the current owner; pending QR renewal revalidates ownership, socket and generation.
+- Arabic RTL UI shows a temporary-host indicator, owner-offline status and role labels, hides owner-only controls, keeps temporary gameplay controls available and labels permanent cloud transfer as "سلّمه السهرة".
+- Added [tests/cloud-owner.test.ts](tests/cloud-owner.test.ts) with four real-socket/room/restart regression tests and `ownerId` boundary assertions in [tests/sync.test.ts](tests/sync.test.ts). Added a multi-context isolated-identity browser scenario in [tests/cloud-browser.spec.ts](tests/cloud-browser.spec.ts) covering failover, temporary-host limits, game controls, cancellation, lobby return, owner restoration and permanent UI transfer.
+- Verification: `npm run check` built the UI and passed 139/139 server tests; `npm run test:browser` passed 8/8 scenarios (six LAN plus two cloud) on the fresh build. Physical devices, public proxies and Render resources remain unverified.
+
 ## Completed: Phase 3B.1 cloud admission and lifecycle corrections
 
 - Restricted legacy joining and bulk identity removal to LAN. Removed cloud players lose access and their streams immediately. Failed admission and removal writes leave no partial membership changes.
@@ -92,7 +103,7 @@
 
 ## Next task
 
-**Stop for review of Phase 3B.1.** Permanent ownership and temporary administration (3B.2) and HttpOnly browser credentials (3B.3) await approval. Do not create `production` or deploy.
+**Stop for review of Phase 3B.2.** HttpOnly browser credentials (3B.3) and any deployment await approval. Do not create `production` or deploy.
 
 ## Open work and decisions
 

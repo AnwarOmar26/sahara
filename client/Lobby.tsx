@@ -53,6 +53,18 @@ export default function Lobby({
   mode: "lan" | "cloud";
 }) {
   const host = room.selfId === room.hostId;
+  const owner = mode === "cloud" ? room.selfId === room.ownerId : host;
+  const temporaryHost = mode === "cloud" && host && !owner;
+  const temporaryHostActive =
+    mode === "cloud" && !!room.ownerId && room.hostId !== room.ownerId;
+  const playerLabel = (p: any) => {
+    if (mode === "cloud") {
+      if (p.id === room.ownerId)
+        return p.connected ? "صاحب السهرة" : "صاحب السهرة · فاصل";
+      if (p.id === room.hostId) return "مضيف مؤقت";
+    } else if (p.id === room.hostId) return "المضيف";
+    return p.connected ? "جاهز يلعب" : "الاتصال فاصل";
+  };
   const [selected, setSelected] = useState<GameId>("quick"),
     [chosen, setChosen] = useState<string[]>([]),
     [judge, setJudge] = useState(""),
@@ -140,8 +152,12 @@ export default function Lobby({
             </h1>
             <p>
               {host
-                ? "اختار اللعبة، حضّر الفرق، وبلّش السهرة."
-                : "المضيف عم يحضّر اللعبة. إنت جاهز للسهرة."}
+                ? temporaryHost
+                  ? "صاحب السهرة فاصل. إنت مضيف مؤقت: اختار اللعبة، حضّر الفرق، وبلّش السهرة. الملكية والدعوات والشاشة بتضلّ لصاحب السهرة."
+                  : "اختار اللعبة، حضّر الفرق، وبلّش السهرة."
+                : temporaryHostActive
+                  ? "المضيف المؤقت عم يحضّر اللعبة. إنت جاهز للسهرة."
+                  : "المضيف عم يحضّر اللعبة. إنت جاهز للسهرة."}
             </p>
           </div>
           <div className="intro-mark" aria-hidden="true">
@@ -192,7 +208,11 @@ export default function Lobby({
           >
             <div className="section-heading">
               <div>
-                <small className="gold">حضّروا اللعبة</small>
+                <small className="gold">
+                  {temporaryHost
+                    ? "مضيف مؤقت — صاحب السهرة فاصل"
+                    : "حضّروا اللعبة"}
+                </small>
                 <h2>{game.name}</h2>
               </div>
               <span className="pill">
@@ -496,7 +516,11 @@ export default function Lobby({
           <div className="panel waiting">
             <h2>{game.name}</h2>
             <p>{game.description}</p>
-            <p className="gold">ناطرين المضيف يبلّش اللعبة</p>
+            <p className="gold">
+              {temporaryHostActive
+                ? "ناطرين المضيف المؤقت يبلّش اللعبة"
+                : "ناطرين المضيف يبلّش اللعبة"}
+            </p>
           </div>
         )}
       </div>
@@ -518,14 +542,10 @@ export default function Lobby({
                 </b>
                 <small>
                   <i className={`dot ${p.connected ? "online" : ""}`} />
-                  {p.id === room.hostId
-                    ? "المضيف"
-                    : p.connected
-                      ? "جاهز يلعب"
-                      : "الاتصال فاصل"}
+                  {playerLabel(p)}
                 </small>
               </div>
-              {host && p.id !== room.selfId && (
+              {owner && p.id !== room.selfId && (
                 <details className="player-menu">
                   <summary aria-label={`إدارة ${p.name}`}>···</summary>
                   <Button
@@ -535,7 +555,7 @@ export default function Lobby({
                       void act({ type: "transferHost", target: p.id })
                     }
                   >
-                    عيّنه مضيف
+                    {mode === "cloud" ? "سلّمه السهرة" : "عيّنه مضيف"}
                   </Button>
                   <Button
                     kind="quiet"
@@ -553,7 +573,7 @@ export default function Lobby({
           {room.players.length === 0 && (
             <p>بعد ما حدا فات. امسح الرمز من تلفونك.</p>
           )}
-          {(mode === "lan" || (host && invitation)) && (
+          {(mode === "lan" || (owner && invitation)) && (
             <Button
               kind="secondary"
               className="full"
@@ -562,7 +582,7 @@ export default function Lobby({
               <QrCode size={18} /> جيب باقي الرفقة
             </Button>
           )}
-          {host && mode === "lan" && (
+          {owner && mode === "lan" && (
             <Button
               kind="danger"
               className="full"
@@ -571,7 +591,7 @@ export default function Lobby({
               إزالة كل المستخدمين
             </Button>
           )}
-          {host && mode === "cloud" && (
+          {owner && mode === "cloud" && (
             <Button
               kind="danger"
               className="full"
@@ -580,7 +600,8 @@ export default function Lobby({
               إنهاء السهرة
             </Button>
           )}
-          {(invite || display) && (mode === "lan" ? info : invitation) && (
+          {(invite || display) &&
+            (mode === "lan" ? info : owner && invitation) && (
             <div className="invite">
               <img
                 src={mode === "cloud" ? invitation.qr : info.qr}
@@ -603,7 +624,7 @@ export default function Lobby({
                   <a dir="ltr" href={invitation.url}>
                     {invitation.url}
                   </a>
-                  {host && (
+                  {owner && (
                     <div className="actions invitation-actions">
                       <Button
                         kind="secondary"
@@ -668,7 +689,7 @@ export default function Lobby({
             <br />
             نقاط كل لعبة لحالها.
           </p>
-          {host && (
+          {owner && (
             <Button
               kind="secondary"
               className="full"
@@ -678,7 +699,7 @@ export default function Lobby({
             </Button>
           )}
         </section>
-        {host && (
+        {owner && (
           <section className="panel">
             <label className="check">
               <input
@@ -718,7 +739,7 @@ export default function Lobby({
           </section>
         )}
       </aside>
-      {management && (
+      {management && owner && (
         <div className="modal-backdrop">
           <div
             className="modal"
