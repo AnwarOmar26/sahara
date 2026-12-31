@@ -44,11 +44,13 @@ export default function Lobby({
   act,
   info,
   display,
+  mode,
 }: {
   room: any;
   act: Send;
   info: any;
   display: boolean;
+  mode: "lan" | "cloud";
 }) {
   const host = room.selfId === room.hostId;
   const [selected, setSelected] = useState<GameId>("quick"),
@@ -57,13 +59,14 @@ export default function Lobby({
     [settings, setSettings] = useState<Settings>({ ...defaultSettings }),
     [invite, setInvite] = useState(false);
   const [management, setManagement] = useState<
-    "resetScores" | "removeAllUsers" | null
+    "resetScores" | "removeAllUsers" | "endSession" | null
   >(null);
   const [managing, setManaging] = useState(false);
   const game = catalog.find((g) => g.id === selected)!;
   const withJudge = needsJudge(game, settings);
   const careerTeams = selected === "career" && settings.careerTeams;
   const online = room.players.filter((p: any) => p.connected);
+  const invitation = mode === "cloud" ? room.invitation : null;
   const participants = chosen.filter(
     (id) =>
       (!withJudge || id !== judge) && online.some((p: any) => p.id === id),
@@ -550,14 +553,16 @@ export default function Lobby({
           {room.players.length === 0 && (
             <p>بعد ما حدا فات. امسح الرمز من تلفونك.</p>
           )}
-          <Button
-            kind="secondary"
-            className="full"
-            onClick={() => setInvite((v) => !v)}
-          >
-            <QrCode size={18} /> جيب باقي الرفقة
-          </Button>
-          {host && (
+          {(mode === "lan" || (host && invitation)) && (
+            <Button
+              kind="secondary"
+              className="full"
+              onClick={() => setInvite((v) => !v)}
+            >
+              <QrCode size={18} /> جيب باقي الرفقة
+            </Button>
+          )}
+          {host && mode === "lan" && (
             <Button
               kind="danger"
               className="full"
@@ -566,18 +571,79 @@ export default function Lobby({
               إزالة كل المستخدمين
             </Button>
           )}
-          {(invite || display) && info && (
+          {host && mode === "cloud" && (
+            <Button
+              kind="danger"
+              className="full"
+              onClick={() => setManagement("endSession")}
+            >
+              إنهاء السهرة
+            </Button>
+          )}
+          {(invite || display) && (mode === "lan" ? info : invitation) && (
             <div className="invite">
               <img
-                src={info.qr}
+                src={mode === "cloud" ? invitation.qr : info.qr}
                 width="200"
                 height="200"
-                alt="رمز الانضمام عالشبكة المحلية"
+                alt={
+                  mode === "cloud"
+                    ? "رمز الدعوة عالسهرة"
+                    : "رمز الانضمام عالشبكة المحلية"
+                }
               />
-              <p>نفس الواي فاي. كاميرا التلفون. وصرت معنا.</p>
-              <a dir="ltr" href={info.url}>
-                {info.url}
-              </a>
+              {mode === "cloud" ? (
+                <>
+                  <p>
+                    رمز الدعوة:{" "}
+                    <b className="invite-code" dir="ltr">
+                      {invitation.code}
+                    </b>
+                  </p>
+                  <a dir="ltr" href={invitation.url}>
+                    {invitation.url}
+                  </a>
+                  {host && (
+                    <div className="actions invitation-actions">
+                      <Button
+                        kind="secondary"
+                        onClick={() => void act({ type: "renewInvitation" })}
+                      >
+                        دعوة جديدة
+                      </Button>
+                      <Button
+                        kind="quiet"
+                        disabled={invitation.revoked}
+                        onClick={() => void act({ type: "revokeInvitation" })}
+                      >
+                        {invitation.revoked ? "الدعوة ملغاة" : "إلغاء الدعوة"}
+                      </Button>
+                    </div>
+                  )}
+                  <small className="muted">
+                    {invitation.revoked
+                      ? "الدعوة ملغاة. جدّدها لدعوة الرفقة من جديد."
+                      : invitation.expired
+                        ? "الدعوة منتهية. جدّدها لدعوة الرفقة من جديد."
+                        : "الموجودين بالسهرة ما بينشالوا لما تنتهي أو تتجدّد الدعوة."}
+                  </small>
+                  <a
+                    className="text-link"
+                    href={invitation.displayUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    افتح شاشة العرض المصرّح بها
+                  </a>
+                </>
+              ) : (
+                <>
+                  <p>نفس الواي فاي. كاميرا التلفون. وصرت معنا.</p>
+                  <a dir="ltr" href={info.url}>
+                    {info.url}
+                  </a>
+                </>
+              )}
             </div>
           )}
         </section>
@@ -626,7 +692,11 @@ export default function Lobby({
             </label>
             <a
               className="text-link"
-              href="/display"
+              href={
+                mode === "cloud" && invitation
+                  ? invitation.displayUrl
+                  : "/display"
+              }
               target="_blank"
               rel="noreferrer"
             >
@@ -659,12 +729,16 @@ export default function Lobby({
             <h2 id="management-title">
               {management === "resetScores"
                 ? "نصفّر ترتيب السهرة؟"
-                : "نشيل كل المستخدمين؟"}
+                : management === "endSession"
+                  ? "ننهي هالسهرة؟"
+                  : "نشيل كل المستخدمين؟"}
             </h2>
             <p>
               {management === "resetScores"
                 ? "نقاط الكل بترجع صفر. المستخدمين وسجل المباريات بيضلّوا محفوظين."
-                : "كل المستخدمين بينشالوا، حتى إنت كمضيف. الهويات القديمة ما بترجع تشتغل، والكل لازم يفوت من جديد. رمز المضيف عاللابتوب بيضل نفسه."}
+                : management === "endSession"
+                  ? "رح تنقفل السهرة عند الكل وتبطل كل الهويات والدعوات. ما في رجوع لهالخطوة."
+                  : "كل المستخدمين بينشالوا، حتى إنت كمضيف. الهويات القديمة ما بترجع تشتغل، والكل لازم يفوت من جديد. رمز المضيف عاللابتوب بيضل نفسه."}
             </p>
             <div className="actions">
               <Button
@@ -681,7 +755,9 @@ export default function Lobby({
               >
                 {management === "resetScores"
                   ? "إيه، صفّر النقاط"
-                  : "إيه، شيل الكل"}
+                  : management === "endSession"
+                    ? "إيه، إنهي السهرة"
+                    : "إيه، شيل الكل"}
               </Button>
               <Button
                 kind="secondary"

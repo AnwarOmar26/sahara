@@ -706,6 +706,90 @@ footer span {
   transform: rotate(-15deg);
   margin-top: -30px;
 }
+.cloud-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: 80px;
+  align-items: center;
+  max-width: 970px;
+  min-height: 76vh;
+  margin: auto;
+}
+.cloud-entry.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  max-width: 560px;
+  min-height: 55vh;
+  text-align: center;
+}
+.cloud-entry.panel .join-art {
+  display: flex;
+  min-height: 150px;
+  width: 150px;
+  border-radius: 50%;
+  margin: 0 auto;
+}
+.cloud-entry-copy {
+  padding: 30px 0;
+}
+.cloud-entry-copy > p {
+  color: var(--muted);
+  margin: 14px 0 24px;
+}
+.cloud-entry form > small {
+  display: flex;
+  gap: 6px;
+  margin-top: 18px;
+  line-height: 1.9;
+}
+.cloud-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 5px;
+  margin-bottom: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #151d2c;
+}
+.cloud-tabs button {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.cloud-tabs button.selected {
+  background: #2b3851;
+  color: var(--gold);
+}
+.cloud-status {
+  margin-bottom: 18px;
+  line-height: 1.8;
+}
+.invitation-input {
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+.invite-code {
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  font-size: 18px;
+}
+.invitation-actions {
+  justify-content: center;
+  margin-top: 14px;
+}
 .loading,
 .waiting {
   text-align: center;
@@ -753,7 +837,8 @@ footer span {
   gap: 10px;
   margin: 8px 0 14px;
 }
-.bid-input input[type="text"], .bid-input .button {
+.bid-input input[type="text"],
+.bid-input .button {
   text-align: center;
   font-size: 23px;
   font-weight: 700;
@@ -1383,6 +1468,25 @@ details > label {
   .join-copy > small {
     font-size: 11px;
   }
+  .cloud-entry {
+    display: block;
+    min-height: auto;
+    padding-top: 38px;
+  }
+  .cloud-entry > .join-art {
+    display: none;
+  }
+  .cloud-entry-copy {
+    padding: 20px 5px;
+  }
+  .cloud-entry-copy h1 {
+    font-size: 34px;
+  }
+  .cloud-entry.panel {
+    display: flex;
+    margin-top: 35px;
+    min-height: 65vh;
+  }
   .match-shell {
     margin-top: 42px;
   }
@@ -1509,7 +1613,9 @@ details > label {
     border-radius: 22px;
     background: #141e33;
   }
-  .app:not(.display) .game-content :is(button, input, textarea, canvas, select) {
+  .app:not(.display)
+    .game-content
+    :is(button, input, textarea, canvas, select) {
     scroll-margin-top: 86px;
   }
 }

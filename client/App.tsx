@@ -11,6 +11,7 @@ import { catalog } from "../shared/catalog";
 import { listenForViews, socket, request, send, type Send } from "./net";
 import { Button, Timer, ScoreList, phases } from "./common";
 import Lobby from "./Lobby";
+import CloudEntry from "./CloudEntry";
 const QuizView = lazy(() => import("./games/QuizView"));
 const CareerView = lazy(() => import("./games/CareerView"));
 const CoinsView = lazy(() => import("./games/CoinsView"));
@@ -85,15 +86,27 @@ export default function App() {
   const display = location.pathname === "/display";
   const winnerRef = useRef<HTMLDivElement>(null);
   const credential = useRef(localStorage.getItem("sahra-identity"));
+  const cloudCredential = useRef(localStorage.getItem("sahra-cloud-identity"));
+  const [mode, setMode] = useState<"lan" | "cloud" | null>(null);
+  const [cloudStatus, setCloudStatus] = useState("");
+  const [hasCloudCredential, setHasCloudCredential] = useState(
+    !!cloudCredential.current,
+  );
   const [joining, setJoining] = useState(false);
+  const saveCloudCredential = (value: string | null) => {
+    cloudCredential.current = value;
+    setHasCloudCredential(!!value);
+    if (value) localStorage.setItem("sahra-cloud-identity", value);
+    else localStorage.removeItem("sahra-cloud-identity");
+  };
+  const initialRoomCode =
+    new URLSearchParams(location.search).get("room")?.toUpperCase() || "";
   useEffect(() => {
-    fetch("/api/info")
-      .then((r) => r.json())
-      .then(setInfo)
-      .catch(() => setError("ما قدرنا نحمّل عنوان الشبكة"));
+    let currentMode: "lan" | "cloud" = "lan";
     const onConnect = async () => {
       setConnected(true);
-      if (!display && credential.current) {
+      setCloudStatus("");
+      if (currentMode === "lan" && !display && credential.current) {
         try {
           await request("join", { credential: credential.current });
         } catch (e) {
@@ -104,6 +117,39 @@ export default function App() {
           }
           setError((e as Error).message);
         }
+      }
+    };
+    const onConnectError = (cause: Error) => {
+      setConnected(false);
+      if (currentMode !== "cloud") return;
+      const code = cause.message;
+      if (
+        [
+          "NO_SESSION",
+          "INVITE_INVALID",
+          "INVITE_EXPIRED",
+          "IDENTITY_INVALID",
+          "IDENTITY_ACTIVE",
+          "RATE_LIMIT",
+        ].includes(code)
+      ) {
+        socket.disconnect();
+        setRoom(null);
+        if (code === "NO_SESSION") {
+          saveCloudCredential(null);
+          setCloudStatus("SESSION_CLOSED");
+        } else {
+          if (code === "IDENTITY_INVALID") saveCloudCredential(null);
+          setCloudStatus(code);
+        }
+      } else if (
+        !["اكتب اسم من حرفين عالأقل", "هالاسم محجوز. جرّب اسم تاني"].includes(
+          code,
+        )
+      ) {
+        setCloudStatus(code);
+      } else {
+        setCloudStatus("SERVER_UNAVAILABLE");
       }
     };
     const stopViews = listenForViews(setRoom);
@@ -121,14 +167,51 @@ export default function App() {
         return { ...s, game: { ...s.game, strokes } };
       });
     socket.on("connect", onConnect);
+    socket.on("connect_error", onConnectError);
     socket.on("disconnect", () => setConnected(false));
+    socket.on("cloudIdentity", (identity: { credential: string }) => {
+      saveCloudCredential(identity.credential);
+      socket.auth = { sync: 1, credential: identity.credential };
+    });
+    socket.on("sessionClosed", () => {
+      saveCloudCredential(null);
+      setCloudStatus("SESSION_CLOSED");
+      setRoom(null);
+      socket.disconnect();
+    });
     socket.on("identityCleared", () => {
       credential.current = null;
       localStorage.removeItem("sahra-identity");
+      if (currentMode === "cloud") saveCloudCredential(null);
       setError("المضيف شال المستخدمين من الغرفة. فيكن تفوتوا من جديد.");
     });
     socket.on("stroke", onStroke);
-    socket.connect();
+    fetch("/api/info")
+      .then((response) => response.json())
+      .then((data) => {
+        setInfo(data);
+        currentMode = data.mode === "cloud" ? "cloud" : "lan";
+        setMode(currentMode);
+        if (currentMode === "lan") {
+          socket.auth = { sync: 1 };
+          socket.connect();
+        } else if (display) {
+          if (!initialRoomCode) return setCloudStatus("INVITE_INVALID");
+          socket.auth = {
+            sync: 1,
+            roomCode: initialRoomCode,
+            display: true,
+          };
+          socket.connect();
+        } else if (cloudCredential.current) {
+          socket.auth = { sync: 1, credential: cloudCredential.current };
+          socket.connect();
+        }
+      })
+      .catch(() => {
+        setCloudStatus("SERVER_UNAVAILABLE");
+        setError("ما قدرنا نحمّل عنوان الشبكة");
+      });
     return () => {
       stopViews();
       socket.removeAllListeners();
@@ -201,6 +284,25 @@ export default function App() {
       setJoining(false);
     }
   };
+  const cloudCreated = (identity: { credential: string }) => {
+    saveCloudCredential(identity.credential);
+    socket.auth = { sync: 1, credential: identity.credential };
+    setCloudStatus("");
+    socket.connect();
+  };
+  const cloudJoin = (playerName: string, code: string) => {
+    socket.disconnect();
+    setRoom(null);
+    setCloudStatus("");
+    socket.auth = { sync: 1, roomCode: code, name: playerName };
+    socket.connect();
+  };
+  const forgetCloudIdentity = () => {
+    saveCloudCredential(null);
+    setCloudStatus("");
+    setRoom(null);
+    socket.disconnect();
+  };
   const playerName = (id: string) =>
     room?.players.find((p: any) => p.id === id)?.name || "لاعب";
   const host = room?.selfId && room.selfId === room.hostId;
@@ -239,7 +341,11 @@ export default function App() {
         <div className="top-actions">
           <span className={`connection ${connected ? "online" : ""}`}>
             <i />
-            {connected ? "متصلين" : "عم نرجع الاتصال"}
+            {connected
+              ? "متصلين"
+              : mode === "cloud" && !hasCloudCredential
+                ? "سهرة أونلاين"
+                : "عم نرجع الاتصال"}
           </span>
           <button
             className="icon-button"
@@ -273,7 +379,7 @@ export default function App() {
           </label>
         </div>
       </header>
-      {!connected && (
+      {!connected && (mode !== "cloud" || !!room?.selfId || display) && (
         <div className="connection-warning" role="status">
           الاتصال فاصل. رح نرجعك تلقائياً بنفس هويتك. لا تسكّر الصفحة.
         </div>
@@ -286,12 +392,46 @@ export default function App() {
           </button>
         </div>
       )}
-      {room?.selfId &&
+      {mode === "lan" &&
+        room?.selfId &&
         room.hostId !== room.selfId &&
         !room.players.some((p: any) => p.id === room.hostId && p.connected) && (
           <HostRecovery act={act} />
-        )}{" "}
-      {!room ? (
+        )}
+      {mode === "cloud" &&
+        room?.selfId &&
+        room.hostId !== room.selfId &&
+        !room.players.some((p: any) => p.id === room.hostId && p.connected) && (
+          <div className="notice" role="status">
+            المضيف فاصل. بنرجعه تلقائياً، أو بتنتقل الإدارة للاعب متصل حتى تكمّل
+            السهرة.
+          </div>
+        )}
+      {mode === "cloud" && !display && !room?.selfId ? (
+        <CloudEntry
+          sessionActive={!!info?.sessionActive}
+          initialCode={initialRoomCode}
+          status={cloudStatus}
+          hasCredential={hasCloudCredential}
+          onCreated={cloudCreated}
+          onJoin={cloudJoin}
+          onForget={forgetCloudIdentity}
+          onStatus={setCloudStatus}
+        />
+      ) : mode === "cloud" && display && !room ? (
+        <main className="waiting">
+          <h1>
+            {cloudStatus === "SESSION_CLOSED"
+              ? "السهرة انقفلت"
+              : "ما في عرض متاح"}
+          </h1>
+          <p>
+            {cloudStatus
+              ? "راجع الدعوة مع المضيف أو اطلب دعوة جديدة."
+              : "عم نتصل بشاشة العرض…"}
+          </p>
+        </main>
+      ) : !room ? (
         <div className="loading">عم نجهّز السهرة…</div>
       ) : room.recovering ? (
         <main className="match-shell notice" role="alert">
@@ -535,11 +675,18 @@ export default function App() {
         </main>
       ) : (
         <main className="lobby-shell">
-          <Lobby room={room} act={act} info={info} display={display} />
+          <Lobby
+            room={room}
+            act={act}
+            info={info}
+            display={display}
+            mode={mode || "lan"}
+          />
         </main>
       )}
       <footer>
-        سهرة ع نفس الشبكة <span>•</span> اللعبة بتتغيّر، الرفقة بتضلّ
+        {mode === "cloud" ? "سهرة خاصة أونلاين" : "سهرة ع نفس الشبكة"}
+        <span>•</span> اللعبة بتتغيّر، الرفقة بتضلّ
       </footer>
       {cancel && (
         <div className="modal-backdrop">

@@ -1,6 +1,6 @@
 ﻿# سهرة — local multiplayer party games
 
-A persistent Lebanese Arabic party room for phones on the same Wi-Fi. The Windows laptop runs Node.js; it does not need to participate. React, the question banks, fonts, QR generator, sounds and Socket.IO are all served locally on port **5050** by default. LAN runtime does not contact external services. A separate Phase 3A cloud lifecycle foundation exists, but cloud gameplay remains disabled pending authentication; see [CLOUD.md](CLOUD.md).
+A persistent Lebanese Arabic party room for phones on the same Wi-Fi. The Windows laptop runs Node.js; it does not need to participate. React, the question banks, fonts, QR generator, sounds and Socket.IO are all served locally on port **5050** by default. LAN runtime does not contact external services. Phase 3B also supports authenticated private cloud sessions with invitations, while remaining separate from this offline LAN flow; see [CLOUD.md](CLOUD.md). Nothing is deployed by the local development setup.
 
 ## Start on Windows
 

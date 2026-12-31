@@ -7,6 +7,15 @@
 - Recent gameplay included 2v2 Thirty, dated Career clues, judge replacements and a 50-point wrong-buzz penalty in Career. Fastest Finger questions are judge-only.
 - Environment re-verified on `dev`: Node 26.13.0, npm 11.20.0 (`npm.cmd`; `npm.ps1` blocked by PowerShell execution policy), Git 2.56.0, Chrome 159, Playwright 1.65, Python 3.14.5, ripgrep. All 9 project-local skills under `.agents/skills` are exposed by the current harness. GitHub CLI (`gh`) is absent from PATH; not required for local work. Physical phone coverage remains unverified. [TESTING.md](TESTING.md) records an older run.
 
+## Completed: Phase 3B cloud authentication, invitations and online gameplay (2026-12-31)
+
+- Server authentication commit `f1e1e88`: creator name + shared Access Code now creates the host/player identity and returns a session-scoped 256-bit browser credential, never the internal host value. Socket.IO middleware authenticates reconnecting players, invited new players or invited read-only displays before emitting any room view/drawing event. Credentials remain hashed on the server and invalid visitors receive no room state.
+- Temporary invitations support QR, links and eight-character codes with independent host-only renewal/revocation and configurable expiry (`SAHARA_INVITATION_TTL_MINUTES`, default 15 minutes). Changes affect new joins only. Invitation details are projected only to the current host. Creation preserves all Phase 3A generation, delivery and cleanup guarantees.
+- Reconnection restores identity, points and role. Explicit host transfer remains server-authorized; cloud disconnect failover selects another connected player, or retains the disconnected host if nobody else is online. Cloud local-code takeover is disabled. Confirmed host `endSession` notifies clients and revokes all identities/invitations through existing lifecycle cleanup. Absolute/abandoned expiry and session isolation remain intact.
+- Added Arabic RTL Create/Join flows with session-active, invalid/expired/revoked invitation, reconnecting, closed, host-disconnected and unavailable-server states. Host lobby controls expose invitation QR/link/code, renewal/revocation, authorized display and end-session confirmation without redesigning game views. LAN retains its original host-code/join flow.
+- Added five real Socket.IO suites in [cloud-auth.test.ts](tests/cloud-auth.test.ts) and one multi-context phone gameplay scenario in [cloud-browser.spec.ts](tests/cloud-browser.spec.ts). The browser harness starts isolated LAN and loopback cloud servers; loopback HTTP is test-only AppConfig injection, while real environment validation still requires HTTPS. Reviewed local screenshots are in ignored `output/playwright/` and are not committed.
+- Verification: `npm run check` built the UI and passed 131/131 server/game tests; `npm run test:browser` passed 7/7 scenarios (six LAN plus authenticated cloud create/join/quick scoring/reconnect/invitation/display/closure). No physical-phone, public-proxy, Render resource or real Internet timing test was performed. No production branch or deployment was created.
+
 ## Completed: Phase 3A asynchronous creation safeguards (2026-12-31)
 
 - Reproduced three failures on `24422f5` before editing the implementation. A disconnected QR requester or interrupted HTTP write could orphan a session. A delayed creator could reopen the room after an intervening session closed.
@@ -77,13 +86,13 @@
 
 ## Next task
 
-**Stop for approval before Phase 3B authentication.** Keep cloud gameplay disabled. Do not create `production`, deploy, add multiple rooms or implement Android hosting. Phase 2C drawing protocol work also remains deferred.
+**Stop for independent review of Phase 3B cloud authentication, invitations and online gameplay.** Do not create `production`, deploy, add multiple rooms or implement Android hosting. Phase 2C drawing protocol work also remains deferred.
 
 ## Open work and decisions
 
-- Preserve private single-room play. The deployment target is private cloud hosting on Render Free, not LAN-only gameplay. Phase 3A lifecycle work is complete pending review; Phase 3B authentication and deployment remain separate, unapproved work. Snapshot persistence, personalized view construction, host history queries and drawing payloads remain possible future work.
+- Preserve private single-room play. Phase 3A lifecycle and Phase 3B authenticated online gameplay are implemented on `dev` pending independent review. Deployment remains separate, unapproved work. Snapshot persistence, personalized view construction, host history queries and drawing payloads remain possible future work.
 - Review question accuracy, ambiguous wording and difficulty. Verify quiz score visibility and drawing recipient boundaries before expanding access.
 - Future interests include a UI redesign, new games, selected removals and eventual public release of the playable service. No target games or designs selected. The source repository is public.
-- Multiple rooms deferred. Zero recurring cost is a priority. Cloud gameplay remains inaccessible until Phase 3B authentication; no deployment or public gameplay access is authorized.
+- Multiple rooms deferred. Zero recurring cost is a priority. Cloud gameplay is implemented and locally verified, but no deployment or public gameplay access is authorized.
 
 Replace this status after meaningful work. Record what changed, checks and failures, remaining risks and the next approved step.
