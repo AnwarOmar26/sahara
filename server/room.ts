@@ -14,6 +14,7 @@ import {
 } from "../shared/catalog.ts";
 import {
   Game,
+  PlayerError,
   clean,
   norm,
   requireThat,
@@ -43,6 +44,7 @@ export class Room {
   ownerId = "";
   hostId = "";
   private cloudMode: boolean;
+  private matchesStarted = 0;
   displayEnabled = true;
   game: Game | null = null;
   match: any = null;
@@ -145,6 +147,7 @@ export class Room {
   }
   persist() {
     requireThat(!this.recovering, recoveryMessage);
+    requireThat(!this.store.db.isTransaction, recoveryMessage);
     this.store.save(this.snapshot());
   }
   dispose() {
@@ -249,7 +252,7 @@ export class Room {
         } catch {
           this.hostId = previousHost;
           delete p.removed;
-          throw new Error("ما قدرنا نشيل اللاعب. جرّب مرّة تانية.");
+          throw new PlayerError("ما قدرنا نشيل اللاعب. جرّب مرّة تانية.");
         }
         this.connections.delete(p.id);
         this.pointsCache.delete(p.id);
@@ -291,7 +294,8 @@ export class Room {
         );
       }
       requireThat(
-        this.players.filter((p) => !p.removed).length < 40,
+        this.players.filter((p) => !p.removed).length < 40 &&
+          (!this.cloudMode || this.players.length < 160),
         "الغرفة مليانة",
       );
       const name = clean(data.name, 28);
@@ -471,6 +475,13 @@ export class Room {
         Number(settings.turns) % 2 === 0,
         "عدد أدوار ممنوع تقولها لازم يكون زوجي",
       );
+    requireThat(!this.cloudMode || this.matchesStarted < 500, "بلّش سهرة جديدة");
+    const previous = {
+      used: this.used, paused: this.paused, remaining: this.remaining,
+      lastResult: this.lastResult,
+    };
+    // pick() replaces each used list, so only the dictionary needs copying.
+    this.used = { ...this.used };
     this.match = {
       id: randomUUID(),
       game: data.game,
@@ -479,19 +490,21 @@ export class Room {
       settings,
       startedAt: this.now(),
     };
-    this.game = makeGame(data.game, this.context());
     try {
+      this.game = makeGame(data.game, this.context());
       this.game.start();
+      this.paused = false;
+      this.remaining = null;
+      this.lastResult = null;
+      this.store.begin(this.match.id, data.game, this.now(), this.snapshot());
+      this.matchesStarted++;
     } catch (error) {
+      Object.assign(this, previous);
       this.match = null;
       this.game = null;
+      if (this.store.db.isTransaction) this.enterRecovery();
       throw error;
     }
-    this.paused = false;
-    this.remaining = null;
-    this.lastResult = null;
-    this.store.begin(this.match.id, data.game, this.now());
-    this.persist();
   }
   complete(winners: string[], scores: Record<string, number>) {
     requireThat(this.match && this.game);
@@ -611,6 +624,7 @@ export class Room {
     requireThat(this.players.some((p) => p.id === id && !p.removed));
     if (this.recovering && a.type !== "claimHost") {
       requireThat(id === this.hostId && a.type === "recover", recoveryMessage);
+      requireThat(!this.store.db.isTransaction, recoveryMessage);
       try {
         if (this.match) {
           this.restoreMatch();
@@ -623,7 +637,7 @@ export class Room {
         }
       } catch {
         this.enterRecovery();
-        throw new Error("ما قدرنا نسترجع اللعبة. جرّب مرّة تانية بعد شوي.");
+        throw new PlayerError("ما قدرنا نسترجع اللعبة. جرّب مرّة تانية بعد شوي.");
       }
       return;
     }
@@ -637,9 +651,14 @@ export class Room {
         !this.hostId || !this.connected(this.hostId) || this.hostId === id,
         "في مضيف متصل موجود",
       );
-      this.hostId = id;
-      this.ownerId = id;
-      if (!this.recovering) this.persist();
+      const previous = { hostId: this.hostId, ownerId: this.ownerId };
+      this.hostId = this.ownerId = id;
+      try {
+        if (!this.recovering) this.persist();
+      } catch (error) {
+        Object.assign(this, previous);
+        throw error;
+      }
       return;
     }
     if (a.type === "start") {
@@ -677,6 +696,7 @@ export class Room {
         }
       } catch (error) {
         Object.assign(this, previous);
+        if (this.store.db.isTransaction) this.enterRecovery();
         throw error;
       }
       return;
@@ -698,7 +718,7 @@ export class Room {
         } catch {
           this.ownerId = previousOwner;
           this.hostId = previousHost;
-          throw new Error("ما قدرنا ننقل الملكية. جرّب مرّة تانية.");
+          throw new PlayerError("ما قدرنا ننقل الملكية. جرّب مرّة تانية.");
         }
         return;
       }
@@ -718,7 +738,7 @@ export class Room {
           this.persist();
         } catch {
           this.displayEnabled = previous;
-          throw new Error("ما قدرنا نحدّث الشاشة. جرّب مرّة تانية.");
+          throw new PlayerError("ما قدرنا نحدّث الشاشة. جرّب مرّة تانية.");
         }
         return;
       }
@@ -751,7 +771,15 @@ export class Room {
       }
       if (a.type === "lobby") {
         requireThat(!this.match);
+        const previous = this.lastResult;
         this.lastResult = null;
+        try {
+          this.persist();
+        } catch (error) {
+          this.lastResult = previous;
+          throw error;
+        }
+        return;
       }
     } else {
       requireThat(
@@ -764,7 +792,15 @@ export class Room {
       );
       this.game.action(id, a);
     }
-    this.persist();
+    // Finalization already committed its snapshot with the result.
+    if (this.match) {
+      try {
+        this.persist();
+      } catch (error) {
+        this.enterRecovery();
+        throw error;
+      }
+    }
   }
   tick() {
     if (!this.paused && this.game?.tick()) {
@@ -782,6 +818,15 @@ export class Room {
   view(id: string | null) {
     const player = this.players.find((p) => p.id === id && !p.removed);
     const canDisplay = this.canViewGame(id);
+    let history;
+    if (!this.recovering && player && this.isSessionOwner(player.id)) {
+      try {
+        history = this.store.history();
+      } catch {
+        // Optional history must not break admission or a disconnect broadcast.
+        console.error("Match history unavailable.");
+      }
+    }
     return {
       serverTime: this.now(),
       selfId: player?.id || null,
@@ -804,10 +849,7 @@ export class Room {
       paused: this.paused,
       pauseReason: this.pauseReason,
       lastResult: canDisplay ? this.lastResult : null,
-      history:
-        !this.recovering && player && this.isSessionOwner(id || "")
-          ? this.store.history()
-          : undefined,
+      history,
     };
   }
 }

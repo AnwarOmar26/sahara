@@ -33,11 +33,13 @@ export const norm = (v: string) =>
     .replace(/[أإآ]/g, "ا")
     .replace(/ة/g, "ه")
     .replace(/[\u064B-\u065Fـ\s\p{P}]/gu, "");
+// Only intentional validation messages may cross the cloud command boundary.
+export class PlayerError extends Error {}
 export function requireThat(
   ok: unknown,
   message = "هالحركة مش متاحة هلّق",
 ): asserts ok {
-  if (!ok) throw new Error(message);
+  if (!ok) throw new PlayerError(message);
 }
 export abstract class Game {
   abstract id: GameId;

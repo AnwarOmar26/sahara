@@ -10,6 +10,7 @@ import { Server, type Socket } from "socket.io";
 import { ViewStream } from "../shared/sync.ts";
 import QRCode from "qrcode";
 import { IdentityError, Room } from "./room.ts";
+import { PlayerError } from "./games/base.ts";
 import { Store } from "./store.ts";
 import { ConfigError, loadConfig, type AppConfig } from "./config.ts";
 import {
@@ -97,11 +98,18 @@ export function createApp(options: CreateAppOptions = {}) {
   const port = options.port ?? config.port;
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   const publicOrigin = config.publicOrigin;
+  const socketOrigin = cloud ? publicOrigin!.replace(/^https:/, "wss:") : "ws:";
   const app = express();
   app.disable("x-powered-by");
   // Express parses forwarded addresses only for an explicitly verified Render deployment.
   if (config.trustProxy) app.set("trust proxy", 1);
   const http = options.tls ? httpsServer(options.tls, app) : createServer(app);
+  if (cloud) {
+    // Allow concurrent polling GET/POST pairs, upgrades and static requests.
+    http.maxConnections = 192;
+    http.headersTimeout = 15_000;
+    http.requestTimeout = 30_000;
+  }
   const runtimes = new Map<Room, SessionRuntime>();
   let manager: SingleSessionManager;
 
@@ -144,7 +152,7 @@ export function createApp(options: CreateAppOptions = {}) {
       return res.status(403).send(cloud ? "Forbidden" : "LAN only");
     res.setHeader(
       "Content-Security-Policy",
-      `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ${cloud ? "wss:" : "ws:"}; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`,
+      `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ${socketOrigin}; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`,
     );
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("X-Frame-Options", "DENY");
@@ -157,12 +165,15 @@ export function createApp(options: CreateAppOptions = {}) {
   });
 
   const io = new Server(http, {
+    connectTimeout: cloud ? 10_000 : 45_000,
     maxHttpBufferSize: 64000,
     serveClient: false,
     allowRequest: (req, callback) =>
       callback(
         null,
-        (cloud || !!manager?.active) &&
+        (cloud
+          ? io.engine.clientsCount - io.of("/").sockets.size < 24
+          : !!manager?.active) &&
           allowedHost(req.headers.host || "") &&
           (cloud ||
             (privateIP(req.socket.remoteAddress || "") &&
@@ -172,20 +183,26 @@ export function createApp(options: CreateAppOptions = {}) {
 
   // Engine middleware also covers upgrades and subsequent polling requests.
   if (cloud)
-    io.engine.use((req: import("node:http").IncomingMessage, _res: unknown, next: (err?: Error) => void) => {
-      const headers = req.headers;
-      const sameOriginPoll =
-        req.method === "GET" &&
-        !headers.upgrade &&
-        headers.origin === undefined &&
-        headers["sec-fetch-site"] === "same-origin";
-      if (
-        !allowedHost(headers.host || "") ||
-        (headers.origin !== publicOrigin && !sameOriginPoll)
-      )
-        return next(new Error("Forbidden"));
-      next();
-    });
+    io.engine.use(
+      (
+        req: import("node:http").IncomingMessage,
+        _res: unknown,
+        next: (err?: Error) => void,
+      ) => {
+        const headers = req.headers;
+        const sameOriginPoll =
+          req.method === "GET" &&
+          !headers.upgrade &&
+          headers.origin === undefined &&
+          headers["sec-fetch-site"] === "same-origin";
+        if (
+          !allowedHost(headers.host || "") ||
+          (headers.origin !== publicOrigin && !sameOriginPoll)
+        )
+          return next(new Error("Forbidden"));
+        next();
+      },
+    );
 
   const sendView = (
     session: ManagedSession,
@@ -194,10 +211,19 @@ export function createApp(options: CreateAppOptions = {}) {
     cache?: Map<object, any>,
   ) => {
     if (manager.active !== session) return;
-    const view: any =
-      cloud && socket.data.cloudDisplay && !session.room.displayEnabled
-        ? { serverTime: now(), displayEnabled: false }
-        : session.room.view(socket.data.playerId || null);
+    let view: any;
+    try {
+      view =
+        cloud && socket.data.cloudDisplay && !session.room.displayEnabled
+          ? { serverTime: now(), displayEnabled: false }
+          : session.room.view(socket.data.playerId || null);
+    } catch {
+      // Never keep a previous privileged projection after a failed read.
+      console.error("Room view unavailable. Recovery required.");
+      session.room.enterRecovery();
+      view = { serverTime: now(), recovering: true, players: [], selfId: null };
+      force = true;
+    }
     if (cloud && view.selfId && view.selfId === view.ownerId) {
       const invitation = runtimes.get(session.room)!.invitation;
       view.invitation = invitation
@@ -249,7 +275,7 @@ export function createApp(options: CreateAppOptions = {}) {
     idleMs: config.sessionIdleMs,
     cleanupIntervalMs: config.cleanupIntervalMs,
     now,
-    onError: (error) => console.error("Session cleanup failed.", error),
+    onError: () => console.error("Session cleanup failed."),
     factory: () => {
       // Every creation gets independent state, credentials and SQLite storage.
       const store = new Store(cloud ? ":memory:" : (options.db ?? ":memory:"));
@@ -373,6 +399,8 @@ export function createApp(options: CreateAppOptions = {}) {
         return next(
           new Error(access === "expired" ? "INVITE_EXPIRED" : "INVITE_INVALID"),
         );
+      if ([...runtime.sockets].filter((s) => s.data.cloudDisplay).length >= 4)
+        return next(new Error("RATE_LIMIT"));
       socket.data.cloudDisplay = true;
       runtime.cloudAttempts.accepted(ip);
     } else {
@@ -430,14 +458,14 @@ export function createApp(options: CreateAppOptions = {}) {
         if (typeof ack !== "function" || manager.active !== session) return;
         manager.touch(session);
         try {
-          if (socket.data.playerId) throw new Error("إنت فاتح بالغرفة");
+          if (socket.data.playerId) throw new PlayerError("إنت فاتح بالغرفة");
           const ip = socket.handshake.address;
           let attempts = runtime.joinAttempts.get(ip);
           if (!attempts || Date.now() - attempts.at > 60000) {
             attempts = { at: Date.now(), n: 0 };
             runtime.joinAttempts.set(ip, attempts);
           }
-          if (++attempts.n > 60) throw new Error("جرّب بعد دقيقة");
+          if (++attempts.n > 60) throw new PlayerError("جرّب بعد دقيقة");
           const identity = session.room.join(socket.id, data);
           handled.clear();
           socket.data.playerId = identity.id;
@@ -458,16 +486,16 @@ export function createApp(options: CreateAppOptions = {}) {
           windowAt = Date.now();
           counter = 0;
         }
-        if (++counter > 70) throw new Error("خفّف سرعة الحركات");
+        if (++counter > 70) throw new PlayerError("خفّف سرعة الحركات");
         const id = socket.data.playerId;
         if (!id || session.room.connections.get(id) !== socket.id)
-          throw new Error("فوت عالغرفة أول");
+          throw new PlayerError("فوت عالغرفة أول");
         if (
           !data ||
           typeof data.requestId !== "string" ||
           data.requestId.length > 80
         )
-          throw new Error("طلب غير صحيح");
+          throw new PlayerError("طلب غير صحيح");
         if (handled.has(data.requestId)) {
           ack(handled.get(data.requestId));
           return;
@@ -476,11 +504,11 @@ export function createApp(options: CreateAppOptions = {}) {
           ["cancel", "pause", "resume", "judgeTransfer"].includes(data.type) &&
           data.matchId !== session.room.match?.id
         )
-          throw new Error("هالمباراة تغيّرت. حدّث الشاشة");
+          throw new PlayerError("هالمباراة تغيّرت. حدّث الشاشة");
         if (cloud && data.type === "removeAllUsers")
-          throw new Error("هالخطوة مش متاحة أونلاين");
+          throw new PlayerError("هالخطوة مش متاحة أونلاين");
         if (cloud && data.type === "claimHost")
-          throw new Error("استرجاع المضيف برمز محلي غير متاح أونلاين");
+          throw new PlayerError("استرجاع المضيف برمز محلي غير متاح أونلاين");
         if (
           cloud &&
           ["renewInvitation", "revokeInvitation", "endSession"].includes(
@@ -488,25 +516,23 @@ export function createApp(options: CreateAppOptions = {}) {
           )
         ) {
           if (id !== session.room.ownerId)
-            throw new Error("هيدا القرار لصاحب السهرة بس");
+            throw new PlayerError("هيدا القرار لصاحب السهرة بس");
           if (data.type === "endSession") {
             if (data.confirm !== true)
-              throw new Error("أكّد إنهاء السهرة قبل ما نكمّل");
+              throw new PlayerError("أكّد إنهاء السهرة قبل ما نكمّل");
             const response = { ok: true };
             handled.set(data.requestId, response);
             ack(response);
             setImmediate(() => {
               void manager
                 .closeSession(session, "ended")
-                .catch((error) =>
-                  console.error("Session cleanup failed.", error),
-                );
+                .catch(() => console.error("Session cleanup failed."));
             });
             return;
           }
           const generation = ++runtime.invitationGeneration;
           if (data.type === "revokeInvitation") {
-            if (!runtime.invitation) throw new Error("ما في دعوة متاحة");
+            if (!runtime.invitation) throw new PlayerError("ما في دعوة متاحة");
             runtime.invitation.revoked = true;
           } else {
             const code = createRoomCode();
@@ -514,7 +540,7 @@ export function createApp(options: CreateAppOptions = {}) {
               invitationUrl(publicOrigin!, code),
               { margin: 2, width: 240 },
             ).catch(() => {
-              throw new Error("ما قدرنا نجدّد الدعوة. جرّب مرّة تانية.");
+              throw new PlayerError("ما قدرنا نجدّد الدعوة. جرّب مرّة تانية.");
             });
             if (
               manager.active !== session ||
@@ -522,7 +548,7 @@ export function createApp(options: CreateAppOptions = {}) {
               id !== session.room.ownerId ||
               session.room.connections.get(id) !== socket.id
             )
-              throw new Error("السهرة أو صلاحيات المضيف تغيّرت");
+              throw new PlayerError("السهرة أو صلاحيات المضيف تغيّرت");
             runtime.invitation = makeInvitation(
               code,
               publicOrigin!,
@@ -571,7 +597,8 @@ export function createApp(options: CreateAppOptions = {}) {
           error:
             session.room.recovering ||
             !(error instanceof Error) ||
-            "code" in error
+            "code" in error ||
+            (cloud && !(error instanceof PlayerError))
               ? "ما قدرنا نكمّل هالخطوة. جرّب مرّة تانية بعد شوي."
               : error.message,
         });
@@ -584,6 +611,9 @@ export function createApp(options: CreateAppOptions = {}) {
       const id = socket.data.playerId;
       socket.data.playerId = null;
       delete socket.data.stream;
+      // A namespace-only disconnect otherwise leaves the underlying transport
+      // open after Socket.IO has cancelled its initial admission timeout.
+      if (cloud && socket.conn.readyState === "open") socket.conn.close();
       if (id && manager.active === session)
         session.room.disconnect(id, socket.id, cloud);
     });
@@ -627,11 +657,9 @@ export function createApp(options: CreateAppOptions = {}) {
         now(),
       );
       if (access !== "ok")
-        return res
-          .status(403)
-          .json({
-            error: access === "expired" ? "INVITE_EXPIRED" : "INVITE_INVALID",
-          });
+        return res.status(403).json({
+          error: access === "expired" ? "INVITE_EXPIRED" : "INVITE_INVALID",
+        });
       let identity;
       try {
         identity = room.join(null, { name: req.body?.name });
@@ -754,7 +782,9 @@ export function createApp(options: CreateAppOptions = {}) {
       mode: config.mode,
       url,
       addresses: cloud ? [] : addresses.map((ip) => `http://${ip}:${port}`),
-      qr: await QRCode.toDataURL(url, { margin: 2, width: 240 }),
+      qr: cloud
+        ? undefined
+        : await QRCode.toDataURL(url, { margin: 2, width: 240 }),
       hostClaimed: cloud ? false : !!session?.room.hostId,
       playerId: cloud
         ? session?.room.cloudIdentity(token(req.headers.cookie))

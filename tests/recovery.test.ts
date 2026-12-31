@@ -5,6 +5,59 @@ import { io } from "socket.io-client";
 import type { AddressInfo } from "node:net";
 import { createApp } from "../server/index.ts";
 
+test("start is atomic and a failed action save cannot leak or replay uncommitted state", async () => {
+  const app = createApp({ hostCode: "test-host", port: 0 });
+  const { room, store } = app;
+  try {
+    const owner = room.join("host", { name: "Host", hostCode: "test-host" }).id;
+    const guest = room.join("guest", { name: "Guest" }).id;
+    const start = {
+      type: "start",
+      game: "quick",
+      participants: [owner, guest],
+      judge: null,
+    };
+    const fail = () =>
+      store.db.exec(
+        "CREATE TRIGGER fail_save BEFORE UPDATE ON room BEGIN SELECT RAISE(ABORT,'private failure'); END",
+      );
+    fail();
+    assert.throws(() => room.command(owner, start));
+    assert.equal(room.snapshot().match, null);
+    assert.deepEqual(room.used, {});
+    assert.deepEqual(store.history(), []);
+    assert.equal(store.db.isTransaction, false);
+    store.db.exec("DROP TRIGGER fail_save");
+    room.command(owner, start);
+    fail();
+    assert.throws(() =>
+      room.command(guest, {
+        type: "answer",
+        option: 1,
+        matchId: room.match.id,
+        key: room.key(),
+      }),
+    );
+    assert.equal(room.view(guest).game, null);
+    assert.ok(room.recovering);
+    assert.throws(() => room.command(guest, { type: "recover" }));
+    store.db.exec("DROP TRIGGER fail_save");
+    room.command(owner, { type: "recover" });
+    assert.ok(room.paused);
+    assert.equal(room.view(guest).game.submitted, false);
+    room.command(owner, { type: "resume" });
+    room.command(guest, {
+      type: "answer",
+      option: 1,
+      matchId: room.match.id,
+      key: room.key(),
+    });
+    assert.ok(room.view(guest).game.submitted);
+  } finally {
+    await app.close();
+  }
+});
+
 function finalTurn() {
   const app = createApp({ hostCode: "test-host", port: 0 });
   const { room, store } = app;

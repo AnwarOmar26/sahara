@@ -73,6 +73,8 @@ const managerFixture = (
 };
 
 test("configuration defaults to LAN and validates mode, port and durations", () => {
+  for (const SAHARA_MODE of [undefined, "lan"])
+    assert.throws(() => loadConfig({ RENDER: "true", SAHARA_MODE }), ConfigError);
   const lan = loadConfig({});
   assert.equal(lan.mode, "lan");
   assert.equal(lan.port, 5050);

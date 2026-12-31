@@ -37,10 +37,20 @@ export class Store {
       )
       .run(JSON.stringify(snapshot));
   }
-  begin(id: string, game: string, now: number) {
-    this.db
-      .prepare("INSERT INTO matches(id,game,status,started_at) VALUES(?,?,?,?)")
-      .run(id, game, "running", now);
+  begin(id: string, game: string, now: number, snapshot: unknown) {
+    this.db.exec("BEGIN IMMEDIATE");
+    try {
+      this.db
+        .prepare(
+          "INSERT INTO matches(id,game,status,started_at) VALUES(?,?,?,?)",
+        )
+        .run(id, game, "running", now);
+      this.save(snapshot);
+      this.db.exec("COMMIT");
+    } catch (error) {
+      if (this.db.isTransaction) this.db.exec("ROLLBACK");
+      throw error;
+    }
   }
   finish(
     id: string,
@@ -68,7 +78,7 @@ export class Store {
       this.db.exec("COMMIT");
       return Number(result.changes) > 0;
     } catch (error) {
-      this.db.exec("ROLLBACK");
+      if (this.db.isTransaction) this.db.exec("ROLLBACK");
       throw error;
     }
   }
@@ -92,7 +102,7 @@ export class Store {
       this.save(snapshot);
       this.db.exec("COMMIT");
     } catch (error) {
-      this.db.exec("ROLLBACK");
+      if (this.db.isTransaction) this.db.exec("ROLLBACK");
       throw error;
     }
   }

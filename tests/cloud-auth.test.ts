@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import type { AddressInfo } from "node:net";
 import { cloudClient, displayCode } from "./cloud-client.ts";
 import { io, type Socket } from "socket.io-client";
+import { Socket as Transport } from "engine.io-client";
 import { createApp } from "../server/index.ts";
 import { loadConfig } from "../server/config.ts";
 import { ViewReceiver } from "../shared/sync.ts";
@@ -133,6 +134,114 @@ async function launch() {
     },
   };
 }
+
+test("pending transports are bounded independently of approved players and release capacity", async () => {
+  const { app, address, headers, create, connect, close } = await launch();
+  const pending: Transport[] = [];
+  const once = (transport: Transport, event: "open" | "error") =>
+    new Promise<void>((resolve, reject) => {
+      transport.once("open", () =>
+        event === "open"
+          ? resolve()
+          : reject(new Error("unexpected admission")),
+      );
+      transport.once("error", (error) =>
+        event === "error" ? resolve() : reject(error),
+      );
+    });
+  const open = () => {
+    const socket = new Transport(address, {
+      path: "/socket.io",
+      transports: ["websocket"],
+      extraHeaders: headers,
+    });
+    pending.push(socket);
+    return socket;
+  };
+  try {
+    const owner = await create();
+    const host = await connect({ credential: owner.credential });
+    await Promise.all(Array.from({ length: 24 }, () => once(open(), "open")));
+    await once(open(), "error");
+    assert.equal(app.io.engine.clientsCount, 25);
+    assert.ok(host.socket.connected);
+    pending[0].close();
+    await until(() => app.io.engine.clientsCount === 24);
+    await once(open(), "open");
+    assert.equal(app.manager.active!.connections, 1);
+  } finally {
+    pending.forEach((socket) => socket.close());
+    await close();
+  }
+});
+
+test("display capacity is isolated from shared-network players and reclaimed on disconnect", async () => {
+  const { app, create, connect, connectError, close } = await launch();
+  try {
+    const c = await create();
+    const host = await connect({ credential: c.credential });
+    await until(() => !!host.state?.invitation);
+    const display = { display: true, roomCode: displayCode(host) };
+    const screens = await Promise.all(
+      Array.from({ length: 4 }, () => connect(display)),
+    );
+    assert.equal((await connectError(display)).message, "RATE_LIMIT");
+    for (let i = 1; i < 20; i++)
+      await connect({ name: "Guest" + i, roomCode: c.roomCode });
+    assert.equal(app.manager.active!.connections, 24);
+    screens[0].socket.disconnect();
+    await until(() => app.manager.active!.connections === 23);
+    await connect(display);
+    assert.equal(app.manager.active!.connections, 24);
+    await app.manager.close();
+    await until(() => app.io.engine.clientsCount === 0);
+  } finally {
+    await close();
+  }
+});
+
+test("optional history read failure cannot interrupt reconnect or disconnect publication", async () => {
+  const { app, create, connect, close } = await launch();
+  try {
+    const c = await create();
+    app.store.history = () => {
+      throw new Error("private SQL detail");
+    };
+    const host = await connect({ credential: c.credential });
+    const guest = await connect({ roomCode: c.roomCode, name: "Guest" });
+    await until(() => host.state?.players.length === 2);
+    assert.equal(host.state.history, undefined);
+    guest.socket.disconnect();
+    await until(() => host.state.players[1].connected === false);
+    assert.ok(host.socket.connected);
+  } finally {
+    await close();
+  }
+});
+
+test("session identity limits allow reconnects and a new session starts fresh", async () => {
+  const { app, create, connect, close } = await launch();
+  try {
+    const c = await create();
+    const room = app.room;
+    for (let i = 1; i < 40; i++) room.join(null, { name: "Guest " + i });
+    assert.throws(() => room.join(null, { name: "Extra" }));
+    for (let i = 40; i < 160; i++) {
+      room.command(c.id, { type: "remove", target: room.players[i - 39].id });
+      room.join(null, { name: "Guest " + i });
+    }
+    room.command(c.id, { type: "remove", target: room.players[159].id });
+    assert.throws(() => room.join(null, { name: "Extra" }));
+    const owner = await connect({ credential: c.credential });
+    assert.ok(owner.socket.connected);
+    assert.equal(room.players.length, 160);
+    await app.manager.close();
+    await create();
+    assert.equal(app.room.players.length, 1);
+  } finally {
+    await close();
+  }
+});
 
 test("creator is host/player and invited friends receive isolated credentials and gameplay permissions", async () => {
   const { app, create, connect, connectError, close } = await launch();

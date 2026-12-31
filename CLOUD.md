@@ -2,6 +2,8 @@
 
 ## Release workflow
 
+See [RENDER.md](RENDER.md) for release settings, cost controls, live checks and rollback. Render rejects missing or LAN mode. Local startup defaults to LAN.
+
 Permanently preserve `main` at `v0.1.0` for the original LAN game. Develop and verify every change on `dev`. Once deployment is approved, create `production` from the approved `dev` commit and connect Render Auto-Deploy only to `production`. Future updates to that branch will publish stable online releases. **No production branch, Render configuration or deployment exists.**
 
 ## Current behavior
@@ -86,13 +88,15 @@ The current session owner can issue `endSession` only with explicit confirmation
 
 ## Lifecycle and cleanup
 
+Cloud limits are global to preserve shared Wi-Fi play. Allow 192 TCP connections including HTTP, 24 pending Engine.IO transports with a 10-second namespace admission timeout, 40 current player memberships with one socket each and four display sockets. A session retains at most 160 identities including removed players and starts at most 500 matches. Existing players can still finish and reconnect at the limits.
+
 A failed disconnect save preserves actual connections, permanent ownership and the live host election. The room stops gameplay and waits for explicit host recovery. Recovery writes the current administration state and leaves restored matches paused.
 
 `server/session.ts` owns `closed`, `active` and `closing` states. Creation is synchronous through resource construction/installation. Closing blocks replacement until cleanup finishes. Disposal is idempotent and terminal.
 
 Absolute TTL is enforced at lifecycle, transport and activity boundaries, with periodic sweeps for unattended cleanup. Abandoned cleanup applies after inactivity with no connected sockets. Cleanup is identity-checked so stale asynchronous work cannot close a replacement. A cloud process restart starts `closed` with no restored players, scores or invitations.
 
-`/health` returns only `{ "status": "ok" }`. `/api/info` returns mode, public base URL/QR, session availability and the authenticated browser's own ID when present. It never exposes the roster, credentials or current invitation.
+`/health` returns only `{ "status": "ok" }`. Cloud `/api/info` returns mode, public base URL, session availability and the authenticated browser's own ID when present. The public QR is LAN-only. Discovery never exposes the roster, credentials or current invitation.
 
 ## Verification and remaining limits
 

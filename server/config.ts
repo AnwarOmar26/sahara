@@ -90,6 +90,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     throw new ConfigError("SAHARA_MODE must be either lan or cloud.");
   const mode: OperatingMode = rawMode;
   const cloud = mode === "cloud";
+  if (env.RENDER === "true" && !cloud)
+    throw new ConfigError("Render requires explicit SAHARA_MODE=cloud.");
   const port = integer(value(env, "PORT"), 5050, "PORT", 1, 65535);
   const sessionTtlMs =
     integer(

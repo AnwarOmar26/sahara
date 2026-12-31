@@ -1,5 +1,11 @@
 # Current handover
 
+## Phase 3C complete on dev
+
+- Cloud admission, display count, identity churn and match growth are bounded. Render requires explicit cloud mode. Production installs retain tsx. Match startup now commits atomically, failed gameplay saves enter controlled recovery, and optional history failures no longer interrupt socket callbacks.
+- Local verification passed the build, 148 server tests and eight browser scenarios. Clean production-only installation and a separate clean build/prune both passed startup checks with loopback-only probes. See [BENCHMARKS.md](BENCHMARKS.md) for 6/10/20-player runs and a constrained 20-player Windows check.
+- [RENDER.md](RENDER.md) covers the proposed single Free service. No external provisioning or deployment occurred. Proxy headers, cold starts, physical phones, real resource use and billing require live checks.
+
 ## Baseline
 
 - Disconnect persistence correction on dev. Failed saves retain live membership and host election, pause play or lobby administration, and require explicit recovery. All 23 targeted ownership, cloud authentication, recovery and network synchronization tests passed, including real SQLite write failures in lobby and match disconnect callbacks.
@@ -111,7 +117,7 @@
 
 ## Next task
 
-**Stop for review of Phase 3B.3.** Phase 3C and deployment await approval. Do not create `production` or deploy.
+**Stop for approval of the tested dev release.** Do not create `production`, connect Auto-Deploy or deploy until explicitly authorized.
 
 ## Open work and decisions
 

@@ -1,5 +1,19 @@
 # Local performance baseline
 
+## Phase 3C local cloud-mode checks
+
+An isolated Node 26.13.0 server with production-only dependencies ran separately from simulated Socket.IO clients on Windows loopback. Each fresh session used HTTP creation and cookie admission with an explicit test Host and Origin, WebSocket transport and revisioned views. Each Quick round spread one answer per player over two seconds, with one correct player. The host advanced after reveal. Each group ran once with a 320 MiB V8 old-space limit.
+
+| Players | Seconds | Accepted commands | CPU, % of one core | Peak RSS MiB | Outbound kB/s | Ack p95 ms |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 6 | 63.0 | 210 | 1.07 | 98.14 | 4.16 | 2.21 |
+| 10 | 63.1 | 330 | 1.76 | 104.07 | 9.60 | 2.27 |
+| 20 | 63.0 | 630 | 3.75 | 105.93 | 32.97 | 2.19 |
+
+A separate 20-player run used a Windows Job Object on the server process with a 512 MiB process commit limit and a CPU hard cap of 63/10000 across 16 logical processors (about 0.10 core). Forty rounds with three-second answer spreads took 124.3 seconds. All 840 commands succeeded, CPU averaged 2.37% of one core, sampled peak RSS was 107.28 MiB, outbound averaged 22.11 kB/s and p95 was 2.14 ms. Different pacing prevents direct comparison. The parent launcher and clients were outside the job.
+
+All four matches finished with the expected connected player count. No measured command failed or timed out. The temporary local harness sampled process RSS every 200 ms, used process CPU deltas and summed server TCP socket bytesWritten deltas from the first question through completion. Decimal kB/s excludes the initial join, static assets, TLS, TCP/IP headers and proxy overhead. These short sessions do not measure drawing traffic, long-term growth, real mobile latency or hosting capacity. The existing Phase 2 benchmark remains unchanged.
+
 The sections below "Measured workload" through "Estimates only" are historical measurements from the pre-optimization session. No raw trace or exact benchmark commit is available for them. They are not a hosting capacity guarantee.
 
 ## Phase 2A and 2B results (2026-12-29)

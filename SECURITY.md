@@ -1,5 +1,7 @@
 # Threat boundaries
 
+See [CLOUD.md](CLOUD.md) for connection and lifetime limits. These bound normal session growth and admission bursts. They cannot ensure availability during a network flood. Cloud command errors expose explicit player-facing validation messages only. Cloud discovery omits the LAN QR. Match creation and finalization commit snapshots atomically. A failed in-game save hides gameplay until explicit recovery, and a history read failure omits optional history. An unresolved SQLite transaction prevents recovery until storage is safe.
+
 ## Trusted LAN (default)
 
 The default application mode is for a trusted home LAN, with HTTP and a single persistent room. Do not expose LAN mode through router port forwarding or a public reverse proxy. The private-IP check is a boundary check, not proof that a person is trusted. Someone who can observe or control the network can attack unencrypted traffic. No TLS/security guarantees beyond that setting are claimed.
