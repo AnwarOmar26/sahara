@@ -60,7 +60,7 @@ test.describe.serial("authenticated cloud phones", () => {
     });
     const oldCode = (await host.locator(".invite-code").innerText()).trim();
 
-    const guest = await phone(browser, `/?room=${oldCode}`);
+    let guest = await phone(browser, `/?room=${oldCode}`);
     await expect(guest.getByLabel("رمز الدعوة")).toHaveValue(oldCode);
     await expect(guest.getByText("مضيف أونلاين")).toHaveCount(0);
     await guest.screenshot({
@@ -68,6 +68,19 @@ test.describe.serial("authenticated cloud phones", () => {
       fullPage: true,
     });
     await join(guest, "رفيق أونلاين");
+    const duplicate = await guest.context().newPage();
+    await duplicate.goto(base);
+    await expect(duplicate.getByRole("alert")).toContainText("بتبويب تاني");
+    expect(
+      await guest.evaluate(
+        () => !!localStorage.getItem("sahra-cloud-identity"),
+      ),
+    ).toBe(true);
+    await guest.close();
+    guest = duplicate;
+    await expect(
+      guest.getByText("رفيق أونلاين (إنت)", { exact: true }),
+    ).toBeVisible();
     await expect(
       host.getByText("رفيق أونلاين", { exact: true }).first(),
     ).toBeVisible();

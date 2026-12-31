@@ -4,7 +4,7 @@ import type { Store } from "./store.ts";
 
 export type SessionState = "closed" | "active" | "closing";
 export type SessionCloseReason =
-  "shutdown" | "expired" | "abandoned" | "replaced";
+  "shutdown" | "expired" | "abandoned" | "replaced" | "ended";
 
 export type SessionResources = {
   room: Room;
@@ -162,7 +162,7 @@ export class SingleSessionManager {
     return Promise.resolve();
   }
 
-  private closeSession(
+  closeSession(
     session: ManagedSession,
     reason: SessionCloseReason,
   ): Promise<void> {

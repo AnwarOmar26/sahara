@@ -94,16 +94,22 @@ export default function App() {
   );
   const [joining, setJoining] = useState(false);
   const saveCloudCredential = (value: string | null) => {
+    const previous = cloudCredential.current;
     cloudCredential.current = value;
     setHasCloudCredential(!!value);
     if (value) localStorage.setItem("sahra-cloud-identity", value);
-    else localStorage.removeItem("sahra-cloud-identity");
+    else if (localStorage.getItem("sahra-cloud-identity") === previous)
+      localStorage.removeItem("sahra-cloud-identity");
   };
   const initialRoomCode =
     new URLSearchParams(location.search).get("room")?.toUpperCase() || "";
   useEffect(() => {
     let currentMode: "lan" | "cloud" = "lan";
+    let retry: number | undefined;
+    let retryDelay = 500;
     const onConnect = async () => {
+      window.clearTimeout(retry);
+      retryDelay = 500;
       setConnected(true);
       setCloudStatus("");
       if (currentMode === "lan" && !display && credential.current) {
@@ -123,20 +129,37 @@ export default function App() {
       setConnected(false);
       if (currentMode !== "cloud") return;
       const code = cause.message;
+      if (code === "IDENTITY_ACTIVE" || code === "IDENTITY_UNAVAILABLE") {
+        const auth = socket.auth;
+        const saved = cloudCredential.current;
+        setRoom(null);
+        setCloudStatus(code);
+        window.clearTimeout(retry);
+        retry = window.setTimeout(() => {
+          if (
+            saved &&
+            saved === cloudCredential.current &&
+            auth === socket.auth &&
+            saved === localStorage.getItem("sahra-cloud-identity")
+          )
+            socket.connect();
+        }, retryDelay);
+        retryDelay = Math.min(5000, retryDelay * 2);
+        return;
+      }
       if (
         [
           "NO_SESSION",
           "INVITE_INVALID",
           "INVITE_EXPIRED",
           "IDENTITY_INVALID",
-          "IDENTITY_ACTIVE",
           "RATE_LIMIT",
         ].includes(code)
       ) {
         socket.disconnect();
         setRoom(null);
         if (code === "NO_SESSION") {
-          saveCloudCredential(null);
+          if (!display) saveCloudCredential(null);
           setCloudStatus("SESSION_CLOSED");
         } else {
           if (code === "IDENTITY_INVALID") saveCloudCredential(null);
@@ -174,15 +197,20 @@ export default function App() {
       socket.auth = { sync: 1, credential: identity.credential };
     });
     socket.on("sessionClosed", () => {
-      saveCloudCredential(null);
+      if (!display) saveCloudCredential(null);
       setCloudStatus("SESSION_CLOSED");
       setRoom(null);
       socket.disconnect();
     });
     socket.on("identityCleared", () => {
-      credential.current = null;
-      localStorage.removeItem("sahra-identity");
-      if (currentMode === "cloud") saveCloudCredential(null);
+      if (currentMode === "cloud") {
+        saveCloudCredential(null);
+        setRoom(null);
+        socket.disconnect();
+      } else {
+        credential.current = null;
+        localStorage.removeItem("sahra-identity");
+      }
       setError("المضيف شال المستخدمين من الغرفة. فيكن تفوتوا من جديد.");
     });
     socket.on("stroke", onStroke);
@@ -213,6 +241,7 @@ export default function App() {
         setError("ما قدرنا نحمّل عنوان الشبكة");
       });
     return () => {
+      window.clearTimeout(retry);
       stopViews();
       socket.removeAllListeners();
       socket.disconnect();

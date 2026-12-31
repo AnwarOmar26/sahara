@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import QRCode from "qrcode";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import type { AddressInfo } from "node:net";
@@ -180,6 +181,184 @@ test("creator is host/player and invited friends receive isolated credentials an
     );
     assert.equal(app.room.match.participants.length, 2);
   } finally {
+    await close();
+  }
+});
+
+test("cloud sockets cannot use LAN admission or erase the host, and removal detaches streams", async () => {
+  const { app, create, connect, connectError, close } = await launch();
+  try {
+    const { credential, roomCode } = await create();
+    const host = await connect({ credential });
+    const display = await connect({ roomCode, display: true });
+    const guest = await connect({ roomCode, name: "Guest" });
+    await until(() => !!guest.state && !!guest.identity);
+    for (const client of [host, display, guest])
+      assert.equal(
+        app.io.sockets.sockets.get(client.socket.id!)!.listenerCount("join"),
+        0,
+      );
+    assert.equal(
+      (await host.command("removeAllUsers", { confirm: true })).ok,
+      false,
+    );
+    assert.equal(app.room.players.length, 2);
+    const serverSocket = app.io.sockets.sockets.get(guest.socket.id!)!;
+    let cleared = false;
+    guest.socket.on("identityCleared", () => (cleared = true));
+    const frames = guest.frames;
+    const save = app.store.save;
+    app.store.save = () => {
+      throw new Error("private storage detail");
+    };
+    try {
+      assert.equal(
+        (await host.command("remove", { target: guest.identity.id })).ok,
+        false,
+      );
+      assert.ok(app.room.connected(guest.identity.id));
+      assert.equal(app.room.view(guest.identity.id).selfId, guest.identity.id);
+    } finally {
+      app.store.save = save;
+    }
+    assert.equal(
+      (await host.command("remove", { target: guest.identity.id })).ok,
+      true,
+    );
+    await until(() => cleared && !guest.socket.connected);
+    assert.equal(serverSocket.data.stream, undefined);
+    assert.equal(app.manager.active!.connections, 2);
+    assert.equal(guest.frames, frames);
+    assert.equal(
+      (await connectError({ credential: guest.identity.credential })).message,
+      "IDENTITY_INVALID",
+    );
+    assert.equal(display.socket.connected, true);
+  } finally {
+    await close();
+  }
+});
+
+test("busy and unavailable credentials remain usable after admission failure", async () => {
+  const { app, create, connect, connectError, close } = await launch();
+  try {
+    const { credential, id, roomCode } = await create();
+    assert.equal(
+      (await connectError({ credential, display: true, roomCode })).message,
+      "INVITE_INVALID",
+    );
+    const save = app.store.save;
+    app.store.save = () => {
+      throw new Error("private storage detail");
+    };
+    try {
+      assert.equal(
+        (await connectError({ credential })).message,
+        "IDENTITY_UNAVAILABLE",
+      );
+      assert.equal(app.room.connections.size, 0);
+      assert.equal(
+        (await connectError({ roomCode, name: "Guest" })).message,
+        "JOIN_FAILED",
+      );
+      assert.equal(app.room.players.length, 1);
+    } finally {
+      app.store.save = save;
+    }
+    await connect({ credential });
+    assert.equal(
+      (await connectError({ credential })).message,
+      "IDENTITY_ACTIVE",
+    );
+    assert.ok(app.room.connected(id));
+    assert.equal(
+      (await connectError({ credential: "", roomCode, name: "Guest" })).message,
+      "IDENTITY_INVALID",
+    );
+  } finally {
+    await close();
+  }
+});
+
+test("newer invitation decisions supersede delayed QR work, including failed renewal", async () => {
+  const { create, connect, connectError, close } = await launch();
+  const original = QRCode.toDataURL;
+  try {
+    const { credential, roomCode, qr } = await create();
+    const host = await connect({ credential });
+    const pending: Array<(value: string) => void> = [];
+    QRCode.toDataURL = (() =>
+      new Promise<string>((resolve) =>
+        pending.push(resolve),
+      )) as typeof original;
+    const first = host.command("renewInvitation");
+    await until(() => pending.length === 1);
+    assert.ok((await host.command("revokeInvitation")).ok);
+    pending[0](qr);
+    assert.equal((await first).ok, false);
+    assert.equal(
+      (await connectError({ roomCode, display: true })).message,
+      "INVITE_INVALID",
+    );
+    const older = host.command("renewInvitation");
+    await until(() => pending.length === 2);
+    const newer = host.command("renewInvitation");
+    await until(() => pending.length === 3);
+    pending[2](qr);
+    assert.ok((await newer).ok);
+    await until(() => host.state.invitation.code !== roomCode);
+    const current = host.state.invitation.code;
+    pending[1](qr);
+    assert.equal((await older).ok, false);
+    const stale = host.command("renewInvitation");
+    await until(() => pending.length === 4);
+    const guest = await connect({ roomCode: current, name: "Guest" });
+    await until(() => !!guest.identity);
+    assert.ok(
+      (await host.command("transferHost", { target: guest.identity.id })).ok,
+    );
+    assert.ok(
+      (await guest.command("transferHost", { target: host.state.selfId })).ok,
+    );
+    pending[3](qr);
+    assert.equal((await stale).ok, false);
+    QRCode.toDataURL = (async () => {
+      throw new Error("private QR detail");
+    }) as typeof original;
+    const failed = await host.command("renewInvitation");
+    assert.equal(failed.ok, false);
+    assert.doesNotMatch(failed.error, /private/);
+    await connect({ roomCode: current, display: true });
+  } finally {
+    QRCode.toDataURL = original;
+    await close();
+  }
+});
+
+test("delayed endSession cannot close a replacement", async () => {
+  const { app, create, connect, close } = await launch();
+  const manager = app.manager;
+  const finish = manager.closeSession.bind(manager);
+  try {
+    const { credential } = await create();
+    const host = await connect({ credential });
+    const original = manager.active!;
+    let delayed: (() => Promise<void>) | undefined;
+    manager.closeSession = (session, reason) => {
+      assert.equal(session, original);
+      assert.equal(reason, "ended");
+      delayed = () => finish(session, reason);
+      return Promise.resolve();
+    };
+    assert.ok((await host.command("endSession", { confirm: true })).ok);
+    await until(() => !!delayed);
+    manager.closeSession = finish;
+    await manager.close();
+    const replacement = await create();
+    await delayed!();
+    assert.equal(app.room.hostId, replacement.id);
+  } finally {
+    manager.closeSession = finish;
     await close();
   }
 });

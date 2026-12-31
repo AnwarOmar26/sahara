@@ -7,6 +7,12 @@
 - Recent gameplay included 2v2 Thirty, dated Career clues, judge replacements and a 50-point wrong-buzz penalty in Career. Fastest Finger questions are judge-only.
 - Environment re-verified on `dev`: Node 26.13.0, npm 11.20.0 (`npm.cmd`; `npm.ps1` blocked by PowerShell execution policy), Git 2.56.0, Chrome 159, Playwright 1.65, Python 3.14.5, ripgrep. All 9 project-local skills under `.agents/skills` are exposed by the current harness. GitHub CLI (`gh`) is absent from PATH; not required for local work. Physical phone coverage remains unverified. [TESTING.md](TESTING.md) records an older run.
 
+## Completed: Phase 3B.1 cloud admission and lifecycle corrections
+
+- Restricted legacy joining and bulk identity removal to LAN. Removed cloud players lose access and their streams immediately. Failed admission and removal writes leave no partial membership changes.
+- Distinguished busy, invalid and temporarily unavailable credentials. Added capped browser reconnect backoff and duplicate-tab coverage. Invitation generation and host socket checks reject stale QR results. Delayed termination targets its original session.
+- `npm run check` built the UI and passed 135/135 server tests. `npm run test:browser` passed 7/7 local scenarios (six LAN and one cloud). Physical devices and public proxies remain unverified.
+
 ## Completed: Phase 3B cloud authentication, invitations and online gameplay (2026-12-31)
 
 - Server authentication commit `f1e1e88`: creator name + shared Access Code now creates the host/player identity and returns a session-scoped 256-bit browser credential, never the internal host value. Socket.IO middleware authenticates reconnecting players, invited new players or invited read-only displays before emitting any room view/drawing event. Credentials remain hashed on the server and invalid visitors receive no room state.
@@ -86,11 +92,11 @@
 
 ## Next task
 
-**Stop for independent review of Phase 3B cloud authentication, invitations and online gameplay.** Do not create `production`, deploy, add multiple rooms or implement Android hosting. Phase 2C drawing protocol work also remains deferred.
+**Stop for review of Phase 3B.1.** Permanent ownership and temporary administration (3B.2) and HttpOnly browser credentials (3B.3) await approval. Do not create `production` or deploy.
 
 ## Open work and decisions
 
-- Preserve private single-room play. Phase 3A lifecycle and Phase 3B authenticated online gameplay are implemented on `dev` pending independent review. Deployment remains separate, unapproved work. Snapshot persistence, personalized view construction, host history queries and drawing payloads remain possible future work.
+- Preserve private single-room play. Cloud credentials remain in localStorage and display links share the player invitation. Deployment remains separate, unapproved work. Snapshot persistence, personalized view construction, host history queries and drawing payloads remain possible future work.
 - Review question accuracy, ambiguous wording and difficulty. Verify quiz score visibility and drawing recipient boundaries before expanding access.
 - Future interests include a UI redesign, new games, selected removals and eventual public release of the playable service. No target games or designs selected. The source repository is public.
 - Multiple rooms deferred. Zero recurring cost is a priority. Cloud gameplay is implemented and locally verified, but no deployment or public gameplay access is authorized.

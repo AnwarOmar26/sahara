@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { Server, type Socket } from "socket.io";
 import { ViewStream } from "../shared/sync.ts";
 import QRCode from "qrcode";
-import { Room } from "./room.ts";
+import { IdentityError, Room } from "./room.ts";
 import { Store } from "./store.ts";
 import { ConfigError, loadConfig, type AppConfig } from "./config.ts";
 import {
@@ -75,6 +75,7 @@ type SessionRuntime = {
   joinAttempts: Map<string, { at: number; n: number }>;
   cloudAttempts: AuthenticationAttempts;
   invitation: CloudInvitation | null;
+  invitationGeneration: number;
   timer: NodeJS.Timeout;
 };
 
@@ -213,6 +214,10 @@ export function createApp(options: CreateAppOptions = {}) {
       ) {
         socket.data.playerId = null;
         socket.emit("identityCleared");
+        if (cloud) {
+          socket.disconnect(true);
+          continue;
+        }
       }
       sendView(session, socket, false, cache);
     }
@@ -245,6 +250,7 @@ export function createApp(options: CreateAppOptions = {}) {
           globalBudget: 200,
         }),
         invitation: null,
+        invitationGeneration: 0,
         timer: setInterval(() => {
           const session = manager.active;
           if (!session || session.room !== room) return;
@@ -306,8 +312,16 @@ export function createApp(options: CreateAppOptions = {}) {
     if (!session) return next(new Error("NO_SESSION"));
     const runtime = runtimes.get(session.room)!;
     const auth = socket.handshake.auth || {};
+    if (auth.display === true && auth.credential !== undefined)
+      return next(new Error("INVITE_INVALID"));
     try {
-      if (auth.credential) {
+      if (auth.credential !== undefined) {
+        if (
+          typeof auth.credential !== "string" ||
+          !auth.credential ||
+          auth.credential.length > 100
+        )
+          return next(new Error("IDENTITY_INVALID"));
         const identity = session.room.join(socket.id, {
           credential: auth.credential,
         });
@@ -336,7 +350,14 @@ export function createApp(options: CreateAppOptions = {}) {
       runtime.cloudAttempts.accepted(ip);
       next();
     } catch (error) {
-      if (auth.credential) return next(new Error("IDENTITY_INVALID"));
+      if (auth.credential !== undefined)
+        return next(
+          new Error(
+            error instanceof IdentityError
+              ? error.reason
+              : "IDENTITY_UNAVAILABLE",
+          ),
+        );
       next(
         new Error(
           error instanceof Error && !("code" in error)
@@ -381,30 +402,31 @@ export function createApp(options: CreateAppOptions = {}) {
     let counter = 0,
       windowAt = Date.now();
     const handled = new Map<string, any>();
-    socket.on("join", (data, ack) => {
-      if (typeof ack !== "function" || manager.active !== session) return;
-      manager.touch(session);
-      try {
-        if (socket.data.playerId) throw new Error("إنت فاتح بالغرفة");
-        const ip = socket.handshake.address;
-        let attempts = runtime.joinAttempts.get(ip);
-        if (!attempts || Date.now() - attempts.at > 60000) {
-          attempts = { at: Date.now(), n: 0 };
-          runtime.joinAttempts.set(ip, attempts);
+    if (!cloud)
+      socket.on("join", (data, ack) => {
+        if (typeof ack !== "function" || manager.active !== session) return;
+        manager.touch(session);
+        try {
+          if (socket.data.playerId) throw new Error("إنت فاتح بالغرفة");
+          const ip = socket.handshake.address;
+          let attempts = runtime.joinAttempts.get(ip);
+          if (!attempts || Date.now() - attempts.at > 60000) {
+            attempts = { at: Date.now(), n: 0 };
+            runtime.joinAttempts.set(ip, attempts);
+          }
+          if (++attempts.n > 60) throw new Error("جرّب بعد دقيقة");
+          const identity = session.room.join(socket.id, data);
+          handled.clear();
+          socket.data.playerId = identity.id;
+          ack({ ok: true, ...identity });
+          publish(session);
+        } catch (error) {
+          ack({
+            ok: false,
+            error: error instanceof Error ? error.message : "بيانات غير صحيحة",
+          });
         }
-        if (++attempts.n > 60) throw new Error("جرّب بعد دقيقة");
-        const identity = session.room.join(socket.id, data);
-        handled.clear();
-        socket.data.playerId = identity.id;
-        ack({ ok: true, ...identity });
-        publish(session);
-      } catch (error) {
-        ack({
-          ok: false,
-          error: error instanceof Error ? error.message : "بيانات غير صحيحة",
-        });
-      }
-    });
+      });
     socket.on("command", async (data, ack) => {
       if (typeof ack !== "function" || manager.active !== session) return;
       manager.touch(session);
@@ -432,6 +454,8 @@ export function createApp(options: CreateAppOptions = {}) {
           data.matchId !== session.room.match?.id
         )
           throw new Error("هالمباراة تغيّرت. حدّث الشاشة");
+        if (cloud && data.type === "removeAllUsers")
+          throw new Error("هالخطوة مش متاحة أونلاين");
         if (cloud && data.type === "claimHost")
           throw new Error("استرجاع المضيف برمز محلي غير متاح أونلاين");
         if (
@@ -449,13 +473,14 @@ export function createApp(options: CreateAppOptions = {}) {
             ack(response);
             setImmediate(() => {
               void manager
-                .close()
+                .closeSession(session, "ended")
                 .catch((error) =>
                   console.error("Session cleanup failed.", error),
                 );
             });
             return;
           }
+          const generation = ++runtime.invitationGeneration;
           if (data.type === "revokeInvitation") {
             if (!runtime.invitation) throw new Error("ما في دعوة متاحة");
             runtime.invitation.revoked = true;
@@ -464,8 +489,15 @@ export function createApp(options: CreateAppOptions = {}) {
             const qr = await QRCode.toDataURL(
               invitationUrl(publicOrigin!, code),
               { margin: 2, width: 240 },
-            );
-            if (manager.active !== session || id !== session.room.hostId)
+            ).catch(() => {
+              throw new Error("ما قدرنا نجدّد الدعوة. جرّب مرّة تانية.");
+            });
+            if (
+              manager.active !== session ||
+              generation !== runtime.invitationGeneration ||
+              id !== session.room.hostId ||
+              session.room.connections.get(id) !== socket.id
+            )
               throw new Error("السهرة أو صلاحيات المضيف تغيّرت");
             runtime.invitation = makeInvitation(
               code,
@@ -484,6 +516,7 @@ export function createApp(options: CreateAppOptions = {}) {
           return;
         }
         session.room.command(id, data);
+        if (cloud && data.type === "transferHost") runtime.invitationGeneration++;
         const response = { ok: true };
         handled.set(data.requestId, response);
         if (handled.size > 500) handled.delete(handled.keys().next().value!);

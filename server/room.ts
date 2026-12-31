@@ -32,6 +32,12 @@ type Player = {
 };
 const recoveryMessage =
   "وقفنا اللعبة بسبب مشكلة تقنية. المضيف فيّه يسترجع آخر وضع محفوظ.";
+export class IdentityError extends Error {
+  constructor(readonly reason: "IDENTITY_INVALID" | "IDENTITY_ACTIVE", message: string) {
+    super(message);
+  }
+}
+
 export class Room {
   players: Player[] = [];
   hostId = "";
@@ -192,6 +198,7 @@ export class Room {
         hostCode: z.string().max(100).optional(),
       })
       .parse(input);
+    const previousHost = this.hostId;
     let player: Player | undefined;
     let credential = data.credential;
     if (this.recovering)
@@ -201,11 +208,10 @@ export class Room {
       player = this.players.find(
         (p) => !p.removed && p.credentialHash === digest,
       );
-      requireThat(player, "هالهوية مش موجودة. فوت باسم جديد");
-      requireThat(
-        !this.connections.has(player.id),
-        "هالهوية فاتحة بتلفون أو تبويب تاني",
-      );
+      if (!player)
+        throw new IdentityError("IDENTITY_INVALID", "هالهوية مش موجودة. فوت باسم جديد");
+      if (this.connections.has(player.id))
+        throw new IdentityError("IDENTITY_ACTIVE", "هالهوية فاتحة بتلفون أو تبويب تاني");
     } else {
       if (data.hostCode) {
         this.verifyHostCode(data.hostCode);
@@ -240,7 +246,17 @@ export class Room {
       this.hostId = player.id;
     }
     this.connections.set(player.id, socketId);
-    if (!this.recovering) this.persist();
+    try {
+      if (!this.recovering) this.persist();
+    } catch {
+      this.connections.delete(player.id);
+      this.hostId = previousHost;
+      if (!data.credential) {
+        this.players.pop();
+        this.pointsCache.delete(player.id);
+      }
+      throw new Error("JOIN_FAILED");
+    }
     return { id: player.id, credential };
   }
   disconnect(id: string, socketId: string, failoverHost = false) {
@@ -580,10 +596,17 @@ export class Room {
           "فينا نشيل لاعب من اللوبي بس",
         );
         const p = this.players.find((p) => p.id === a.target);
-        requireThat(p);
+        requireThat(p && !p.removed);
         p.removed = true;
+        try {
+          this.persist();
+        } catch {
+          delete p.removed;
+          throw new Error("ما قدرنا نشيل اللاعب. جرّب مرّة تانية.");
+        }
         this.connections.delete(p.id);
         this.pointsCache.delete(p.id);
+        return;
       }
       if (a.type === "display") {
         requireThat(typeof a.enabled === "boolean");

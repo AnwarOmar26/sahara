@@ -62,6 +62,10 @@ Cloud Socket.IO clients authenticate in middleware before any room view or drawi
 - New player: `{ roomCode, name }` validates the invitation and issues a new player credential through a one-time `cloudIdentity` event. Subsequent reconnects use only that credential.
 - Read-only display: `{ roomCode, display: true }` receives the anonymous filtered display projection and cannot join or command.
 
+Cloud sockets never register the LAN `join` handler. A display request with a player credential is rejected. A removed player loses credential access and is disconnected before further broadcasts. A valid invitation can still create a new identity. Cloud hosts must use confirmed `endSession` instead of LAN `removeAllUsers`. Deferred closure targets only the originating session.
+
+The browser retains credentials on `IDENTITY_ACTIVE` (another connection) and `IDENTITY_UNAVAILABLE` (temporary failure). It retries after 500 ms, doubling up to five seconds while the same identity is selected. Invalid or removed credentials return `IDENTITY_INVALID`. A failed admission write rolls back the connection and any newly allocated player.
+
 Missing/invalid/revoked invitations, expired invitations, invalid credentials and closed sessions receive no room state. Host and Origin guards still apply. Headerless initial transport handshakes are allowed because browsers may omit Origin on same-origin polling GETs; any supplied Origin must exactly match, and authentication is still mandatory before views. HTTP creation always requires an exact Origin.
 
 Only the current host receives invitation details in their authorized view. The host can issue `renewInvitation` or `revokeInvitation` commands. Renewal generates a fresh code/QR/expiry and invalidates the previous code. Revocation blocks new joins until renewal. Expiry/revocation/renewal never disconnects existing authenticated players or displays. Invitation QR generation revalidates session identity and host permission before installation.
@@ -69,6 +73,8 @@ Only the current host receives invitation details in their authorized view. The 
 New-join attempts have bounded per-address/global budgets in addition to existing command/request limits. Direct socket addresses fail closed behind an untrusted proxy; no raw forwarded header is trusted. HTTP creation retains the 10/client and 100/global per-minute budgets and verified Render proxy behavior from Phase 3A.
 
 ## Host and session management
+
+Each invitation renewal or revocation supersedes earlier pending QR work. Completion also requires the original host socket and session, with no intervening host transfer. QR failure leaves the installed invitation unchanged.
 
 The creator and any explicitly transferred host can configure/start games and use existing host permissions. The shared Access Code cannot claim an existing session, and cloud `claimHost` recovery is disabled. Invitation credentials never grant host privileges.
 

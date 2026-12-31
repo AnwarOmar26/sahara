@@ -26,7 +26,9 @@ New players join with a temporary invitation and display name. Displays use the 
 
 Cloud sessions always use isolated in-memory SQLite and fresh internal random host values; LAN host-code overrides are ignored. Absolute expiration is enforced at lifecycle, transport and activity boundaries. Manager disposal is terminal and idempotent. Cleanup revokes room identities, credentials and invitations, closes sockets, discards view baselines/request histories and attempt state, stops timers and closes SQLite. Identity-checked cleanup cannot alter a replacement. End-session confirmation follows the same path and awards no in-progress result.
 
-After QR generation, creation requires a live connection and the same lifecycle generation. Failed creator writes before HTTP completion trigger identity-checked cleanup. A late failure cannot close another session. Invitation renewal also revalidates session identity and current host permission after asynchronous QR generation.
+After QR generation, creation requires a live connection and the same lifecycle generation. Failed creator writes and delayed host termination use identity-checked cleanup. Invitation renewal revalidates the session, originating host socket, permission and invitation generation after asynchronous QR generation.
+
+Only LAN sockets register the legacy join handler. Cloud sockets cannot switch identities in place or invoke bulk identity removal. Successful player removal invalidates the credential and disconnects the socket without an anonymous fallback view. Busy identities and temporary admission failures preserve the saved credential for retry.
 
 Authentication attempts use expiring per-client and global fixed-window budgets with a hard entry cap. Forwarded addresses are ignored unless `SAHARA_TRUST_PROXY=render` is explicitly configured and platform-provided `RENDER=true` is present; only Express's one-hop `req.ip` is then used for HTTP. No raw forwarded-header parsing is trusted. Existing command, drawing, synchronization, privacy, scoring and recovery controls remain server-authoritative.
 
