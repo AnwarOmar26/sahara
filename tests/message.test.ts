@@ -7,6 +7,7 @@ import { messageBank } from "../server/banks.ts";
 import { drawContent, contentKey } from "../server/content.ts";
 import {
   MESSAGE_FINAL_MS,
+  MESSAGE_READY_MS,
   MESSAGE_REVEAL_MS,
   Message,
   messageKeywordKey,
@@ -80,6 +81,7 @@ function fixture(
   opts: {
     host?: string;
     pick?: <T>(key: string, items: T[]) => T;
+    ready?: boolean;
   } = {},
 ) {
   let now = 100_000;
@@ -110,6 +112,9 @@ function fixture(
   };
   const g = makeGame("message" as GameId, c as any) as Message;
   g.start();
+  if (opts.ready !== false && g.s.phase === "msgReady") {
+    g.action(hostId, { type: "skipReady" });
+  }
   return {
     g,
     c,
@@ -407,6 +412,89 @@ test("message supports 4–20 players with balanced teams including odd counts a
   assert.throws(() => fixture(4, { seconds: 121 }));
   assert.equal(fixture(4, { rounds: 1, seconds: 10 }).g.s.rounds, 1);
   assert.equal(fixture(4, { rounds: 3, seconds: 120 }).g.s.rounds, 3);
+});
+
+test("message readiness starts before the live clue timer, supports skip and bounded timeout", () => {
+  const f = fixture(4, { rounds: 2, seconds: 20 }, {}, {
+    ready: false,
+    pick: seqPicker([2, 4, 1]),
+  });
+  const { g } = f;
+  assert.equal(g.s.phase, "msgReady");
+  assert.equal(g.s.deadline, f.now() + MESSAGE_READY_MS);
+  assert.equal(g.s.transmissionId, null);
+  assert.equal(g.s.transmissionSeq, 0);
+  assert.equal(g.s.sender, null);
+  assert.equal(g.s.sequence, null);
+  for (const viewer of [...f.participants, null]) {
+    const view: any = g.view(viewer);
+    assert.equal(view.phase, "msgReady");
+    assert.equal(view.deadline, f.now() + MESSAGE_READY_MS);
+    assert.equal(view.readyTotal, 4);
+    assert.equal(view.readyCount, 0);
+    assert.equal("sequence" in view, false);
+    assert.equal("canClue" in view, false);
+  }
+  const sender0 = g.view(f.hostId) as any;
+  assert.equal(sender0.canReady, true);
+  assert.equal(sender0.canSkipReady, true);
+  assert.equal((g.view(f.participants[1]) as any).canSkipReady, false);
+  assert.equal((g.view(null) as any).canReady, false);
+  assert.equal((g.view(null) as any).canSkipReady, false);
+  // Only the host may skip readiness; players cannot mark someone else ready.
+  assert.throws(() => g.action(f.participants[1], { type: "skipReady" }));
+  assert.throws(() =>
+    g.action("observer", { type: "skipReady" }),
+  );
+  // Every participant ready starts the first clue phase immediately.
+  for (const p of f.participants.slice(0, -1)) {
+    g.action(p, { type: "ready" });
+    assert.equal(g.s.phase, "msgReady");
+  }
+  assert.throws(() => g.action(f.participants[0], { type: "ready" }));
+  g.action(f.participants[f.participants.length - 1], { type: "ready" });
+  assert.equal(g.s.phase, "msgClue");
+  assert.equal(g.s.transmissionSeq, 1);
+  assert.equal(g.s.transmissionId, "t1");
+  assert.ok(g.s.sender);
+  assert.equal(g.s.deadline, f.now() + 20_000);
+  assert.throws(() => g.action(f.participants[0], { type: "ready" }));
+
+  // Host skip starts instantly, including with a nonparticipant host.
+  const skipped = fixture(4, { rounds: 2, seconds: 20 }, {}, {
+    host: "observer",
+    ready: false,
+    pick: seqPicker([2, 4, 1]),
+  });
+  assert.equal(skipped.g.s.phase, "msgReady");
+  skipped.g.action("observer", { type: "skipReady" });
+  assert.equal(skipped.g.s.phase, "msgClue");
+  assert.equal(skipped.g.s.deadline, skipped.now() + 20_000);
+
+  // Readiness is bounded by its own deadline and auto-starts the match.
+  const timed = fixture(4, { rounds: 2, seconds: 20 }, {}, {
+    ready: false,
+    pick: seqPicker([1, 2, 3]),
+  });
+  assert.equal(timed.advance(MESSAGE_READY_MS - 1), false);
+  assert.equal(timed.g.s.phase, "msgReady");
+  assert.equal(timed.advance(1), true);
+  assert.equal(timed.g.s.phase, "msgClue");
+  assert.equal(timed.g.s.deadline, timed.now() + 20_000);
+  assert.equal(timed.g.s.transmissionSeq, 1);
+  assert.throws(() => timed.g.action("p0", { type: "ready" }));
+  assert.equal(timed.g.s.phase, "msgClue");
+
+  // A disconnected participant cannot hold readiness open past the bound.
+  const connected: Record<string, boolean> = { p3: false };
+  const partial = fixture(4, { rounds: 2, seconds: 20 }, connected, {
+    ready: false,
+    pick: seqPicker([1, 2, 3]),
+  });
+  for (const p of ["p0", "p1", "p2"]) partial.g.action(p, { type: "ready" });
+  assert.equal(partial.g.s.phase, "msgReady");
+  assert.equal(partial.advance(MESSAGE_READY_MS), true);
+  assert.equal(partial.g.s.phase, "msgClue");
 });
 
 test("message host participation and display views grant no extra private or secret information", () => {
@@ -1191,6 +1279,12 @@ test("message Room enforces settings, unique keys, stale/deadline actions, priva
       ...base,
       settings: { ...defaultSettings, rounds: 3, seconds: 30 },
     });
+    assert.equal(room.game!.s.phase, "msgReady");
+    room.command(joins[0].id, {
+      type: "skipReady",
+      matchId: room.match!.id,
+      key: room.key(),
+    });
     // 5 players are accepted with balanced 3/2 teams.
     assert.equal(room.game!.s.teams[0].length, 3);
     assert.equal(room.game!.s.teams[1].length, 2);
@@ -1326,6 +1420,11 @@ test("message Room enforces settings, unique keys, stale/deadline actions, priva
         judge: null,
         settings: { ...defaultSettings, rounds: 2, seconds: 10 },
       });
+      room2.command(host2.id, {
+        type: "skipReady",
+        matchId: room2.match!.id,
+        key: room2.key(),
+      });
       const tx = room2.game!.s.transmissionId;
       const sender = room2.game!.s.sender;
       const key = room2.key();
@@ -1379,6 +1478,11 @@ test("message Room supports reconnection, cancellation, exactly-once rewards and
       settings: { ...defaultSettings, rounds: 2, seconds: 30 },
     });
     const matchId = room.match!.id;
+    room.command(joins[0].id, {
+      type: "skipReady",
+      matchId,
+      key: room.key(),
+    });
     const teams = room.game!.s.teams.map((team: string[]) => [...team]);
     const firstSender = room.game!.s.sender as string;
     const active = room.game!.s.activeTeam as number;
@@ -1421,6 +1525,11 @@ test("message Room supports reconnection, cancellation, exactly-once rewards and
       participants: ids,
       judge: null,
       settings: { ...defaultSettings, rounds: 1, seconds: 30 },
+    });
+    room.command(joins[0].id, {
+      type: "skipReady",
+      matchId: room.match!.id,
+      key: room.key(),
     });
     function roomPlay() {
       const g = room.game!;
@@ -1475,6 +1584,11 @@ test("message Room supports reconnection, cancellation, exactly-once rewards and
       participants: ids,
       judge: null,
       settings: { ...defaultSettings, rounds: 1, seconds: 30 },
+    });
+    room.command(joins[0].id, {
+      type: "skipReady",
+      matchId: room.match!.id,
+      key: room.key(),
     });
     roomPlay();
     roomPlay();

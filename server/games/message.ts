@@ -3,6 +3,7 @@ import { messageBank } from "../banks.ts";
 
 export const MESSAGE_REVEAL_MS = 4_500;
 export const MESSAGE_FINAL_MS = 10_000;
+export const MESSAGE_READY_MS = 30_000;
 
 type Keyword = { number: number; id: string; word: string };
 type HistoryEntry = {
@@ -207,11 +208,12 @@ export class Message extends Game {
     this.s.slot = 0;
     this.s.transmissionSeq = 0;
     this.s.transmissionId = null;
-    this.s.stage = "start";
+    this.s.stage = "ready";
     this.s.interaction = 0;
     this.s.step = 0;
-    this.s.phase = "msgClue";
-    this.s.deadline = null;
+    this.s.phase = "msgReady";
+    this.s.deadline = now + MESSAGE_READY_MS;
+    this.s.ready = [];
     this.s.activeTeam = 0;
     this.s.protectedTransmission = false;
     this.s.sender = null;
@@ -244,7 +246,7 @@ export class Message extends Game {
     this.s.finished = false;
     this.s.round = 1;
     this.s.slot = 0;
-    this.startTransmission(now);
+    this.touch();
   }
 
   touch() {
@@ -544,6 +546,11 @@ export class Message extends Game {
   syncTimers(now: number) {
     const s = this.s;
     if (s.deadline === null || now < s.deadline) return false;
+    if (s.phase === "msgReady") {
+      s.deadline = null;
+      this.startTransmission(now);
+      return true;
+    }
     if (s.phase === "msgClue") {
       s.deadline = null;
       this.resolveMissingClues(now);
@@ -593,6 +600,26 @@ export class Message extends Game {
       a.interactionId !== s.interaction
     )
       throw new PlayerError("هالدور تغيّر. جرّب كمان مرة");
+    if (s.phase === "msgReady") {
+      if (a.type === "skipReady") {
+        this.host(id);
+        this.startTransmission(now);
+        return;
+      }
+      requireThat(a.type === "ready", "أكّد جاهزيتك أول");
+      this.participant(id);
+      requireThat(this.c.connected(id), "إنت مو متصل");
+      requireThat(!s.ready.includes(id), "إنت جاهز من قبل");
+      s.ready.push(id);
+      if (
+        this.c.participants.every((player: string) =>
+          s.ready.includes(player),
+        )
+      ) {
+        this.startTransmission(now);
+      }
+      return;
+    }
     if (s.phase === "msgFinished") {
       requireThat(!s.finished, "المباراة خلصت");
       requireThat(a.type === "finish", "النتيجة جاهزة");
@@ -647,7 +674,6 @@ export class Message extends Game {
         );
         s.activeGuess = sequence;
         s.activeGuessBy = id;
-        this.touch();
         if (s.protectedTransmission || s.interceptGuess !== null) {
           s.deadline = null;
           this.resolveGuessPhase(now);
@@ -671,7 +697,6 @@ export class Message extends Game {
         );
         s.interceptGuess = sequence;
         s.interceptGuessBy = id;
-        this.touch();
         if (s.activeGuess !== null) {
           s.deadline = null;
           this.resolveGuessPhase(now);
@@ -730,6 +755,20 @@ export class Message extends Game {
     }
     if (team >= 0)
       base.myTeamKeywords = cloneKeywords(s.teamKeywords[team]);
+    if (s.phase === "msgReady") {
+      return {
+        ...base,
+        ready: !!id && s.ready.includes(id),
+        readyCount: s.ready.length,
+        readyTotal: this.c.participants.length,
+        canReady:
+          participant &&
+          !!id &&
+          this.c.connected(id as string) &&
+          !s.ready.includes(id as string),
+        canSkipReady: !!id && id === this.c.host(),
+      };
+    }
     if (s.phase === "msgClue") {
       return {
         ...base,

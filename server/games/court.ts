@@ -2,7 +2,12 @@ import { Game, PlayerError, requireThat, type Action } from "./base.ts";
 import { courtBank } from "../banks.ts";
 import { contentKey } from "../content.ts";
 
-const VOTE_MS = 25_000;
+export const COURT_DEFAULT_TIMINGS = {
+  prosecutionSeconds: 30,
+  defenseSeconds: 30,
+  defendantSeconds: 20,
+  voteSeconds: 15,
+} as const;
 
 const SPEAKER_PHASES: Record<string, "prosecutor" | "defense" | "defendant"> = {
   courtProsecution: "prosecutor",
@@ -16,14 +21,45 @@ export class Court extends Game {
   start() {
     const cfg = this.c.settings;
     const rounds = Number(cfg.rounds);
-    const seconds = Number(cfg.seconds);
+    const prosecutionSeconds = Number(
+      cfg.courtProsecutionSeconds ?? COURT_DEFAULT_TIMINGS.prosecutionSeconds,
+    );
+    const defenseSeconds = Number(
+      cfg.courtDefenseSeconds ?? COURT_DEFAULT_TIMINGS.defenseSeconds,
+    );
+    const defendantSeconds = Number(
+      cfg.courtDefendantSeconds ?? COURT_DEFAULT_TIMINGS.defendantSeconds,
+    );
+    const voteSeconds = Number(
+      cfg.courtVoteSeconds ?? COURT_DEFAULT_TIMINGS.voteSeconds,
+    );
     requireThat(
       Number.isInteger(rounds) && rounds >= 1 && rounds <= 20,
       "عدد جلسات المحكمة لازم يكون بين ١ و٢٠",
     );
     requireThat(
-      Number.isInteger(seconds) && seconds >= 10 && seconds <= 120,
-      "وقت كل كلمة لازم يكون بين ١٠ و١٢٠ ثانية",
+      Number.isInteger(prosecutionSeconds) &&
+        prosecutionSeconds >= 10 &&
+        prosecutionSeconds <= 120,
+      "وقت كلمة الادعاء لازم يكون بين ١٠ و١٢٠ ثانية",
+    );
+    requireThat(
+      Number.isInteger(defenseSeconds) &&
+        defenseSeconds >= 10 &&
+        defenseSeconds <= 120,
+      "وقت كلمة الدفاع لازم يكون بين ١٠ و١٢٠ ثانية",
+    );
+    requireThat(
+      Number.isInteger(defendantSeconds) &&
+        defendantSeconds >= 10 &&
+        defendantSeconds <= 120,
+      "وقت كلمة المتهم لازم يكون بين ١٠ و١٢٠ ثانية",
+    );
+    requireThat(
+      Number.isInteger(voteSeconds) &&
+        voteSeconds >= 5 &&
+        voteSeconds <= 120,
+      "وقت تصويت المحكمة لازم يكون بين ٥ و١٢٠ ثانية",
     );
     requireThat(
       this.c.participants.length >= 5,
@@ -31,7 +67,10 @@ export class Court extends Game {
     );
     this.s.round = 0;
     this.s.rounds = rounds;
-    this.s.argumentSeconds = seconds;
+    this.s.prosecutionMs = prosecutionSeconds * 1000;
+    this.s.defenseMs = defenseSeconds * 1000;
+    this.s.defendantMs = defendantSeconds * 1000;
+    this.s.voteMs = voteSeconds * 1000;
     this.s.used = [];
     this.s.tied = undefined;
     this.s.step = 0;
@@ -74,7 +113,7 @@ export class Court extends Game {
     s.tie = null;
     s.roundPoints = {};
     s.phase = "courtProsecution";
-    s.deadline = this.c.now() + s.argumentSeconds * 1000;
+    s.deadline = this.c.now() + s.prosecutionMs;
     this.touch();
   }
 
@@ -111,7 +150,7 @@ export class Court extends Game {
     const s = this.s;
     s.phase = "courtVote";
     s.votes = {};
-    s.deadline = this.c.now() + VOTE_MS;
+    s.deadline = this.c.now() + s.voteMs;
     this.touch();
   }
 
@@ -119,10 +158,10 @@ export class Court extends Game {
     const s = this.s;
     if (s.phase === "courtProsecution") {
       s.phase = "courtDefense";
-      s.deadline = this.c.now() + s.argumentSeconds * 1000;
+      s.deadline = this.c.now() + s.defenseMs;
     } else if (s.phase === "courtDefense") {
       s.phase = "courtDefendant";
-      s.deadline = this.c.now() + s.argumentSeconds * 1000;
+      s.deadline = this.c.now() + s.defendantMs;
     } else if (s.phase === "courtDefendant") {
       this.startVote();
       return;
@@ -243,7 +282,6 @@ export class Court extends Game {
         "اختار مجرم أو بريء",
       );
       s.votes[id] = a.verdict;
-      this.touch();
       if (this.allConnectedJuryVoted()) this.resolveVerdict();
       return;
     }

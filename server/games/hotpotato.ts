@@ -6,6 +6,7 @@ import {
   hotpotatoTypes,
   validateHotpotatoAnswer,
   type HotpotatoDifficulty,
+  type HotpotatoGenerated,
 } from "./hotpotatoChallenges.ts";
 
 export const HOTPOTATO_SPEEDS: Record<string, [number, number]> = {
@@ -15,7 +16,45 @@ export const HOTPOTATO_SPEEDS: Record<string, [number, number]> = {
 };
 export const WRONG_COOLDOWN_MS = 2_500;
 export const BOOM_MS = 4_500;
-export const PASS_MIN_REMAINING_MS = 3_000;
+export const HANDOFF_HUMAN_MS = 1_500;
+export const HANDOFF_NETWORK_MS = 500;
+export const HANDOFF_REACTION_MS = 1_800;
+export const MEMORY_ITEM_RECALL_MS = 350;
+
+export function minimumHotpotatoHandoffBudget(
+  challenge: Pick<
+    HotpotatoGenerated,
+    "type" | "initialStage" | "showMs" | "waitMs" | "answerData" | "publicData"
+  >,
+): number {
+  const length = Number(
+    (challenge.answerData as any)?.length ??
+      (challenge.publicData as any)?.length ??
+      0,
+  );
+  if (
+    challenge.initialStage === "show" ||
+    challenge.type === "colorMemory" ||
+    challenge.type === "buttonSequence"
+  ) {
+    const showMs =
+      Number(challenge.showMs ?? 0) || Math.max(0, length) * 400;
+    return (
+      showMs +
+      Math.max(0, length) * MEMORY_ITEM_RECALL_MS +
+      HANDOFF_HUMAN_MS +
+      HANDOFF_NETWORK_MS
+    );
+  }
+  if (
+    challenge.initialStage === "waiting" ||
+    challenge.type === "reaction"
+  ) {
+    const waitMs = Number(challenge.waitMs ?? 0) || 1_000;
+    return waitMs + HANDOFF_REACTION_MS + HANDOFF_NETWORK_MS;
+  }
+  return HANDOFF_HUMAN_MS + HANDOFF_NETWORK_MS;
+}
 
 const speedLabels: Record<string, string> = {
   calm: "هادية",
@@ -81,6 +120,7 @@ export class HotPotato extends Game {
     this.s.step = 0;
     this.s.challengeSeq = 0;
     this.s.challengeId = null;
+    this.s.autoPassBlockedChallengeId = null;
     this.s.challengeType = null;
     this.s.challenge = null;
     this.s.answerData = null;
@@ -153,16 +193,17 @@ export class HotPotato extends Game {
     return this.selectFair(pool, key);
   }
 
-  newChallenge(now: number) {
+  generateChallenge(): HotpotatoGenerated {
     const type = this.c.pick("hotpotato:type", hotpotatoTypes) as {
       id: string;
     };
-    const generated = generateHotpotatoChallenge(
-      type.id,
-      this.s.difficulty,
-    );
+    return generateHotpotatoChallenge(type.id, this.s.difficulty);
+  }
+
+  adoptChallenge(now: number, generated: HotpotatoGenerated) {
     this.s.challengeSeq++;
     this.s.challengeId = "c" + this.s.challengeSeq;
+    this.s.autoPassBlockedChallengeId = null;
     this.s.challengeType = generated.type;
     this.s.answerKey = generated.answerKey;
     this.s.solutionLabel = generated.solutionLabel;
@@ -198,6 +239,10 @@ export class HotPotato extends Game {
     this.touch();
   }
 
+  newChallenge(now: number) {
+    this.adoptChallenge(now, this.generateChallenge());
+  }
+
   applyWrong(now: number, timeout: boolean) {
     const s = this.s;
     if (s.phase !== "play") return;
@@ -213,19 +258,25 @@ export class HotPotato extends Game {
     this.touch();
   }
 
-  passFairly(now: number, from: string, auto = false) {
-    const s = this.s;
-    const pool = this.alive().filter(
+  connectedRecipients(from: string) {
+    return this.alive().filter(
       (id: string) => id !== from && this.c.connected(id),
     );
-    if (!pool.length) return null;
-    const target = this.selectFair(pool, "hotpotato:recipient");
-    s.received[target] = (s.received[target] || 0) + 1;
-    s.holder = target;
+  }
+
+  applyPass(
+    now: number,
+    from: string,
+    to: string,
+    auto: boolean,
+    generated: HotpotatoGenerated,
+  ) {
+    const s = this.s;
+    s.received[to] = (s.received[to] || 0) + 1;
+    s.holder = to;
     s.turn++;
-    s.lastPass = { from, to: target, auto };
-    this.newChallenge(now);
-    return target;
+    s.lastPass = { from, to, auto };
+    this.adoptChallenge(now, generated);
   }
 
   explode(now: number, reason: "fuse" | "near_expiry") {
@@ -255,6 +306,7 @@ export class HotPotato extends Game {
     s.lastPass = null;
     s.challenge = null;
     s.challengeId = null;
+    s.autoPassBlockedChallengeId = null;
     s.challengeType = null;
     s.answerData = null;
     s.answerKey = null;
@@ -398,16 +450,24 @@ export class HotPotato extends Game {
       return;
     }
     const remaining = s.deadline === null ? 0 : s.deadline - now;
-    if (remaining <= PASS_MIN_REMAINING_MS) {
+    const pool = this.connectedRecipients(id);
+    // Generate the incoming candidate once before deciding fairness. It is
+    // adopted as-is when fair (or kept by the holder when nobody else is
+    // connected), never rerolled to find a cheaper puzzle.
+    const generated = this.generateChallenge();
+    const required = minimumHotpotatoHandoffBudget(generated);
+    if (remaining <= required) {
       this.explode(now, "near_expiry");
       return;
     }
-    const target = this.passFairly(now, id);
-    if (!target) {
+    if (pool.length) {
+      const target = this.selectFair(pool, "hotpotato:recipient");
+      this.applyPass(now, id, target, false, generated);
+    } else {
       // Nobody else connected and alive: keep solving on the same fuse rather
       // than handing the bomb to a disconnected or eliminated player.
       s.lastPass = { from: id, to: null, auto: false };
-      this.newChallenge(now);
+      this.adoptChallenge(now, generated);
     }
   }
 
@@ -419,22 +479,25 @@ export class HotPotato extends Game {
     const now = this.c.now();
     if (this.syncTimers(now)) return true;
     const s = this.s;
-    if (s.phase === "play" && !this.c.connected(s.holder)) {
-      const remaining = s.deadline === null ? 0 : s.deadline - now;
-      if (remaining > PASS_MIN_REMAINING_MS) {
-        const from = s.holder;
-        const pool = this.alive().filter(
-          (id: string) => id !== from && this.c.connected(id),
-        );
-        if (pool.length) {
-          const target = this.selectFair(pool, "hotpotato:recipient");
-          s.received[target] = (s.received[target] || 0) + 1;
-          s.holder = target;
-          s.turn++;
-          s.lastPass = { from, to: target, auto: true };
-          this.newChallenge(now);
-          return true;
+    if (
+      s.phase === "play" &&
+      !this.c.connected(s.holder) &&
+      s.autoPassBlockedChallengeId !== s.challengeId
+    ) {
+      const from = s.holder;
+      const pool = this.connectedRecipients(from);
+      if (pool.length) {
+        const generated = this.generateChallenge();
+        const remaining = s.deadline === null ? 0 : s.deadline - now;
+        if (remaining <= minimumHotpotatoHandoffBudget(generated)) {
+          // Keep the bomb with the current holder until the original fuse
+          // expires; do not generate another candidate on later ticks.
+          s.autoPassBlockedChallengeId = s.challengeId;
+          return false;
         }
+        const target = this.selectFair(pool, "hotpotato:recipient");
+        this.applyPass(now, from, target, true, generated);
+        return true;
       }
     }
     return false;
@@ -507,7 +570,25 @@ export class HotPotato extends Game {
       history,
       ...(inPlay && s.challenge
         ? {
-            challenge: { id: s.challengeId, stage: s.stage, ...s.challenge },
+            challenge:
+              s.stage === "show" && !isHolder
+                ? (() => {
+                    const {
+                      sequence: _hiddenSequence,
+                      ...neutral
+                    } = s.challenge;
+                    return {
+                      id: s.challengeId,
+                      stage: s.stage,
+                      ...neutral,
+                      sequenceHidden: true,
+                      progress: {
+                        stage: "show",
+                        total: Number(neutral.length) || 0,
+                      },
+                    };
+                  })()
+                : { id: s.challengeId, stage: s.stage, ...s.challenge },
             challengeId: s.challengeId,
             stage: s.stage,
           }

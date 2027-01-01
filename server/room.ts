@@ -510,9 +510,18 @@ export class Room {
         Number.isInteger(Number(settings.rounds)) &&
           Number(settings.rounds) >= 1 &&
           Number(settings.rounds) <= 20 &&
-          Number.isInteger(Number(settings.seconds)) &&
-          Number(settings.seconds) >= 10 &&
-          Number(settings.seconds) <= 120,
+          Number.isInteger(Number(settings.courtProsecutionSeconds)) &&
+          Number(settings.courtProsecutionSeconds) >= 10 &&
+          Number(settings.courtProsecutionSeconds) <= 120 &&
+          Number.isInteger(Number(settings.courtDefenseSeconds)) &&
+          Number(settings.courtDefenseSeconds) >= 10 &&
+          Number(settings.courtDefenseSeconds) <= 120 &&
+          Number.isInteger(Number(settings.courtDefendantSeconds)) &&
+          Number(settings.courtDefendantSeconds) >= 10 &&
+          Number(settings.courtDefendantSeconds) <= 120 &&
+          Number.isInteger(Number(settings.courtVoteSeconds)) &&
+          Number(settings.courtVoteSeconds) >= 5 &&
+          Number(settings.courtVoteSeconds) <= 120,
         "إعدادات المحكمة مش صحيحة",
       );
     if (data.game === "message")

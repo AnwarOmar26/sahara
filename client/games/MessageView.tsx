@@ -301,14 +301,23 @@ function MessageTutorial({ onClose }: { onClose: () => void }) {
           <span className="pill">
             <Mail size={14} /> شرح تفاعلي
           </span>
-          <button
-            type="button"
-            className="message-tutorial-close"
-            aria-label="إغلاق الشرح"
-            onClick={onClose}
-          >
-            <X size={18} />
-          </button>
+          <div className="message-tutorial-head-actions">
+            <button
+              type="button"
+              className="message-tutorial-skip"
+              onClick={onClose}
+            >
+              تخطّي الشرح
+            </button>
+            <button
+              type="button"
+              className="message-tutorial-close"
+              aria-label="إغلاق الشرح"
+              onClick={onClose}
+            >
+              <X size={18} />
+            </button>
+          </div>
         </div>
         <h2 id="message-tutorial-title">كيف تلعب الرسالة السرّية؟</h2>
         <div className="message-tutorial-steps" aria-hidden="true">
@@ -682,6 +691,10 @@ export default function MessageView({ room, act, name }: Props) {
           <span className="pill">
             <Trophy size={14} /> خلصت المباراة
           </span>
+        ) : g.phase === "msgReady" ? (
+          <span className="pill">
+            <Mail size={14} /> الجاهزية والشرح
+          </span>
         ) : (
           <>
             <span className="pill">
@@ -709,7 +722,7 @@ export default function MessageView({ room, act, name }: Props) {
         {g.teams.map((team: string[], teamIndex: number) => (
           <div
             key={teamIndex}
-            className={`message-team ${g.phase !== "msgFinished" && teamIndex === active ? "active" : ""} ${(g.winnerTeams || []).includes(teamIndex) ? "winner" : ""}`}
+            className={`message-team ${g.phase !== "msgFinished" && g.phase !== "msgReady" && teamIndex === active ? "active" : ""} ${(g.winnerTeams || []).includes(teamIndex) ? "winner" : ""}`}
           >
             <div className="message-team-head">
               <div>
@@ -750,6 +763,55 @@ export default function MessageView({ room, act, name }: Props) {
       </div>
 
       {g.phase !== "msgFinished" && teamKeywordsPanel()}
+
+      {g.phase === "msgReady" && (
+        <div className="message-ready panel">
+          <div className="message-section-head">
+            <h3>
+              <Mail size={16} /> استعدّوا قبل ما يبدأ الوقت
+            </h3>
+            <span className="pill">
+              جاهزين: {g.readyCount} / {g.readyTotal}
+            </span>
+          </div>
+          <p>
+            وقت التلاخيص لسا ما بدا. شوفوا الشرح التفاعلي بهدوء، وبعدها سجّلوا
+            جاهزيتكم. إذا وصّل الكل جاهزين بتبدأ أول رسالة فوراً — وإذا تأخّر
+            حد، الوقت المحدود أو المضيف بيبدأ اللعبة لحاله.
+          </p>
+          <div className="message-ready-actions">
+            {g.canReady && (
+              <Button
+                className="message-ready-submit"
+                kind="option"
+                disabled={busy}
+                onClick={() => void run({ type: "ready" })}
+              >
+                <Check size={17} /> جاهز! نبدأ
+              </Button>
+            )}
+            {g.ready && (
+              <p className="success message-ready-done">
+                <Check size={16} /> جاهزيتك محفوظة — ناطرين الباقيين.
+              </p>
+            )}
+            {g.canSkipReady && (
+              <Button
+                className="message-skip-ready"
+                kind="secondary"
+                disabled={busy}
+                onClick={() => void run({ type: "skipReady" })}
+              >
+                تخطّي الجاهزية وابدأ الآن
+              </Button>
+            )}
+          </div>
+          <small className="muted">
+            زر «شرح اللعبة» فوق متاح دايماً قبل وأثناء الجولة، والعدّاد الظاهر
+            هو وقت الجاهزية بس — وقت التلاخيص بيبدأ بعدها.
+          </small>
+        </div>
+      )}
 
       {g.phase === "msgClue" && (
         <>

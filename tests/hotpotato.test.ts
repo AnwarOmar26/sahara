@@ -15,8 +15,8 @@ import {
 import {
   BOOM_MS,
   HotPotato,
-  PASS_MIN_REMAINING_MS,
   WRONG_COOLDOWN_MS,
+  minimumHotpotatoHandoffBudget,
 } from "../server/games/hotpotato.ts";
 import { Store } from "../server/store.ts";
 import { Room } from "../server/room.ts";
@@ -87,6 +87,7 @@ function fixture(
       now = value;
     },
     result: () => result,
+    typePicks: () => counts["hotpotato:type"] || 0,
   };
 }
 
@@ -861,12 +862,16 @@ test("reaction challenges reject premature responses and validate against server
   );
 });
 
-test("near-expiry passing is blocked by a bounded guard and simultaneous actions cannot double-resolve", () => {
+test("near-expiry passing is blocked by the incoming challenge budget and simultaneous actions cannot double-resolve", () => {
+  const arithmeticBudget = minimumHotpotatoHandoffBudget(
+    generateHotpotatoChallenge("arithmetic", "normal"),
+  );
   const f = fixture(4, {}, {}, { types: ["arithmetic", "arithmetic"] });
-  const { g, advance } = f;
+  const { g } = f;
   const holder = g.s.holder;
-  // Exactly at the guard boundary, a correct answer explodes in hand, not pass.
-  g.s.deadline = f.now() + PASS_MIN_REMAINING_MS;
+  // Exactly at the incoming challenge budget, a correct answer explodes in
+  // hand instead of passing a doomed bomb.
+  g.s.deadline = f.now() + arithmeticBudget;
   const challenge = publicChallenge(g).challenge;
   const answer = solveCurrent(g);
   g.action(holder, { type: "answer", challengeId: challenge.id, answer });
@@ -876,10 +881,10 @@ test("near-expiry passing is blocked by a bounded guard and simultaneous actions
   assert.equal(g.s.lastBoom.player, holder);
   assert.equal(g.s.lastBoom.reason, "near_expiry");
   assert.equal(g.s.history.length, 1);
-  // Just above the guard passes normally.
+  // Just above the budget passes normally.
   const f2 = fixture(4, {}, {}, { types: ["arithmetic", "arithmetic"] });
   const holder2 = f2.g.s.holder;
-  f2.g.s.deadline = f2.now() + PASS_MIN_REMAINING_MS + 1;
+  f2.g.s.deadline = f2.now() + arithmeticBudget + 1;
   const challenge2 = publicChallenge(f2.g).challenge;
   const answer2 = solveCurrent(f2.g);
   f2.g.action(holder2, {
@@ -995,7 +1000,7 @@ test("recipient selection is fair among connected surviving players and skips di
 test("disconnected holders auto-pass fairly with the fuse unchanged, or explode near expiry", () => {
   const connected: Record<string, boolean> = {};
   const f = fixture(4, {}, connected, { types: ["arithmetic", "arithmetic"] });
-  const { g, advance } = f;
+  const { g } = f;
   const deadline = g.s.deadline;
   const oldHolder = g.s.holder;
   f.c.setConnected(oldHolder, false);
@@ -1016,14 +1021,198 @@ test("disconnected holders auto-pass fairly with the fuse unchanged, or explode 
   assert.equal(f2.g.s.phase, "boom");
   assert.equal(f2.g.s.lives[holder2], 2);
   // Near-expiry holder disconnect does not transfer a doomed bomb.
-  const f3 = fixture(4, {});
+  const f3 = fixture(4, {}, {}, { types: ["arithmetic", "arithmetic"] });
   const holder3 = f3.g.s.holder;
   f3.c.setConnected(holder3, false);
-  f3.g.s.deadline = f3.now() + PASS_MIN_REMAINING_MS;
+  const arithmeticBudget = minimumHotpotatoHandoffBudget(
+    generateHotpotatoChallenge("arithmetic", "normal"),
+  );
+  f3.g.s.deadline = f3.now() + arithmeticBudget;
   assert.equal(f3.g.tick(), false);
-  f3.advance(PASS_MIN_REMAINING_MS);
+  f3.advance(arithmeticBudget);
   assert.equal(f3.g.s.phase, "boom");
   assert.equal(f3.g.s.lives[holder3], 2);
+});
+
+test("late memory and reaction handoffs respect incoming challenge budgets without rerolling", () => {
+  // Memory: 4000ms would have passed the old fixed 3000ms guard, but a hard
+  // colour-memory candidate needs presentation + 5-item recall + response.
+  const memory = fixture(
+    4,
+    { hotpotatoDifficulty: "hard" },
+    {},
+    { types: ["arithmetic", "colorMemory", "buttonSequence"] },
+  );
+  const memHolder = memory.g.s.holder;
+  const memChallenge = publicChallenge(memory.g).challenge;
+  memory.g.s.deadline = memory.now() + 4000;
+  memory.g.action(memHolder, {
+    type: "answer",
+    challengeId: memChallenge.id,
+    answer: solveCurrent(memory.g),
+  });
+  assert.equal(memory.g.s.phase, "boom");
+  assert.equal(memory.g.s.holder, memHolder);
+  assert.equal(memory.g.s.lives[memHolder], 2);
+  assert.equal(memory.g.s.lastBoom.reason, "near_expiry");
+  // Candidate was generated exactly once (initial + one candidate), then
+  // discarded; no reroll while the bomb exploded.
+  assert.equal(memory.typePicks(), 2);
+
+  // Reaction: 3100ms would have passed the old guard, but even the shortest
+  // waiting period + reaction time + network allowance is at least 3200ms.
+  const reaction = fixture(
+    4,
+    { hotpotatoDifficulty: "hard" },
+    {},
+    { types: ["arithmetic", "reaction", "arithmetic"] },
+  );
+  const reactHolder = reaction.g.s.holder;
+  const reactChallenge = publicChallenge(reaction.g).challenge;
+  reaction.g.s.deadline = reaction.now() + 3100;
+  reaction.g.action(reactHolder, {
+    type: "answer",
+    challengeId: reactChallenge.id,
+    answer: solveCurrent(reaction.g),
+  });
+  assert.equal(reaction.g.s.phase, "boom");
+  assert.equal(reaction.g.s.holder, reactHolder);
+  assert.equal(reaction.g.s.lives[reactHolder], 2);
+  assert.equal(reaction.g.s.lastBoom.reason, "near_expiry");
+  assert.equal(reaction.typePicks(), 2);
+
+  // A fair memory handoff keeps the fuse unchanged and adopts the generated
+  // candidate, showing the sequence only to the new holder.
+  const fair = fixture(
+    4,
+    { hotpotatoDifficulty: "hard" },
+    {},
+    { types: ["arithmetic", "colorMemory", "buttonSequence"] },
+  );
+  const deadline = fair.g.s.deadline;
+  const oldHolder = fair.g.s.holder;
+  const oldChallenge = publicChallenge(fair.g).challenge;
+  const candidate = generateHotpotatoChallenge("colorMemory", "hard");
+  const required = minimumHotpotatoHandoffBudget(candidate);
+  fair.g.s.deadline = fair.now() + required + 1000;
+  const fairDeadline = fair.g.s.deadline;
+  fair.g.action(oldHolder, {
+    type: "answer",
+    challengeId: oldChallenge.id,
+    answer: solveCurrent(fair.g),
+  });
+  assert.equal(fair.g.s.phase, "play");
+  assert.notEqual(fair.g.s.holder, oldHolder);
+  assert.equal(fair.g.s.stage, "show");
+  assert.equal(fair.g.s.deadline, fairDeadline);
+  assert.notEqual(fair.g.s.deadline, deadline);
+  assert.equal(fair.typePicks(), 2);
+  const newHolder = fair.g.s.holder;
+  const holderView = fair.g.view(newHolder) as any;
+  assert.ok(Array.isArray(holderView.challenge.sequence));
+  assert.equal(holderView.challenge.sequence.length, 5);
+  assert.equal("sequenceHidden" in holderView.challenge, false);
+  for (const viewer of [...fair.participants, null]) {
+    if (viewer === newHolder) continue;
+    const otherView = fair.g.view(viewer) as any;
+    assert.equal("sequence" in otherView.challenge, false);
+    assert.equal(otherView.challenge.sequenceHidden, true);
+    assert.equal(otherView.challenge.progress.total, 5);
+    assert.equal(
+      JSON.stringify(otherView.challenge).includes('"sequence"'),
+      false,
+    );
+    assert.equal(JSON.stringify(otherView).includes("answerKey"), false);
+  }
+  // Old holder and other players cannot submit for the new presentation.
+  assert.throws(() =>
+    fair.g.action(newHolder, {
+      type: "answer",
+      challengeId: holderView.challenge.id,
+      answer: ["red"],
+    }),
+  );
+
+  // Keypad/button presentation has the same holder-only sequence privacy.
+  const keypad = fixture(
+    4,
+    { hotpotatoDifficulty: "hard" },
+    {},
+    { types: ["arithmetic", "buttonSequence"] },
+  );
+  const keypadOld = keypad.g.s.holder;
+  const keypadChallenge = publicChallenge(keypad.g).challenge;
+  const keypadCandidate = generateHotpotatoChallenge("buttonSequence", "hard");
+  keypad.g.s.deadline =
+    keypad.now() + minimumHotpotatoHandoffBudget(keypadCandidate) + 1000;
+  keypad.g.action(keypadOld, {
+    type: "answer",
+    challengeId: keypadChallenge.id,
+    answer: solveCurrent(keypad.g),
+  });
+  assert.equal(keypad.g.s.stage, "show");
+  const keypadHolder = keypad.g.s.holder;
+  assert.notEqual(keypadHolder, keypadOld);
+  const keypadHolderView = keypad.g.view(keypadHolder) as any;
+  assert.equal(Array.isArray(keypadHolderView.challenge.sequence), true);
+  for (const viewer of [...keypad.participants, null]) {
+    if (viewer === keypadHolder) continue;
+    const hidden = keypad.g.view(viewer) as any;
+    assert.equal("sequence" in hidden.challenge, false);
+    assert.equal(hidden.challenge.sequenceHidden, true);
+    assert.equal(hidden.challenge.progress.total, 5);
+    assert.equal(
+      JSON.stringify(hidden.challenge).includes('"sequence"'),
+      false,
+    );
+  }
+});
+
+test("disconnect handoffs use one candidate and bounded fairness checks without extending the fuse", () => {
+  // Late memory candidate: above the old 3000ms guard but below budget.
+  const late = fixture(
+    4,
+    { hotpotatoDifficulty: "hard" },
+    {},
+    { types: ["arithmetic", "colorMemory", "buttonSequence"] },
+  );
+  const holder = late.g.s.holder;
+  late.c.setConnected(holder, false);
+  late.g.s.deadline = late.now() + 4000;
+  const fuse = late.g.s.deadline;
+  assert.equal(late.g.tick(), false);
+  assert.equal(late.g.s.holder, holder);
+  assert.equal(late.g.s.phase, "play");
+  assert.equal(late.g.s.deadline, fuse);
+  assert.equal(late.typePicks(), 2);
+  // Later ticks do not reroll another candidate for the same challenge.
+  assert.equal(late.g.tick(), false);
+  assert.equal(late.typePicks(), 2);
+  late.advance(4000);
+  assert.equal(late.g.s.phase, "boom");
+  assert.equal(late.g.s.lives[holder], 2);
+  assert.equal(late.g.s.lastBoom.reason, "fuse");
+
+  // Fair disconnect handoff adopts the single generated candidate and keeps
+  // the original fuse unchanged.
+  const fair = fixture(
+    4,
+    { hotpotatoDifficulty: "hard" },
+    {},
+    { types: ["arithmetic", "colorMemory", "buttonSequence"] },
+  );
+  const deadline = fair.g.s.deadline;
+  const old = fair.g.s.holder;
+  fair.c.setConnected(old, false);
+  assert.equal(fair.g.tick(), true);
+  assert.notEqual(fair.g.s.holder, old);
+  assert.equal(fair.g.s.deadline, deadline);
+  assert.equal(fair.g.s.stage, "show");
+  assert.equal(fair.typePicks(), 2);
+  const newHolder = fair.g.s.holder;
+  const otherView = fair.g.view(old) as any;
+  assert.equal("sequence" in otherView.challenge, false);
+  assert.ok(Array.isArray((fair.g.view(newHolder) as any).challenge.sequence));
 });
 
 test("elimination, boom transition, last-survivor reveal and exactly-once finish scoring", () => {

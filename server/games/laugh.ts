@@ -514,7 +514,6 @@ export class Laugh extends Game {
         "في جواب متل هيدا، غيّر الصياغة شوي",
       );
       s.submissions[id] = text;
-      this.touch();
       if (
         Object.keys(s.submissions).length === this.c.participants.length
       ) {
@@ -545,7 +544,6 @@ export class Laugh extends Game {
       );
       requireThat(s.votes[id] === undefined, "صوّتّ من قبل");
       s.votes[id] = a.target;
-      this.touch();
       if (s.phase === "laughVoteRunoff") {
         this.resolveRunoffVote(id, a.target);
         return;

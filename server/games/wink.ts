@@ -3,8 +3,9 @@ import { Game, PlayerError, requireThat, shuffle, type Action } from "./base.ts"
 const ROLE_CONFIRM_MS = 30_000;
 const ACCUSATION_MS = 15_000;
 const MAX_ACCUSATIONS = 3;
+export const WINK_RECOVERY_GRACE_MS = 30_000;
 const DENIED = "هالحركة مش متاحة";
-const PAUSE_REASON = "لاعب أساسي فصل. منكمّل لما يرجع.";
+const PAUSE_REASON = "لاعب فصل. منكمّل لما يرجع أو بعد مهلة قصيرة.";
 
 export class Wink extends Game {
   id = "wink" as const;
@@ -38,6 +39,7 @@ export class Wink extends Game {
     this.s.lastAccusation = null;
     this.s.roundRemaining = null;
     this.s.result = null;
+    this.s.disconnectStartedAt = null;
     this.s.deadline = this.c.now() + ROLE_CONFIRM_MS;
   }
 
@@ -56,20 +58,23 @@ export class Wink extends Game {
     return this.alive().filter((id: string) => id !== this.s.killer);
   }
 
-  essentialOffline() {
-    return (
-      this.s.phase !== "reveal" && !this.c.connected(this.s.killer)
-    );
-  }
-
   disconnectPauseReason(id: string) {
-    return id === this.s.killer && this.s.phase !== "reveal"
-      ? PAUSE_REASON
-      : null;
+    const s = this.s;
+    if (s.phase === "reveal") return null;
+    if (!this.alive().includes(id)) return null;
+    s.disconnectStartedAt = this.c.now();
+    return PAUSE_REASON;
   }
 
   canResume(connected: (id: string) => boolean) {
-    return this.s.phase === "reveal" || connected(this.s.killer);
+    const s = this.s;
+    if (s.phase === "reveal") return true;
+    if (this.alive().every((id: string) => connected(id))) return true;
+    // A recovered/manually paused room with no recorded disconnect can resume
+    // once a connected host requests it; disconnect pauses are time-bounded.
+    if (s.disconnectStartedAt === null || s.disconnectStartedAt === undefined)
+      return true;
+    return this.c.now() - Number(s.disconnectStartedAt) >= WINK_RECOVERY_GRACE_MS;
   }
 
   beginPlay() {
@@ -247,9 +252,6 @@ export class Wink extends Game {
 
   action(id: string, a: Action) {
     const s = this.s;
-    if (s.phase !== "reveal" && !this.c.connected(s.killer)) {
-      throw new PlayerError("اللعبة موقوفة مؤقتاً");
-    }
     if (s.phase !== "reveal" && this.expireIfDue()) {
       throw new PlayerError("خلص وقت هالمرحلة");
     }
@@ -258,7 +260,6 @@ export class Wink extends Game {
         this.participant(id);
         requireThat(!s.confirmed.includes(id), "إنت جاهز من قبل");
         s.confirmed.push(id);
-        this.touch();
         if (s.confirmed.length === this.c.participants.length)
           this.beginPlay();
         return;
@@ -282,7 +283,6 @@ export class Wink extends Game {
       const accusation = s.accusation;
       requireThat(accusation, "ما في اتهام");
       this.participant(id);
-      if (id === s.killer) throw new PlayerError(DENIED);
       if (
         a.accusationId !== undefined &&
         a.accusationId !== accusation.id
@@ -300,7 +300,6 @@ export class Wink extends Game {
           "الاتهام صار فيه لاعبين",
         );
         accusation.accusers.push(id);
-        this.touch();
         return;
       }
       if (a.type === "accuseCancel") {
@@ -331,7 +330,6 @@ export class Wink extends Game {
           "اختار لاعب موجود",
         );
         accusation.selections[id] = a.target;
-        this.touch();
         if (
           accusation.accusers.length === 2 &&
           accusation.accusers.every(
@@ -348,7 +346,6 @@ export class Wink extends Game {
     requireThat(s.phase === "play", "اللعبة مش باللعب");
     if (a.type === "accuseStart") {
       this.participant(id);
-      if (id === s.killer) throw new PlayerError(DENIED);
       requireThat(this.alive().includes(id), "اللاعب خارج اللعبة");
       requireThat(
         String(this.c.settings.winkAccusation) === "double",
@@ -386,7 +383,6 @@ export class Wink extends Game {
     }
     if (a.type === "accuse") {
       this.participant(id);
-      if (id === s.killer) throw new PlayerError(DENIED);
       requireThat(this.alive().includes(id), "اللاعب خارج اللعبة");
       requireThat(
         String(this.c.settings.winkAccusation) === "individual",
@@ -401,7 +397,6 @@ export class Wink extends Game {
     }
     if (a.type === "die") {
       this.participant(id);
-      if (id === s.killer) throw new PlayerError(DENIED);
       requireThat(this.alive().includes(id), "اللاعب خارج اللعبة");
       if (!s.eliminated.includes(id)) s.eliminated.push(id);
       this.touch();
@@ -426,7 +421,6 @@ export class Wink extends Game {
   }
 
   tick() {
-    if (this.essentialOffline()) return false;
     if (
       this.s.deadline !== null &&
       this.c.now() >= this.s.deadline &&

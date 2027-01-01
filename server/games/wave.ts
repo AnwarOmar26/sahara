@@ -58,6 +58,7 @@ export class Wave extends Game {
     this.s.winnerTeam = null;
     this.s.lastResult = null;
     this.s.guideChanges = 0;
+    this.s.clueExtended = false;
     for (const p of this.c.participants) this.s.scores[p] = 0;
     this.startRound();
   }
@@ -94,6 +95,7 @@ export class Wave extends Game {
     s.roundPoints = null;
     s.phase = "waveClue";
     s.deadline = this.c.now() + CLUE_MS;
+    s.clueExtended = false;
     this.touch();
   }
 
@@ -101,6 +103,7 @@ export class Wave extends Game {
     this.s.phase = "waveGuess";
     this.s.deadline =
       this.s.seconds > 0 ? this.c.now() + this.s.seconds * 1000 : null;
+    this.s.clueExtended = false;
     this.touch();
   }
 
@@ -115,6 +118,8 @@ export class Wave extends Game {
     const s = this.s;
     if (s.phase !== "waveClue" || this.c.connected(s.guide)) return false;
     if (!s.guide) return false;
+    // Never replace a guide after the clue deadline has already arrived.
+    if (s.deadline !== null && this.c.now() >= s.deadline) return false;
     const team = s.teams[s.activeTeam] || [];
     const currentIndex = team.indexOf(s.guide);
     let replacement: string | null = null;
@@ -129,10 +134,12 @@ export class Wave extends Game {
     s.guide = replacement;
     s.guideChanges = (s.guideChanges || 0) + 1;
     if (
+      !s.clueExtended &&
       s.deadline !== null &&
       s.deadline - this.c.now() < REASSIGN_MIN_MS
     ) {
       s.deadline = this.c.now() + REASSIGN_MIN_MS;
+      s.clueExtended = true;
     }
     this.touch();
     return true;
@@ -272,18 +279,9 @@ export class Wave extends Game {
   }
 
   tick() {
-    let changed = false;
-    if (this.reassignGuideIfNeeded()) changed = true;
     const s = this.s;
-    if (
-      s.phase === "waveGuess" &&
-      s.deadline === null &&
-      this.connectedActiveGuessers().length === 0
-    ) {
-      s.guess = null;
-      this.resolveGuess();
-      return true;
-    }
+    // Expire the phase before considering a disconnected-guide replacement, so
+    // a replacement can never revive an already-expired clue phase.
     if (
       (s.phase === "waveClue" || s.phase === "waveGuess") &&
       s.deadline !== null &&
@@ -291,6 +289,17 @@ export class Wave extends Game {
     ) {
       s.deadline = null;
       this.timeout();
+      return true;
+    }
+    let changed = false;
+    if (this.reassignGuideIfNeeded()) changed = true;
+    if (
+      s.phase === "waveGuess" &&
+      s.deadline === null &&
+      this.connectedActiveGuessers().length === 0
+    ) {
+      s.guess = null;
+      this.resolveGuess();
       return true;
     }
     return changed;

@@ -296,7 +296,6 @@ export class Mission extends Game {
       const claim = { id: ++s.claimSeq, claimant: id };
       s.claims.push(claim);
       s.claimBy[id] = claim.id;
-      this.touch();
       if (s.claims.length === this.c.participants.length) {
         this.endPlay();
       }
@@ -342,7 +341,6 @@ export class Mission extends Game {
         "خلص وقت التصديق",
       );
       review.votes[id] = kind;
-      this.touch();
       if (this.allConnectedReviewVoted()) this.resolveReview();
       return;
     }

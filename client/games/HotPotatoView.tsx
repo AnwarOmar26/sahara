@@ -350,6 +350,36 @@ export default function HotPotatoView({ room, act, name }: Props) {
         );
       case "colorMemory": {
         if (stage === "show") {
+          if (
+            !g.isHolder ||
+            !g.aliveHere ||
+            !Array.isArray(challenge.sequence)
+          ) {
+            return (
+              <div
+                className="hotpotato-show-block neutral"
+                aria-live="polite"
+              >
+                <div
+                  className="hotpotato-show-neutral-dots"
+                  aria-hidden="true"
+                >
+                  {Array.from({ length: Number(challenge.length) || 0 }).map(
+                    (_, index) => (
+                      <span
+                        className="hotpotato-show-neutral-dot"
+                        key={index}
+                      />
+                    ),
+                  )}
+                </div>
+                <b>{name(g.holder)} عم يشوف التسلسل الآن...</b>
+                <small className="muted">
+                  انتظروا — العرض بيخلص وبعدها بيبدأ التحدّي.
+                </small>
+              </div>
+            );
+          }
           return (
             <div className="hotpotato-show-block" aria-live="polite">
               <div className="hotpotato-show-cards">
@@ -648,6 +678,36 @@ export default function HotPotatoView({ room, act, name }: Props) {
       case "buttonSequence": {
         const sequence = challenge.sequence || [];
         if (stage === "show") {
+          if (
+            !g.isHolder ||
+            !g.aliveHere ||
+            !Array.isArray(challenge.sequence)
+          ) {
+            return (
+              <div
+                className="hotpotato-show-block neutral"
+                aria-live="polite"
+              >
+                <div
+                  className="hotpotato-show-neutral-dots"
+                  aria-hidden="true"
+                >
+                  {Array.from({ length: Number(challenge.length) || 0 }).map(
+                    (_, index) => (
+                      <span
+                        className="hotpotato-show-neutral-dot"
+                        key={index}
+                      />
+                    ),
+                  )}
+                </div>
+                <b>{name(g.holder)} عم يشوف التسلسل الآن...</b>
+                <small className="muted">
+                  انتظروا — العرض بيخلص وبعدها بيبدأ التحدّي.
+                </small>
+              </div>
+            );
+          }
           return (
             <div className="hotpotato-show-block" aria-live="polite">
               <div

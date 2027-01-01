@@ -439,7 +439,18 @@ test.describe.serial("phone browsers over the local server", () => {
         await expect(host.locator(".game-card[data-game='court'] .game-art"))
           .toHaveAttribute("src", "/art/court.svg");
         await expect(host.getByLabel("عدد الجلسات (الجولات)")).toHaveValue("5");
-        await expect(host.getByLabel("وقت كل كلمة (ثانية)")).toHaveValue("45");
+        await expect(
+          host.getByLabel("وقت كلمة الادعاء (ثانية)"),
+        ).toHaveValue("30");
+        await expect(
+          host.getByLabel("وقت كلمة الدفاع (ثانية)"),
+        ).toHaveValue("30");
+        await expect(
+          host.getByLabel("وقت كلمة المتهم (ثانية)"),
+        ).toHaveValue("20");
+        await expect(
+          host.getByLabel("وقت تصويت هيئة المحكمة (ثانية)"),
+        ).toHaveValue("15");
       }
       if (game === "الرسالة السرّية") {
         await expect(host.locator(".game-card[data-game='message'] .game-art"))
@@ -1165,6 +1176,19 @@ test.describe.serial("phone browsers over the local server", () => {
       .toBeVisible();
     await tutorial.locator(".message-tutorial-close").click();
     await expect(host.getByRole("dialog")).toHaveCount(0);
+
+    // Readiness happens before the live clue timer; players can ready up, and
+    // the host can skip the bounded readiness window.
+    await expect(host.locator(".message-ready")).toBeVisible();
+    await expect(host.locator(".message-clue-form")).toHaveCount(0);
+    await expect(host.locator(".message-ready .pill")).toContainText("0 / 5");
+    await pages[1].locator(".message-ready-submit").click();
+    await expect(host.locator(".message-ready .pill")).toContainText("1 / 5");
+    await pages[2].locator(".message-ready-submit").click();
+    await expect(host.locator(".message-ready .pill")).toContainText("2 / 5");
+    await expect(host.locator(".message-clue-form")).toHaveCount(0);
+    await host.locator(".message-skip-ready").click();
+    await host.locator(".message-clue-form").waitFor();
 
     const readKeywords = async (page: Page) => {
       const toggle = page.locator(".message-private-toggle");

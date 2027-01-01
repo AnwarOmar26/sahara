@@ -7,7 +7,10 @@ import { courtBank } from "../server/banks.ts";
 import { Store } from "../server/store.ts";
 import { Room } from "../server/room.ts";
 
-const VOTE_MS = 25_000;
+const PROSECUTION_MS = 30_000;
+const DEFENSE_MS = 30_000;
+const DEFENDANT_MS = 20_000;
+const VOTE_MS = 15_000;
 
 function fixture(
   n = 5,
@@ -22,7 +25,7 @@ function fixture(
     participants,
     judge: null,
     host: () => participants[0],
-    settings: { ...defaultSettings, rounds: 2, seconds: 20, ...settings },
+    settings: { ...defaultSettings, rounds: 2, ...settings },
     now: () => now,
     pick: <T>(_key: string, items: T[]) => items[0],
     pickWeighted: <T>(_key: string, groups: { weight: number; items: T[] }[]) =>
@@ -95,7 +98,7 @@ test("court has only prosecutor, defense, defendant and jury, rotates roles fair
   assert.deepEqual(g.s.jury, ["p3", "p4"]);
   assert.equal(g.view("p0").speaker, "p0");
   assert.equal(g.view("p0").phase, "courtProsecution");
-  assert.equal(g.view("p0").deadline, f.now() + 20_000);
+  assert.equal(g.view("p0").deadline, f.now() + PROSECUTION_MS);
   const fullEvidence = g.s.case.evidence as string[];
   const initial = fullEvidence.slice(0, -1);
   const surprise = fullEvidence[fullEvidence.length - 1];
@@ -175,37 +178,40 @@ test("court has only prosecutor, defense, defendant and jury, rotates roles fair
   assert.throws(() => fixture(4));
   assert.throws(() => fixture(5, { rounds: 0 }));
   assert.throws(() => fixture(5, { rounds: 21 }));
-  assert.throws(() => fixture(5, { seconds: 9 }));
-  assert.throws(() => fixture(5, { seconds: 121 }));
+  assert.throws(() => fixture(5, { courtProsecutionSeconds: 9 }));
+  assert.throws(() => fixture(5, { courtDefenseSeconds: 121 }));
+  assert.throws(() => fixture(5, { courtDefendantSeconds: 9 }));
+  assert.throws(() => fixture(5, { courtVoteSeconds: 4 }));
+  assert.throws(() => fixture(5, { courtVoteSeconds: 121 }));
 });
 
-test("court speaking phases are separately timed, current speaker can finish early, and deadlines apply inside actions", () => {
-  const f = fixture(5, { seconds: 20 });
+test("court speaking phases use 30/30/20/15 defaults, remain configurable, and deadlines apply inside actions", () => {
+  const f = fixture(5);
   const { g } = f;
-  assert.equal(g.s.deadline, f.now() + 20_000);
+  assert.equal(g.s.deadline, f.now() + PROSECUTION_MS);
   f.move(5_000);
   g.action("p0", { type: "finishSpeech" });
   assert.equal(g.s.phase, "courtDefense");
-  assert.equal(g.s.deadline, f.now() + 20_000);
+  assert.equal(g.s.deadline, f.now() + DEFENSE_MS);
   assert.equal(g.view("p0").speaker, "p1");
-  f.move(20_000);
+  f.move(DEFENSE_MS);
   // Deadline arriving inside defense action advances phase then rejects.
   assert.throws(() => g.action("p1", { type: "finishSpeech" }));
   assert.equal(g.s.phase, "courtDefendant");
-  assert.equal(g.s.deadline, f.now() + 20_000);
+  assert.equal(g.s.deadline, f.now() + DEFENDANT_MS);
   assert.equal(g.view("p0").speaker, "p2");
   g.action("p2", { type: "finishSpeech" });
   assert.equal(g.s.phase, "courtVote");
   assert.equal(g.s.deadline, f.now() + VOTE_MS);
   assert.equal(g.view("p2").canFinishSpeech, false);
 
-  const timeout = fixture(5, { seconds: 20 });
-  timeout.advance(20_000);
+  const timeout = fixture(5);
+  timeout.advance(PROSECUTION_MS);
   assert.equal(timeout.g.s.phase, "courtDefense");
-  timeout.advance(20_000);
+  timeout.advance(DEFENSE_MS);
   assert.equal(timeout.g.s.phase, "courtDefendant");
   assert.equal(timeout.g.view("p0").surpriseRevealed, true);
-  timeout.advance(20_000);
+  timeout.advance(DEFENDANT_MS);
   assert.equal(timeout.g.s.phase, "courtVote");
   assert.equal(timeout.g.s.deadline, timeout.now() + VOTE_MS);
   timeout.move(VOTE_MS);
@@ -216,6 +222,20 @@ test("court speaking phases are separately timed, current speaker can finish ear
   assert.equal(timeout.g.s.tie, true);
   assert.equal(timeout.g.s.verdict, "innocent");
   assert.deepEqual(timeout.g.s.counts, { guilty: 0, innocent: 0 });
+
+  const custom = fixture(5, {
+    courtProsecutionSeconds: 12,
+    courtDefenseSeconds: 14,
+    courtDefendantSeconds: 16,
+    courtVoteSeconds: 18,
+  });
+  assert.equal(custom.g.s.deadline, custom.now() + 12_000);
+  custom.g.action("p0", { type: "finishSpeech" });
+  assert.equal(custom.g.s.deadline, custom.now() + 14_000);
+  custom.g.action("p1", { type: "finishSpeech" });
+  assert.equal(custom.g.s.deadline, custom.now() + 16_000);
+  custom.g.action("p2", { type: "finishSpeech" });
+  assert.equal(custom.g.s.deadline, custom.now() + 18_000);
 });
 
 test("court publishes aggregate jury results only, has no individual juror scoring and handles ties", () => {
@@ -412,15 +432,24 @@ test("court completes unique winner scoring and Room privacy/pause recovery/stal
       joins.push(room.join("s" + (i + 2), { name: "P" + i }));
     const host = hostJoin;
     const ps = joins;
-    assert.throws(() =>
-      room.command(host.id, {
-        type: "start",
-        game: "court",
-        participants: ps.map((p) => p.id),
-        judge: null,
-        settings: { ...defaultSettings, rounds: 0, seconds: 30 },
-      }),
-    );
+    for (const settings of [
+      { ...defaultSettings, rounds: 0 },
+      { ...defaultSettings, rounds: 1, courtProsecutionSeconds: 9 },
+      { ...defaultSettings, rounds: 1, courtDefenseSeconds: 121 },
+      { ...defaultSettings, rounds: 1, courtDefendantSeconds: 9 },
+      { ...defaultSettings, rounds: 1, courtVoteSeconds: 4 },
+      { ...defaultSettings, rounds: 1, courtVoteSeconds: 121 },
+    ]) {
+      assert.throws(() =>
+        room.command(host.id, {
+          type: "start",
+          game: "court",
+          participants: ps.map((p) => p.id),
+          judge: null,
+          settings,
+        }),
+      );
+    }
     room.command(host.id, {
       type: "start",
       game: "court",

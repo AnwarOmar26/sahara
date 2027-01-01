@@ -105,6 +105,7 @@ export const phases: Record<string, string> = {
   courtDefendant: "كلمة المتهم",
   courtVote: "تصويت هيئة المحكمة",
   courtVerdict: "الحكم",
+  msgReady: "الجاهزية والشرح",
   msgClue: "كتابة التلاخيص السرّية",
   msgGuess: "التخمين والاعتراض",
   msgReveal: "كشف الرسالة",

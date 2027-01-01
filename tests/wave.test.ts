@@ -254,6 +254,45 @@ test("wave deadlines are enforced inside actions, guessing timer is optional, an
   assert.equal(none.g.s.roundPoints, 0);
 });
 
+test("wave expires before replacing a disconnected guide and bounds repeated reassignment extensions", () => {
+  // At/after the clue deadline, tick must advance the phase instead of
+  // replacing the guide and reviving the phase.
+  const expired = fixture(5, { seconds: 0 }, { p0: false });
+  expired.move(CLUE_MS);
+  assert.equal(expired.g.tick(), true);
+  assert.equal(expired.g.s.phase, "waveGuess");
+  assert.equal(expired.g.s.guide, "p0");
+  assert.equal(expired.g.s.deadline, null);
+
+  // Repeated disconnected-guide replacements may extend once, then the
+  // deadline is fixed and the phase ends on time.
+  const repeated = fixture(7, { seconds: 0 });
+  const start = repeated.now();
+  const initialDeadline = repeated.g.s.deadline;
+  assert.equal(initialDeadline, start + CLUE_MS);
+  repeated.setConnected("p0", false);
+  repeated.move(30_000);
+  assert.equal(repeated.g.tick(), true);
+  assert.equal(repeated.g.s.guide, "p2");
+  const extendedDeadline = repeated.now() + 20_000;
+  assert.equal(repeated.g.s.deadline, extendedDeadline);
+  assert.notEqual(extendedDeadline, initialDeadline);
+  repeated.move(10_000);
+  repeated.setConnected("p2", false);
+  assert.equal(repeated.g.tick(), true);
+  assert.equal(repeated.g.s.guide, "p4");
+  assert.equal(repeated.g.s.deadline, extendedDeadline);
+  repeated.move(5_000);
+  repeated.setConnected("p4", false);
+  assert.equal(repeated.g.tick(), true);
+  assert.equal(repeated.g.s.guide, "p6");
+  assert.equal(repeated.g.s.deadline, extendedDeadline);
+  repeated.move(5_000);
+  assert.equal(repeated.g.tick(), true);
+  assert.equal(repeated.g.s.phase, "waveGuess");
+  assert.equal(repeated.g.s.deadline, null);
+});
+
 test("wave rotates guides for odd teams, supports ties/overtime and rewards the winning team once", () => {
   const f = fixture(5, { rounds: 2, seconds: 20 });
   playRound(f, 0);

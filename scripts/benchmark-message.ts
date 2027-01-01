@@ -508,10 +508,29 @@ export async function runMessageOnce(
         () =>
           !!trackers[0].state?.match &&
           trackers[0].state.match.id !== previousMatch &&
+          ["msgReady", "msgClue"].includes(
+            trackers[0].state.game?.phase,
+          ),
+        "new match ready phase",
+      );
+      const matchId = trackers[0].state.match.id;
+      if (trackers[0].state.game?.phase === "msgReady") {
+        const skip = await command(host, {
+          type: "skipReady",
+          matchId,
+          key: trackers[0].state.key,
+        });
+        if (skip.outcome !== "accepted")
+          throw new Error(
+            `skipReady failed: ${skip.error || skip.outcome}`,
+          );
+      }
+      await waitFor(
+        () =>
+          trackers[0].state?.match?.id === matchId &&
           trackers[0].state.game?.phase === "msgClue",
         "new match clue phase",
       );
-      const matchId = trackers[0].state.match.id;
       let guard = 0;
       while (guard++ < 60) {
         const hostState = trackers[0].state;
@@ -615,7 +634,6 @@ export async function runMessageOnce(
             continue;
           }
           const guesserState = trackers[guesserIndex].state;
-          const oldKey = guesserState.key;
           const activeSequence = activeCorrect
             ? actual
             : [actual[1], actual[0], actual[2]];
@@ -643,11 +661,7 @@ export async function runMessageOnce(
             () => {
               for (let i = 0; i < players; i++) {
                 const s = trackers[i].state;
-                if (
-                  s?.game?.canIntercept &&
-                  s.game.activeGuessSubmitted &&
-                  s.key !== oldKey
-                )
+                if (s?.game?.canIntercept && s.game.activeGuessSubmitted)
                   return true;
               }
               return trackers[0].state?.game?.phase === "msgReveal";
