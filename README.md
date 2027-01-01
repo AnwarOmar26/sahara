@@ -29,11 +29,11 @@ In **مين اللاعب؟**, clubs appear one at a time. A player can spend poi
 | مين اللاعب؟ · Guess the Footballer | Identify a player from dated career clues, individually or in teams. |
 | غمزة · Wink | One hidden killer winks; victims report after five seconds and innocents accuse in double or individual mode. |
 | مرّقها! · Hot Potato | Pass the bomb after completing a quick procedural challenge; its fuse is hidden and every boom costs a life. |
-| عَ نفس الموجة · On the Same Wave | Guide your team to a hidden point on a spectrum between two words; closer guesses score more. |
-| ضحّكني · Make Me Laugh | Write anonymous funny answers, then vote in head-to-head knockout duels until one joke wins the round. |
-| المحكمة · The Court | Argue a case with rotating judge, lawyers, defendant and jury roles; the jury votes guilty or innocent. |
+| عَ نفس الموجة · On the Same Wave | Guide your team to a hidden number from 1 to 10 between two words; guesses score 4/3/2/1/0 by distance. |
+| ضحّكني · Make Me Laugh | Write anonymous funny answers, then vote in head-to-head knockout duels with rewards for correct votes and matchup wins. |
+| المحكمة · The Court | Prosecution, defense, defendant and jury argue timed phases with surprise evidence; the jury's aggregate verdict is guilty or innocent. |
 | الرسالة السرّية · Secret Message | A sender privately sees a keyword and gives a two-word clue; teammates decode it while rivals try to intercept. |
-| المهمّة السرّية · Secret Mission | Everyone receives a private timed social mission; complete it discreetly before time runs out and missions are revealed. |
+| المهمّة السرّية · Secret Mission | Everyone receives a private timed social mission; claim completion and let the group confirm or challenge it to earn points. |
 
 Each game has its own scoring rules. Every winner earns one session point when a match finishes, including each member of a winning team. Cancelled matches award no points.
 
