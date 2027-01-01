@@ -1,5 +1,33 @@
 # Local performance baseline
 
+## Hot Potato interactive real-time workload (2027-01-01)
+
+Measured with the new real-time harness: [scripts/benchmark-hotpotato.ts](scripts/benchmark-hotpotato.ts) (`npm run benchmark:hotpotato -- ...`) on Windows Node **26.13.0**. Each condition starts a fresh child server via [scripts/benchmark-server.ts](scripts/benchmark-server.ts) with an in-memory SQLite store and connects simulated Socket.IO clients over loopback WebSocket. Simulated clients solve **public** Hot Potato challenge payloads (no answer keys) and send real `answer`/`next`/`finish` commands; the server uses real wall-clock timers. Clients do not render a browser; CPU is child `process.cpuUsage()` delta divided by elapsed wall time as percent of one core, peak RSS is sampled child RSS, bandwidth is actual server TCP `bytesWritten`/`bytesRead` divided by elapsed time (decimal kB/s), and p50/p95 are accepted-command round-trip latencies. One run per condition was executed because complete matches use real 8–18s hidden fuses; these are single-run observations, not three-run medians or hosting capacity guarantees. Raw reports are ignored at `output/benchmarks/hotpotato-complete-6-10.json`, `output/benchmarks/hotpotato-complete-20.json` and `output/benchmarks/hotpotato-sustained.json`.
+
+**Complete matches (lives 1, normal difficulty, fast fuse, real-time to last survivor; host skips boom):**
+
+| Players | Seconds | CPU % | Peak RSS MiB | p50 ms | p95 ms | Out kB/s | TCP bytes out | Accepted | Rejected | Timeouts | Transport errors |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 6 | 50.0 | 2.09 | 98.6 | 2.104 | 2.837 | 16.03 | 801,175 | 151 | 0 | 0 | 0 |
+| 10 | 96.4 | 2.34 | 107.0 | 1.781 | 2.477 | 26.68 | 2,571,238 | 286 | 0 | 0 | 0 |
+| 20 | 194.9 | 2.54 | 106.7 | 1.459 | 2.238 | 57.72 | 11,249,709 | 594 | 0 | 0 | 0 |
+
+All three complete matches reached the final winner with zero rejected commands, timeouts or transport errors; 146/277/575 accepted answers and all 15 challenge types were exercised in each match.
+
+**Sustained real-time window (30s, lives 3, normal difficulty, fast fuse, active solving; stopped intentionally without completing the match):**
+
+| Players | Seconds | CPU % | Peak RSS MiB | p50 ms | p95 ms | Out kB/s | TCP bytes out | Accepted | Rejected | Timeouts | Transport errors |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 6 | 30.0 | 2.29 | 104.8 | 2.133 | 2.734 | 15.90 | 476,977 | 95 | 0 | 0 | 0 |
+| 10 | 30.0 | 1.56 | 105.2 | 1.938 | 2.481 | 26.37 | 791,469 | 94 | 0 | 0 | 0 |
+| 20 | 30.0 | 2.61 | 108.6 | 1.624 | 2.473 | 50.54 | 1,516,404 | 89 | 0 | 0 | 0 |
+
+Sustained clients sent 93/91/86 accepted answers and exercised all 15 types with zero rejected commands, timeouts or transport errors. Outbound traffic is bounded by revisioned view patches and exists only on real state changes (commands and discrete tick transitions); CSS animations run locally and never trigger server broadcasts. Numbers are loopback measurements without browser rendering, TLS, TCP/IP framing overhead, proxy or mobile-network latency.
+
+**Accelerated verification (not network performance):** `tests/hotpotato.test.ts` includes **4,050 deterministic seeded generator samples** and complete matches under a mocked engine clock (completing in milliseconds); `scripts/content-simulation.ts` runs another **4,500 deterministic generator samples**. These accelerated checks verify correctness/unambiguity/privacy and are deliberately excluded from the CPU/RSS/latency/bandwidth table above.
+
+**Comparison with Codex's previous Hot Potato measurements:** no prior Hot Potato performance report or raw measurement was found in the repository, `output/`, or documentation (only the earlier content-simulation type-draw result and the pre-Phase-B verbal/manual implementation). A numeric before/after comparison is therefore unavailable; the old implementation also had different gameplay/network behavior, so it would not be a like-for-like baseline.
+
 ## Phase 3C local cloud-mode checks
 
 An isolated Node 26.13.0 server with production-only dependencies ran separately from simulated Socket.IO clients on Windows loopback. Each fresh session used HTTP creation and cookie admission with an explicit test Host and Origin, WebSocket transport and revisioned views. Each Quick round spread one answer per player over two seconds, with one correct player. The host advanced after reveal. Each group ran once with a 320 MiB V8 old-space limit.

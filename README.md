@@ -28,7 +28,7 @@ In **مين اللاعب؟**, clubs appear one at a time. A player can spend poi
 | حطّ مصرياتك · Place Your Coins | Estimate a number and wager virtual coins on the closest answer. |
 | مين اللاعب؟ · Guess the Footballer | Identify a player from dated career clues, individually or in teams. |
 | غمزة · Wink | One hidden killer winks; victims report after five seconds and innocents accuse in double or individual mode. |
-| مرّقها! · Hot Potato | Pass the bomb after completing a quick procedural challenge; its fuse is hidden and every boom costs a life. |
+| مرّقها! · Hot Potato | Solve one of 15 interactive puzzles to auto-pass the hidden-fuse bomb; wrong answers briefly lock you, fair server-chosen recipients, 1–3 lives. |
 | عَ نفس الموجة · On the Same Wave | Guide your team to a hidden number from 1 to 10 between two words; guesses score 4/3/2/1/0 by distance. |
 | ضحّكني · Make Me Laugh | Write anonymous funny answers, then vote in head-to-head knockout duels with rewards for correct votes and matchup wins. |
 | المحكمة · The Court | Prosecution, defense, defendant and jury argue timed phases with surprise evidence; the jury's aggregate verdict is guilty or innocent. |
