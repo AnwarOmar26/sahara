@@ -9,8 +9,8 @@ Do not touch `main`/`v0.1.0`; work only on `dev`, preserve existing games and in
 2. **مرّقها! (`hotpotato`)** — 3–20; hidden bomb timer, 15 procedural challenge types, lives, server validation. — **done** (this commit)
 3. **عَ نفس الموجة (`wave`)** — 4–20; two teams, spectrum pairs (150+). — **done** (this commit)
 4. **ضحّكني (`laugh`)** — 3–20; prompts (250+), anonymous answers, head-to-head voting. — **done** (this commit)
-5. **المحكمة (`court`)** — 5–20; roles, cases (150+ with 2+ coherent evidence), jury voting. — next
-6. **الرسالة السرّية (`message`)** — 4–20; two teams, 500+ private keywords, interception game.
+5. **المحكمة (`court`)** — 5–20; roles, cases (150+ with 2+ coherent evidence), jury voting. — **done** (this commit)
+6. **الرسالة السرّية (`message`)** — 4–20; two teams, 500+ private keywords, interception game. — next
 7. **المهمّة السرّية (`mission`)** — 4–20; private missions (200+), timed standalone social activity.
 
 ## Completed this session
@@ -44,9 +44,17 @@ Do not touch `main`/`v0.1.0`; work only on `dev`, preserve existing games and in
 - Tests: `tests/laugh.test.ts` 5/5 passing (validation/privacy/write, 3-player bracket/bye/author exclusion/anonymity/finish, timeouts/zero-one answers/tie-break, 4-player bracket multi-matchup/ties, settings + Room pause-recovery/anonymity/stale votes/final reward). Browser suite extended with 5-phone laugh flow (write, full 5-answer bracket voting, result bars, round reveal with 5 answers, cancel) — 8/8 scenarios passing.
 - Screenshots (ignored `output/overnight/laugh/`): write at 360×800, 390×844, 430×932 dark/light; vote + reveal at 390×844 dark/light; desktop `/display` 1440×900 dark/light. Capture reported `errors []`.
 
+### المحكمة (`court`)
+
+- Engine `server/games/court.ts`: 5–20 players; cases draw without repeat per match/session; rotating roles each round — judge, prosecutor, defense, defendant, and jury (remaining players, ≥1); argument phase 10–120s (Lobby default 45), vote phase 25s; judge-only `openVote` (host has no privilege if not judge); jury-only secret vote guilty/innocent with all-voted early resolve and timeout resolve; tie or zero votes → innocent (benefit of doubt); scoring: guilty = prosecutor +2 and guilty jurors +1; innocent = defense +2, defendant +1, innocent jurors +1; host-only next; final highest score or host-resolved score tie; vote choices hidden from all views until `courtVerdict`; roles/case/evidence public; display view sends no votes/verdict during voting.
+- Content: `data/court-cases.json` **155** original Arabic cases with **315 evidence lines** (all ≥2 evidence per case, coherent/related to charge, unique ids/titles, no CJK/placeholders). Validation report: 0 errors / 0 warnings. Simulation `20 matches × 8 rounds = 160 draws` from 155: 155 unique, 5 repeats only after pool exhaustion, **0 immediate repeats**, renewal works.
+- UI `client/games/CourtView.tsx` + CSS + `/art/court.svg` + lobby settings (rounds, argument seconds, role/verdict explanation) + catalog/room validation. Case/evidence card, role roster, private role hints, judge open-vote + juror secret vote controls, verdict bars/voter chips/awards/ScoreList, tie handling via App; RTL mobile-first.
+- Tests: `tests/court.test.ts` 5/5 passing (roles/case/privacy, guilty verdict/rotation, innocent/tie awards, timeouts/score tie/host decide, settings + Room secrecy/pause-recovery/stale/reward). Browser suite extended with 5-phone court flow (judge open vote, single juror secret vote, verdict/awards) — 8/8 scenarios passing.
+- Screenshots (ignored `output/overnight/court/`): open at 360×800, 390×844, 430×932 dark/light; vote + verdict at 390×844 dark/light; desktop `/display` 1440×900 dark/light. Capture reported `errors []`.
+
 ## Tests actually performed
 
-- `npm.cmd run check` passed: build + **192/192** server tests.
+- `npm.cmd run check` passed: build + **198/198** server tests.
 - `npm.cmd run test:browser` passed **8/8** scenarios.
 - `npm.cmd run validate:content` passed 0 errors / 0 warnings.
 - `git diff --check` passed.
@@ -55,13 +63,13 @@ Do not touch `main`/`v0.1.0`; work only on `dev`, preserve existing games and in
 ## Known issues / notes
 
 - New games must stay original, lightweight and offline; no external APIs or runtime AI.
-- Remaining content banks not created yet: court (150+ cases with 2+ coherent evidence), message (500+ keywords), mission (200+ missions).
+- Remaining content banks not created yet: message (500+ keywords), mission (200+ missions).
 - Production promotion requires explicit `/api/info` `sessionActive:false` gate.
 
 ## Release eligibility
 
-Wink, Hotpotato, Wave and Laugh are implemented/tested locally; full release gate pending after remaining games.
+Wink, Hotpotato, Wave, Laugh and Court are implemented/tested locally; full release gate pending after remaining games.
 
 ## Next action if interrupted
 
-Finish current game's engine/UI/tests/art/screenshots/docs, run checks, commit on `dev`, push `dev`, update this file, then continue with **المحكمة (`court`)**.
+Finish current game's engine/UI/tests/art/screenshots/docs, run checks, commit on `dev`, push `dev`, update this file, then continue with **الرسالة السرّية (`message`)**.

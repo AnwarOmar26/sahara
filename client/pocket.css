@@ -97,6 +97,7 @@ html[data-theme="dark"] {
   --pp-card-hotpotato: #ff7d5c;
   --pp-card-wave: #5bb8e8;
   --pp-card-laugh: #f5c84f;
+  --pp-card-court: #c3a4e8;
 }
 
 html[data-theme="light"] {
@@ -616,6 +617,7 @@ body {
 .app.pp .game-card[data-game="hotpotato"] { --card-bg: var(--pp-card-hotpotato); }
 .app.pp .game-card[data-game="wave"] { --card-bg: var(--pp-card-wave); }
 .app.pp .game-card[data-game="laugh"] { --card-bg: var(--pp-card-laugh); }
+.app.pp .game-card[data-game="court"] { --card-bg: var(--pp-card-court); }
 
 .app.pp .game-card:hover {
   border-color: transparent;
@@ -1963,6 +1965,259 @@ body {
 .app.pp .laugh-answer-row small {
   color: var(--pp-text-2);
   font-size: 12px;
+}
+
+.app.pp .court {
+  display: grid;
+  gap: 14px;
+}
+.app.pp .court-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.app.pp .court .pill {
+  background: var(--pp-surface-2);
+  color: var(--pp-text-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.app.pp .court-case {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.app.pp .court-case h2 {
+  color: var(--pp-text);
+  font-size: 21px;
+  line-height: 1.4;
+}
+.app.pp .court-charge {
+  color: var(--pp-text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.app.pp .court-evidence {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+.app.pp .court-evidence h3,
+.app.pp .court-roster h3,
+.app.pp .court-voters h3,
+.app.pp .court-awards h3 {
+  color: var(--pp-text-2);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.app.pp .court-evidence ol {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0 18px 0 0;
+  color: var(--pp-text);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.app.pp .court-evidence li::marker {
+  color: var(--pp-accent-text);
+  font-weight: 700;
+}
+.app.pp .court-roster {
+  display: grid;
+  gap: 10px;
+}
+.app.pp .court-role-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.app.pp .court-role-chip {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--pp-surface-2);
+}
+.app.pp .court-role-chip small {
+  color: var(--pp-text-2);
+  font-size: 11px;
+}
+.app.pp .court-role-chip b {
+  color: var(--pp-text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.app.pp .court-role-chip.own {
+  outline: 2px solid var(--pp-accent);
+}
+.app.pp .court-role-chip.role-judge {
+  box-shadow: inset 0 3px 0 #f5c84f;
+}
+.app.pp .court-role-chip.role-prosecutor {
+  box-shadow: inset 0 3px 0 #ef8178;
+}
+.app.pp .court-role-chip.role-defense {
+  box-shadow: inset 0 3px 0 #7fd2c2;
+}
+.app.pp .court-role-chip.role-defendant {
+  box-shadow: inset 0 3px 0 #c3a4e8;
+}
+.app.pp .court-jury-row {
+  display: grid;
+  gap: 6px;
+}
+.app.pp .court-jury-row small {
+  color: var(--pp-text-2);
+  font-size: 11px;
+}
+.app.pp .court-jury-chips,
+.app.pp .court-voter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.app.pp .court-jury-chips .juror {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--pp-surface-3);
+  color: var(--pp-text-2);
+  font-size: 12px;
+}
+.app.pp .court-jury-chips .juror.own {
+  background: var(--pp-accent);
+  color: #fffaf2;
+}
+.app.pp .court-myrole {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+}
+.app.pp .court-myrole h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--pp-accent-text);
+  font-size: 15px;
+}
+.app.pp .court-myrole p {
+  color: var(--pp-text);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.app.pp .court-actions {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.app.pp .court-actions p {
+  color: var(--pp-text);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.app.pp .court-actions p.muted,
+.app.pp .court .muted {
+  color: var(--pp-text-2);
+}
+.app.pp .court-vote-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.app.pp .court-vote-grid .button {
+  width: 100%;
+  gap: 6px;
+}
+.app.pp .court .success {
+  color: var(--pp-good-text);
+  font-weight: 600;
+}
+.app.pp .court-verdict h2 {
+  font-size: 30px;
+}
+.app.pp .court-vote-bars {
+  display: grid;
+  gap: 10px;
+}
+.app.pp .court-vote-bar {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface);
+}
+.app.pp .court-vote-bar > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--pp-text);
+  font-size: 14px;
+}
+.app.pp .court-vote-bar.won {
+  outline: 2px solid var(--pp-good-text);
+  background: var(--pp-surface-2);
+}
+.app.pp .court-vote-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--pp-surface-3);
+  overflow: hidden;
+}
+.app.pp .court-vote-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--pp-accent);
+}
+.app.pp .court-vote-bar.guilty .court-vote-track i {
+  background: #e9685c;
+}
+.app.pp .court-vote-bar.innocent .court-vote-track i {
+  background: #4fa88f;
+}
+.app.pp .court-voters,
+.app.pp .court-awards {
+  display: grid;
+  gap: 8px;
+}
+.app.pp .court-voter {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+  font-size: 12px;
+}
+.app.pp .court-voter.guilty {
+  box-shadow: inset 0 0 0 1px #e9685c;
+}
+.app.pp .court-voter.innocent {
+  box-shadow: inset 0 0 0 1px #4fa88f;
+}
+.app.pp .court-voter.none {
+  opacity: 0.65;
+}
+.app.pp .court-award {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--pp-surface-2);
+  color: var(--pp-text-2);
+  font-size: 13px;
+}
+.app.pp .court-award b {
+  color: var(--pp-accent-text);
+  font-size: 16px;
 }
 
 /* ==========================================================================

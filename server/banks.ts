@@ -225,6 +225,12 @@ export const spectrumBank: { id: string; left: string; right: string }[] =
   read("spectrum-bank.json");
 export const laughBank: { id: string; prompt: string }[] =
   read("laugh-prompts.json");
+export const courtBank: {
+  id: string;
+  title: string;
+  charge: string;
+  evidence: string[];
+}[] = read("court-cases.json");
 export const coinBank: {
   id: string;
   category: string;

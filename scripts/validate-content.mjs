@@ -9,6 +9,7 @@ import {
   bluffBank,
   careers,
   coinBank,
+  courtBank,
   curated,
   imported,
   original,
@@ -290,11 +291,48 @@ for (const item of laughBank) {
   if (item.prompt.length > 120) fail("laugh", item.id, "prompt too long");
 }
 
+// Court cases: 150+ unique Arabic cases, each with 2+ coherent, distinct evidence lines.
+uniqueBy("court", courtBank, (c) => c.id, "id");
+uniqueBy("court", courtBank, (c) => contentKey(c.title), "normalized title");
+if (courtBank.length < 150)
+  fail("court", "", `expected at least 150 court cases, got ${courtBank.length}`);
+const cjk = /[\u3000-\u9fff]/;
+for (const item of courtBank) {
+  for (const [label, value] of [
+    ["title", item.title],
+    ["charge", item.charge],
+  ]) {
+    if (!cleanText(value) || !isArabic(value))
+      fail("court", item.id, `missing/non-Arabic ${label}`);
+    if (cjk.test(String(value))) fail("court", item.id, `CJK text in ${label}`);
+    if (String(value).length > 90) fail("court", item.id, `${label} too long`);
+  }
+  if (!Array.isArray(item.evidence) || item.evidence.length < 2) {
+    fail("court", item.id, "fewer than two evidence lines");
+    continue;
+  }
+  uniqueBy(
+    "court/" + item.id,
+    item.evidence,
+    (e) => contentKey(e),
+    "evidence",
+  );
+  for (const line of item.evidence) {
+    if (!cleanText(line) || !isArabic(line))
+      fail("court", item.id, "missing/non-Arabic evidence");
+    if (cjk.test(String(line))) fail("court", item.id, "CJK text in evidence");
+    if (String(line).length < 12 || String(line).length > 140)
+      fail("court", item.id, `evidence length out of range: ${line}`);
+  }
+}
+
 const report = {
   counts: {
     hotpotatoChallengeTypes: hotpotatoTypes.length,
     waveSpectrumPairs: spectrumBank.length,
     laughPrompts: laughBank.length,
+    courtCases: courtBank.length,
+    courtEvidence: courtBank.reduce((n, c) => n + c.evidence.length, 0),
     quizCurated: curated.length,
     quizImported: imported.length,
     quizParty: partyQuiz.length,

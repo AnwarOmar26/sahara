@@ -78,14 +78,18 @@ export default function Lobby({
                 ? 30
                 : id === "laugh"
                   ? 40
-                  : 10,
+                  : id === "court"
+                    ? 45
+                    : 10,
       rounds: ["coins", "bluff"].includes(id)
         ? 5
         : id === "wave"
           ? 6
           : id === "laugh"
             ? 3
-            : 10,
+            : id === "court"
+              ? 5
+              : 10,
     });
   };
   const field = (key: string, label: string, min: number, max: number) => (
@@ -294,6 +298,21 @@ export default function Lobby({
             <details className="settings" open>
               <summary>إعدادات اللعبة</summary>
               <div className="settings-grid">
+                {selected === "court" && (
+                  <>
+                    {field("rounds", "عدد الجلسات (الجولات)", 1, 20)}
+                    {field("seconds", "وقت المرافعة (ثانية)", 10, 120)}
+                    <p className="muted">
+                      كل جلسة قضية جديدة مع أدلة واضحة. الأدوار بتدور بين
+                      اللاعبين: قاضٍ، محامي اتهام، محامي دفاع، متهم، والباقي
+                      هيئة محكمة. المحاميان والمتهم بيترافعوا بصوت عالي،
+                      القاضي بيفتح التصويت، وهيئة المحكمة بتصوّت بسرّية: مجرم
+                      ولا بريء؟ عند التعادل، الشك بيفيد المتهم فبيطلع بريء.
+                      المحامي الرابح بياخد نقطتين، والمتهم أو أعضاء الهيئة
+                      الرابحين بياخدوا نقاط حسب الحكم.
+                    </p>
+                  </>
+                )}
                 {selected === "laugh" && (
                   <>
                     {field("rounds", "عدد الجولات", 1, 20)}

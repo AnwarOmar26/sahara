@@ -487,6 +487,16 @@ export class Room {
           Number(settings.seconds) <= 120,
         "إعدادات ضحّكني مش صحيحة",
       );
+    if (data.game === "court")
+      requireThat(
+        Number.isInteger(Number(settings.rounds)) &&
+          Number(settings.rounds) >= 1 &&
+          Number(settings.rounds) <= 20 &&
+          Number.isInteger(Number(settings.seconds)) &&
+          Number(settings.seconds) >= 10 &&
+          Number(settings.seconds) <= 120,
+        "إعدادات المحكمة مش صحيحة",
+      );
     const ranges: Record<string, [number, number]> = {
       rounds: [1, 40],
       seconds: [3, 120],

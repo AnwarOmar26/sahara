@@ -169,6 +169,18 @@ export const catalog = [
     max: 20,
     judge: false,
   },
+  {
+    id: "court",
+    name: "المحكمة",
+    tag: "قضية وأدلة وهيئة محكمة",
+    description: "قاضي ومحاميان ومتهم وهيئة محكمة. اسمعوا الأدلة، ترافعوا، وبعدها هيئة المحكمة تصوّت: مجرم ولا بريء؟",
+    icon: "Gavel",
+    color: "#c3a4e8",
+    art: "/art/court.svg",
+    min: 5,
+    max: 20,
+    judge: false,
+  },
 ] as const;
 export type GameId = (typeof catalog)[number]["id"];
 export const needsJudge = (

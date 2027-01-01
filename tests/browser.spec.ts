@@ -350,6 +350,7 @@ test.describe.serial("phone browsers over the local server", () => {
       "مرّقها!",
       "عَ نفس الموجة",
       "ضحّكني",
+      "المحكمة",
     ]) {
       await host.getByRole("button", { name: game, exact: false }).click();
       if (game === "غمزة")
@@ -373,6 +374,12 @@ test.describe.serial("phone browsers over the local server", () => {
           .toHaveAttribute("src", "/art/laugh.svg");
         await expect(host.getByLabel("عدد الجولات")).toHaveValue("3");
         await expect(host.getByLabel("وقت كتابة الجواب (ثانية)")).toHaveValue("40");
+      }
+      if (game === "المحكمة") {
+        await expect(host.locator(".game-card[data-game='court'] .game-art"))
+          .toHaveAttribute("src", "/art/court.svg");
+        await expect(host.getByLabel("عدد الجلسات (الجولات)")).toHaveValue("5");
+        await expect(host.getByLabel("وقت المرافعة (ثانية)")).toHaveValue("45");
       }
       if (["أسرع إصبع", "مافيا", "تحدّي الثلاثين"].includes(game))
         await host
@@ -688,6 +695,64 @@ test.describe.serial("phone browsers over the local server", () => {
         await expect(host.locator(".laugh-answer-list")).toBeVisible();
         await expect(host.locator(".laugh-answer-row")).toHaveCount(5);
         await expect(host.locator(".laugh-answer-list")).toContainText("جواب تجربة");
+      }
+      if (game === "المحكمة") {
+        await expect(host.locator(".court-case")).toBeVisible();
+        await expect(host.locator(".court-evidence li")).toHaveCount(2);
+        await expect
+          .poll(async () => {
+            let count = 0;
+            for (const p of pages) {
+              if (
+                await p
+                  .getByRole("button", { name: "افتح تصويت هيئة المحكمة" })
+                  .isVisible()
+                  .catch(() => false)
+              )
+                count++;
+            }
+            return count;
+          })
+          .toBe(1);
+        let judgePage = pages[0];
+        for (const p of pages) {
+          if (
+            await p
+              .getByRole("button", { name: "افتح تصويت هيئة المحكمة" })
+              .isVisible()
+              .catch(() => false)
+          ) {
+            judgePage = p;
+            break;
+          }
+        }
+        await judgePage
+          .getByRole("button", { name: "افتح تصويت هيئة المحكمة" })
+          .click();
+        await expect
+          .poll(async () => {
+            let count = 0;
+            for (const p of pages) count += await p.locator(".court-vote-grid").count();
+            return count;
+          })
+          .toBe(1);
+        let jurorPage = pages[0];
+        for (const p of pages) {
+          if ((await p.locator(".court-vote-grid").count()) === 1) {
+            jurorPage = p;
+            break;
+          }
+        }
+        await expect(host.locator(".court-vote-grid")).toHaveCount(0);
+        await jurorPage.getByRole("button", { name: "مجرم" }).click();
+        await expect(host.locator(".court-verdict")).toBeVisible();
+        await expect(
+          host.locator(".court-verdict").getByRole("heading", { name: "مجرم!" }),
+        ).toBeVisible();
+        await expect(host.locator(".court-award").first()).toBeVisible();
+        await expect(
+          host.getByRole("button", { name: "الجلسة الجاية" }),
+        ).toBeVisible();
       }
       await cancel();
       if (game === "عَ نفس الموجة")
