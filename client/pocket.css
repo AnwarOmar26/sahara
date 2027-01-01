@@ -93,6 +93,7 @@ html[data-theme="dark"] {
   --pp-card-mafia: #b68bdd;
   --pp-card-thirty: #e7c477;
   --pp-card-quick: #b7d97d;
+  --pp-card-wink: #f3b36a;
 }
 
 html[data-theme="light"] {
@@ -608,6 +609,7 @@ body {
 .app.pp .game-card[data-game="mafia"] { --card-bg: var(--pp-card-mafia); }
 .app.pp .game-card[data-game="thirty"] { --card-bg: var(--pp-card-thirty); }
 .app.pp .game-card[data-game="quick"] { --card-bg: var(--pp-card-quick); }
+.app.pp .game-card[data-game="wink"] { --card-bg: var(--pp-card-wink); }
 
 .app.pp .game-card:hover {
   border-color: transparent;
@@ -1266,6 +1268,95 @@ body {
     top: 38px;
     width: min(42%, 240px);
   }
+}
+
+/* ==========================================================================
+   New social games
+   ========================================================================== */
+.app.pp .wink {
+  display: grid;
+  gap: 14px;
+}
+.app.pp .wink-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-start;
+}
+.app.pp .wink .pill {
+  background: var(--pp-surface-2);
+  color: var(--pp-text-2);
+}
+.app.pp .wink .pill.out {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+.app.pp .wink-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.app.pp .wink-players {
+  display: grid;
+  gap: 8px;
+}
+.app.pp .wink-players h3 {
+  color: var(--pp-text-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+.app.pp .wink-role {
+  padding: 14px;
+  background: var(--pp-surface);
+  border-radius: var(--pp-radius);
+}
+.app.pp .wink-role summary {
+  color: var(--pp-accent-text);
+  font-weight: 600;
+}
+.app.pp .wink-role h2,
+.app.pp .wink-role h3 {
+  margin: 8px 0 4px;
+  color: var(--pp-text);
+}
+.app.pp .wink-role p {
+  color: var(--pp-text-2);
+  font-size: 13px;
+}
+.app.pp .wink-confirm {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.app.pp .wink .success {
+  color: var(--pp-good-text);
+}
+.app.pp .wink-controls {
+  display: grid;
+  gap: 12px;
+}
+.app.pp .wink-controls .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.app.pp .wink-accuse-list {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  background: var(--pp-surface);
+  border-radius: var(--pp-radius);
+}
+.app.pp .wink-accuse-list h3 {
+  color: var(--pp-text);
+}
+.app.pp .wink-accuse-list .muted,
+.app.pp .wink .muted {
+  color: var(--pp-text-2);
+}
+.app.pp .wink .notice {
+  display: grid;
+  gap: 4px;
 }
 
 /* ==========================================================================

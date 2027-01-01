@@ -163,7 +163,7 @@ export default function Lobby({
             >
               <img
                 className="game-art"
-                src={`/art/${g.id}.webp`}
+                src={"art" in g && g.art ? g.art : `/art/${g.id}.webp`}
                 alt=""
                 aria-hidden="true"
                 width="320"
@@ -285,6 +285,50 @@ export default function Lobby({
             <details className="settings" open>
               <summary>إعدادات اللعبة</summary>
               <div className="settings-grid">
+                {selected === "wink" && (
+                  <>
+                    <label>
+                      طريقة الاتهام
+                      <select
+                        value={String(settings.winkAccusation)}
+                        onChange={(e) =>
+                          setSettings({
+                            ...settings,
+                            winkAccusation: e.target.value,
+                          })
+                        }
+                      >
+                        <option value="double">اتهام مزدوج — لاعبين يختاروا سوا</option>
+                        <option value="individual">اتهام فردي — لاعب واحد يختار</option>
+                      </select>
+                    </label>
+                    <label>
+                      وقّت الجولة
+                      <select
+                        value={Number(settings.winkTimer)}
+                        onChange={(e) =>
+                          setSettings({
+                            ...settings,
+                            winkTimer: Number(e.target.value),
+                          })
+                        }
+                      >
+                        <option value={0}>بدون وقّت</option>
+                        <option value={2}>دقيقتين</option>
+                        <option value={3}>٣ دقايق</option>
+                        <option value={5}>٥ دقايق</option>
+                      </select>
+                    </label>
+                    {toggle(
+                      "winkAccuseAfterFirst",
+                      "ما في اتهام قبل أول انقتالة",
+                    )}
+                    <p className="muted">
+                      القاتل بيغمز لواحد بهدوء. الضحية بتستنّى ٥ ثواني وبعدها
+                      بتكبس «انقتلت». البرّي اللي عارف مين القاتل بيعمل اتهام.
+                    </p>
+                  </>
+                )}
                 {selected === "career" && (
                   <>
                     <label>

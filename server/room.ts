@@ -449,6 +449,13 @@ export class Room {
     );
     if (data.game === "artist")
       requireThat(settings.artistMode === "classic" || settings.artistMode === "free");
+    if (data.game === "wink")
+      requireThat(
+        ["double", "individual"].includes(String(settings.winkAccusation)) &&
+          [0, 2, 3, 5].includes(Number(settings.winkTimer)) &&
+          typeof settings.winkAccuseAfterFirst === "boolean",
+        "إعدادات غمزة مش صحيحة",
+      );
     const ranges: Record<string, [number, number]> = {
       rounds: [1, 40],
       seconds: [3, 120],

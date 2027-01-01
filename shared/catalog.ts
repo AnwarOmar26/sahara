@@ -121,6 +121,18 @@ export const catalog = [
     max: 24,
     judge: false,
   },
+  {
+    id: "wink",
+    name: "غمزة",
+    tag: "غمزة وحدة بتقلب السهرة",
+    description: "القاتل بيغمز، الضحية بتنتظر ٥ ثواني وبتقول انقتلت. واحد منكم بس هو القاتل!",
+    icon: "Eye",
+    color: "#f3b36a",
+    art: "/art/wink.svg",
+    min: 4,
+    max: 20,
+    judge: false,
+  },
 ] as const;
 export type GameId = (typeof catalog)[number]["id"];
 export const needsJudge = (
@@ -144,6 +156,9 @@ export const CAREER_LEVEL_VALUES = [
 export const defaultSettings: Settings = {
   careerMode: "type",
   careerLevel: "mixed",
+  winkAccusation: "double",
+  winkTimer: 0,
+  winkAccuseAfterFirst: true,
   careerTeams: false,
   careerReverse: false,
   careerInterval: 5,

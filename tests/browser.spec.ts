@@ -346,8 +346,12 @@ test.describe.serial("phone browsers over the local server", () => {
       "برا السالفة",
       "مافيا",
       "تحدّي الثلاثين",
+      "غمزة",
     ]) {
       await host.getByRole("button", { name: game, exact: false }).click();
+      if (game === "غمزة")
+        await expect(host.locator(".game-card[data-game='wink'] .game-art"))
+          .toHaveAttribute("src", "/art/wink.svg");
       if (["أسرع إصبع", "مافيا", "تحدّي الثلاثين"].includes(game))
         await host
           .getByLabel("مين الحكم؟ (خارج المشاركين)")
@@ -459,6 +463,57 @@ test.describe.serial("phone browsers over the local server", () => {
         await expect(judge.locator(".match-heading")).toContainText("العرض 5");
         await pages[1].getByRole("button", { name: "مرّر" }).click();
         await expect(host.locator(".match-heading")).toContainText("العرض 5");
+      }
+      if (game === "غمزة") {
+        const roles = await Promise.all(
+          pages.map(async (p, i) => ({
+            page: p,
+            role: (await p.locator(".wink-role h2").textContent())?.trim(),
+            name: "رفيق " + (i + 1),
+          })),
+        );
+        const killer = roles.find((r) => r.role === "إنت القاتل")!;
+        expect(roles.filter((r) => r.role === "إنت القاتل")).toHaveLength(1);
+        expect(roles.filter((r) => r.role === "إنت برّي")).toHaveLength(4);
+        const innocents = roles.filter((r) => r.role === "إنت برّي");
+        await expect(
+          host.getByRole("heading", { name: "كل واحد يشوف دوره بهدوء" }),
+        ).toBeVisible();
+        for (const p of pages) {
+          await p.getByRole("button", { name: "فهمت دوري" }).click();
+        }
+        await expect(
+          host.getByRole("heading", { name: "القاتل عم يغمز بهدوء" }),
+        ).toBeVisible();
+        await expect(
+          host.getByRole("button", { name: "بدي اتّهم" }),
+        ).toBeDisabled();
+        await innocents[0].page
+          .getByRole("button", { name: "انقتلت" })
+          .click();
+        await expect(host.locator(".wink .pill.out")).toContainText("رفيق");
+        await expect(
+          innocents[1].page.getByRole("button", { name: "بدي اتّهم" }),
+        ).toBeEnabled();
+        await innocents[1].page
+          .getByRole("button", { name: "بدي اتّهم" })
+          .click();
+        await expect(
+          host.getByRole("heading", { name: /عم يتّهم/ }),
+        ).toBeVisible();
+        await innocents[2].page
+          .getByRole("button", { name: "انضم للاتهام" })
+          .click();
+        for (const accuser of innocents.slice(1, 3)) {
+          await accuser.page
+            .locator(".wink-accuse-list .options button")
+            .filter({ hasText: killer.name! })
+            .click();
+        }
+        await expect(
+          host.getByRole("heading", { name: "البرّاء ربحوا!" }),
+        ).toBeVisible();
+        await expect(host.locator(".answer-reveal")).toContainText("القاتل كان");
       }
       await cancel();
     }

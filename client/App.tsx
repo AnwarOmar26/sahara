@@ -16,6 +16,7 @@ import CloudEntry from "./CloudEntry";
 const QuizView = lazy(() => import("./games/QuizView"));
 const CareerView = lazy(() => import("./games/CareerView"));
 const CoinsView = lazy(() => import("./games/CoinsView"));
+const WinkView = lazy(() => import("./games/WinkView"));
 const Social = () => import("./games/SocialViews");
 const BluffView = lazy(() => Social().then((m) => ({ default: m.BluffView }))),
   BaraView = lazy(() => Social().then((m) => ({ default: m.BaraView }))),
@@ -417,6 +418,7 @@ export default function App() {
     telephone: TelephoneView,
     mafia: MafiaView,
     thirty: ThirtyView,
+    wink: WinkView,
   };
   const View = gameViews[current?.id || "quick"];
   const pocketScreen =
