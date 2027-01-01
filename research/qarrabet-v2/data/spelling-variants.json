@@ -1,0 +1,205 @@
+{
+ "id": "qarrabet-v2-spelling-variants",
+ "description": "Diagnostic canonical/variant spelling pairs from curated secrets; production resolves variants to canonical lexicon keys before embedding/ranking.",
+ "count": 33,
+ "pairs": [
+  {
+   "word": "أسد",
+   "variant": "اسد",
+   "rule": "alef_hamza",
+   "category": "animals"
+  },
+  {
+   "word": "أرنب",
+   "variant": "ارنب",
+   "rule": "alef_hamza",
+   "category": "animals"
+  },
+  {
+   "word": "أرز",
+   "variant": "ارز",
+   "rule": "alef_hamza",
+   "category": "food"
+  },
+  {
+   "word": "أنف",
+   "variant": "انف",
+   "rule": "alef_hamza",
+   "category": "body"
+  },
+  {
+   "word": "أذن",
+   "variant": "اذن",
+   "rule": "alef_hamza",
+   "category": "body"
+  },
+  {
+   "word": "أم",
+   "variant": "ام",
+   "rule": "alef_hamza",
+   "category": "people"
+  },
+  {
+   "word": "أب",
+   "variant": "اب",
+   "rule": "alef_hamza",
+   "category": "people"
+  },
+  {
+   "word": "أخ",
+   "variant": "اخ",
+   "rule": "alef_hamza",
+   "category": "people"
+  },
+  {
+   "word": "عاصفة",
+   "variant": "عاصفه",
+   "rule": "ta_marbuta",
+   "category": "nature"
+  },
+  {
+   "word": "غابة",
+   "variant": "غابه",
+   "rule": "ta_marbuta",
+   "category": "nature"
+  },
+  {
+   "word": "شجرة",
+   "variant": "شجره",
+   "rule": "ta_marbuta",
+   "category": "nature"
+  },
+  {
+   "word": "زهرة",
+   "variant": "زهره",
+   "rule": "ta_marbuta",
+   "category": "nature"
+  },
+  {
+   "word": "زرافة",
+   "variant": "زرافه",
+   "rule": "ta_marbuta",
+   "category": "animals"
+  },
+  {
+   "word": "دجاجة",
+   "variant": "دجاجه",
+   "rule": "ta_marbuta",
+   "category": "animals"
+  },
+  {
+   "word": "حمامة",
+   "variant": "حمامه",
+   "rule": "ta_marbuta",
+   "category": "animals"
+  },
+  {
+   "word": "سمكة",
+   "variant": "سمكه",
+   "rule": "ta_marbuta",
+   "category": "animals"
+  },
+  {
+   "word": "مستشفى",
+   "variant": "مستشفي",
+   "rule": "alef_maqsura",
+   "category": "body"
+  },
+  {
+   "word": "مقهى",
+   "variant": "مقهي",
+   "rule": "alef_maqsura",
+   "category": "places"
+  },
+  {
+   "word": "موسيقى",
+   "variant": "موسيقي",
+   "rule": "alef_maqsura",
+   "category": "hobbies"
+  },
+  {
+   "word": "وادي",
+   "variant": "وادى",
+   "rule": "ya",
+   "category": "nature"
+  },
+  {
+   "word": "شاي",
+   "variant": "شاى",
+   "rule": "ya",
+   "category": "food"
+  },
+  {
+   "word": "كرسي",
+   "variant": "كرسى",
+   "rule": "ya",
+   "category": "home"
+  },
+  {
+   "word": "تاكسي",
+   "variant": "تاكسى",
+   "rule": "ya",
+   "category": "travel"
+  },
+  {
+   "word": "جري",
+   "variant": "جرى",
+   "rule": "ya",
+   "category": "hobbies"
+  },
+  {
+   "word": "مشي",
+   "variant": "مشى",
+   "rule": "ya",
+   "category": "hobbies"
+  },
+  {
+   "word": "شمس",
+   "variant": "الشمس",
+   "rule": "article",
+   "category": "nature"
+  },
+  {
+   "word": "قمر",
+   "variant": "القمر",
+   "rule": "article",
+   "category": "nature"
+  },
+  {
+   "word": "نجم",
+   "variant": "النجم",
+   "rule": "article",
+   "category": "nature"
+  },
+  {
+   "word": "سماء",
+   "variant": "السماء",
+   "rule": "article",
+   "category": "nature"
+  },
+  {
+   "word": "سحاب",
+   "variant": "السحاب",
+   "rule": "article",
+   "category": "nature"
+  },
+  {
+   "word": "مطر",
+   "variant": "المطر",
+   "rule": "article",
+   "category": "nature"
+  },
+  {
+   "word": "ثلج",
+   "variant": "الثلج",
+   "rule": "article",
+   "category": "nature"
+  },
+  {
+   "word": "ريح",
+   "variant": "الريح",
+   "rule": "article",
+   "category": "nature"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "qarrabet-association-50",
+  "title": "Qarrabet gameplay association set (50 pairs, author-authored silver standard)",
+  "source": {
+    "authors": "Qarrabet Phase 1 research (author-authored, not a human-participant study)",
+    "license": "CC BY 4.0",
+    "note": "Ratings target gameplay association rather than strict synonymy: same-scene and common-sense links score high even when words are not synonyms. Use as a gameplay sanity check alongside the human-rated 70-pair benchmark."
+  },
+  "scale": {
+    "min": 0,
+    "max": 4,
+    "meaning": "0 unrelated, 1 weak/tangential, 2 moderate, 3 strong same-scene association, 4 near-synonym or direct equivalent"
+  },
+  "pairs": [
+    { "id": 1, "word1": "سعيد", "word2": "مسرور", "rating": 4 },
+    { "id": 2, "word1": "كبير", "word2": "ضخم", "rating": 4 },
+    { "id": 3, "word1": "جميل", "word2": "حسن", "rating": 4 },
+    { "id": 4, "word1": "طعام", "word2": "غذاء", "rating": 4 },
+    { "id": 5, "word1": "بيت", "word2": "منزل", "rating": 4 },
+    { "id": 6, "word1": "طريق", "word2": "سبيل", "rating": 4 },
+    { "id": 7, "word1": "صديق", "word2": "رفيق", "rating": 4 },
+    { "id": 8, "word1": "حزين", "word2": "كئيب", "rating": 4 },
+    { "id": 9, "word1": "قوي", "word2": "متين", "rating": 4 },
+    { "id": 10, "word1": "سيارة", "word2": "مركبة", "rating": 4 },
+
+    { "id": 11, "word1": "طبيب", "word2": "مستشفى", "rating": 3 },
+    { "id": 12, "word1": "كتاب", "word2": "مكتبة", "rating": 3 },
+    { "id": 13, "word1": "مطر", "word2": "مظلة", "rating": 3 },
+    { "id": 14, "word1": "قهوة", "word2": "فنجان", "rating": 3 },
+    { "id": 15, "word1": "شمس", "word2": "حرارة", "rating": 3 },
+    { "id": 16, "word1": "قمر", "word2": "نجوم", "rating": 3 },
+    { "id": 17, "word1": "بحر", "word2": "سمك", "rating": 3 },
+    { "id": 18, "word1": "مدرسة", "word2": "طالب", "rating": 3 },
+    { "id": 19, "word1": "ملعب", "word2": "كرة", "rating": 3 },
+    { "id": 20, "word1": "طائرة", "word2": "مطار", "rating": 3 },
+    { "id": 21, "word1": "قلم", "word2": "دفتر", "rating": 3 },
+    { "id": 22, "word1": "خبز", "word2": "فرن", "rating": 3 },
+
+    { "id": 23, "word1": "مطر", "word2": "نافذة", "rating": 2 },
+    { "id": 24, "word1": "قهوة", "word2": "صباح", "rating": 2 },
+    { "id": 25, "word1": "جبل", "word2": "صحراء", "rating": 2 },
+    { "id": 26, "word1": "قمر", "word2": "بحر", "rating": 2 },
+    { "id": 27, "word1": "سيارة", "word2": "سرعة", "rating": 2 },
+    { "id": 28, "word1": "طعام", "word2": "مطبخ", "rating": 2 },
+    { "id": 29, "word1": "هاتف", "word2": "إنترنت", "rating": 2 },
+    { "id": 30, "word1": "مدينة", "word2": "ضوضاء", "rating": 2 },
+    { "id": 31, "word1": "قلم", "word2": "مكتبة", "rating": 2 },
+    { "id": 32, "word1": "قهوة", "word2": "كتاب", "rating": 2 },
+
+    { "id": 33, "word1": "كتاب", "word2": "بحر", "rating": 1 },
+    { "id": 34, "word1": "قلم", "word2": "طبيب", "rating": 1 },
+    { "id": 35, "word1": "قمر", "word2": "قهوة", "rating": 1 },
+    { "id": 36, "word1": "جبل", "word2": "سيارة", "rating": 1 },
+    { "id": 37, "word1": "سمك", "word2": "مطر", "rating": 1 },
+    { "id": 38, "word1": "ملعب", "word2": "قهوة", "rating": 1 },
+    { "id": 39, "word1": "شمس", "word2": "مكتبة", "rating": 1 },
+    { "id": 40, "word1": "خبز", "word2": "ملعب", "rating": 1 },
+
+    { "id": 41, "word1": "كتاب", "word2": "سيارة", "rating": 0 },
+    { "id": 42, "word1": "جبل", "word2": "سمك", "rating": 0 },
+    { "id": 43, "word1": "قمر", "word2": "ملعقة", "rating": 0 },
+    { "id": 44, "word1": "طبيب", "word2": "طائرة", "rating": 0 },
+    { "id": 45, "word1": "قهوة", "word2": "جبل", "rating": 0 },
+    { "id": 46, "word1": "مطر", "word2": "مفتاح", "rating": 0 },
+    { "id": 47, "word1": "شمس", "word2": "حذاء", "rating": 0 },
+    { "id": 48, "word1": "خبز", "word2": "هاتف", "rating": 0 },
+    { "id": 49, "word1": "مدرسة", "word2": "بحر", "rating": 0 },
+    { "id": 50, "word1": "ملعب", "word2": "سمك", "rating": 0 }
+  ]
+}

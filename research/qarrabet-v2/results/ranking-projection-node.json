@@ -1,0 +1,264 @@
+{
+  "note": "Synthetic int8 dot+sort ranking measurement using the production algorithm shape; excludes lexicon JSON parsing, model loading and room persistence. Run on this local Windows machine with Node runtime; not a model-quality result.",
+  "environment": {
+    "node": "v26.13.0",
+    "platform": "win32",
+    "arch": "x64",
+    "logicalCpus": 16,
+    "cpuModel": "11th Gen Intel(R) Core(TM) i7-11850H @ 2.50GHz"
+  },
+  "rows": [
+    {
+      "words": 20030,
+      "dim": 128,
+      "rankComputeMs": 13.5,
+      "cpuUserMs": 16,
+      "cpuSystemMs": 0,
+      "rank1": 1,
+      "ranksLength": 20030
+    },
+    {
+      "words": 20030,
+      "dim": 256,
+      "rankComputeMs": 23.35,
+      "cpuUserMs": 31,
+      "cpuSystemMs": 0,
+      "rank1": 1,
+      "ranksLength": 20030
+    },
+    {
+      "words": 20030,
+      "dim": 300,
+      "rankComputeMs": 20.15,
+      "cpuUserMs": 16,
+      "cpuSystemMs": 0,
+      "rank1": 1,
+      "ranksLength": 20030
+    },
+    {
+      "words": 20030,
+      "dim": 384,
+      "rankComputeMs": 25.3,
+      "cpuUserMs": 15,
+      "cpuSystemMs": 0,
+      "rank1": 1,
+      "ranksLength": 20030
+    },
+    {
+      "words": 20030,
+      "dim": 556,
+      "rankComputeMs": 30.98,
+      "cpuUserMs": 31,
+      "cpuSystemMs": 15,
+      "rank1": 1,
+      "ranksLength": 20030
+    },
+    {
+      "words": 20030,
+      "dim": 768,
+      "rankComputeMs": 45.83,
+      "cpuUserMs": 47,
+      "cpuSystemMs": 0,
+      "rank1": 1,
+      "ranksLength": 20030
+    },
+    {
+      "words": 20030,
+      "dim": 1024,
+      "rankComputeMs": 62.64,
+      "cpuUserMs": 62,
+      "cpuSystemMs": 0,
+      "rank1": 1,
+      "ranksLength": 20030
+    },
+    {
+      "words": 50000,
+      "dim": 128,
+      "rankComputeMs": 39.94,
+      "cpuUserMs": 31,
+      "cpuSystemMs": 0,
+      "rank1": 1,
+      "ranksLength": 50000
+    },
+    {
+      "words": 50000,
+      "dim": 256,
+      "rankComputeMs": 44.46,
+      "cpuUserMs": 47,
+      "cpuSystemMs": 16,
+      "rank1": 1,
+      "ranksLength": 50000
+    },
+    {
+      "words": 50000,
+      "dim": 300,
+      "rankComputeMs": 56.63,
+      "cpuUserMs": 62,
+      "cpuSystemMs": 0,
+      "rank1": 1,
+      "ranksLength": 50000
+    },
+    {
+      "words": 50000,
+      "dim": 384,
+      "rankComputeMs": 53.34,
+      "cpuUserMs": 47,
+      "cpuSystemMs": 16,
+      "rank1": 1,
+      "ranksLength": 50000
+    },
+    {
+      "words": 50000,
+      "dim": 556,
+      "rankComputeMs": 74.64,
+      "cpuUserMs": 78,
+      "cpuSystemMs": 0,
+      "rank1": 1,
+      "ranksLength": 50000
+    },
+    {
+      "words": 50000,
+      "dim": 768,
+      "rankComputeMs": 113.65,
+      "cpuUserMs": 109,
+      "cpuSystemMs": 78,
+      "rank1": 1,
+      "ranksLength": 50000
+    },
+    {
+      "words": 50000,
+      "dim": 1024,
+      "rankComputeMs": 206.14,
+      "cpuUserMs": 203,
+      "cpuSystemMs": 0,
+      "rank1": 1,
+      "ranksLength": 50000
+    },
+    {
+      "words": 100000,
+      "dim": 128,
+      "rankComputeMs": 76.88,
+      "cpuUserMs": 93,
+      "cpuSystemMs": 0,
+      "rank1": 1,
+      "ranksLength": 100000
+    },
+    {
+      "words": 100000,
+      "dim": 256,
+      "rankComputeMs": 101.2,
+      "cpuUserMs": 125,
+      "cpuSystemMs": 31,
+      "rank1": 1,
+      "ranksLength": 100000
+    },
+    {
+      "words": 100000,
+      "dim": 300,
+      "rankComputeMs": 108.01,
+      "cpuUserMs": 109,
+      "cpuSystemMs": 0,
+      "rank1": 1,
+      "ranksLength": 100000
+    },
+    {
+      "words": 100000,
+      "dim": 384,
+      "rankComputeMs": 130.75,
+      "cpuUserMs": 125,
+      "cpuSystemMs": 0,
+      "rank1": 1,
+      "ranksLength": 100000
+    },
+    {
+      "words": 100000,
+      "dim": 556,
+      "rankComputeMs": 208.16,
+      "cpuUserMs": 187,
+      "cpuSystemMs": 16,
+      "rank1": 1,
+      "ranksLength": 100000
+    },
+    {
+      "words": 100000,
+      "dim": 768,
+      "rankComputeMs": 314.53,
+      "cpuUserMs": 313,
+      "cpuSystemMs": 0,
+      "rank1": 1,
+      "ranksLength": 100000
+    },
+    {
+      "words": 100000,
+      "dim": 1024,
+      "rankComputeMs": 362.4,
+      "cpuUserMs": 328,
+      "cpuSystemMs": 32,
+      "rank1": 1,
+      "ranksLength": 100000
+    },
+    {
+      "words": 200000,
+      "dim": 128,
+      "rankComputeMs": 148.54,
+      "cpuUserMs": 141,
+      "cpuSystemMs": 0,
+      "rank1": 1,
+      "ranksLength": 200000
+    },
+    {
+      "words": 200000,
+      "dim": 256,
+      "rankComputeMs": 248.95,
+      "cpuUserMs": 250,
+      "cpuSystemMs": 0,
+      "rank1": 1,
+      "ranksLength": 200000
+    },
+    {
+      "words": 200000,
+      "dim": 300,
+      "rankComputeMs": 249.19,
+      "cpuUserMs": 234,
+      "cpuSystemMs": 16,
+      "rank1": 1,
+      "ranksLength": 200000
+    },
+    {
+      "words": 200000,
+      "dim": 384,
+      "rankComputeMs": 420.69,
+      "cpuUserMs": 406,
+      "cpuSystemMs": 16,
+      "rank1": 1,
+      "ranksLength": 200000
+    },
+    {
+      "words": 200000,
+      "dim": 556,
+      "rankComputeMs": 521.16,
+      "cpuUserMs": 516,
+      "cpuSystemMs": 0,
+      "rank1": 1,
+      "ranksLength": 200000
+    },
+    {
+      "words": 200000,
+      "dim": 768,
+      "rankComputeMs": 474.51,
+      "cpuUserMs": 453,
+      "cpuSystemMs": 0,
+      "rank1": 1,
+      "ranksLength": 200000
+    },
+    {
+      "words": 200000,
+      "dim": 1024,
+      "rankComputeMs": 827,
+      "cpuUserMs": 797,
+      "cpuSystemMs": 31,
+      "rank1": 1,
+      "ranksLength": 200000
+    }
+  ]
+}

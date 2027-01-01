@@ -1,0 +1,80 @@
+{
+ "label": "hybrid_gate256int8_fasttext300int8_w50",
+ "note": "Raw variant sensitivity diagnostic; production resolves variants to canonical keys before embedding, so a transformer pipeline should canonicalize first.",
+ "pairs_total": 33,
+ "covered": 12,
+ "missing": 21,
+ "overall_mean_cosine": 0.7986,
+ "min_cosine": 0.5865,
+ "by_rule": {
+  "alef_hamza": {
+   "n": 6,
+   "mean_cosine": 0.8209,
+   "min": 0.6776
+  },
+  "alef_maqsura": {
+   "n": 2,
+   "mean_cosine": 0.8352,
+   "min": 0.7772
+  },
+  "ya": {
+   "n": 4,
+   "mean_cosine": 0.7468,
+   "min": 0.5865
+  }
+ },
+ "examples_lowest": [
+  {
+   "word": "جري",
+   "variant": "جرى",
+   "rule": "ya",
+   "cosine": 0.586459219455719
+  },
+  {
+   "word": "أذن",
+   "variant": "اذن",
+   "rule": "alef_hamza",
+   "cosine": 0.6775606870651245
+  },
+  {
+   "word": "وادي",
+   "variant": "وادى",
+   "rule": "ya",
+   "cosine": 0.7758328914642334
+  },
+  {
+   "word": "موسيقى",
+   "variant": "موسيقي",
+   "rule": "alef_maqsura",
+   "cosine": 0.7771737575531006
+  },
+  {
+   "word": "أرز",
+   "variant": "ارز",
+   "rule": "alef_hamza",
+   "cosine": 0.7965970635414124
+  }
+ ],
+ "missing_sample": [
+  {
+   "word": "أرنب",
+   "variant": "ارنب"
+  },
+  {
+   "word": "أنف",
+   "variant": "انف"
+  },
+  {
+   "word": "عاصفة",
+   "variant": "عاصفه"
+  },
+  {
+   "word": "غابة",
+   "variant": "غابه"
+  },
+  {
+   "word": "شجرة",
+   "variant": "شجره"
+  }
+ ]
+}

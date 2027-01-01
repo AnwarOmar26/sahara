@@ -1,0 +1,399 @@
+{
+ "note": "Exact storage bytes are formulas; runtime RSS and ranking-init latency are projections from the measured 20,030 x 300 production baseline, not measurements at larger N. Ranking cache assumes LRU 64; word-index overhead scales linearly from baseline.",
+ "recommended_hybrid_projections": [
+  {
+   "config": "gate_256d_int8 + fasttext_300d_int8",
+   "words": 20030,
+   "bytes_per_word": 564,
+   "raw_data_MiB": 10.77,
+   "lru64_ranking_cache_MiB": 4.89,
+   "estimated_runtime_lexicon_rss_delta_with_full_lru64_MiB": 29.66,
+   "estimated_total_with_100MiB_sahara_baseline_MiB": 129.66
+  },
+  {
+   "config": "gate_256d_int8 + fasttext_300d_int8",
+   "words": 50000,
+   "bytes_per_word": 564,
+   "raw_data_MiB": 26.89,
+   "lru64_ranking_cache_MiB": 12.21,
+   "estimated_runtime_lexicon_rss_delta_with_full_lru64_MiB": 74.03,
+   "estimated_total_with_100MiB_sahara_baseline_MiB": 174.03
+  },
+  {
+   "config": "gate_256d_int8 + fasttext_300d_int8",
+   "words": 100000,
+   "bytes_per_word": 564,
+   "raw_data_MiB": 53.79,
+   "lru64_ranking_cache_MiB": 24.41,
+   "estimated_runtime_lexicon_rss_delta_with_full_lru64_MiB": 148.07,
+   "estimated_total_with_100MiB_sahara_baseline_MiB": 248.07
+  },
+  {
+   "config": "gate_256d_int8 + fasttext_300d_int8",
+   "words": 200000,
+   "bytes_per_word": 564,
+   "raw_data_MiB": 107.57,
+   "lru64_ranking_cache_MiB": 48.83,
+   "estimated_runtime_lexicon_rss_delta_with_full_lru64_MiB": 296.14,
+   "estimated_total_with_100MiB_sahara_baseline_MiB": 396.14
+  }
+ ],
+ "baseline_measured": {
+  "words": 20030,
+  "dim": 300,
+  "data_files_B": 6506903,
+  "lazy_load_rss_delta_MiB": 20.2,
+  "ranking_init_ms_range": [
+   24.6,
+   44.6
+  ],
+  "lru64_ranking_cache_MiB": 4.89
+ },
+ "storage_measurements": {
+  "current_production_data": {
+   "lexicon_json_B": 417783,
+   "vectors_bin_B": 6009000,
+   "scales_bin_B": 80120,
+   "total_B": 6506903,
+   "total_MiB": 6.21
+  }
+ },
+ "projections": [
+  {
+   "words": 20030,
+   "dim": 128,
+   "raw_int8_plus_scale_B": 2643960,
+   "raw_int8_plus_scale_MiB": 2.52,
+   "raw_float32_MiB": 9.78,
+   "lru64_ranking_cache_MiB": 4.89,
+   "estimated_runtime_lexicon_rss_delta_MiB": 16.59,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 21.41,
+   "estimated_ranking_init_ms_range": [
+    13.32,
+    24.14
+   ]
+  },
+  {
+   "words": 20030,
+   "dim": 256,
+   "raw_int8_plus_scale_B": 5207800,
+   "raw_int8_plus_scale_MiB": 4.97,
+   "raw_float32_MiB": 19.56,
+   "lru64_ranking_cache_MiB": 4.89,
+   "estimated_runtime_lexicon_rss_delta_MiB": 19.04,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 23.85,
+   "estimated_ranking_init_ms_range": [
+    21.71,
+    39.37
+   ]
+  },
+  {
+   "words": 20030,
+   "dim": 300,
+   "raw_int8_plus_scale_B": 6089120,
+   "raw_int8_plus_scale_MiB": 5.81,
+   "raw_float32_MiB": 22.92,
+   "lru64_ranking_cache_MiB": 4.89,
+   "estimated_runtime_lexicon_rss_delta_MiB": 19.88,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 24.69,
+   "estimated_ranking_init_ms_range": [
+    24.6,
+    44.6
+   ]
+  },
+  {
+   "words": 20030,
+   "dim": 384,
+   "raw_int8_plus_scale_B": 7771640,
+   "raw_int8_plus_scale_MiB": 7.41,
+   "raw_float32_MiB": 29.34,
+   "lru64_ranking_cache_MiB": 4.89,
+   "estimated_runtime_lexicon_rss_delta_MiB": 21.48,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 26.3,
+   "estimated_ranking_init_ms_range": [
+    30.11,
+    54.59
+   ]
+  },
+  {
+   "words": 20030,
+   "dim": 768,
+   "raw_int8_plus_scale_B": 15463160,
+   "raw_int8_plus_scale_MiB": 14.75,
+   "raw_float32_MiB": 58.68,
+   "lru64_ranking_cache_MiB": 4.89,
+   "estimated_runtime_lexicon_rss_delta_MiB": 28.82,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 33.63,
+   "estimated_ranking_init_ms_range": [
+    55.3,
+    100.26
+   ]
+  },
+  {
+   "words": 20030,
+   "dim": 1024,
+   "raw_int8_plus_scale_B": 20590840,
+   "raw_int8_plus_scale_MiB": 19.64,
+   "raw_float32_MiB": 78.24,
+   "lru64_ranking_cache_MiB": 4.89,
+   "estimated_runtime_lexicon_rss_delta_MiB": 33.71,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 38.52,
+   "estimated_ranking_init_ms_range": [
+    72.09,
+    130.71
+   ]
+  },
+  {
+   "words": 50000,
+   "dim": 128,
+   "raw_int8_plus_scale_B": 6600000,
+   "raw_int8_plus_scale_MiB": 6.29,
+   "raw_float32_MiB": 24.41,
+   "lru64_ranking_cache_MiB": 12.21,
+   "estimated_runtime_lexicon_rss_delta_MiB": 41.42,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 53.44,
+   "estimated_ranking_init_ms_range": [
+    34.06,
+    61.75
+   ]
+  },
+  {
+   "words": 50000,
+   "dim": 256,
+   "raw_int8_plus_scale_B": 13000000,
+   "raw_int8_plus_scale_MiB": 12.4,
+   "raw_float32_MiB": 48.83,
+   "lru64_ranking_cache_MiB": 12.21,
+   "estimated_runtime_lexicon_rss_delta_MiB": 47.52,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 59.54,
+   "estimated_ranking_init_ms_range": [
+    55.02,
+    99.75
+   ]
+  },
+  {
+   "words": 50000,
+   "dim": 300,
+   "raw_int8_plus_scale_B": 15200000,
+   "raw_int8_plus_scale_MiB": 14.5,
+   "raw_float32_MiB": 57.22,
+   "lru64_ranking_cache_MiB": 12.21,
+   "estimated_runtime_lexicon_rss_delta_MiB": 49.62,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 61.64,
+   "estimated_ranking_init_ms_range": [
+    62.23,
+    112.82
+   ]
+  },
+  {
+   "words": 50000,
+   "dim": 384,
+   "raw_int8_plus_scale_B": 19400000,
+   "raw_int8_plus_scale_MiB": 18.5,
+   "raw_float32_MiB": 73.24,
+   "lru64_ranking_cache_MiB": 12.21,
+   "estimated_runtime_lexicon_rss_delta_MiB": 53.63,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 65.64,
+   "estimated_ranking_init_ms_range": [
+    75.98,
+    137.76
+   ]
+  },
+  {
+   "words": 50000,
+   "dim": 768,
+   "raw_int8_plus_scale_B": 38600000,
+   "raw_int8_plus_scale_MiB": 36.81,
+   "raw_float32_MiB": 146.48,
+   "lru64_ranking_cache_MiB": 12.21,
+   "estimated_runtime_lexicon_rss_delta_MiB": 71.94,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 83.95,
+   "estimated_ranking_init_ms_range": [
+    138.86,
+    251.76
+   ]
+  },
+  {
+   "words": 50000,
+   "dim": 1024,
+   "raw_int8_plus_scale_B": 51400000,
+   "raw_int8_plus_scale_MiB": 49.02,
+   "raw_float32_MiB": 195.31,
+   "lru64_ranking_cache_MiB": 12.21,
+   "estimated_runtime_lexicon_rss_delta_MiB": 84.14,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 96.16,
+   "estimated_ranking_init_ms_range": [
+    180.78,
+    327.76
+   ]
+  },
+  {
+   "words": 100000,
+   "dim": 128,
+   "raw_int8_plus_scale_B": 13200000,
+   "raw_int8_plus_scale_MiB": 12.59,
+   "raw_float32_MiB": 48.83,
+   "lru64_ranking_cache_MiB": 24.41,
+   "estimated_runtime_lexicon_rss_delta_MiB": 82.84,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 106.87,
+   "estimated_ranking_init_ms_range": [
+    69.76,
+    126.47
+   ]
+  },
+  {
+   "words": 100000,
+   "dim": 256,
+   "raw_int8_plus_scale_B": 26000000,
+   "raw_int8_plus_scale_MiB": 24.8,
+   "raw_float32_MiB": 97.66,
+   "lru64_ranking_cache_MiB": 24.41,
+   "estimated_runtime_lexicon_rss_delta_MiB": 95.04,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 119.08,
+   "estimated_ranking_init_ms_range": [
+    111.68,
+    202.48
+   ]
+  },
+  {
+   "words": 100000,
+   "dim": 300,
+   "raw_int8_plus_scale_B": 30400000,
+   "raw_int8_plus_scale_MiB": 28.99,
+   "raw_float32_MiB": 114.44,
+   "lru64_ranking_cache_MiB": 24.41,
+   "estimated_runtime_lexicon_rss_delta_MiB": 99.24,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 123.27,
+   "estimated_ranking_init_ms_range": [
+    126.09,
+    228.6
+   ]
+  },
+  {
+   "words": 100000,
+   "dim": 384,
+   "raw_int8_plus_scale_B": 38800000,
+   "raw_int8_plus_scale_MiB": 37.0,
+   "raw_float32_MiB": 146.48,
+   "lru64_ranking_cache_MiB": 24.41,
+   "estimated_runtime_lexicon_rss_delta_MiB": 107.25,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 131.28,
+   "estimated_ranking_init_ms_range": [
+    153.6,
+    278.48
+   ]
+  },
+  {
+   "words": 100000,
+   "dim": 768,
+   "raw_int8_plus_scale_B": 77200000,
+   "raw_int8_plus_scale_MiB": 73.62,
+   "raw_float32_MiB": 292.97,
+   "lru64_ranking_cache_MiB": 24.41,
+   "estimated_runtime_lexicon_rss_delta_MiB": 143.87,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 167.91,
+   "estimated_ranking_init_ms_range": [
+    279.36,
+    506.49
+   ]
+  },
+  {
+   "words": 100000,
+   "dim": 1024,
+   "raw_int8_plus_scale_B": 102800000,
+   "raw_int8_plus_scale_MiB": 98.04,
+   "raw_float32_MiB": 390.62,
+   "lru64_ranking_cache_MiB": 24.41,
+   "estimated_runtime_lexicon_rss_delta_MiB": 168.29,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 192.32,
+   "estimated_ranking_init_ms_range": [
+    363.21,
+    658.5
+   ]
+  },
+  {
+   "words": 200000,
+   "dim": 128,
+   "raw_int8_plus_scale_B": 26400000,
+   "raw_int8_plus_scale_MiB": 25.18,
+   "raw_float32_MiB": 97.66,
+   "lru64_ranking_cache_MiB": 48.83,
+   "estimated_runtime_lexicon_rss_delta_MiB": 165.68,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 213.74,
+   "estimated_ranking_init_ms_range": [
+    142.79,
+    258.89
+   ]
+  },
+  {
+   "words": 200000,
+   "dim": 256,
+   "raw_int8_plus_scale_B": 52000000,
+   "raw_int8_plus_scale_MiB": 49.59,
+   "raw_float32_MiB": 195.31,
+   "lru64_ranking_cache_MiB": 48.83,
+   "estimated_runtime_lexicon_rss_delta_MiB": 190.09,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 238.15,
+   "estimated_ranking_init_ms_range": [
+    226.64,
+    410.89
+   ]
+  },
+  {
+   "words": 200000,
+   "dim": 300,
+   "raw_int8_plus_scale_B": 60800000,
+   "raw_int8_plus_scale_MiB": 57.98,
+   "raw_float32_MiB": 228.88,
+   "lru64_ranking_cache_MiB": 48.83,
+   "estimated_runtime_lexicon_rss_delta_MiB": 198.48,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 246.55,
+   "estimated_ranking_init_ms_range": [
+    255.46,
+    463.15
+   ]
+  },
+  {
+   "words": 200000,
+   "dim": 384,
+   "raw_int8_plus_scale_B": 77600000,
+   "raw_int8_plus_scale_MiB": 74.01,
+   "raw_float32_MiB": 292.97,
+   "lru64_ranking_cache_MiB": 48.83,
+   "estimated_runtime_lexicon_rss_delta_MiB": 214.5,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 262.57,
+   "estimated_ranking_init_ms_range": [
+    310.48,
+    562.9
+   ]
+  },
+  {
+   "words": 200000,
+   "dim": 768,
+   "raw_int8_plus_scale_B": 154400000,
+   "raw_int8_plus_scale_MiB": 147.25,
+   "raw_float32_MiB": 585.94,
+   "lru64_ranking_cache_MiB": 48.83,
+   "estimated_runtime_lexicon_rss_delta_MiB": 287.75,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 335.81,
+   "estimated_ranking_init_ms_range": [
+    562.0,
+    1018.92
+   ]
+  },
+  {
+   "words": 200000,
+   "dim": 1024,
+   "raw_int8_plus_scale_B": 205600000,
+   "raw_int8_plus_scale_MiB": 196.08,
+   "raw_float32_MiB": 781.25,
+   "lru64_ranking_cache_MiB": 48.83,
+   "estimated_runtime_lexicon_rss_delta_MiB": 336.57,
+   "estimated_runtime_lexicon_rss_with_full_lru64_MiB": 384.64,
+   "estimated_ranking_init_ms_range": [
+    729.69,
+    1322.93
+   ]
+  }
+ ]
+}

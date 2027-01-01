@@ -1,0 +1,69 @@
+{
+ "label": "gate_arabert_v1-raw",
+ "note": "Raw variant sensitivity diagnostic; production resolves variants to canonical keys before embedding, so a transformer pipeline should canonicalize first.",
+ "pairs_total": 33,
+ "covered": 33,
+ "missing": 0,
+ "overall_mean_cosine": 0.8325,
+ "min_cosine": 0.4712,
+ "by_rule": {
+  "alef_hamza": {
+   "n": 8,
+   "mean_cosine": 0.9049,
+   "min": 0.8115
+  },
+  "alef_maqsura": {
+   "n": 3,
+   "mean_cosine": 0.739,
+   "min": 0.4738
+  },
+  "article": {
+   "n": 8,
+   "mean_cosine": 0.8831,
+   "min": 0.8339
+  },
+  "ta_marbuta": {
+   "n": 8,
+   "mean_cosine": 0.7643,
+   "min": 0.4712
+  },
+  "ya": {
+   "n": 6,
+   "mean_cosine": 0.806,
+   "min": 0.5346
+  }
+ },
+ "examples_lowest": [
+  {
+   "word": "حمامة",
+   "variant": "حمامه",
+   "rule": "ta_marbuta",
+   "cosine": 0.47115427255630493
+  },
+  {
+   "word": "مقهى",
+   "variant": "مقهي",
+   "rule": "alef_maqsura",
+   "cosine": 0.4738469123840332
+  },
+  {
+   "word": "جري",
+   "variant": "جرى",
+   "rule": "ya",
+   "cosine": 0.5345918536186218
+  },
+  {
+   "word": "غابة",
+   "variant": "غابه",
+   "rule": "ta_marbuta",
+   "cosine": 0.6152462363243103
+  },
+  {
+   "word": "شاي",
+   "variant": "شاى",
+   "rule": "ya",
+   "cosine": 0.6936767101287842
+  }
+ ],
+ "missing_sample": []
+}

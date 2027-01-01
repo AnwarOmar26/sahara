@@ -1,0 +1,601 @@
+{
+ "label": "gate_arabert_v1-full-raw+fasttext",
+ "transformer": "F:\\QarrabetV2\\embeddings\\gate_arabert_v1__full__raw.npz",
+ "baseline": "F:\\QarrabetV2\\embeddings\\fasttext_cc_int8.npz",
+ "vocab_file": "eval-vocabulary-8000.json",
+ "weights_definition": "hybrid_cos = w*unit_transformer_cos + (1-w)*unit_fasttext_cos; grid 0..1 inclusive",
+ "dev_selection_rule": "maximize mean(editorial-dev curated NDCG@4, editorial-dev vocab Recall@10, association-50-dev baseline-covered Spearman); no heldout used for selection",
+ "selected_weight_transformer": 0.5,
+ "selected_dev": {
+  "editorial_spearman": 0.6868,
+  "editorial_curated_ndcg4": 0.9037,
+  "editorial_curated_mrr": 0.934,
+  "editorial_vocab_recall10": 0.5,
+  "editorial_vocab_recall50": 0.7925,
+  "editorial_unrelated_top50_rate": 0.0,
+  "editorial_weak_top50_rate": 0.5849,
+  "assoc_spearman": 0.8816,
+  "assoc_strong_minus_zero": 0.409
+ },
+ "selected_heldout": {
+  "editorial_spearman": 0.6577,
+  "editorial_curated_ndcg4": 0.9024,
+  "editorial_curated_mrr": 0.9615,
+  "editorial_vocab_recall10": 0.4135,
+  "editorial_vocab_recall50": 0.7308,
+  "editorial_unrelated_top50_rate": 0.0,
+  "editorial_weak_top50_rate": 0.5192,
+  "human_spearman": 0.8619,
+  "human_pearson": 0.8575,
+  "human_strong_minus_zero": null
+ },
+ "grid": [
+  {
+   "weight_transformer": 0.0,
+   "dev_score": 0.6624,
+   "dev": {
+    "editorial_spearman": 0.6108,
+    "editorial_curated_ndcg4": 0.8905,
+    "editorial_curated_mrr": 0.9057,
+    "editorial_vocab_recall10": 0.3396,
+    "editorial_vocab_recall50": 0.6415,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.566,
+    "assoc_spearman": 0.7571,
+    "assoc_strong_minus_zero": 0.2581
+   },
+   "heldout": {
+    "editorial_spearman": 0.636,
+    "editorial_curated_ndcg4": 0.8852,
+    "editorial_curated_mrr": 0.9231,
+    "editorial_vocab_recall10": 0.3173,
+    "editorial_vocab_recall50": 0.6346,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.4808,
+    "human_spearman": 0.8115,
+    "human_pearson": 0.7968,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 0.05,
+   "dev_score": 0.687,
+   "dev": {
+    "editorial_spearman": 0.6252,
+    "editorial_curated_ndcg4": 0.8968,
+    "editorial_curated_mrr": 0.9151,
+    "editorial_vocab_recall10": 0.3868,
+    "editorial_vocab_recall50": 0.6604,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.6038,
+    "assoc_spearman": 0.7774,
+    "assoc_strong_minus_zero": 0.2731
+   },
+   "heldout": {
+    "editorial_spearman": 0.6453,
+    "editorial_curated_ndcg4": 0.8926,
+    "editorial_curated_mrr": 0.9327,
+    "editorial_vocab_recall10": 0.3269,
+    "editorial_vocab_recall50": 0.6538,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5,
+    "human_spearman": 0.8222,
+    "human_pearson": 0.8092,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 0.1,
+   "dev_score": 0.7053,
+   "dev": {
+    "editorial_spearman": 0.6393,
+    "editorial_curated_ndcg4": 0.9011,
+    "editorial_curated_mrr": 0.9151,
+    "editorial_vocab_recall10": 0.4057,
+    "editorial_vocab_recall50": 0.7075,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5849,
+    "assoc_spearman": 0.809,
+    "assoc_strong_minus_zero": 0.2882
+   },
+   "heldout": {
+    "editorial_spearman": 0.6526,
+    "editorial_curated_ndcg4": 0.8926,
+    "editorial_curated_mrr": 0.9327,
+    "editorial_vocab_recall10": 0.3365,
+    "editorial_vocab_recall50": 0.6731,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5385,
+    "human_spearman": 0.8311,
+    "human_pearson": 0.8201,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 0.15,
+   "dev_score": 0.7175,
+   "dev": {
+    "editorial_spearman": 0.6487,
+    "editorial_curated_ndcg4": 0.8993,
+    "editorial_curated_mrr": 0.9151,
+    "editorial_vocab_recall10": 0.4245,
+    "editorial_vocab_recall50": 0.7642,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5849,
+    "assoc_spearman": 0.8288,
+    "assoc_strong_minus_zero": 0.3033
+   },
+   "heldout": {
+    "editorial_spearman": 0.6555,
+    "editorial_curated_ndcg4": 0.8989,
+    "editorial_curated_mrr": 0.9423,
+    "editorial_vocab_recall10": 0.3462,
+    "editorial_vocab_recall50": 0.7019,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5385,
+    "human_spearman": 0.8376,
+    "human_pearson": 0.8295,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 0.2,
+   "dev_score": 0.7207,
+   "dev": {
+    "editorial_spearman": 0.6591,
+    "editorial_curated_ndcg4": 0.8979,
+    "editorial_curated_mrr": 0.9245,
+    "editorial_vocab_recall10": 0.434,
+    "editorial_vocab_recall50": 0.7642,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.6226,
+    "assoc_spearman": 0.8303,
+    "assoc_strong_minus_zero": 0.3184
+   },
+   "heldout": {
+    "editorial_spearman": 0.6628,
+    "editorial_curated_ndcg4": 0.9038,
+    "editorial_curated_mrr": 0.9519,
+    "editorial_vocab_recall10": 0.375,
+    "editorial_vocab_recall50": 0.7115,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5385,
+    "human_spearman": 0.8565,
+    "human_pearson": 0.8374,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 0.25,
+   "dev_score": 0.7327,
+   "dev": {
+    "editorial_spearman": 0.6672,
+    "editorial_curated_ndcg4": 0.8986,
+    "editorial_curated_mrr": 0.9245,
+    "editorial_vocab_recall10": 0.4434,
+    "editorial_vocab_recall50": 0.7642,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.6038,
+    "assoc_spearman": 0.8562,
+    "assoc_strong_minus_zero": 0.3335
+   },
+   "heldout": {
+    "editorial_spearman": 0.6661,
+    "editorial_curated_ndcg4": 0.9041,
+    "editorial_curated_mrr": 0.9615,
+    "editorial_vocab_recall10": 0.4038,
+    "editorial_vocab_recall50": 0.7019,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5577,
+    "human_spearman": 0.8609,
+    "human_pearson": 0.8439,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 0.3,
+   "dev_score": 0.7466,
+   "dev": {
+    "editorial_spearman": 0.674,
+    "editorial_curated_ndcg4": 0.9018,
+    "editorial_curated_mrr": 0.9245,
+    "editorial_vocab_recall10": 0.4717,
+    "editorial_vocab_recall50": 0.783,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.6226,
+    "assoc_spearman": 0.8664,
+    "assoc_strong_minus_zero": 0.3486
+   },
+   "heldout": {
+    "editorial_spearman": 0.6673,
+    "editorial_curated_ndcg4": 0.9077,
+    "editorial_curated_mrr": 0.9615,
+    "editorial_vocab_recall10": 0.4135,
+    "editorial_vocab_recall50": 0.7212,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5577,
+    "human_spearman": 0.8676,
+    "human_pearson": 0.8491,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 0.35,
+   "dev_score": 0.7519,
+   "dev": {
+    "editorial_spearman": 0.6783,
+    "editorial_curated_ndcg4": 0.8997,
+    "editorial_curated_mrr": 0.9245,
+    "editorial_vocab_recall10": 0.4811,
+    "editorial_vocab_recall50": 0.7925,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.6226,
+    "assoc_spearman": 0.8749,
+    "assoc_strong_minus_zero": 0.3637
+   },
+   "heldout": {
+    "editorial_spearman": 0.6679,
+    "editorial_curated_ndcg4": 0.9085,
+    "editorial_curated_mrr": 0.9615,
+    "editorial_vocab_recall10": 0.3942,
+    "editorial_vocab_recall50": 0.7308,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5577,
+    "human_spearman": 0.8692,
+    "human_pearson": 0.8529,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 0.4,
+   "dev_score": 0.7543,
+   "dev": {
+    "editorial_spearman": 0.6828,
+    "editorial_curated_ndcg4": 0.901,
+    "editorial_curated_mrr": 0.934,
+    "editorial_vocab_recall10": 0.4811,
+    "editorial_vocab_recall50": 0.7925,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.6038,
+    "assoc_spearman": 0.8809,
+    "assoc_strong_minus_zero": 0.3788
+   },
+   "heldout": {
+    "editorial_spearman": 0.6645,
+    "editorial_curated_ndcg4": 0.9114,
+    "editorial_curated_mrr": 0.9615,
+    "editorial_vocab_recall10": 0.4135,
+    "editorial_vocab_recall50": 0.7308,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5577,
+    "human_spearman": 0.8696,
+    "human_pearson": 0.8556,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 0.45,
+   "dev_score": 0.7577,
+   "dev": {
+    "editorial_spearman": 0.6846,
+    "editorial_curated_ndcg4": 0.9037,
+    "editorial_curated_mrr": 0.934,
+    "editorial_vocab_recall10": 0.4906,
+    "editorial_vocab_recall50": 0.783,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.6226,
+    "assoc_spearman": 0.8789,
+    "assoc_strong_minus_zero": 0.3939
+   },
+   "heldout": {
+    "editorial_spearman": 0.6631,
+    "editorial_curated_ndcg4": 0.9109,
+    "editorial_curated_mrr": 0.9712,
+    "editorial_vocab_recall10": 0.4135,
+    "editorial_vocab_recall50": 0.7308,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5385,
+    "human_spearman": 0.8631,
+    "human_pearson": 0.8571,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 0.5,
+   "dev_score": 0.7618,
+   "dev": {
+    "editorial_spearman": 0.6868,
+    "editorial_curated_ndcg4": 0.9037,
+    "editorial_curated_mrr": 0.934,
+    "editorial_vocab_recall10": 0.5,
+    "editorial_vocab_recall50": 0.7925,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5849,
+    "assoc_spearman": 0.8816,
+    "assoc_strong_minus_zero": 0.409
+   },
+   "heldout": {
+    "editorial_spearman": 0.6577,
+    "editorial_curated_ndcg4": 0.9024,
+    "editorial_curated_mrr": 0.9615,
+    "editorial_vocab_recall10": 0.4135,
+    "editorial_vocab_recall50": 0.7308,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5192,
+    "human_spearman": 0.8619,
+    "human_pearson": 0.8575,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 0.55,
+   "dev_score": 0.7601,
+   "dev": {
+    "editorial_spearman": 0.6866,
+    "editorial_curated_ndcg4": 0.8996,
+    "editorial_curated_mrr": 0.9245,
+    "editorial_vocab_recall10": 0.5,
+    "editorial_vocab_recall50": 0.8019,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5849,
+    "assoc_spearman": 0.8806,
+    "assoc_strong_minus_zero": 0.4241
+   },
+   "heldout": {
+    "editorial_spearman": 0.6517,
+    "editorial_curated_ndcg4": 0.9012,
+    "editorial_curated_mrr": 0.9519,
+    "editorial_vocab_recall10": 0.4135,
+    "editorial_vocab_recall50": 0.7308,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5192,
+    "human_spearman": 0.8605,
+    "human_pearson": 0.8571,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 0.6,
+   "dev_score": 0.7485,
+   "dev": {
+    "editorial_spearman": 0.6868,
+    "editorial_curated_ndcg4": 0.8961,
+    "editorial_curated_mrr": 0.9245,
+    "editorial_vocab_recall10": 0.4717,
+    "editorial_vocab_recall50": 0.7925,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5849,
+    "assoc_spearman": 0.8776,
+    "assoc_strong_minus_zero": 0.4391
+   },
+   "heldout": {
+    "editorial_spearman": 0.6476,
+    "editorial_curated_ndcg4": 0.9005,
+    "editorial_curated_mrr": 0.9519,
+    "editorial_vocab_recall10": 0.4038,
+    "editorial_vocab_recall50": 0.7019,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5192,
+    "human_spearman": 0.8575,
+    "human_pearson": 0.8558,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 0.65,
+   "dev_score": 0.759,
+   "dev": {
+    "editorial_spearman": 0.6867,
+    "editorial_curated_ndcg4": 0.8952,
+    "editorial_curated_mrr": 0.9245,
+    "editorial_vocab_recall10": 0.5,
+    "editorial_vocab_recall50": 0.7642,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5849,
+    "assoc_spearman": 0.8818,
+    "assoc_strong_minus_zero": 0.4542
+   },
+   "heldout": {
+    "editorial_spearman": 0.6354,
+    "editorial_curated_ndcg4": 0.9005,
+    "editorial_curated_mrr": 0.9519,
+    "editorial_vocab_recall10": 0.4038,
+    "editorial_vocab_recall50": 0.6635,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.4423,
+    "human_spearman": 0.8509,
+    "human_pearson": 0.8537,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 0.7,
+   "dev_score": 0.7556,
+   "dev": {
+    "editorial_spearman": 0.6852,
+    "editorial_curated_ndcg4": 0.8889,
+    "editorial_curated_mrr": 0.9245,
+    "editorial_vocab_recall10": 0.4906,
+    "editorial_vocab_recall50": 0.7642,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.566,
+    "assoc_spearman": 0.8872,
+    "assoc_strong_minus_zero": 0.4693
+   },
+   "heldout": {
+    "editorial_spearman": 0.6269,
+    "editorial_curated_ndcg4": 0.9012,
+    "editorial_curated_mrr": 0.9519,
+    "editorial_vocab_recall10": 0.3846,
+    "editorial_vocab_recall50": 0.6635,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.4038,
+    "human_spearman": 0.8496,
+    "human_pearson": 0.8509,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 0.75,
+   "dev_score": 0.7531,
+   "dev": {
+    "editorial_spearman": 0.6853,
+    "editorial_curated_ndcg4": 0.891,
+    "editorial_curated_mrr": 0.9245,
+    "editorial_vocab_recall10": 0.4811,
+    "editorial_vocab_recall50": 0.7547,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.566,
+    "assoc_spearman": 0.8872,
+    "assoc_strong_minus_zero": 0.4844
+   },
+   "heldout": {
+    "editorial_spearman": 0.6199,
+    "editorial_curated_ndcg4": 0.9005,
+    "editorial_curated_mrr": 0.9519,
+    "editorial_vocab_recall10": 0.3942,
+    "editorial_vocab_recall50": 0.6538,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.4038,
+    "human_spearman": 0.8406,
+    "human_pearson": 0.8476,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 0.8,
+   "dev_score": 0.7436,
+   "dev": {
+    "editorial_spearman": 0.6826,
+    "editorial_curated_ndcg4": 0.8941,
+    "editorial_curated_mrr": 0.9245,
+    "editorial_vocab_recall10": 0.4528,
+    "editorial_vocab_recall50": 0.7547,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5094,
+    "assoc_spearman": 0.884,
+    "assoc_strong_minus_zero": 0.4995
+   },
+   "heldout": {
+    "editorial_spearman": 0.6135,
+    "editorial_curated_ndcg4": 0.8987,
+    "editorial_curated_mrr": 0.9519,
+    "editorial_vocab_recall10": 0.3942,
+    "editorial_vocab_recall50": 0.6346,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.4038,
+    "human_spearman": 0.8328,
+    "human_pearson": 0.8438,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 0.85,
+   "dev_score": 0.7398,
+   "dev": {
+    "editorial_spearman": 0.681,
+    "editorial_curated_ndcg4": 0.8941,
+    "editorial_curated_mrr": 0.9245,
+    "editorial_vocab_recall10": 0.4434,
+    "editorial_vocab_recall50": 0.7453,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.5094,
+    "assoc_spearman": 0.8819,
+    "assoc_strong_minus_zero": 0.5146
+   },
+   "heldout": {
+    "editorial_spearman": 0.6057,
+    "editorial_curated_ndcg4": 0.8961,
+    "editorial_curated_mrr": 0.9519,
+    "editorial_vocab_recall10": 0.3846,
+    "editorial_vocab_recall50": 0.6346,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.3846,
+    "human_spearman": 0.8172,
+    "human_pearson": 0.8395,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 0.9,
+   "dev_score": 0.7277,
+   "dev": {
+    "editorial_spearman": 0.6783,
+    "editorial_curated_ndcg4": 0.8851,
+    "editorial_curated_mrr": 0.9151,
+    "editorial_vocab_recall10": 0.4151,
+    "editorial_vocab_recall50": 0.7547,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.4717,
+    "assoc_spearman": 0.8829,
+    "assoc_strong_minus_zero": 0.5297
+   },
+   "heldout": {
+    "editorial_spearman": 0.5975,
+    "editorial_curated_ndcg4": 0.8922,
+    "editorial_curated_mrr": 0.9519,
+    "editorial_vocab_recall10": 0.3846,
+    "editorial_vocab_recall50": 0.625,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.3846,
+    "human_spearman": 0.8116,
+    "human_pearson": 0.8349,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 0.95,
+   "dev_score": 0.7242,
+   "dev": {
+    "editorial_spearman": 0.6756,
+    "editorial_curated_ndcg4": 0.8868,
+    "editorial_curated_mrr": 0.9151,
+    "editorial_vocab_recall10": 0.4057,
+    "editorial_vocab_recall50": 0.7547,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.4528,
+    "assoc_spearman": 0.88,
+    "assoc_strong_minus_zero": 0.5448
+   },
+   "heldout": {
+    "editorial_spearman": 0.5889,
+    "editorial_curated_ndcg4": 0.894,
+    "editorial_curated_mrr": 0.9519,
+    "editorial_vocab_recall10": 0.3654,
+    "editorial_vocab_recall50": 0.5962,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.3654,
+    "human_spearman": 0.8032,
+    "human_pearson": 0.8299,
+    "human_strong_minus_zero": null
+   }
+  },
+  {
+   "weight_transformer": 1.0,
+   "dev_score": 0.7231,
+   "dev": {
+    "editorial_spearman": 0.6739,
+    "editorial_curated_ndcg4": 0.8876,
+    "editorial_curated_mrr": 0.9151,
+    "editorial_vocab_recall10": 0.4057,
+    "editorial_vocab_recall50": 0.7453,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.4151,
+    "assoc_spearman": 0.8761,
+    "assoc_strong_minus_zero": 0.5599
+   },
+   "heldout": {
+    "editorial_spearman": 0.5815,
+    "editorial_curated_ndcg4": 0.897,
+    "editorial_curated_mrr": 0.9615,
+    "editorial_vocab_recall10": 0.3558,
+    "editorial_vocab_recall50": 0.5769,
+    "editorial_unrelated_top50_rate": 0.0,
+    "editorial_weak_top50_rate": 0.3462,
+    "human_spearman": 0.7969,
+    "human_pearson": 0.8247,
+    "human_strong_minus_zero": null
+   }
+  }
+ ]
+}

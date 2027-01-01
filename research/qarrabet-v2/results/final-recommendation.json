@@ -1,0 +1,93 @@
+{
+  "id": "qarrabet-v2-recommendation",
+  "status": "research_only_pending_approval_not_integrated",
+  "decisionDate": "2027-01-02",
+  "recommended": {
+    "approach": "hybrid_transformer_plus_fasttext",
+    "transformer": {
+      "key": "gate_arabert_v1",
+      "repo": "Omartificial-Intelligence-Space/GATE-AraBert-v1",
+      "license": "Apache-2.0",
+      "inputMode": "raw single word (canonicalized by Qarrabet normalization before embedding)",
+      "nativeDim": 768,
+      "recommendedDim": 256,
+      "dimensionReduction": "Matryoshka prefix truncation to 256d + L2 renormalization",
+      "quantization": "symmetric per-vector INT8 with one float32 scale (260 B/word)"
+    },
+    "baseline": {
+      "key": "fasttext_cc_int8",
+      "license": "CC BY-SA 3.0 derived vectors (curated secrets CC BY 4.0)",
+      "dim": 300,
+      "quantization": "existing production INT8 + float32 scale (304 B/word)"
+    },
+    "similarity": "cosine(unit vectors): 0.5 * GATE_256d_int8 + 0.5 * FastText_300d_int8",
+    "weightSelection": "0.5 selected on dev sets only by evaluate_hybrid.py (grid 0..1 step 0.05; dev score mean editorial-dev curated NDCG@4, editorial-dev vocab Recall@10, association-50-dev Spearman)",
+    "dimSelection": "256d INT8 selected on dev only by compact hybrid dev score 0.7649 (128=0.7603, 384=0.7645, 768=0.7618); heldout only confirms",
+    "calibration": {
+      "name": "hybrid_min_z3",
+      "formula": "round_half_up(min(99*(1-q)^6, clamp(100/(1+exp(-(z-3.0)/0.9)),0,99))) for rank>=2, exact/rank1=100; clamp 0..99",
+      "selectionRule": "maximize editorial-dev high_positive_mean - weak_mean - zero_mean; heldout not used",
+      "runtimeStatus": "not applied; production still uses hybrid_min with prior center 2.4"
+    },
+    "storage": {
+      "bytesPerWord": 564,
+      "dataAt50kMiB": 26.89,
+      "dataAt100kMiB": 53.79,
+      "dataAt200kMiB": 107.57,
+      "estimatedTotalWith100MiBSaharaBaselineMiB": {"50000": 174.03, "100000": 248.07, "200000": 396.14},
+      "rankingInitMeasuredSyntheticNodeMs": {"20030": 30.98, "50000": 74.64, "100000": 208.16, "200000": 521.16}
+    }
+  },
+  "evidence": {
+    "baseline": {
+      "assoc50_spearman_cov": 0.7571,
+      "human70_spearman_cov": 0.8115,
+      "editorial_dev_ndcg4": 0.8905,
+      "editorial_heldout_ndcg4": 0.8852,
+      "editorial_dev_recall10": 0.3396,
+      "editorial_heldout_recall10": 0.3173
+    },
+    "gate_raw_768d": {
+      "assoc50_spearman_cov": 0.8761,
+      "human70_spearman_cov": 0.7969,
+      "editorial_dev_ndcg4": 0.8876,
+      "editorial_heldout_ndcg4": 0.897,
+      "editorial_dev_recall10": 0.4057,
+      "editorial_heldout_recall10": 0.3558
+    },
+    "hybrid_compact_256d_int8": {
+      "assoc50_spearman_cov": 0.8824,
+      "assoc50_pearson_cov": 0.8709,
+      "human70_spearman_cov": 0.866,
+      "human70_pearson_cov": 0.8594,
+      "editorial_dev_spearman": 0.6867,
+      "editorial_heldout_spearman": 0.6524,
+      "editorial_dev_ndcg4": 0.8934,
+      "editorial_heldout_ndcg4": 0.9037,
+      "editorial_dev_recall10": 0.5189,
+      "editorial_heldout_recall10": 0.4038,
+      "editorial_dev_mrr": 0.9245,
+      "editorial_heldout_mrr": 0.9615,
+      "editorial_dev_unrelated_top50": 0.0,
+      "ambiguous_ndcg4": 0.8901
+    },
+    "alternative_fallbacks": {
+      "compact_128d_int8": "436 B/word; assoc cov 0.8742, human cov 0.8424, dev NDCG 0.8973, heldout NDCG 0.9071, dev recall10 0.5094, heldout recall10 0.4135",
+      "keep_current_fasttext_baseline": "6.21 MiB data, no new model/licence/model dependency; lower dev/heldout quality vs hybrid on association/human/editorial retrieval",
+      "gate_with_neutral_template_arabiya": "screen/full dev selection favored raw; arabiya heldout human72 0.8339 > raw 0.7969 but dev composite lower (0.7101 vs 0.7231); not selected by dev rule"
+    }
+  },
+  "licensing": {
+    "productionRecommendationAllowed": true,
+    "gateLicense": "Apache-2.0 (attribution/license notice required; no copyleft for embeddings)",
+    "fasttextLicense": "CC BY-SA 3.0 derived vectors; curated secrets CC BY 4.0; keep existing data/qarrabet notices and share derived FastText data under same licence",
+    "excluded": "AraGemma (gated/unresolved Gemma base terms), Swan (weights/repo unavailable), AraVec (no explicit licence), undeclared-license Arabic-STS model; Qwen3/BGE not tested locally so no superiority claim"
+  },
+  "limitations": [
+    "Editorial 105-secret benchmark is not human evaluation; weak label contains secondary associations.",
+    "Human-70 primary comparisons use 54 baseline-covered pairs; full 70-pair transformer values reported separately.",
+    "Only baseline, two Model2Vec static models and GATE-AraBert-v1 (raw/templates) were locally benchmarked; Qwen3-0.6B/BGE-M3/ATM2/Arabic-MiniLM-L12 were not locally downloaded due ~0.25-0.32 MiB/s network and/or weight budget.",
+    "Storage/RSS projections beyond 20,030 words are estimates from measured baseline, not measured 50k-200k production runs; ranking init at larger N is synthetic JS measurement.",
+    "No production implementation/integration performed; waiting for approval."
+  ]
+}

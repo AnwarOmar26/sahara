@@ -1,0 +1,1644 @@
+{
+ "label": "triplet_distilled-screen-kalam",
+ "embeddings": "F:\\QarrabetV2\\embeddings\\triplet_distilled__screen__kalam.npz",
+ "dim": 256,
+ "texts_embedded": 1509,
+ "vocab_embedded": 1500,
+ "pairs": {
+  "assoc-50-dev": {
+   "all_available": {
+    "n_total": 50,
+    "n_covered": 50,
+    "coverage": 1.0,
+    "spearman": 0.3633,
+    "pearson": 0.3181,
+    "mean_cosine": 0.6386,
+    "mean_strong_ge3": 0.6863,
+    "mean_zero": 0.5945,
+    "mean_weak_0_to_1": 0.5907,
+    "strong_minus_zero": 0.0918,
+    "strong_minus_weak": 0.0956,
+    "auc_strong_vs_zero": 0.75,
+    "auc_strong_vs_weak": 0.7386
+   },
+   "baseline_covered": {
+    "n_total": 50,
+    "n_covered": 48,
+    "coverage": 0.96,
+    "spearman": 0.4943,
+    "pearson": 0.4935,
+    "mean_cosine": 0.6487,
+    "mean_strong_ge3": 0.7153,
+    "mean_zero": 0.5945,
+    "mean_weak_0_to_1": 0.5907,
+    "strong_minus_zero": 0.1207,
+    "strong_minus_weak": 0.1245,
+    "auc_strong_vs_zero": 0.82,
+    "auc_strong_vs_weak": 0.8063
+   }
+  },
+  "human-70-heldout": {
+   "all_available": {
+    "n_total": 70,
+    "n_covered": 70,
+    "coverage": 1.0,
+    "spearman": 0.4543,
+    "pearson": 0.3955,
+    "mean_cosine": 0.6005,
+    "mean_strong_ge3": 0.6893,
+    "mean_zero": null,
+    "mean_weak_0_to_1": 0.5461,
+    "strong_minus_zero": null,
+    "strong_minus_weak": 0.1432,
+    "auc_strong_vs_zero": null,
+    "auc_strong_vs_weak": 0.786
+   },
+   "baseline_covered": {
+    "n_total": 70,
+    "n_covered": 54,
+    "coverage": 0.7714,
+    "spearman": 0.5258,
+    "pearson": 0.4765,
+    "mean_cosine": 0.6056,
+    "mean_strong_ge3": 0.7252,
+    "mean_zero": null,
+    "mean_weak_0_to_1": 0.5454,
+    "strong_minus_zero": null,
+    "strong_minus_weak": 0.1797,
+    "auc_strong_vs_zero": null,
+    "auc_strong_vs_weak": 0.8588
+   }
+  }
+ },
+ "editorial": {
+  "vocab_embedded": 1500,
+  "dev": {
+   "secrets": 53,
+   "pairs": 212,
+   "spearman": 0.3041,
+   "pearson": 0.2587,
+   "label_mean_cosine": {
+    "synonym": 0.723,
+    "strong": 0.6383,
+    "conceptual": 0.637,
+    "weak": 0.6251,
+    "unrelated": 0.5389
+   },
+   "high_positive_mean": 0.6559,
+   "conceptual_mean": 0.637,
+   "weak_mean": 0.6251,
+   "unrelated_mean": 0.5389,
+   "high_positive_minus_unrelated": 0.117,
+   "auc_high_vs_weak": 0.5723,
+   "auc_high_vs_unrelated": 0.7351,
+   "curated_precision_at_2": 0.6415,
+   "curated_ndcg_at_4": 0.8178,
+   "curated_mrr_positive": 0.8616,
+   "curated_mean_strong_rank": 2.0943,
+   "curated_mean_unrelated_rank": 3.283,
+   "vocab_recall_at_10": 0.1887,
+   "vocab_recall_at_50": 0.3302,
+   "vocab_recall_at_100": 0.3962,
+   "vocab_mrr_positive": 0.1635,
+   "vocab_weak_top50_rate": 0.1509,
+   "vocab_unrelated_top50_rate": 0.0377,
+   "vocab_weak_mean_rank_pct": 0.2425,
+   "vocab_unrelated_mean_rank_pct": 0.4286,
+   "category_mean_curated_ndcg": {
+    "animals": 0.7978,
+    "body": 0.8358,
+    "clothes": 0.6623,
+    "feelings": 0.7875,
+    "food": 0.7421,
+    "hobbies": 0.8905,
+    "home": 0.8025,
+    "learning": 0.9794,
+    "nature": 0.7088,
+    "people": 0.7774,
+    "places": 0.8187,
+    "science": 0.8896,
+    "time": 0.8844,
+    "travel": 0.8323,
+    "work": 0.8088
+   },
+   "category_cosine": {
+    "animals": {
+     "conceptual": 0.4857,
+     "strong": 0.4042,
+     "synonym": 0.8432,
+     "unrelated": 0.456,
+     "weak": 0.4705
+    },
+    "body": {
+     "conceptual": 0.6437,
+     "strong": 0.6791,
+     "unrelated": 0.6393,
+     "weak": 0.6586
+    },
+    "clothes": {
+     "conceptual": 0.4838,
+     "strong": 0.438,
+     "unrelated": 0.4117,
+     "weak": 0.608
+    },
+    "feelings": {
+     "conceptual": 0.6121,
+     "synonym": 0.6073,
+     "unrelated": 0.5315,
+     "weak": 0.6357
+    },
+    "food": {
+     "conceptual": 0.6998,
+     "strong": 0.654,
+     "unrelated": 0.5361,
+     "weak": 0.5444
+    },
+    "hobbies": {
+     "conceptual": 0.6824,
+     "strong": 0.7092,
+     "unrelated": 0.5111,
+     "weak": 0.6264
+    },
+    "home": {
+     "conceptual": 0.7778,
+     "strong": 0.6328,
+     "unrelated": 0.6291,
+     "weak": 0.6688
+    },
+    "learning": {
+     "conceptual": 0.6928,
+     "strong": 0.7684,
+     "synonym": 0.8091,
+     "unrelated": 0.5283,
+     "weak": 0.6609
+    },
+    "nature": {
+     "conceptual": 0.5686,
+     "strong": 0.5967,
+     "synonym": 0.4897,
+     "unrelated": 0.5626,
+     "weak": 0.6136
+    },
+    "people": {
+     "conceptual": 0.6979,
+     "strong": 0.6957,
+     "unrelated": 0.57,
+     "weak": 0.7006
+    },
+    "places": {
+     "conceptual": 0.577,
+     "strong": 0.7463,
+     "unrelated": 0.5974,
+     "weak": 0.7971
+    },
+    "science": {
+     "conceptual": 0.5946,
+     "strong": 0.6167,
+     "unrelated": 0.4222,
+     "weak": 0.4792
+    },
+    "time": {
+     "conceptual": 0.7235,
+     "strong": 0.7933,
+     "synonym": 0.766,
+     "unrelated": 0.6677,
+     "weak": 0.6803
+    },
+    "travel": {
+     "conceptual": 0.6758,
+     "strong": 0.6178,
+     "unrelated": 0.5113,
+     "weak": 0.5913
+    },
+    "work": {
+     "conceptual": 0.5931,
+     "strong": 0.2969,
+     "synonym": 0.824,
+     "unrelated": 0.4806,
+     "weak": 0.6069
+    }
+   }
+  },
+  "heldout": {
+   "secrets": 52,
+   "pairs": 208,
+   "spearman": 0.2323,
+   "pearson": 0.2065,
+   "label_mean_cosine": {
+    "synonym": 0.706,
+    "strong": 0.6306,
+    "conceptual": 0.6567,
+    "weak": 0.6092,
+    "unrelated": 0.5669
+   },
+   "high_positive_mean": 0.6408,
+   "conceptual_mean": 0.6567,
+   "weak_mean": 0.6092,
+   "unrelated_mean": 0.5669,
+   "high_positive_minus_unrelated": 0.0738,
+   "auc_high_vs_weak": 0.5618,
+   "auc_high_vs_unrelated": 0.6694,
+   "curated_precision_at_2": 0.6154,
+   "curated_ndcg_at_4": 0.8022,
+   "curated_mrr_positive": 0.8397,
+   "curated_mean_strong_rank": 2.3077,
+   "curated_mean_unrelated_rank": 3.1923,
+   "vocab_recall_at_10": 0.1827,
+   "vocab_recall_at_50": 0.3462,
+   "vocab_recall_at_100": 0.4231,
+   "vocab_mrr_positive": 0.134,
+   "vocab_weak_top50_rate": 0.2115,
+   "vocab_unrelated_top50_rate": 0.0385,
+   "vocab_weak_mean_rank_pct": 0.2573,
+   "vocab_unrelated_mean_rank_pct": 0.3596,
+   "category_mean_curated_ndcg": {
+    "animals": 0.8134,
+    "body": 0.798,
+    "clothes": 0.8189,
+    "feelings": 0.7674,
+    "food": 0.8311,
+    "hobbies": 0.8573,
+    "home": 0.7425,
+    "learning": 0.9068,
+    "nature": 0.689,
+    "people": 0.8531,
+    "places": 0.8333,
+    "science": 0.6856,
+    "time": 0.6641,
+    "travel": 0.8191,
+    "work": 0.9292
+   },
+   "category_cosine": {
+    "animals": {
+     "conceptual": 0.6399,
+     "strong": 0.489,
+     "unrelated": 0.4709,
+     "weak": 0.4809
+    },
+    "body": {
+     "conceptual": 0.5455,
+     "strong": 0.5715,
+     "unrelated": 0.5013,
+     "weak": 0.4737
+    },
+    "clothes": {
+     "conceptual": 0.5338,
+     "strong": 0.5698,
+     "unrelated": 0.5297,
+     "weak": 0.545
+    },
+    "feelings": {
+     "conceptual": 0.7501,
+     "strong": 0.5096,
+     "synonym": 0.7221,
+     "unrelated": 0.5665,
+     "weak": 0.7152
+    },
+    "food": {
+     "conceptual": 0.7559,
+     "strong": 0.7149,
+     "unrelated": 0.5741,
+     "weak": 0.5318
+    },
+    "hobbies": {
+     "conceptual": 0.7563,
+     "strong": 0.7201,
+     "unrelated": 0.5166,
+     "weak": 0.6156
+    },
+    "home": {
+     "conceptual": 0.7338,
+     "strong": 0.718,
+     "synonym": 0.8596,
+     "unrelated": 0.6917,
+     "weak": 0.7061
+    },
+    "learning": {
+     "conceptual": 0.7066,
+     "strong": 0.734,
+     "unrelated": 0.5198,
+     "weak": 0.6621
+    },
+    "nature": {
+     "conceptual": 0.4181,
+     "strong": 0.5902,
+     "synonym": 0.3506,
+     "unrelated": 0.6479,
+     "weak": 0.5721
+    },
+    "people": {
+     "conceptual": 0.7882,
+     "strong": 0.7014,
+     "synonym": 0.7844,
+     "unrelated": 0.6417,
+     "weak": 0.7116
+    },
+    "places": {
+     "conceptual": 0.631,
+     "strong": 0.7078,
+     "unrelated": 0.5881,
+     "weak": 0.6372
+    },
+    "science": {
+     "conceptual": 0.7007,
+     "strong": 0.6478,
+     "unrelated": 0.5972,
+     "weak": 0.7194
+    },
+    "time": {
+     "conceptual": 0.6787,
+     "strong": 0.5297,
+     "unrelated": 0.6326,
+     "weak": 0.6183
+    },
+    "travel": {
+     "conceptual": 0.6457,
+     "strong": 0.6231,
+     "synonym": 0.781,
+     "unrelated": 0.5671,
+     "weak": 0.6102
+    },
+    "work": {
+     "conceptual": 0.6116,
+     "strong": 0.6447,
+     "unrelated": 0.5047,
+     "weak": 0.5868
+    }
+   }
+  },
+  "all": {
+   "secrets": 105,
+   "pairs": 420,
+   "spearman": 0.2701,
+   "pearson": 0.2329,
+   "label_mean_cosine": {
+    "synonym": 0.7164,
+    "strong": 0.6344,
+    "conceptual": 0.6468,
+    "weak": 0.6172,
+    "unrelated": 0.5528
+   },
+   "high_positive_mean": 0.6484,
+   "conceptual_mean": 0.6468,
+   "weak_mean": 0.6172,
+   "unrelated_mean": 0.5528,
+   "high_positive_minus_unrelated": 0.0956,
+   "auc_high_vs_weak": 0.5675,
+   "auc_high_vs_unrelated": 0.7026,
+   "curated_precision_at_2": 0.6286,
+   "curated_ndcg_at_4": 0.8101,
+   "curated_mrr_positive": 0.8508,
+   "curated_mean_strong_rank": 2.2,
+   "curated_mean_unrelated_rank": 3.2381,
+   "vocab_recall_at_10": 0.1857,
+   "vocab_recall_at_50": 0.3381,
+   "vocab_recall_at_100": 0.4095,
+   "vocab_mrr_positive": 0.1488,
+   "vocab_weak_top50_rate": 0.181,
+   "vocab_unrelated_top50_rate": 0.0381,
+   "vocab_weak_mean_rank_pct": 0.2498,
+   "vocab_unrelated_mean_rank_pct": 0.3944,
+   "category_mean_curated_ndcg": {
+    "animals": 0.8067,
+    "body": 0.8142,
+    "clothes": 0.7518,
+    "feelings": 0.7761,
+    "food": 0.7803,
+    "hobbies": 0.8763,
+    "home": 0.7682,
+    "learning": 0.9483,
+    "nature": 0.7003,
+    "people": 0.8099,
+    "places": 0.8249,
+    "science": 0.8022,
+    "time": 0.79,
+    "travel": 0.8247,
+    "work": 0.8776
+   },
+   "category_cosine": {
+    "animals": {
+     "conceptual": 0.5738,
+     "strong": 0.4608,
+     "synonym": 0.8432,
+     "unrelated": 0.4645,
+     "weak": 0.4765
+    },
+    "body": {
+     "conceptual": 0.5876,
+     "strong": 0.6176,
+     "unrelated": 0.5604,
+     "weak": 0.5529
+    },
+    "clothes": {
+     "conceptual": 0.5124,
+     "strong": 0.5133,
+     "unrelated": 0.4791,
+     "weak": 0.572
+    },
+    "feelings": {
+     "conceptual": 0.6909,
+     "strong": 0.5096,
+     "synonym": 0.6647,
+     "unrelated": 0.5515,
+     "weak": 0.6811
+    },
+    "food": {
+     "conceptual": 0.7238,
+     "strong": 0.6801,
+     "unrelated": 0.5524,
+     "weak": 0.539
+    },
+    "hobbies": {
+     "conceptual": 0.7141,
+     "strong": 0.7139,
+     "unrelated": 0.5135,
+     "weak": 0.6218
+    },
+    "home": {
+     "conceptual": 0.7527,
+     "strong": 0.6754,
+     "synonym": 0.8596,
+     "unrelated": 0.6649,
+     "weak": 0.6901
+    },
+    "learning": {
+     "conceptual": 0.6987,
+     "strong": 0.7477,
+     "synonym": 0.8091,
+     "unrelated": 0.5247,
+     "weak": 0.6614
+    },
+    "nature": {
+     "conceptual": 0.5041,
+     "strong": 0.5941,
+     "synonym": 0.4201,
+     "unrelated": 0.5992,
+     "weak": 0.5958
+    },
+    "people": {
+     "conceptual": 0.7366,
+     "strong": 0.6976,
+     "synonym": 0.7844,
+     "unrelated": 0.6007,
+     "weak": 0.7053
+    },
+    "places": {
+     "conceptual": 0.6001,
+     "strong": 0.7298,
+     "unrelated": 0.5934,
+     "weak": 0.7286
+    },
+    "science": {
+     "conceptual": 0.6401,
+     "strong": 0.63,
+     "unrelated": 0.4972,
+     "weak": 0.5822
+    },
+    "time": {
+     "conceptual": 0.7043,
+     "strong": 0.6351,
+     "synonym": 0.766,
+     "unrelated": 0.6527,
+     "weak": 0.6537
+    },
+    "travel": {
+     "conceptual": 0.6586,
+     "strong": 0.6204,
+     "synonym": 0.781,
+     "unrelated": 0.5432,
+     "weak": 0.6021
+    },
+    "work": {
+     "conceptual": 0.6036,
+     "strong": 0.5751,
+     "synonym": 0.824,
+     "unrelated": 0.4944,
+     "weak": 0.5954
+    }
+   }
+  },
+  "ambiguous": {
+   "secrets": 10,
+   "pairs": 40,
+   "spearman": 0.432,
+   "pearson": 0.338,
+   "label_mean_cosine": {
+    "synonym": null,
+    "strong": 0.6742,
+    "conceptual": 0.6956,
+    "weak": 0.63,
+    "unrelated": 0.5651
+   },
+   "high_positive_mean": 0.6742,
+   "conceptual_mean": 0.6956,
+   "weak_mean": 0.63,
+   "unrelated_mean": 0.5651,
+   "high_positive_minus_unrelated": 0.1091,
+   "auc_high_vs_weak": 0.7,
+   "auc_high_vs_unrelated": 0.78,
+   "curated_precision_at_2": 0.7,
+   "curated_ndcg_at_4": 0.8227,
+   "curated_mrr_positive": 0.8833,
+   "curated_mean_strong_rank": 2.2,
+   "curated_mean_unrelated_rank": 3.6,
+   "vocab_recall_at_10": null,
+   "vocab_recall_at_50": null,
+   "vocab_recall_at_100": null,
+   "vocab_mrr_positive": null,
+   "vocab_weak_top50_rate": null,
+   "vocab_unrelated_top50_rate": null,
+   "vocab_weak_mean_rank_pct": null,
+   "vocab_unrelated_mean_rank_pct": null,
+   "category_mean_curated_ndcg": {
+    "body": 0.7554,
+    "hobbies": 0.9259,
+    "learning": 0.7597,
+    "places": 0.8483,
+    "science": 0.7041,
+    "time": 0.8518,
+    "work": 0.9965
+   },
+   "category_cosine": {
+    "body": {
+     "conceptual": 0.5211,
+     "strong": 0.4458,
+     "unrelated": 0.5248,
+     "weak": 0.577
+    },
+    "hobbies": {
+     "conceptual": 0.7354,
+     "strong": 0.7814,
+     "unrelated": 0.4659,
+     "weak": 0.5575
+    },
+    "learning": {
+     "conceptual": 0.7552,
+     "strong": 0.6592,
+     "unrelated": 0.5125,
+     "weak": 0.6709
+    },
+    "places": {
+     "conceptual": 0.7415,
+     "strong": 0.7219,
+     "unrelated": 0.6769,
+     "weak": 0.6597
+    },
+    "science": {
+     "conceptual": 0.6922,
+     "strong": 0.6207,
+     "unrelated": 0.5938,
+     "weak": 0.6738
+    },
+    "time": {
+     "conceptual": 0.8271,
+     "strong": 0.8086,
+     "unrelated": 0.5903,
+     "weak": 0.6759
+    },
+    "work": {
+     "conceptual": 0.7344,
+     "strong": 0.8562,
+     "unrelated": 0.7023,
+     "weak": 0.6772
+    }
+   }
+  },
+  "non_ambiguous": {
+   "secrets": 95,
+   "pairs": 380,
+   "spearman": 0.2538,
+   "pearson": 0.2237,
+   "label_mean_cosine": {
+    "synonym": 0.7164,
+    "strong": 0.6292,
+    "conceptual": 0.6416,
+    "weak": 0.6159,
+    "unrelated": 0.5515
+   },
+   "high_positive_mean": 0.6457,
+   "conceptual_mean": 0.6416,
+   "weak_mean": 0.6159,
+   "unrelated_mean": 0.5515,
+   "high_positive_minus_unrelated": 0.0942,
+   "auc_high_vs_weak": 0.5586,
+   "auc_high_vs_unrelated": 0.6939,
+   "curated_precision_at_2": 0.6211,
+   "curated_ndcg_at_4": 0.8088,
+   "curated_mrr_positive": 0.8474,
+   "curated_mean_strong_rank": 2.2,
+   "curated_mean_unrelated_rank": 3.2,
+   "vocab_recall_at_10": null,
+   "vocab_recall_at_50": null,
+   "vocab_recall_at_100": null,
+   "vocab_mrr_positive": null,
+   "vocab_weak_top50_rate": null,
+   "vocab_unrelated_top50_rate": null,
+   "vocab_weak_mean_rank_pct": null,
+   "vocab_unrelated_mean_rank_pct": null,
+   "category_mean_curated_ndcg": {
+    "animals": 0.8067,
+    "body": 0.8377,
+    "clothes": 0.7518,
+    "feelings": 0.7761,
+    "food": 0.7803,
+    "hobbies": 0.8564,
+    "home": 0.7682,
+    "learning": 0.9797,
+    "nature": 0.7003,
+    "people": 0.8099,
+    "places": 0.821,
+    "science": 0.8414,
+    "time": 0.7797,
+    "travel": 0.8247,
+    "work": 0.8578
+   },
+   "category_cosine": {
+    "animals": {
+     "conceptual": 0.5738,
+     "strong": 0.4608,
+     "synonym": 0.8432,
+     "unrelated": 0.4645,
+     "weak": 0.4765
+    },
+    "body": {
+     "conceptual": 0.6142,
+     "strong": 0.6863,
+     "unrelated": 0.5747,
+     "weak": 0.5433
+    },
+    "clothes": {
+     "conceptual": 0.5124,
+     "strong": 0.5133,
+     "unrelated": 0.4791,
+     "weak": 0.572
+    },
+    "feelings": {
+     "conceptual": 0.6909,
+     "strong": 0.5096,
+     "synonym": 0.6647,
+     "unrelated": 0.5515,
+     "weak": 0.6811
+    },
+    "food": {
+     "conceptual": 0.7238,
+     "strong": 0.6801,
+     "unrelated": 0.5524,
+     "weak": 0.539
+    },
+    "hobbies": {
+     "conceptual": 0.7055,
+     "strong": 0.6869,
+     "unrelated": 0.5325,
+     "weak": 0.6475
+    },
+    "home": {
+     "conceptual": 0.7527,
+     "strong": 0.6754,
+     "synonym": 0.8596,
+     "unrelated": 0.6649,
+     "weak": 0.6901
+    },
+    "learning": {
+     "conceptual": 0.6893,
+     "strong": 0.7699,
+     "synonym": 0.8091,
+     "unrelated": 0.5267,
+     "weak": 0.6598
+    },
+    "nature": {
+     "conceptual": 0.5041,
+     "strong": 0.5941,
+     "synonym": 0.4201,
+     "unrelated": 0.5992,
+     "weak": 0.5958
+    },
+    "people": {
+     "conceptual": 0.7366,
+     "strong": 0.6976,
+     "synonym": 0.7844,
+     "unrelated": 0.6007,
+     "weak": 0.7053
+    },
+    "places": {
+     "conceptual": 0.5765,
+     "strong": 0.7311,
+     "unrelated": 0.5795,
+     "weak": 0.7401
+    },
+    "science": {
+     "conceptual": 0.6192,
+     "strong": 0.6338,
+     "unrelated": 0.4586,
+     "weak": 0.5455
+    },
+    "time": {
+     "conceptual": 0.6838,
+     "strong": 0.5918,
+     "synonym": 0.766,
+     "unrelated": 0.6631,
+     "weak": 0.6501
+    },
+    "travel": {
+     "conceptual": 0.6586,
+     "strong": 0.6204,
+     "synonym": 0.781,
+     "unrelated": 0.5432,
+     "weak": 0.6021
+    },
+    "work": {
+     "conceptual": 0.5818,
+     "strong": 0.5049,
+     "synonym": 0.824,
+     "unrelated": 0.4597,
+     "weak": 0.5818
+    }
+   }
+  },
+  "nearest_neighbours": {
+   "كتاب": [
+    {
+     "word": "صج",
+     "cosine": 0.8464
+    },
+    {
+     "word": "عنب",
+     "cosine": 0.8432
+    },
+    {
+     "word": "عنة",
+     "cosine": 0.8396
+    },
+    {
+     "word": "كلمة",
+     "cosine": 0.8328
+    },
+    {
+     "word": "صوف",
+     "cosine": 0.8203
+    },
+    {
+     "word": "هاتف",
+     "cosine": 0.8116
+    },
+    {
+     "word": "توجيه",
+     "cosine": 0.8064
+    },
+    {
+     "word": "معرة",
+     "cosine": 0.8054
+    },
+    {
+     "word": "قرد",
+     "cosine": 0.8054
+    },
+    {
+     "word": "فر",
+     "cosine": 0.8004
+    }
+   ],
+   "طبيب": [
+    {
+     "word": "شيخ",
+     "cosine": 0.8464
+    },
+    {
+     "word": "اطباء",
+     "cosine": 0.826
+    },
+    {
+     "word": "جراحية",
+     "cosine": 0.8151
+    },
+    {
+     "word": "دواء",
+     "cosine": 0.8088
+    },
+    {
+     "word": "مراسلات",
+     "cosine": 0.8039
+    },
+    {
+     "word": "مستشفي",
+     "cosine": 0.7953
+    },
+    {
+     "word": "اخصائي",
+     "cosine": 0.7909
+    },
+    {
+     "word": "رئيس",
+     "cosine": 0.7898
+    },
+    {
+     "word": "سائق",
+     "cosine": 0.7875
+    },
+    {
+     "word": "متخصص",
+     "cosine": 0.7765
+    }
+   ],
+   "بحر": [
+    {
+     "word": "بحار",
+     "cosine": 0.8047
+    },
+    {
+     "word": "كلمة",
+     "cosine": 0.7956
+    },
+    {
+     "word": "أسبوع",
+     "cosine": 0.7753
+    },
+    {
+     "word": "صج",
+     "cosine": 0.775
+    },
+    {
+     "word": "جامعة",
+     "cosine": 0.7606
+    },
+    {
+     "word": "شجرة",
+     "cosine": 0.7571
+    },
+    {
+     "word": "أمير",
+     "cosine": 0.7551
+    },
+    {
+     "word": "حرف",
+     "cosine": 0.7473
+    },
+    {
+     "word": "تل",
+     "cosine": 0.7448
+    },
+    {
+     "word": "معرة",
+     "cosine": 0.7439
+    }
+   ],
+   "مدرسة": [
+    {
+     "word": "عائلة",
+     "cosine": 0.882
+    },
+    {
+     "word": "معلم",
+     "cosine": 0.8781
+    },
+    {
+     "word": "منزل",
+     "cosine": 0.8731
+    },
+    {
+     "word": "أم",
+     "cosine": 0.8694
+    },
+    {
+     "word": "بنك",
+     "cosine": 0.8652
+    },
+    {
+     "word": "مشروع",
+     "cosine": 0.8649
+    },
+    {
+     "word": "مسجد",
+     "cosine": 0.8604
+    },
+    {
+     "word": "بيت",
+     "cosine": 0.8591
+    },
+    {
+     "word": "حفل",
+     "cosine": 0.856
+    },
+    {
+     "word": "وقت",
+     "cosine": 0.8551
+    }
+   ],
+   "كرة": [
+    {
+     "word": "مباراة",
+     "cosine": 0.8185
+    },
+    {
+     "word": "هدف",
+     "cosine": 0.81
+    },
+    {
+     "word": "فريق",
+     "cosine": 0.8059
+    },
+    {
+     "word": "كأس",
+     "cosine": 0.8024
+    },
+    {
+     "word": "صج",
+     "cosine": 0.7983
+    },
+    {
+     "word": "صوف",
+     "cosine": 0.789
+    },
+    {
+     "word": "شبكة",
+     "cosine": 0.7879
+    },
+    {
+     "word": "كلمة",
+     "cosine": 0.7868
+    },
+    {
+     "word": "منبع",
+     "cosine": 0.7808
+    },
+    {
+     "word": "فر",
+     "cosine": 0.7783
+    }
+   ],
+   "سيارة": [
+    {
+     "word": "طائرة",
+     "cosine": 0.819
+    },
+    {
+     "word": "صندوق",
+     "cosine": 0.7998
+    },
+    {
+     "word": "فندق",
+     "cosine": 0.7947
+    },
+    {
+     "word": "أب",
+     "cosine": 0.7896
+    },
+    {
+     "word": "أصحاب",
+     "cosine": 0.7892
+    },
+    {
+     "word": "بنك",
+     "cosine": 0.7851
+    },
+    {
+     "word": "خادم",
+     "cosine": 0.7822
+    },
+    {
+     "word": "عرض",
+     "cosine": 0.7813
+    },
+    {
+     "word": "مركبة",
+     "cosine": 0.781
+    },
+    {
+     "word": "شركة",
+     "cosine": 0.7805
+    }
+   ],
+   "شمس": [
+    {
+     "word": "مصعد",
+     "cosine": 0.7823
+    },
+    {
+     "word": "أم",
+     "cosine": 0.7758
+    },
+    {
+     "word": "يد",
+     "cosine": 0.7673
+    },
+    {
+     "word": "جه",
+     "cosine": 0.7605
+    },
+    {
+     "word": "حسيت",
+     "cosine": 0.759
+    },
+    {
+     "word": "حوت",
+     "cosine": 0.7484
+    },
+    {
+     "word": "غابة",
+     "cosine": 0.7482
+    },
+    {
+     "word": "دقيقة",
+     "cosine": 0.7469
+    },
+    {
+     "word": "آن",
+     "cosine": 0.7448
+    },
+    {
+     "word": "علو",
+     "cosine": 0.7394
+    }
+   ],
+   "قمر": [
+    {
+     "word": "جسر",
+     "cosine": 0.8334
+    },
+    {
+     "word": "ميناء",
+     "cosine": 0.8093
+    },
+    {
+     "word": "ريف",
+     "cosine": 0.7974
+    },
+    {
+     "word": "مكارم",
+     "cosine": 0.7972
+    },
+    {
+     "word": "جورجيا",
+     "cosine": 0.7957
+    },
+    {
+     "word": "إنش",
+     "cosine": 0.7846
+    },
+    {
+     "word": "منارة",
+     "cosine": 0.7838
+    },
+    {
+     "word": "مرفأ",
+     "cosine": 0.7784
+    },
+    {
+     "word": "حكاية",
+     "cosine": 0.7774
+    },
+    {
+     "word": "مرسوم",
+     "cosine": 0.776
+    }
+   ],
+   "قلب": [
+    {
+     "word": "زوج",
+     "cosine": 0.8626
+    },
+    {
+     "word": "بيت",
+     "cosine": 0.8605
+    },
+    {
+     "word": "صوت",
+     "cosine": 0.8402
+    },
+    {
+     "word": "عمل",
+     "cosine": 0.8389
+    },
+    {
+     "word": "صلاة",
+     "cosine": 0.8384
+    },
+    {
+     "word": "معدن",
+     "cosine": 0.8355
+    },
+    {
+     "word": "حب",
+     "cosine": 0.834
+    },
+    {
+     "word": "إمام",
+     "cosine": 0.8333
+    },
+    {
+     "word": "مباراة",
+     "cosine": 0.8323
+    },
+    {
+     "word": "مشايخ",
+     "cosine": 0.8311
+    }
+   ],
+   "عين": [
+    {
+     "word": "آيت",
+     "cosine": 0.7996
+    },
+    {
+     "word": "حرف",
+     "cosine": 0.7993
+    },
+    {
+     "word": "لوحة",
+     "cosine": 0.7856
+    },
+    {
+     "word": "وجل",
+     "cosine": 0.782
+    },
+    {
+     "word": "جامعة",
+     "cosine": 0.781
+    },
+    {
+     "word": "ميناء",
+     "cosine": 0.7789
+    },
+    {
+     "word": "دنيا",
+     "cosine": 0.7786
+    },
+    {
+     "word": "جي",
+     "cosine": 0.777
+    },
+    {
+     "word": "طريق",
+     "cosine": 0.7738
+    },
+    {
+     "word": "تل",
+     "cosine": 0.767
+    }
+   ],
+   "سوق": [
+    {
+     "word": "حديقة",
+     "cosine": 0.804
+    },
+    {
+     "word": "مفرق",
+     "cosine": 0.8031
+    },
+    {
+     "word": "سنترال",
+     "cosine": 0.7959
+    },
+    {
+     "word": "ريف",
+     "cosine": 0.7938
+    },
+    {
+     "word": "آلة",
+     "cosine": 0.7929
+    },
+    {
+     "word": "تل",
+     "cosine": 0.7927
+    },
+    {
+     "word": "تراثية",
+     "cosine": 0.7851
+    },
+    {
+     "word": "صج",
+     "cosine": 0.7789
+    },
+    {
+     "word": "منوعة",
+     "cosine": 0.7765
+    },
+    {
+     "word": "شبكة",
+     "cosine": 0.7762
+    }
+   ],
+   "بيت": [
+    {
+     "word": "مسجد",
+     "cosine": 0.8696
+    },
+    {
+     "word": "زوج",
+     "cosine": 0.8607
+    },
+    {
+     "word": "قلب",
+     "cosine": 0.8605
+    },
+    {
+     "word": "منزل",
+     "cosine": 0.8596
+    },
+    {
+     "word": "مدرسة",
+     "cosine": 0.8591
+    },
+    {
+     "word": "أم",
+     "cosine": 0.845
+    },
+    {
+     "word": "عمل",
+     "cosine": 0.834
+    },
+    {
+     "word": "كلمة",
+     "cosine": 0.8325
+    },
+    {
+     "word": "سقف",
+     "cosine": 0.8323
+    },
+    {
+     "word": "غرف",
+     "cosine": 0.8312
+    }
+   ],
+   "مطر": [
+    {
+     "word": "مطرود",
+     "cosine": 0.9897
+    },
+    {
+     "word": "مطرقة",
+     "cosine": 0.9887
+    },
+    {
+     "word": "مجرة",
+     "cosine": 0.81
+    },
+    {
+     "word": "مشروع",
+     "cosine": 0.8046
+    },
+    {
+     "word": "مياه",
+     "cosine": 0.8035
+    },
+    {
+     "word": "ماء",
+     "cosine": 0.8032
+    },
+    {
+     "word": "مدرسة",
+     "cosine": 0.8026
+    },
+    {
+     "word": "حب",
+     "cosine": 0.7981
+    },
+    {
+     "word": "عمل",
+     "cosine": 0.7936
+    },
+    {
+     "word": "عائلة",
+     "cosine": 0.7925
+    }
+   ],
+   "حب": [
+    {
+     "word": "مشروع",
+     "cosine": 0.8965
+    },
+    {
+     "word": "صلاة",
+     "cosine": 0.8922
+    },
+    {
+     "word": "أب",
+     "cosine": 0.8833
+    },
+    {
+     "word": "غزة",
+     "cosine": 0.877
+    },
+    {
+     "word": "كلمة",
+     "cosine": 0.8763
+    },
+    {
+     "word": "محبة",
+     "cosine": 0.8706
+    },
+    {
+     "word": "عرض",
+     "cosine": 0.8634
+    },
+    {
+     "word": "عمل",
+     "cosine": 0.8587
+    },
+    {
+     "word": "بحث",
+     "cosine": 0.8581
+    },
+    {
+     "word": "طعام",
+     "cosine": 0.8581
+    }
+   ],
+   "حاسوب": [
+    {
+     "word": "برنامج",
+     "cosine": 0.8139
+    },
+    {
+     "word": "خادم",
+     "cosine": 0.8019
+    },
+    {
+     "word": "حفل",
+     "cosine": 0.7993
+    },
+    {
+     "word": "حيوان",
+     "cosine": 0.7987
+    },
+    {
+     "word": "حلم",
+     "cosine": 0.7917
+    },
+    {
+     "word": "خيل",
+     "cosine": 0.7861
+    },
+    {
+     "word": "بنك",
+     "cosine": 0.7844
+    },
+    {
+     "word": "مسند",
+     "cosine": 0.7805
+    },
+    {
+     "word": "لغة",
+     "cosine": 0.7767
+    },
+    {
+     "word": "بيض",
+     "cosine": 0.7759
+    }
+   ],
+   "مكتبة": [
+    {
+     "word": "محفظة",
+     "cosine": 0.8416
+    },
+    {
+     "word": "تكلفة",
+     "cosine": 0.8235
+    },
+    {
+     "word": "مطار",
+     "cosine": 0.8205
+    },
+    {
+     "word": "ميناء",
+     "cosine": 0.8152
+    },
+    {
+     "word": "ريف",
+     "cosine": 0.8117
+    },
+    {
+     "word": "شاشة",
+     "cosine": 0.8094
+    },
+    {
+     "word": "منارة",
+     "cosine": 0.8014
+    },
+    {
+     "word": "صندوق",
+     "cosine": 0.7983
+    },
+    {
+     "word": "سكرتارية",
+     "cosine": 0.7942
+    },
+    {
+     "word": "مكتب",
+     "cosine": 0.7926
+    }
+   ]
+  },
+  "weak_unrelated_in_top100": [
+   {
+    "secret": "مطبخ",
+    "word": "طعام",
+    "label": "weak",
+    "rank_in_vocab": 2,
+    "cosine": 0.8555
+   },
+   {
+    "secret": "مدرسة",
+    "word": "معلم",
+    "label": "weak",
+    "rank_in_vocab": 2,
+    "cosine": 0.8781
+   },
+   {
+    "secret": "رواية",
+    "word": "مؤلف",
+    "label": "weak",
+    "rank_in_vocab": 2,
+    "cosine": 0.7622
+   },
+   {
+    "secret": "مال",
+    "word": "بنك",
+    "label": "weak",
+    "rank_in_vocab": 2,
+    "cosine": 0.8508
+   },
+   {
+    "secret": "كاميرا",
+    "word": "صورة",
+    "label": "weak",
+    "rank_in_vocab": 3,
+    "cosine": 0.8106
+   },
+   {
+    "secret": "أخ",
+    "word": "صديق",
+    "label": "weak",
+    "rank_in_vocab": 4,
+    "cosine": 0.8343
+   },
+   {
+    "secret": "أسبوع",
+    "word": "بحر",
+    "label": "unrelated",
+    "rank_in_vocab": 4,
+    "cosine": 0.7753
+   },
+   {
+    "secret": "بيض",
+    "word": "فطور",
+    "label": "weak",
+    "rank_in_vocab": 5,
+    "cosine": 0.8093
+   },
+   {
+    "secret": "سرير",
+    "word": "مدرسة",
+    "label": "unrelated",
+    "rank_in_vocab": 12,
+    "cosine": 0.8089
+   },
+   {
+    "secret": "سيارة",
+    "word": "سائق",
+    "label": "weak",
+    "rank_in_vocab": 13,
+    "cosine": 0.7741
+   },
+   {
+    "secret": "مكتبة",
+    "word": "رف",
+    "label": "weak",
+    "rank_in_vocab": 15,
+    "cosine": 0.7774
+   },
+   {
+    "secret": "سباق",
+    "word": "فوز",
+    "label": "weak",
+    "rank_in_vocab": 18,
+    "cosine": 0.7139
+   },
+   {
+    "secret": "حمام",
+    "word": "ماء",
+    "label": "weak",
+    "rank_in_vocab": 28,
+    "cosine": 0.7644
+   },
+   {
+    "secret": "مسجد",
+    "word": "منارة",
+    "label": "weak",
+    "rank_in_vocab": 32,
+    "cosine": 0.7915
+   },
+   {
+    "secret": "قلم",
+    "word": "حبر",
+    "label": "weak",
+    "rank_in_vocab": 32,
+    "cosine": 0.7559
+   },
+   {
+    "secret": "راتب",
+    "word": "شهر",
+    "label": "weak",
+    "rank_in_vocab": 34,
+    "cosine": 0.6759
+   },
+   {
+    "secret": "بنك",
+    "word": "حساب",
+    "label": "weak",
+    "rank_in_vocab": 34,
+    "cosine": 0.8214
+   },
+   {
+    "secret": "رواية",
+    "word": "سمك",
+    "label": "unrelated",
+    "rank_in_vocab": 35,
+    "cosine": 0.6643
+   },
+   {
+    "secret": "ليلة",
+    "word": "مدرسة",
+    "label": "unrelated",
+    "rank_in_vocab": 38,
+    "cosine": 0.7638
+   },
+   {
+    "secret": "قطار",
+    "word": "رحلة",
+    "label": "weak",
+    "rank_in_vocab": 39,
+    "cosine": 0.6977
+   },
+   {
+    "secret": "خوف",
+    "word": "شجاعة",
+    "label": "weak",
+    "rank_in_vocab": 41,
+    "cosine": 0.7378
+   },
+   {
+    "secret": "جامعة",
+    "word": "شهادة",
+    "label": "weak",
+    "rank_in_vocab": 44,
+    "cosine": 0.7731
+   },
+   {
+    "secret": "لاعب",
+    "word": "مباراة",
+    "label": "weak",
+    "rank_in_vocab": 48,
+    "cosine": 0.6061
+   },
+   {
+    "secret": "قمر",
+    "word": "ملعقة",
+    "label": "unrelated",
+    "rank_in_vocab": 53,
+    "cosine": 0.7321
+   },
+   {
+    "secret": "جورب",
+    "word": "صوف",
+    "label": "weak",
+    "rank_in_vocab": 60,
+    "cosine": 0.6737
+   },
+   {
+    "secret": "بيت",
+    "word": "غرفة",
+    "label": "weak",
+    "rank_in_vocab": 61,
+    "cosine": 0.7806
+   },
+   {
+    "secret": "أذن",
+    "word": "صوت",
+    "label": "weak",
+    "rank_in_vocab": 62,
+    "cosine": 0.6718
+   },
+   {
+    "secret": "ورقة",
+    "word": "شجرة",
+    "label": "weak",
+    "rank_in_vocab": 63,
+    "cosine": 0.6709
+   },
+   {
+    "secret": "سفينة",
+    "word": "قلم",
+    "label": "unrelated",
+    "rank_in_vocab": 64,
+    "cosine": 0.7773
+   },
+   {
+    "secret": "نافذة",
+    "word": "ضوء",
+    "label": "weak",
+    "rank_in_vocab": 69,
+    "cosine": 0.6912
+   }
+  ]
+ }
+}

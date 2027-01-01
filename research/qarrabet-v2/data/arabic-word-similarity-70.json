@@ -1,0 +1,578 @@
+{
+  "id": "arabic-word-similarity-70",
+  "title": "Arabic word semantic similarity benchmark (70 pairs)",
+  "source": {
+    "citation": "F. Almarsoomi, J. D. O'Shea, Z. Bandar, and K. Crockett, \"Arabic Word Semantic Similarity\", International Journal of Cognitive and Language Sciences, vol. 6, no. 10, 2012, pp. 2498-2506.",
+    "url": "https://zenodo.org/records/1080052",
+    "doi": "10.5281/zenodo.1080051",
+    "license": "CC BY 4.0",
+    "tables": "Arabic words from Table IV and mean human ratings from Table VI (60 native speakers, 0-4). Diacritics in Table IV removed, no other changes."
+  },
+  "scale": {
+    "min": 0.0,
+    "max": 4.0,
+    "meaning": "0 unrelated in meaning, 4 identical in meaning"
+  },
+  "pairs": [
+    {
+      "id": 1,
+      "word1_en": "Coast",
+      "word2_en": "Endorsement",
+      "word1_ar": "ساحل",
+      "word2_ar": "تصديق",
+      "human_rating": 0.03
+    },
+    {
+      "id": 2,
+      "word1_en": "Noon",
+      "word2_en": "String",
+      "word1_ar": "ظهر",
+      "word2_ar": "خيط",
+      "human_rating": 0.03
+    },
+    {
+      "id": 3,
+      "word1_en": "Cushion",
+      "word2_en": "Diamond",
+      "word1_ar": "مسند",
+      "word2_ar": "الماس",
+      "human_rating": 0.06
+    },
+    {
+      "id": 4,
+      "word1_en": "Gem",
+      "word2_en": "Pillow",
+      "word1_ar": "جوهرة",
+      "word2_ar": "مخدة",
+      "human_rating": 0.07
+    },
+    {
+      "id": 5,
+      "word1_en": "Stove",
+      "word2_en": "Walk",
+      "word1_ar": "موقد",
+      "word2_ar": "مشي",
+      "human_rating": 0.07
+    },
+    {
+      "id": 6,
+      "word1_en": "Cord",
+      "word2_en": "Midday",
+      "word1_ar": "حبل",
+      "word2_ar": "ظهيرة",
+      "human_rating": 0.08
+    },
+    {
+      "id": 7,
+      "word1_en": "Signature",
+      "word2_en": "String",
+      "word1_ar": "توقيع",
+      "word2_ar": "خيط",
+      "human_rating": 0.08
+    },
+    {
+      "id": 8,
+      "word1_en": "Boy",
+      "word2_en": "Endorsement",
+      "word1_ar": "صبي",
+      "word2_ar": "تصديق",
+      "human_rating": 0.12
+    },
+    {
+      "id": 9,
+      "word1_en": "Boy",
+      "word2_en": "Midday",
+      "word1_ar": "صبي",
+      "word2_ar": "ظهيرة",
+      "human_rating": 0.16
+    },
+    {
+      "id": 10,
+      "word1_en": "Slave",
+      "word2_en": "Vegetable",
+      "word1_ar": "عبد",
+      "word2_ar": "خضار",
+      "human_rating": 0.16
+    },
+    {
+      "id": 11,
+      "word1_en": "Smile",
+      "word2_en": "Village",
+      "word1_ar": "ابتسامة",
+      "word2_ar": "قرية",
+      "human_rating": 0.18
+    },
+    {
+      "id": 12,
+      "word1_en": "Smile",
+      "word2_en": "Pigeon",
+      "word1_ar": "ابتسامة",
+      "word2_ar": "حمامة",
+      "human_rating": 0.2
+    },
+    {
+      "id": 13,
+      "word1_en": "Wizard",
+      "word2_en": "Infirmary",
+      "word1_ar": "ساحر",
+      "word2_ar": "مشفى",
+      "human_rating": 0.22
+    },
+    {
+      "id": 14,
+      "word1_en": "Noon",
+      "word2_en": "Fasting",
+      "word1_ar": "ظهر",
+      "word2_ar": "صيام",
+      "human_rating": 0.29
+    },
+    {
+      "id": 15,
+      "word1_en": "Hill",
+      "word2_en": "Pigeon",
+      "word1_ar": "تل",
+      "word2_ar": "حمامة",
+      "human_rating": 0.33
+    },
+    {
+      "id": 16,
+      "word1_en": "Countryside",
+      "word2_en": "Laugh",
+      "word1_ar": "ريف",
+      "word2_ar": "ضحك",
+      "human_rating": 0.34
+    },
+    {
+      "id": 17,
+      "word1_en": "Glass",
+      "word2_en": "Diamond",
+      "word1_ar": "كأس",
+      "word2_ar": "الماس",
+      "human_rating": 0.36
+    },
+    {
+      "id": 18,
+      "word1_en": "Glass",
+      "word2_en": "Fasting",
+      "word1_ar": "كأس",
+      "word2_ar": "صيام",
+      "human_rating": 0.38
+    },
+    {
+      "id": 19,
+      "word1_en": "Cord",
+      "word2_en": "Mountain",
+      "word1_ar": "حبل",
+      "word2_ar": "جبل",
+      "human_rating": 0.54
+    },
+    {
+      "id": 20,
+      "word1_en": "Hospital",
+      "word2_en": "Grave",
+      "word1_ar": "مستشفى",
+      "word2_ar": "قبر",
+      "human_rating": 0.83
+    },
+    {
+      "id": 21,
+      "word1_en": "Forest",
+      "word2_en": "Shore",
+      "word1_ar": "غابة",
+      "word2_ar": "شاطئ",
+      "human_rating": 0.86
+    },
+    {
+      "id": 22,
+      "word1_en": "Gem",
+      "word2_en": "Young woman",
+      "word1_ar": "جوهرة",
+      "word2_ar": "شابة",
+      "human_rating": 0.87
+    },
+    {
+      "id": 23,
+      "word1_en": "Sepulcher",
+      "word2_en": "Sheikh",
+      "word1_ar": "ضريح",
+      "word2_ar": "شيخ",
+      "human_rating": 0.89
+    },
+    {
+      "id": 24,
+      "word1_en": "Tool",
+      "word2_en": "Pillow",
+      "word1_ar": "أداة",
+      "word2_ar": "مخدة",
+      "human_rating": 0.99
+    },
+    {
+      "id": 25,
+      "word1_en": "Coast",
+      "word2_en": "Mountain",
+      "word1_ar": "ساحل",
+      "word2_ar": "جبل",
+      "human_rating": 1.06
+    },
+    {
+      "id": 26,
+      "word1_en": "Run",
+      "word2_en": "Shore",
+      "word1_ar": "جري",
+      "word2_ar": "شاطئ",
+      "human_rating": 1.13
+    },
+    {
+      "id": 27,
+      "word1_en": "Hill",
+      "word2_en": "Woodland",
+      "word1_ar": "تل",
+      "word2_ar": "أحراش",
+      "human_rating": 1.19
+    },
+    {
+      "id": 28,
+      "word1_en": "Countryside",
+      "word2_en": "Vegetable",
+      "word1_ar": "ريف",
+      "word2_ar": "خضار",
+      "human_rating": 1.24
+    },
+    {
+      "id": 29,
+      "word1_en": "Tool",
+      "word2_en": "Tumbler",
+      "word1_ar": "أداة",
+      "word2_ar": "قدح",
+      "human_rating": 1.32
+    },
+    {
+      "id": 30,
+      "word1_en": "Master",
+      "word2_en": "Thinker",
+      "word1_ar": "سيد",
+      "word2_ar": "مفكر",
+      "human_rating": 1.36
+    },
+    {
+      "id": 31,
+      "word1_en": "Feast",
+      "word2_en": "Laugh",
+      "word1_ar": "عيد",
+      "word2_ar": "ضحك",
+      "human_rating": 1.36
+    },
+    {
+      "id": 32,
+      "word1_en": "Hen",
+      "word2_en": "Oven",
+      "word1_ar": "دجاجة",
+      "word2_ar": "فرن",
+      "human_rating": 1.44
+    },
+    {
+      "id": 33,
+      "word1_en": "Journey",
+      "word2_en": "Shore",
+      "word1_ar": "رحلة",
+      "word2_ar": "شاطئ",
+      "human_rating": 1.47
+    },
+    {
+      "id": 34,
+      "word1_en": "Coach",
+      "word2_en": "Travel",
+      "word1_ar": "حافلة",
+      "word2_ar": "سفر",
+      "human_rating": 1.6
+    },
+    {
+      "id": 35,
+      "word1_en": "Food",
+      "word2_en": "Oven",
+      "word1_ar": "طعام",
+      "word2_ar": "فرن",
+      "human_rating": 1.76
+    },
+    {
+      "id": 36,
+      "word1_en": "Slave",
+      "word2_en": "Lad",
+      "word1_ar": "عبد",
+      "word2_ar": "فتى",
+      "human_rating": 1.77
+    },
+    {
+      "id": 37,
+      "word1_en": "Journey",
+      "word2_en": "Bus",
+      "word1_ar": "رحلة",
+      "word2_ar": "باص",
+      "human_rating": 1.83
+    },
+    {
+      "id": 38,
+      "word1_en": "Girl",
+      "word2_en": "Odalisque",
+      "word1_ar": "فتاة",
+      "word2_ar": "جارية",
+      "human_rating": 1.96
+    },
+    {
+      "id": 39,
+      "word1_en": "Feast",
+      "word2_en": "Fasting",
+      "word1_ar": "عيد",
+      "word2_ar": "صيام",
+      "human_rating": 1.96
+    },
+    {
+      "id": 40,
+      "word1_en": "Coach",
+      "word2_en": "Means",
+      "word1_ar": "حافلة",
+      "word2_ar": "وسيلة",
+      "human_rating": 2.07
+    },
+    {
+      "id": 41,
+      "word1_en": "Brother",
+      "word2_en": "Lad",
+      "word1_ar": "أخ",
+      "word2_ar": "فتى",
+      "human_rating": 2.15
+    },
+    {
+      "id": 42,
+      "word1_en": "Sage",
+      "word2_en": "Sheikh",
+      "word1_ar": "حكيم",
+      "word2_ar": "شيخ",
+      "human_rating": 2.26
+    },
+    {
+      "id": 43,
+      "word1_en": "Girl",
+      "word2_en": "Sister",
+      "word1_ar": "فتاة",
+      "word2_ar": "أخت",
+      "human_rating": 2.38
+    },
+    {
+      "id": 44,
+      "word1_en": "Hill",
+      "word2_en": "Mountain",
+      "word1_ar": "تل",
+      "word2_ar": "جبل",
+      "human_rating": 2.6
+    },
+    {
+      "id": 45,
+      "word1_en": "Hen",
+      "word2_en": "Pigeon",
+      "word1_ar": "دجاجة",
+      "word2_ar": "حمامة",
+      "human_rating": 2.61
+    },
+    {
+      "id": 46,
+      "word1_en": "Master",
+      "word2_en": "Sheikh",
+      "word1_ar": "سيد",
+      "word2_ar": "شيخ",
+      "human_rating": 2.66
+    },
+    {
+      "id": 47,
+      "word1_en": "Food",
+      "word2_en": "Vegetable",
+      "word1_ar": "طعام",
+      "word2_ar": "خضار",
+      "human_rating": 2.78
+    },
+    {
+      "id": 48,
+      "word1_en": "Slave",
+      "word2_en": "Odalisque",
+      "word1_ar": "عبد",
+      "word2_ar": "جارية",
+      "human_rating": 2.84
+    },
+    {
+      "id": 49,
+      "word1_en": "Run",
+      "word2_en": "Walk",
+      "word1_ar": "جري",
+      "word2_ar": "مشي",
+      "human_rating": 3.01
+    },
+    {
+      "id": 50,
+      "word1_en": "Brother",
+      "word2_en": "Sister",
+      "word1_ar": "أخ",
+      "word2_ar": "أخت",
+      "human_rating": 3.08
+    },
+    {
+      "id": 51,
+      "word1_en": "Cord",
+      "word2_en": "String",
+      "word1_ar": "حبل",
+      "word2_ar": "خيط",
+      "human_rating": 3.09
+    },
+    {
+      "id": 52,
+      "word1_en": "Forest",
+      "word2_en": "Woodland",
+      "word1_ar": "غابة",
+      "word2_ar": "أحراش",
+      "human_rating": 3.14
+    },
+    {
+      "id": 53,
+      "word1_en": "Sage",
+      "word2_en": "Thinker",
+      "word1_ar": "حكيم",
+      "word2_ar": "مفكر",
+      "human_rating": 3.3
+    },
+    {
+      "id": 54,
+      "word1_en": "Gem",
+      "word2_en": "Diamond",
+      "word1_ar": "جوهرة",
+      "word2_ar": "الماس",
+      "human_rating": 3.38
+    },
+    {
+      "id": 55,
+      "word1_en": "Cushion",
+      "word2_en": "Pillow",
+      "word1_ar": "مسند",
+      "word2_ar": "مخدة",
+      "human_rating": 3.38
+    },
+    {
+      "id": 56,
+      "word1_en": "Journey",
+      "word2_en": "Travel",
+      "word1_ar": "رحلة",
+      "word2_ar": "سفر",
+      "human_rating": 3.39
+    },
+    {
+      "id": 57,
+      "word1_en": "Countryside",
+      "word2_en": "Village",
+      "word1_ar": "ريف",
+      "word2_ar": "قرية",
+      "human_rating": 3.41
+    },
+    {
+      "id": 58,
+      "word1_en": "Smile",
+      "word2_en": "Laugh",
+      "word1_ar": "ابتسامة",
+      "word2_ar": "ضحك",
+      "human_rating": 3.48
+    },
+    {
+      "id": 59,
+      "word1_en": "Stove",
+      "word2_en": "Oven",
+      "word1_ar": "موقد",
+      "word2_ar": "فرن",
+      "human_rating": 3.55
+    },
+    {
+      "id": 60,
+      "word1_en": "Coast",
+      "word2_en": "Shore",
+      "word1_ar": "ساحل",
+      "word2_ar": "شاطئ",
+      "human_rating": 3.56
+    },
+    {
+      "id": 61,
+      "word1_en": "Signature",
+      "word2_en": "Endorsement",
+      "word1_ar": "توقيع",
+      "word2_ar": "تصديق",
+      "human_rating": 3.58
+    },
+    {
+      "id": 62,
+      "word1_en": "Tool",
+      "word2_en": "Means",
+      "word1_ar": "أداة",
+      "word2_ar": "وسيلة",
+      "human_rating": 3.68
+    },
+    {
+      "id": 63,
+      "word1_en": "Noon",
+      "word2_en": "Midday",
+      "word1_ar": "ظهر",
+      "word2_ar": "ظهيرة",
+      "human_rating": 3.7
+    },
+    {
+      "id": 64,
+      "word1_en": "Boy",
+      "word2_en": "Lad",
+      "word1_ar": "صبي",
+      "word2_ar": "فتى",
+      "human_rating": 3.71
+    },
+    {
+      "id": 65,
+      "word1_en": "Girl",
+      "word2_en": "Young woman",
+      "word1_ar": "فتاة",
+      "word2_ar": "شابة",
+      "human_rating": 3.74
+    },
+    {
+      "id": 66,
+      "word1_en": "Sepulcher",
+      "word2_en": "Grave",
+      "word1_ar": "ضريح",
+      "word2_ar": "قبر",
+      "human_rating": 3.75
+    },
+    {
+      "id": 67,
+      "word1_en": "Wizard",
+      "word2_en": "Magician",
+      "word1_ar": "ساحر",
+      "word2_ar": "مشعوذ",
+      "human_rating": 3.76
+    },
+    {
+      "id": 68,
+      "word1_en": "Coach",
+      "word2_en": "Bus",
+      "word1_ar": "حافلة",
+      "word2_ar": "باص",
+      "human_rating": 3.8
+    },
+    {
+      "id": 69,
+      "word1_en": "Glass",
+      "word2_en": "Tumbler",
+      "word1_ar": "كأس",
+      "word2_ar": "قدح",
+      "human_rating": 3.82
+    },
+    {
+      "id": 70,
+      "word1_en": "Hospital",
+      "word2_en": "Infirmary",
+      "word1_ar": "مستشفى",
+      "word2_ar": "مشفى",
+      "human_rating": 3.91
+    }
+  ]
+}
