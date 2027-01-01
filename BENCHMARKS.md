@@ -1,5 +1,19 @@
 # Local performance baseline
 
+## Secret Message real-time multiplayer workload (2027-01-01)
+
+Measured with the new real-time harness [scripts/benchmark-message.ts](scripts/benchmark-message.ts) (`npm run benchmark:message -- ...`) on Windows Node **26.13.0**. Each condition starts a fresh child server through [scripts/benchmark-server.ts](scripts/benchmark-server.ts) with an in-memory SQLite store and connects simulated Socket.IO clients over loopback WebSocket. Clients play **30 complete Secret Message matches back-to-back per player count** using real `start`/`clue`/`guess`/`intercept`/`next`/`finish` commands, real 4-ranked-round settings/timers and real personalized view broadcasts; the host skips each reveal pause so the workload focuses on command handling and broadcast cost with no artificial sleep or pacing. CPU is child `process.cpuUsage()` delta divided by elapsed wall time as percent of one core, peak RSS is sampled child RSS, bandwidth is server TCP `bytesWritten`/`bytesRead` divided by elapsed time (decimal kB/s), and p50/p95 are accepted-command round-trip latencies. Raw report is ignored at `output/benchmarks/message.json`.
+
+| Players | Complete matches | Seconds | CPU % | Peak RSS MiB | p50 ms | p95 ms | Out kB/s | TCP bytes out | Accepted | Rejected | Timeouts | Transport errors |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 30/30 | 7.4 | 19.96 | 116.2 | 1.203 | 6.822 | 328.77 | 2,419,368 | 480 | 0 | 0 | 0 |
+| 5 | 30/30 | 7.5 | 19.09 | 117.0 | 1.294 | 9.144 | 400.98 | 3,020,428 | 480 | 0 | 0 | 0 |
+| 6 | 30/30 | 7.4 | 21.34 | 117.8 | 1.578 | 10.844 | 499.66 | 3,695,069 | 480 | 0 | 0 | 0 |
+| 10 | 30/30 | 7.4 | 25.37 | 117.1 | 1.346 | 8.382 | 885.77 | 6,550,329 | 480 | 0 | 0 | 0 |
+| 20 | 30/30 | 6.8 | 42.87 | 140.7 | 1.034 | 7.111 | 2,271.88 | 15,484,531 | 480 | 0 | 0 | 0 |
+
+Each condition accepted **480/480** commands (30 matches × 16 commands: start, 4 clues, 4 active guesses, 2 interceptions, 3 reveal advances and finish), with zero rejected commands, timeouts or transport errors and all 30 matches completed. This is a high-rate burst workload (roughly 64–70 commands/second across the condition) because simulated clients react immediately and the host skips reveals; the higher 20-player CPU/outbound figures reflect broadcasting each action to 20 personalized streams and are not a human-pace estimate or a Render capacity guarantee. No optimization was added before measuring. No earlier Secret Message benchmark report was found for comparison.
+
 ## Hot Potato interactive real-time workload (2027-01-01)
 
 Measured with the new real-time harness: [scripts/benchmark-hotpotato.ts](scripts/benchmark-hotpotato.ts) (`npm run benchmark:hotpotato -- ...`) on Windows Node **26.13.0**. Each condition starts a fresh child server via [scripts/benchmark-server.ts](scripts/benchmark-server.ts) with an in-memory SQLite store and connects simulated Socket.IO clients over loopback WebSocket. Simulated clients solve **public** Hot Potato challenge payloads (no answer keys) and send real `answer`/`next`/`finish` commands; the server uses real wall-clock timers. Clients do not render a browser; CPU is child `process.cpuUsage()` delta divided by elapsed wall time as percent of one core, peak RSS is sampled child RSS, bandwidth is actual server TCP `bytesWritten`/`bytesRead` divided by elapsed time (decimal kB/s), and p50/p95 are accepted-command round-trip latencies. One run per condition was executed because complete matches use real 8–18s hidden fuses; these are single-run observations, not three-run medians or hosting capacity guarantees. Raw reports are ignored at `output/benchmarks/hotpotato-complete-6-10.json`, `output/benchmarks/hotpotato-complete-20.json` and `output/benchmarks/hotpotato-sustained.json`.
