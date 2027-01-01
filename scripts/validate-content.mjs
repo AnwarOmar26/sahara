@@ -25,6 +25,8 @@ import {
 } from "../server/banks.ts";
 import { contentKey } from "../server/content.ts";
 import { messageKeywordKey } from "../server/games/message.ts";
+import { QarrabetLexicon } from "../server/games/qarrabetLexicon.ts";
+import { normalizeArabic } from "../server/games/qarrabetText.ts";
 import {
   HOTPOTATO_DIFFICULTIES,
   generateHotpotatoChallenge,
@@ -438,8 +440,42 @@ for (const item of missionBank) {
     fail("mission", item.id, "unresolved placeholder");
 }
 
+// Qarrabet runtime lexicon: 20,030 accepted words and 300 curated secrets with
+// the approved hybrid_min calibration probes intact.
+const qarrabetLexicon = new QarrabetLexicon("data/qarrabet");
+if (qarrabetLexicon.count !== 20030)
+  fail("qarrabet", "", `expected 20,030 accepted words, got ${qarrabetLexicon.count}`);
+if (qarrabetLexicon.secrets.length !== 300)
+  fail("qarrabet", "", `expected 300 secrets, got ${qarrabetLexicon.secrets.length}`);
+if (new Set(qarrabetLexicon.secrets.map((s) => s.category)).size !== 15)
+  fail("qarrabet", "", "expected 15 secret categories");
+if (qarrabetLexicon.meta?.model?.license !== "CC BY-SA 3.0")
+  fail("qarrabet", "", "missing FastText CC BY-SA 3.0 attribution");
+for (const secret of qarrabetLexicon.secrets) {
+  if (!cleanText(secret.word) || !isArabic(secret.word))
+    fail("qarrabet", secret.word, "missing/non-Arabic secret");
+  const resolved = qarrabetLexicon.resolveGuess(normalizeArabic(secret.word));
+  if (!resolved)
+    fail("qarrabet", secret.word, "secret cannot be resolved by the game lexicon");
+}
+{
+  const book = qarrabetLexicon.secrets.find((s) => s.word === "كتاب");
+  const shoe = book ? qarrabetLexicon.resolveGuess("حذاء") : null;
+  if (book && shoe) {
+    const ranking = qarrabetLexicon.rankingFor(book.index);
+    const rank = ranking.rankOf(shoe.index);
+    const proximity = ranking.proximityFor(shoe.index, rank);
+    if (rank !== 1342 || proximity !== 27 || ranking.proximityFor(book.index, 1) !== 100)
+      fail("qarrabet", "كتاب/حذاء", `unexpected calibrated probe rank=${rank} proximity=${proximity}`);
+  } else {
+    fail("qarrabet", "كتاب/حذاء", "calibration probe secret or guess missing");
+  }
+}
+
 const report = {
   counts: {
+    qarrabetWords: qarrabetLexicon.count,
+    qarrabetSecrets: qarrabetLexicon.secrets.length,
     hotpotatoChallengeTypes: hotpotatoTypes.length,
     hotpotatoDifficultySamples: hotpotatoSamples,
     waveSpectrumPairs: spectrumBank.length,

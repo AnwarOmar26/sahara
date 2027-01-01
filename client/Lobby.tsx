@@ -16,6 +16,13 @@ import {
 } from "../shared/catalog";
 import { Button } from "./common";
 import type { Send } from "./net";
+import {
+  MODE_INFO,
+  isMode,
+  teamCountOptions,
+  teamDef,
+  teamIdsForCount,
+} from "../shared/qarrabet";
 export default function Lobby({
   room,
   act,
@@ -60,6 +67,19 @@ export default function Lobby({
     (id) =>
       (!withJudge || id !== judge) && online.some((p: any) => p.id === id),
   );
+  const qarrabetMode =
+    selected === "qarrabet" && isMode(settings.qarrabetMode)
+      ? settings.qarrabetMode
+      : "individual";
+  const qarrabetTeams = Number(settings.qarrabetTeams ?? 2);
+  const qarrabetTeamChoices = teamCountOptions(participants.length);
+  const qarrabetValid =
+    selected !== "qarrabet" ||
+    (participants.length >= MODE_INFO[qarrabetMode].minPlayers &&
+      participants.length <= MODE_INFO[qarrabetMode].maxPlayers &&
+      (qarrabetMode !== "teams" ||
+        (Number.isInteger(qarrabetTeams) &&
+          qarrabetTeamChoices.includes(qarrabetTeams))));
   useEffect(() => {
     setChosen(online.map((p: any) => p.id));
   }, [room.players.map((p: any) => p.id).join(",")]);
@@ -127,6 +147,7 @@ export default function Lobby({
   const countValid =
     participants.length >= game.min &&
     participants.length <= game.max &&
+    qarrabetValid &&
     (selected !== "thirty" || participants.length % 2 === 0) &&
     (!careerTeams ||
       (participants.length >= 4 && participants.length % 2 === 0)) &&
@@ -218,11 +239,87 @@ export default function Lobby({
                 <h2>{game.name}</h2>
               </div>
               <span className="pill">
-                {selected === "thirty" ? "٢ أو ٤" : `${game.min}–${game.max}`}{" "}
+                {selected === "qarrabet"
+                  ? qarrabetMode === "teams"
+                    ? "٤–٢٠"
+                    : qarrabetMode === "coop"
+                      ? "١–٢٠"
+                      : "٢–٢٠"
+                  : selected === "thirty"
+                    ? "٢ أو ٤"
+                    : `${game.min}–${game.max}`}{" "}
                 لاعبين{withJudge ? " + حكم" : ""}
               </span>
             </div>
             <p>{game.description}</p>
+            {selected === "qarrabet" && (
+              <div className="qarrabet-setup">
+                <label>
+                  وضع قرّبت!
+                  <select
+                    value={qarrabetMode}
+                    onChange={(e) =>
+                      setSettings((s) => ({
+                        ...s,
+                        qarrabetMode: e.target.value,
+                        qarrabetTeams: Math.min(
+                          Number(s.qarrabetTeams ?? 2),
+                          Math.max(2, teamCountOptions(participants.length).at(-1) ?? 2),
+                        ),
+                      }))
+                    }
+                  >
+                    <option value="individual">
+                      كل مين لحالو — فردي (٢–٢٠)
+                    </option>
+                    <option value="teams">
+                      فرق — ٢ لـ٤ فرق متوازنة (٤–٢٠)
+                    </option>
+                    <option value="coop">كلنا سوا — تعاوني (١–٢٠)</option>
+                  </select>
+                </label>
+                {qarrabetMode === "teams" && (
+                  <label>
+                    عدد الفرق
+                    <select
+                      value={qarrabetTeams}
+                      onChange={(e) =>
+                        setSettings((s) => ({
+                          ...s,
+                          qarrabetTeams: Number(e.target.value),
+                        }))
+                      }
+                    >
+                      {qarrabetTeamChoices.length === 0 && (
+                        <option value={2}>بدكن لاعبين أكتر</option>
+                      )}
+                      {qarrabetTeamChoices.map((count) => {
+                        const teams = teamIdsForCount(count).map(
+                          (id) => teamDef(id)?.short ?? id,
+                        );
+                        return (
+                          <option key={count} value={count}>
+                            {count} فرق — {teams.join("، ")}
+                          </option>
+                        );
+                      })}
+                    </select>
+                  </label>
+                )}
+                <p className="muted">
+                  {MODE_INFO[qarrabetMode].description} الجولة ٥ دقايق، وكل
+                  تخمين مقبول بياخد ثانيتين قبل التالي. الفرق بتتوزّع
+                  بالتناوب حسب ترتيب المشاركين (الفرق بينها لاعب واحد كحد
+                  أقصى).
+                </p>
+                <p className="muted qarrabet-credit">
+                  بيانات الكلمات من FastText (CC BY-SA 3.0) ·{" "}
+                  <a href="/licenses/qarrabet-data.txt" target="_blank" rel="noreferrer">
+                    الإشعارات والتراخيص
+                  </a>
+                </p>
+              </div>
+            )}
             {selected === "career" && (
               <>
                 <label>
@@ -290,14 +387,27 @@ export default function Lobby({
                       ? "الحكم"
                       : !p.connected
                         ? "فاصل"
-                        : (selected === "taboo" ||
-                              selected === "thirty" ||
-                              selected === "wave" ||
-                              selected === "message" ||
-                              careerTeams) &&
+                        : selected === "qarrabet" &&
+                            qarrabetMode === "teams" &&
                             participants.includes(p.id)
-                          ? `فريق ${(participants.indexOf(p.id) % 2) + 1}`
-                          : ""}
+                          ? (() => {
+                              const ids = teamIdsForCount(qarrabetTeams);
+                              const team = teamDef(
+                                ids[
+                                  participants.indexOf(p.id) %
+                                    Math.max(1, ids.length)
+                                ],
+                              );
+                              return team?.name ?? "";
+                            })()
+                          : (selected === "taboo" ||
+                                selected === "thirty" ||
+                                selected === "wave" ||
+                                selected === "message" ||
+                                careerTeams) &&
+                              participants.includes(p.id)
+                            ? `فريق ${(participants.indexOf(p.id) % 2) + 1}`
+                            : ""}
                   </small>
                 </label>
               ))}
@@ -794,11 +904,19 @@ export default function Lobby({
                   {careerTeams &&
                   (participants.length < 4 || participants.length % 2)
                     ? "اختار عدد زوجي من ٤ لاعبين وطالع، غير الحكم."
-                    : selected === "thirty" && !countValid
-                      ? "اختار حكم لحالو، ومعه فريقين متساويين: ١ ضدّ ١ أو ٢ ضدّ ٢."
-                      : !countValid
-                        ? "عدّل المشاركين أو اختار الحكم لنقدر نبلّش."
-                        : "الكل جاهز. يلّا نبلّش!"}
+                    : selected === "qarrabet" && !qarrabetValid
+                      ? qarrabetMode === "teams"
+                        ? participants.length < 4
+                          ? "وضع الفرق بدّه ٤ لاعبين متصلين عالأقل."
+                          : "اختار عدد فرق مناسب لعدد اللاعبين: كل فريق فيه لاعبين على الأقل."
+                        : qarrabetMode === "individual"
+                          ? "وضع كل مين لحالو بدّه لاعبين متصلين عالأقل."
+                          : "عدّل المشاركين لنقدر نبلّش."
+                      : selected === "thirty" && !countValid
+                        ? "اختار حكم لحالو، ومعه فريقين متساويين: ١ ضدّ ١ أو ٢ ضدّ ٢."
+                        : !countValid
+                          ? "عدّل المشاركين أو اختار الحكم لنقدر نبلّش."
+                          : "الكل جاهز. يلّا نبلّش!"}
                 </p>
               </div>
               <Button

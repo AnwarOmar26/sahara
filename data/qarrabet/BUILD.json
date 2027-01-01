@@ -1,0 +1,119 @@
+{
+  "model": "cc",
+  "dim": 300,
+  "accepted_words": 20030,
+  "accepted_target_before_secrets": 20000,
+  "forced_secret_words": 30,
+  "forced_examples": [
+    {
+      "word": "زرافة",
+      "method": "with-article"
+    },
+    {
+      "word": "قط",
+      "method": "exact"
+    },
+    {
+      "word": "أرنب",
+      "method": "exact"
+    },
+    {
+      "word": "عين",
+      "method": "exact"
+    },
+    {
+      "word": "أم",
+      "method": "exact"
+    },
+    {
+      "word": "أب",
+      "method": "exact"
+    },
+    {
+      "word": "أخ",
+      "method": "exact"
+    },
+    {
+      "word": "خال",
+      "method": "exact"
+    },
+    {
+      "word": "سجادة",
+      "method": "exact"
+    },
+    {
+      "word": "ستارة",
+      "method": "exact"
+    },
+    {
+      "word": "بطانية",
+      "method": "exact"
+    },
+    {
+      "word": "سبورة",
+      "method": "with-article"
+    },
+    {
+      "word": "علم",
+      "method": "exact"
+    },
+    {
+      "word": "ذهب",
+      "method": "exact"
+    },
+    {
+      "word": "طبل",
+      "method": "exact"
+    },
+    {
+      "word": "صبر",
+      "method": "exact"
+    },
+    {
+      "word": "قوة",
+      "method": "exact"
+    },
+    {
+      "word": "يوم",
+      "method": "exact"
+    },
+    {
+      "word": "صباح",
+      "method": "exact"
+    },
+    {
+      "word": "مساء",
+      "method": "exact"
+    }
+  ],
+  "secrets_kept": 300,
+  "secrets_dropped": [],
+  "duplicate_source_words": [],
+  "vocabulary_build": {
+    "scanned_ranks_in_slice": 42864,
+    "stopped_at_source_rank": 48201,
+    "filters": 16084,
+    "non_canonical": 896,
+    "duplicate_normalized": 0,
+    "clitic_forms": 5884,
+    "no_embedding": 0
+  },
+  "proximity_mode": "rank",
+  "rank_curve_exponent": 6,
+  "pca_explained_variance": 1.0,
+  "files": {
+    "vectors.bin": {
+      "bytes": 6009000,
+      "sha256": "a567ebe761701e6ca6512eefa0173b321e675f0b7e0c6efb64413c86f5b4b460"
+    },
+    "scales.bin": {
+      "bytes": 80120,
+      "sha256": "00853b20823629a90bbf80a1738cb47c97fcaecf11a6b28342c77166629dd31c"
+    },
+    "lexicon.json": {
+      "bytes": 417783,
+      "sha256": "17e4791a99f40908b6deda436dc1b0a6ebd5a7513c23917664f718656f8db043"
+    }
+  },
+  "elapsed_seconds": 1.17
+}

@@ -9,6 +9,7 @@ import {
   Moon,
 } from "lucide-react";
 import { catalog } from "../shared/catalog";
+import { applyQarrabetUpdate } from "../shared/qarrabet";
 import { listenForViews, socket, request, send, type Send } from "./net";
 import { Button, Timer, ScoreList, phases } from "./common";
 import Lobby from "./Lobby";
@@ -23,6 +24,7 @@ const LaughView = lazy(() => import("./games/LaughView"));
 const CourtView = lazy(() => import("./games/CourtView"));
 const MessageView = lazy(() => import("./games/MessageView"));
 const MissionView = lazy(() => import("./games/MissionView"));
+const QarrabetView = lazy(() => import("./games/QarrabetView"));
 const Social = () => import("./games/SocialViews");
 const BluffView = lazy(() => Social().then((m) => ({ default: m.BluffView }))),
   BaraView = lazy(() => Social().then((m) => ({ default: m.BaraView }))),
@@ -230,6 +232,8 @@ export default function App() {
         else strokes.push(data.stroke);
         return { ...s, game: { ...s.game, strokes } };
       });
+    const onQarrabetUpdate = (data: any) =>
+      setRoom((s: any) => applyQarrabetUpdate(s, data));
     socket.on("connect", onConnect);
     socket.on("connect_error", onConnectError);
     socket.on("disconnect", () => setConnected(false));
@@ -251,6 +255,7 @@ export default function App() {
       setError("المضيف شال المستخدمين من الغرفة. فيكن تفوتوا من جديد.");
     });
     socket.on("stroke", onStroke);
+    socket.on("qarrabet:update", onQarrabetUpdate);
     fetch("/api/info")
       .then((response) => response.json())
       .then((data) => {
@@ -431,6 +436,7 @@ export default function App() {
     court: CourtView,
     message: MessageView,
     mission: MissionView,
+    qarrabet: QarrabetView,
   };
   const View = gameViews[current?.id || "quick"];
   const pocketScreen =
@@ -765,7 +771,12 @@ export default function App() {
                     : "شاشة المتفرّجين"}
               </span>
             </div>
-            <Timer deadline={room.game.deadline} serverTime={room.serverTime} />
+            {room.match.game !== "qarrabet" && (
+              <Timer
+                deadline={room.game.deadline}
+                serverTime={room.serverTime}
+              />
+            )}
           </div>
           {room.paused && (
             <div className="notice">

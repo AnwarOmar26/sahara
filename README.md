@@ -1,6 +1,6 @@
 ﻿# Sahara (سهرة)
 
-**Active development · 18 mini-games · Lebanese Arabic · Local multiplayer**
+**Active development · 19 mini-games · Lebanese Arabic · Local multiplayer**
 
 Sahara turns a group of phones into a party game. One laptop runs the session. Friends scan a QR code, choose a name and play from their browsers. The host can switch from a drawing game to a football quiz without asking everyone to join again.
 
@@ -34,8 +34,13 @@ In **مين اللاعب؟**, clubs appear one at a time. A player can spend poi
 | المحكمة · The Court | Prosecution, defense, defendant and jury argue timed phases with surprise evidence; the jury's aggregate verdict is guilty or innocent. |
 | الرسالة السرّية · Secret Message | Two balanced teams keep four numbered private keywords each; a rotating sender encodes a secret 3-number sequence in three clues while teammates guess it and rivals try to intercept. First transmissions are protected; two interceptions or two failed transmissions decide victory after a complete paired round. |
 | المهمّة السرّية · Secret Mission | Everyone receives a private timed social mission; claim completion and let the group confirm or challenge it to earn points. |
+| قرّبت! · Qarrabet | Guess Arabic words close in meaning to a hidden secret. Five-minute server-timed rounds; individual private histories, balanced teams with shared histories and hidden opponents, or co-op shared history. Calibrated proximity, true rank, top-percent, closest guesses and top-five reveal at the end. |
 
 Each game has its own scoring rules. Every winner earns one session point when a match finishes, including each member of a winning team. Cancelled matches award no points.
+
+## قرّبت! data and attribution
+
+Qarrabet's 20,030-word Arabic dictionary and 300 secret words are unchanged from the standalone prototype and loaded lazily once per server process. The derived runtime vectors come from **FastText Arabic Common Crawl (`cc.ar.300`)** under **CC BY-SA 3.0**; the curated secret list is **CC BY 4.0**. See [data/qarrabet/NOTICE.md](data/qarrabet/NOTICE.md), [docs/QARRABET.md](docs/QARRABET.md) and the bundled notices at `/licenses/qarrabet-data.txt`, `/licenses/CC-BY-SA-3.0.txt` and `/licenses/CC-BY-4.0.txt`. No external requests, paid APIs or runtime model inference are used.
 
 ## Run locally
 
@@ -74,4 +79,6 @@ The server determines buzzer order and scoring. Each client receives a view tail
 
 - `npm run check` builds the client and runs server and game tests.
 - `npm run test:browser` runs Playwright tests with Chrome and simulated phone screens.
-- [Testing notes](TESTING.md) · [Security notes](SECURITY.md) · [Career data and attribution](CAREER.md)
+- `npm run validate:content` validates every content bank and the Qarrabet lexicon/calibration probes.
+- `npm run benchmark:qarrabet` runs the 6/10/20-player quick scenarios and the real five-minute 20-player match (see [BENCHMARKS.md](BENCHMARKS.md)).
+- [Testing notes](TESTING.md) · [Security notes](SECURITY.md) · [Career data and attribution](CAREER.md) · [Qarrabet integration notes](docs/QARRABET.md)

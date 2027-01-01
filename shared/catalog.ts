@@ -198,6 +198,18 @@ export const catalog = [
     max: 20,
     judge: false,
   },
+  {
+    id: "qarrabet",
+    name: "قرّبت!",
+    tag: "قرّب كلمة عالكلمة السرّية",
+    description:
+      "خمّن كلمة قريبة بالمعنى من كلمة سرّية مخفية. كل تخمين ياخد مرتبة حقيقية ونسبة قرب، وأول ما تلاقيها بتفوز! فردي، فرق، أو كلّكم سوا.",
+    icon: "Target",
+    color: "#e6b89c",
+    min: 1,
+    max: 20,
+    judge: false,
+  },
 ] as const;
 export type GameId = (typeof catalog)[number]["id"];
 export const needsJudge = (
@@ -228,6 +240,8 @@ export const defaultSettings: Settings = {
   hotpotatoDifficulty: "normal",
   hotpotatoSpeed: "normal",
   laughVoteSeconds: 20,
+  qarrabetMode: "individual",
+  qarrabetTeams: 2,
   courtProsecutionSeconds: 30,
   courtDefenseSeconds: 30,
   courtDefendantSeconds: 20,

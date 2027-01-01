@@ -11,6 +11,7 @@ import { ViewStream } from "../shared/sync.ts";
 import QRCode from "qrcode";
 import { IdentityError, Room } from "./room.ts";
 import { PlayerError } from "./games/base.ts";
+import type { AcceptedGuessUpdate, Qarrabet } from "./games/qarrabet.ts";
 import { Store } from "./store.ts";
 import { ConfigError, loadConfig, type AppConfig } from "./config.ts";
 import {
@@ -566,6 +567,19 @@ export function createApp(options: CreateAppOptions = {}) {
           return;
         }
         session.room.command(id, data);
+        let qarrabetLive: {
+          game: Qarrabet;
+          update: AcceptedGuessUpdate;
+        } | null = null;
+        if (
+          data.type === "guess" &&
+          session.room.game?.id === "qarrabet" &&
+          session.room.match
+        ) {
+          const game = session.room.game as Qarrabet;
+          const update = game.takeLastAccepted();
+          if (update) qarrabetLive = { game, update };
+        }
         if (cloud && data.type === "transferHost")
           runtime.invitationGeneration++;
         const response = { ok: true };
@@ -589,6 +603,36 @@ export function createApp(options: CreateAppOptions = {}) {
               (recipient.data.stream as ViewStream | undefined)?.invalidate();
               recipient.emit("stroke", chunk);
             }
+          }
+        } else if (qarrabetLive && session.room.match) {
+          // Accepted non-exact Qarrabet guesses use small authorized incremental
+          // events instead of a full view diff for every recipient. Each
+          // recipient's snapshot baseline is invalidated so the next normal
+          // publish/results restores a complete authorized snapshot.
+          const matchId = session.room.match.id;
+          for (const recipient of runtime.sockets) {
+            const pid = recipient.data.playerId || null;
+            if (
+              pid &&
+              !session.room.players.some(
+                (player) => player.id === pid && !player.removed,
+              )
+            )
+              continue;
+            if (!session.room.canViewGame(pid)) continue;
+            if (
+              cloud &&
+              recipient.data.cloudDisplay &&
+              !session.room.displayEnabled
+            )
+              continue;
+            const payload = qarrabetLive.game.liveUpdateFor(
+              pid,
+              qarrabetLive.update,
+            );
+            if (!payload) continue;
+            (recipient.data.stream as ViewStream | undefined)?.invalidate();
+            recipient.emit("qarrabet:update", { matchId, ...payload });
           }
         } else publish(session);
       } catch (error) {

@@ -1,5 +1,106 @@
 # Local performance baseline
 
+## Qarrabet (قرّبت!) integration benchmark (2027-01-01)
+
+Measured with `npm run benchmark:qarrabet` ([scripts/benchmark-qarrabet.ts](scripts/benchmark-qarrabet.ts)
++ [scripts/qarrabet-benchmark-server.ts](scripts/qarrabet-benchmark-server.ts))
+on Windows, Node **26.13.0**, 11th Gen Intel Core i7-11850H (16 logical CPUs).
+Each scenario forks a fresh child process running the real Sahara app
+(`createApp`, in-memory SQLite, real Room/Store/Socket.IO/Qarrabet engine and
+real server timers). Programmatic Socket.IO clients run in the parent over
+loopback `127.0.0.1`. CPU is child `process.cpuUsage()`; RSS is child
+`process.memoryUsage().rss`; bytes are server TCP read/write payload counted in
+the child. These are **single local runs**, not Render capacity guarantees.
+Raw JSON is ignored at `output/benchmarks/qarrabet.json`.
+
+### Combined Sahara memory and lazy lexicon/ranking initialization
+
+Qarrabet's dataset is loaded **once lazily per server process** on the first
+Qarrabet start (`lexiconLoadedBeforeStart:false` in all scenarios):
+
+| Item | Observation |
+| --- | ---: |
+| Runtime dataset on disk (`data/qarrabet/`) | 6,506,903 B = **6.21 MiB** (20,030 words, 300 secrets, 300-d int8 vectors + scales) |
+| Lexicon lazy-load time (parse + validate 20k keys/vectors) | **32–48 ms** across the four scenarios (39.1 ms in the real-time run) |
+| First-secret ranking compute (20,030 int8 dots + sort + mean/std) | **23.0–44.6 ms** across the four scenarios (24.6 ms quick 20p; 44.6 ms real-time run) |
+| Ranking cache bound | LRU **64** entries × 80,120 B = ~4.89 MiB nominal |
+| Combined Sahara server RSS before Qarrabet start (20 players joined, lexicon not loaded) | **99.61 MiB** |
+| RSS after Qarrabet start (lexicon loaded + 1 cached ranking) | **119.81 MiB** (+20.20 MiB) |
+| RSS peak during the five-minute match | **130.63 MiB** |
+| Sampled RSS mean during the match (148 samples) | **112.95 MiB** |
+| Heap used after start → at result | 32.59 → 42.82 MiB |
+| Array buffers after start | 8.24 MiB |
+
+This is well inside the documented Render Free 512 MiB limit in this single
+room/20-player run; it excludes browser/client memory and is not a multi-room
+projection.
+
+### Quick multi-mode scenarios (exact win after one concurrent wave)
+
+| Players / mode | Accepted guesses | End | Ack p50 / p95 ms | Start command ms | Lexicon load / rank ms | Server RSS before → peak MiB | Wire bytes |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 6 / co-op | 7/7 | exact, group | 3.852 / 6.763 | 68.99 | 37.96 / 23.02 | 90.66 → 111.55 | 96,084 |
+| 10 / teams (2×5) | 11/11 | exact, team | 9.676 / 15.086 | 84.65 | 47.88 / 27.01 | 88.16 → 112.70 | 183,450 |
+| 20 / teams (4×5) | 21/21 | exact, team | 13.466 / 20.443 | 64.31 | 32.18 / 24.57 | 98.56 → 120.63 | 635,983 |
+
+All three exact-win scenarios ended with the expected winner/5 winners,
+`topClosest` count 5 and zero errors. The quick scenarios deliberately fire all
+guess submissions simultaneously from one rendered key immediately after a cold
+start, so their very short windows are dominated by the one-time lexicon load,
+ranking build and full start/results snapshots; their per-command latency and
+bytes are not human-paced traffic estimates.
+
+### Complete real-time five-minute match (20 players / 4 teams of 5)
+
+One real **300,000 ms** round ran to the authoritative timeout (wall window
+300.34 s). Every client guessed every 2.25–2.625 s inside the 2 s cooldown using
+unique accepted non-secret words; the host confirmed the result.
+
+| Metric | Result |
+| --- | ---: |
+| Players / teams | 20 / 4 teams of 5 |
+| Round duration | **300,000 ms** exactly (wall 300,338.77 ms) |
+| End reason / winning team | `timeout` / `team-3` (5 winners), best rank #7 |
+| Accepted guesses (acks) / server total | **2,441 / 2,441** |
+| Errors / exact-ended acks | **0 / 0** |
+| Ack latency n | 2,441 |
+| Ack latency min / mean | 0.731 / 2.634 ms |
+| Ack latency p50 / p95 / p99 / max | **2.548 / 4.023 / 5.580 / 10.500 ms** |
+| Server CPU time during the round | 5,484 ms user + 2,250 ms system = **7,734 ms** over 300.199 s = **2.58% of one core** |
+| Server RSS before Qarrabet / after start / at result / peak | 99.61 / 119.81 / 129.84 / **130.63 MiB** |
+| Raw TCP bytes received (in) / sent (out) | 540,965 B / 8,350,918 B |
+| Total bytes / average bandwidth | **8,891,883 B ≈ 8,683 KiB**, **28.93 KiB/s** |
+| Bytes per accepted guess (all traffic incl. broadcasts/results) | **3,643 B** |
+| Start / finish host command latency | 92.63 ms (includes lazy load + ranking + start broadcast) / 3.23 ms |
+| Playing view secret-key / topClosest / secret-word leak check | absent / absent / absent |
+| Session points after finish / lastResult winners | 5 / 5 |
+
+**Why the live update path looks like this (pre-fix measurement).** An initial
+five-minute run of the same harness with unbounded live history projected as
+full ViewStream patches measured **92.2 s CPU (30.7% of one core)**, ack p95
+**60.95 ms**, **10.24 MB** total bytes and **205.6 MiB** peak RSS: diffing and
+copying hundreds of per-guess view fields across 20 personalized streams every
+submission was too expensive for Render Free's 0.1 CPU. The final implementation
+keeps duplicate detection and best evidence complete, bounds the projected live
+history window to the latest **60** guesses per scope, persists a compact
+snapshot, and emits small server-projected `qarrabet:update` events to
+authorized recipients (like Sahara's existing Artist stroke chunks), invalidating
+snapshot baselines so the next normal publish/results restores a full
+authorized snapshot. The final measured number above is **2.58% of one core**,
+**130.63 MiB** peak RSS and **8.89 MB** over the full match.
+
+### Qarrabet limitations / not measured
+
+- Single loopback run per scenario; no TLS, proxy, Render CPU throttling or
+  physical phones. 20 players in one room only; ranking LRU is bounded at 64
+  but only one secret per match is computed, so a multi-match fill was not
+  benchmarked. The benchmark parent already knows the test secret/word pool
+  only inside the harness; the runtime server never exposes it.
+- Client rendering cost for the 60-row live history is not included; result
+  payloads do not contain full histories. Internal storage still keeps accepted
+  word indices for duplicate detection (bounded by 3,200/scope and the 5-minute
+  cooldown), not every rendered guess.
+
 ## Secret Message real-time multiplayer workload (2027-01-01)
 
 > Note after the final corrections on `4eabaed`: Secret Message now starts in `msgReady` and the harness issues one host `skipReady` command before the clue phase, and waits for the updated interception view without requiring a per-submission key change. The table below remains the historical measurement taken on `1b8d797`; it was not re-run after the correction pass because the broadcast hot path was not materially changed. A single-match 4-player smoke after the correction accepted 17/17 commands with 0 errors (`output/benchmarks/final-corrections-smoke.json`, ignored).

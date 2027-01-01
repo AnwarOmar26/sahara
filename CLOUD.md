@@ -8,7 +8,7 @@ Permanently preserve `main` at `v0.1.0` for the original LAN game. Develop and v
 
 ## Current behavior
 
-Sahara has explicit `lan` and `cloud` modes. **LAN remains the default and retains the existing trusted-Wi-Fi behavior.** Cloud mode supports one private online session with the same eleven games, server-authoritative scoring/recovery and personalized delta synchronization. There are no permanent accounts, external services, file-backed cloud databases or multiple rooms.
+Sahara has explicit `lan` and `cloud` modes. **LAN remains the default and retains the existing trusted-Wi-Fi behavior.** Cloud mode supports one private online session with the same game catalog (19 games including قرّبت!), server-authoritative scoring/recovery and personalized delta synchronization. There are no permanent accounts, external services, file-backed cloud databases or multiple rooms.
 
 A trusted friend can create a session with a display name and the shared Access Code. The creator immediately becomes the permanent session owner and current host/player. Each new session has a fresh `Room`, in-memory `Store`, internal random host value, player credentials and temporary invitation. Closing destroys identities and credential hashes, invitations, socket synchronization baselines, request histories, timers and SQLite before another session can be created.
 

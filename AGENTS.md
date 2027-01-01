@@ -19,6 +19,8 @@ From the repository root with Node 24+ and npm (use npm.cmd if PowerShell blocks
 - `npm ci` installs locked dependencies on a fresh checkout.
 - `npm run build` checks types and builds the UI. `npm start` serves it on the LAN.
 - `npm run check` builds and runs server tests. Run `npm run test:browser` after a fresh build for UI and synchronization changes.
+- `npm run validate:content` validates all banks plus the Qarrabet lexicon/calibration probes.
+- `npm run benchmark:qarrabet` runs 6/10/20-player quick scenarios and a real five-minute match (about six minutes total).
 - Starting the normal server creates a fresh session. Never restart an active party without warning.
 
 ## Read on demand
@@ -28,6 +30,6 @@ From the repository root with Node 24+ and npm (use npm.cmd if PowerShell blocks
 - [CLOUD.md](CLOUD.md) for cloud configuration, session lifecycle and release workflow.
 - [BENCHMARKS.md](BENCHMARKS.md) for historical measurements, limitations and proposed experiments.
 - [LOCAL-PLAY.md](LOCAL-PLAY.md) for LAN troubleshooting and content imports. [CAREER.md](CAREER.md) for football data and modes.
-- [DESIGN.md](DESIGN.md) for visuals, [SECURITY.md](SECURITY.md) for trust boundaries, [TESTING.md](TESTING.md) for early verification notes.
+- [DESIGN.md](DESIGN.md) for visuals, [SECURITY.md](SECURITY.md) for trust boundaries, [TESTING.md](TESTING.md) for early verification notes. [docs/QARRABET.md](docs/QARRABET.md) covers قرّبت! rules, calibrated scoring, data attribution and integration.
 
 After meaningful tasks, refresh PROGRESS with outcomes, tests actually run, remaining issues and next action. Replace stale status. Update the relevant reference when behavior, commands or decisions change. Keep this guide short and documentation in English. Separate measurements, estimates and proposals.

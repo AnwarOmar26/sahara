@@ -21,6 +21,8 @@
     "scripts/benchmark-server.ts",
     "scripts/benchmark-hotpotato.ts",
     "scripts/benchmark-message.ts",
+    "scripts/benchmark-qarrabet.ts",
+    "scripts/qarrabet-benchmark-server.ts",
     "vite.config.ts",
     "playwright.config.ts"
   ]

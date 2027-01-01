@@ -242,8 +242,8 @@ test.describe.serial("phone browsers over the local server", () => {
         };
       }),
     );
-    expect(catalogArt).toHaveLength(18);
-    expect(new Set(catalogArt.map((art) => art.src)).size).toBe(18);
+    expect(catalogArt).toHaveLength(19);
+    expect(new Set(catalogArt.map((art) => art.src)).size).toBe(19);
     for (const art of catalogArt) {
       expect(art.src).toMatch(/^\/art\/[a-z]+\.webp$/);
       expect(art.complete).toBe(true);
@@ -1412,6 +1412,230 @@ test.describe.serial("phone browsers over the local server", () => {
         .filter({ hasText: "رفيق 1" })
         .locator("strong"),
     ).toHaveText("1");
+    expect(errors).toEqual([]);
+  });
+  test("qarrabet plays a teams round with private histories, pause/resume, exact results and a co-op timeout in both themes", async () => {
+    test.setTimeout(120000);
+    const host = pages[0];
+    const harness = "http://127.0.0.1:5059";
+    const info = async () =>
+      (await fetch(harness + "/secret")).json() as Promise<{
+        game: string | null;
+        phase: string | null;
+        secretWord: string | null;
+      }>;
+    const waitSecret = async () => {
+      for (let i = 0; i < 50; i++) {
+        const data = await info();
+        if (data.secretWord) return data;
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      throw new Error("Qarrabet secret was not ready");
+    };
+    const points = async () =>
+      Object.fromEntries(
+        await host.locator(".leader-row").evaluateAll((rows) =>
+          rows.map((row) => [
+            row.querySelector("b")?.textContent?.trim() ?? "",
+            Number(row.querySelector("strong")?.textContent ?? "0"),
+          ]),
+        ),
+      );
+    const assertNoOverflow = async (page: Page) =>
+      expect
+        .poll(() =>
+          page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        )
+        .toBe(true);
+    const setTheme = async (page: Page, theme: "dark" | "light") => {
+      if (
+        (await page.evaluate(() => document.documentElement.dataset.theme)) !==
+        theme
+      )
+        await page.locator(".theme-toggle").click();
+      await expect
+        .poll(() => page.evaluate(() => document.documentElement.dataset.theme))
+        .toBe(theme);
+    };
+
+    await host.setViewportSize({ width: 390, height: 844 });
+    const pointsBeforeTeams = await points();
+    await host.locator(".game-card[data-game='qarrabet']").click();
+    await expect(
+      host.locator(".game-card[data-game='qarrabet'] .game-art"),
+    ).toHaveAttribute("src", "/art/qarrabet.webp");
+    await expect
+      .poll(() =>
+        host
+          .locator(".game-card[data-game='qarrabet'] .game-art")
+          .evaluate((img: any) => img.complete && img.naturalWidth === 320),
+      )
+      .toBe(true);
+    await expect(host.getByLabel("وضع قرّبت!")).toHaveValue("individual");
+    await host.getByLabel("وضع قرّبت!").selectOption("teams");
+    await expect(host.getByLabel("عدد الفرق")).toHaveValue("2");
+    await expect(
+      host.locator(".participant").filter({ hasText: "رفيق 1" }),
+    ).toContainText("فريق الذهب");
+    await expect(
+      host.locator(".participant").filter({ hasText: "رفيق 2" }),
+    ).toContainText("فريق الفيروز");
+    await host.getByRole("button", { name: "بلّش اللعبة" }).click();
+    await expect(host.locator(".qarrabet")).toBeVisible();
+    for (const page of pages) await expect(page.locator(".qarrabet")).toBeVisible();
+    const first = await waitSecret();
+    expect(first.game).toBe("qarrabet");
+    expect(first.phase).toBe("qPlaying");
+    const secret1 = first.secretWord!;
+    await expect(host.locator(".qarrabet-mode-pill")).toContainText("فرق");
+    await expect(host.locator(".qarrabet-timer")).toBeVisible();
+    await expect(host.locator("#qarrabet-guess-input")).toBeVisible();
+    await expect(host.locator(".qarrabet-best-card")).toContainText(
+      "الفريق ما خمّن بعد",
+    );
+    for (const page of pages) {
+      await expect(page.locator(".qarrabet-secret-card")).toHaveCount(0);
+      await expect(page.locator(".qarrabet-top5-card")).toHaveCount(0);
+    }
+
+    // Team 1 (رفيق 2، رفيق 4) guesses privately; team 0 never sees the word.
+    const candidates = ["ملعقة", "مدرسة", "حذاء", "قلم", "بحر", "قهوة", "سيارة"];
+    const visibleWord = candidates.find((word) => word !== secret1)!;
+    const p1 = pages[1];
+    const p3 = pages[3];
+    await p1.locator("#qarrabet-guess-input").fill(visibleWord);
+    await p1.locator(".qarrabet-guess-button").click();
+    await expect(p1.locator(".qarrabet-guess-row")).toHaveCount(1);
+    await expect(p1.locator(".qarrabet-guess-row")).toContainText(visibleWord);
+    await expect(p1.locator(".qarrabet-best-card")).toContainText(visibleWord);
+    await expect(p1.locator(".qarrabet-best-card")).toContainText("%");
+    await expect(p3.locator(".qarrabet-guess-row")).toContainText(visibleWord);
+    await expect(p3.locator(".qarrabet-guess-row")).toContainText("رفيق 2");
+    expect(await host.locator(".qarrabet").innerText()).not.toContain(visibleWord);
+    expect(await pages[2].locator(".qarrabet").innerText()).not.toContain(
+      visibleWord,
+    );
+    await expect(host.locator(".qarrabet-standing-row")).toHaveCount(2);
+    await expect(
+      host.locator(".qarrabet-standing-row").filter({ hasText: "فريق الفيروز" }),
+    ).toContainText("#");
+
+    // Cooldown blocks an immediate second accepted guess; invalid text does not.
+    await expect(p1.locator(".qarrabet-guess-button")).toBeDisabled();
+    await expect(p1.locator(".qarrabet-guess-button")).toBeEnabled({
+      timeout: 5000,
+    });
+    await p1.locator("#qarrabet-guess-input").fill("hello");
+    await p1.locator(".qarrabet-guess-button").click();
+    await expect(p1.locator(".qarrabet-error")).toBeVisible();
+    await expect(p1.locator(".qarrabet-guess-row")).toHaveCount(1);
+    await expect(p1.locator(".qarrabet-guess-button")).toBeEnabled();
+
+    // Host pause freezes the round and disables input; resume continues.
+    await host.getByText("إدارة المباراة", { exact: true }).click();
+    await host.getByRole("button", { name: "وقّف مؤقتاً" }).click();
+    await expect(host.getByText("اللعبة موقوفة", { exact: true })).toBeVisible();
+    await expect(p1.locator("#qarrabet-guess-input")).toBeDisabled();
+    await expect(host.locator(".qarrabet-timer")).toContainText("موقوف");
+    await host.getByRole("button", { name: "كمّل اللعبة" }).click();
+    await expect(p1.locator("#qarrabet-guess-input")).toBeEnabled();
+    await expect(host.locator(".qarrabet-timer")).not.toContainText("موقوف");
+
+    for (const theme of ["dark", "light"] as const) {
+      await setTheme(p1, theme);
+      for (const width of [360, 390, 430]) {
+        await p1.setViewportSize({ width, height: 844 });
+        await assertNoOverflow(p1);
+      }
+      await p1.setViewportSize({ width: 390, height: 844 });
+      await p1.screenshot({
+        path: `output/playwright/qarrabet-play-${theme}.png`,
+        fullPage: true,
+      });
+    }
+    await setTheme(p1, "dark");
+
+    // Exact guess by team 1 ends the round immediately, reveals results, and
+    // only the host can confirm the session point.
+    await p3.locator("#qarrabet-guess-input").fill(secret1);
+    await p3.locator(".qarrabet-guess-button").click();
+    for (const page of pages)
+      await expect(page.locator(".qarrabet-results-view")).toBeVisible();
+    await expect(host.locator(".qarrabet-winner-card")).toContainText(
+      "فريق الفيروز",
+    );
+    await expect(p1.locator(".qarrabet-secret-card")).toContainText(secret1);
+    await expect(host.locator(".qarrabet-contestant")).toHaveCount(2);
+    await expect(host.locator(".qarrabet-top5-list li")).toHaveCount(5);
+    await expect(
+      host.getByRole("button", { name: "اعتماد النتيجة" }),
+    ).toBeVisible();
+    await expect(
+      p1.getByRole("button", { name: "اعتماد النتيجة" }),
+    ).toHaveCount(0);
+    for (const theme of ["dark", "light"] as const) {
+      await setTheme(p1, theme);
+      for (const width of [360, 390, 430]) {
+        await p1.setViewportSize({ width, height: 844 });
+        await assertNoOverflow(p1);
+      }
+      await p1.setViewportSize({ width: 390, height: 844 });
+      await p1.screenshot({
+        path: `output/playwright/qarrabet-results-${theme}.png`,
+        fullPage: true,
+      });
+    }
+    await setTheme(p1, "dark");
+    await host.getByRole("button", { name: "اعتماد النتيجة" }).click();
+    await expect(host.locator(".winner-page")).toBeVisible();
+    await expect(p1.locator(".winner-page")).toContainText("رفيق 2");
+    await expect(p1.locator(".winner-page")).toContainText("رفيق 4");
+    await host.getByRole("button", { name: "لعبة تانية؟ يلّا" }).click();
+    await expect(host.locator(".lobby-shell")).toBeVisible();
+    const pointsAfterTeams = await points();
+    expect(pointsAfterTeams["رفيق 2"]).toBe(
+      (pointsBeforeTeams["رفيق 2"] ?? 0) + 1,
+    );
+    expect(pointsAfterTeams["رفيق 4"]).toBe(
+      (pointsBeforeTeams["رفيق 4"] ?? 0) + 1,
+    );
+    expect(pointsAfterTeams["رفيق 1"]).toBe(pointsBeforeTeams["رفيق 1"] ?? 0);
+
+    // Repeat Qarrabet in co-op, then expire the round through the test harness:
+    // the secret must not repeat, no one gets a point, and closest guess shows.
+    await host.locator(".game-card[data-game='qarrabet']").click();
+    await host.getByLabel("وضع قرّبت!").selectOption("coop");
+    await expect(host.locator(".setup .pill").first()).toContainText("١–٢٠");
+    await host.getByRole("button", { name: "بلّش اللعبة" }).click();
+    await expect(host.locator(".qarrabet-mode-pill")).toContainText("كلنا سوا");
+    const second = await waitSecret();
+    const secret2 = second.secretWord!;
+    expect(secret2).not.toBe(secret1);
+    const coopWord = candidates.find((word) => word !== secret2)!;
+    await pages[2].locator("#qarrabet-guess-input").fill(coopWord);
+    await pages[2].locator(".qarrabet-guess-button").click();
+    await expect(host.locator(".qarrabet-guess-row")).toContainText(coopWord);
+    await expect(host.locator(".qarrabet-guess-row")).toContainText("رفيق 3");
+    const expire = await fetch(harness + "/expire", { method: "POST" });
+    expect(expire.ok).toBe(true);
+    for (const page of pages)
+      await expect(page.locator(".qarrabet-results-view")).toBeVisible();
+    await expect(host.locator(".qarrabet-winner-card")).toContainText(
+      "ما وصلتوا للكلمة",
+    );
+    await expect(host.locator(".qarrabet-secret-card")).toContainText(secret2);
+    await expect(host.locator(".qarrabet-closest")).toContainText(coopWord);
+    await expect(host.locator(".qarrabet-top5-list li")).toHaveCount(5);
+    await expect(
+      p1.getByRole("button", { name: "اعتماد النتيجة" }),
+    ).toHaveCount(0);
+    await host.getByRole("button", { name: "اعتماد النتيجة" }).click();
+    await expect(host.locator(".winner-page")).toContainText(
+      "ما في فايز هالمرة",
+    );
+    await host.getByRole("button", { name: "لعبة تانية؟ يلّا" }).click();
+    await expect(host.locator(".lobby-shell")).toBeVisible();
+    expect(await points()).toEqual(pointsAfterTeams);
     expect(errors).toEqual([]);
   });
   test("host resets scores with confirmation, removes all identities and rejoins on the same live socket", async () => {

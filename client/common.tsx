@@ -113,6 +113,8 @@ export const phases: Record<string, string> = {
   msgTie: "تعادل الفريقين",
   missionPlay: "وقت المهمّات السرّية",
   missionReveal: "كشف المهمّات",
+  qPlaying: "وقت التخمين",
+  qResults: "النتيجة",
   turn: "دور الشرح",
   between: "استراحة بين الأدوار",
   teamTie: "تعادل الفريقين",

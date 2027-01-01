@@ -15,6 +15,7 @@ import { Laugh } from "./laugh.ts";
 import { Court } from "./court.ts";
 import { Message } from "./message.ts";
 import { Mission } from "./mission.ts";
+import { Qarrabet } from "./qarrabet.ts";
 import type { Context, Game } from "./base.ts";
 import type { GameId } from "../../shared/catalog.ts";
 export function makeGame(id: GameId, c: Context): Game {
@@ -40,6 +41,7 @@ export function makeGame(id: GameId, c: Context): Game {
     court: Court,
     message: Message,
     mission: Mission,
+    qarrabet: Qarrabet,
   };
   return new types[id](c);
 }

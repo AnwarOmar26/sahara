@@ -453,6 +453,26 @@ export class Room {
       "كل المشاركين لازم يكونوا متصلين",
     );
     const settings = { ...defaultSettings, ...data.settings };
+    if (data.game === "qarrabet") {
+      const mode = String(settings.qarrabetMode ?? "individual");
+      const teams = Number(settings.qarrabetTeams ?? 2);
+      requireThat(
+        ["individual", "teams", "coop"].includes(mode),
+        "إعدادات قرّبت! مش صحيحة",
+      );
+      requireThat(
+        Number.isInteger(teams) && teams >= 2 && teams <= 4,
+        "عدد فرق قرّبت! لازم يكون من ٢ لـ٤",
+      );
+      if (mode === "individual")
+        requireThat(ps.length >= 2, "وضع كل مين لحالو بدّه لاعبين عالأقل");
+      if (mode === "teams")
+        requireThat(
+          ps.length >= 4 &&
+            teams <= Math.min(4, Math.floor(ps.length / 2)),
+          "وضع الفرق بدّه ٤ لاعبين عالأقل مع فريقين متوازنين عالأقل",
+        );
+    }
     const withJudge = needsJudge(info, settings);
     requireThat(
       !withJudge ||

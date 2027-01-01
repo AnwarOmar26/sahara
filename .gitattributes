@@ -1,0 +1,6 @@
+# Preserve exact derived Qarrabet dataset bytes across checkouts (checksums in
+# data/qarrabet/NOTICE.md and FastText CC BY-SA 3.0 provenance).
+data/qarrabet/lexicon.json -text whitespace=cr-at-eol
+data/qarrabet/BUILD.json -text whitespace=cr-at-eol
+data/qarrabet/vectors.bin binary
+data/qarrabet/scales.bin binary

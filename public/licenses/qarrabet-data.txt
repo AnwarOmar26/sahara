@@ -1,0 +1,41 @@
+قرّبت! (Qarrabet) runtime data notices
+======================================
+
+The runtime files served with Sahara's game قرّبت! (lexicon.json, vectors.bin,
+scales.bin under data/qarrabet/) are unchanged derived data from the standalone
+Qarrabet prototype and are licensed as follows.
+
+FastText Arabic Common Crawl vectors — CC BY-SA 3.0
+---------------------------------------------------
+Source: https://fasttext.cc/docs/en/crawl-vectors.html
+Download: https://dl.fbaipublicfiles.com/fasttext/vectors-crawl/cc.ar.300.vec.gz
+Attribution: FastText Arabic Common Crawl vectors by the fastText team /
+Facebook AI Research (P. Bojanowski, E. Grave, A. Joulin, T. Mikolov,
+"Enriching Word Vectors with Subword Information", TACL 2017; E. Grave,
+P. Bojanowski, P. Gupta, A. Joulin, T. Mikolov, "Learning Word Vectors for
+157 Languages", LREC 2018).
+Licence: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)
+Full licence text: /licenses/CC-BY-SA-3.0.txt
+
+Changes made for Qarrabet: a bounded slice of the first 100,000 Arabic-script
+tokens was extracted; 20,000 base words were selected from that
+frequency-ordered vocabulary with stopword, article/clitic and suffix
+heuristics; 30 curated secret words were force-included; vectors were L2
+normalised and quantised to signed int8 with one float32 scale per word. The
+lexicon stores words, secret indices/categories and rank-mode metadata;
+per-secret rankings and calibration statistics are computed lazily at runtime
+on the server and are not part of the shipped data. No other changes were made.
+
+The derived runtime files are distributed under CC BY-SA 3.0. If you
+redistribute them or adapted versions, keep this attribution and share the
+derived data under the same licence.
+
+Curated secret list — CC BY 4.0
+-------------------------------
+The 300 MSA secret words across 15 categories included in lexicon.json are
+original Qarrabet content, released under CC BY 4.0.
+Licence text: https://creativecommons.org/licenses/by/4.0/
+Local licence text: /licenses/CC-BY-4.0.txt
+
+See data/qarrabet/NOTICE.md in the repository for checksums and full
+provenance.

@@ -17,6 +17,7 @@
     "benchmark": "tsx scripts/benchmark.ts",
     "benchmark:hotpotato": "tsx scripts/benchmark-hotpotato.ts",
     "benchmark:message": "tsx scripts/benchmark-message.ts",
+    "benchmark:qarrabet": "tsx scripts/benchmark-qarrabet.ts",
     "check": "npm run build && npm test"
   },
   "dependencies": {
