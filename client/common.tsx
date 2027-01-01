@@ -97,6 +97,7 @@ export const phases: Record<string, string> = {
   waveTie: "تعادل الفريقين",
   laughWrite: "اكتب جوابك",
   laughVote: "مبارزة التصويت",
+  laughVoteRunoff: "جولة فاصلة بالتصويت",
   laughVoteResult: "نتيجة المبارزة",
   laughRoundReveal: "نتيجة الجولة",
   courtOpen: "المرافعة",

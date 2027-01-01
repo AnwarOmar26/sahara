@@ -11,9 +11,10 @@ import {
 import { laughBank } from "../banks.ts";
 import { contentKey } from "../content.ts";
 
-const VOTE_MS = 20_000;
 const RESULT_MS = 4_500;
 const ANSWER_MAX = 120;
+const VOTE_REWARD = 1;
+const WIN_REWARD = 2;
 
 type Answer = { id: string; author: string; text: string };
 
@@ -24,6 +25,7 @@ export class Laugh extends Game {
     const cfg = this.c.settings;
     const rounds = Number(cfg.rounds);
     const seconds = Number(cfg.seconds);
+    const voteSeconds = Number(cfg.laughVoteSeconds);
     requireThat(
       Number.isInteger(rounds) && rounds >= 1 && rounds <= 20,
       "عدد جولات ضحّكني لازم يكون بين ١ و٢٠",
@@ -33,51 +35,64 @@ export class Laugh extends Game {
       "وقت كتابة الجواب لازم يكون بين ١٠ و١٢٠ ثانية",
     );
     requireThat(
+      Number.isInteger(voteSeconds) &&
+        voteSeconds >= 5 &&
+        voteSeconds <= 120,
+      "وقت التصويت لازم يكون بين ٥ و١٢٠ ثانية",
+    );
+    requireThat(
       this.c.participants.length >= 3,
       "ضحّكني بدها ٣ لاعبين على الأقل",
     );
     this.s.round = 0;
     this.s.rounds = rounds;
     this.s.writeSeconds = seconds;
+    this.s.voteSeconds = voteSeconds;
     this.s.used = [];
     this.s.tied = undefined;
+    this.s.step = 0;
+    this.s.interaction = 0;
     for (const p of this.c.participants) this.s.scores[p] = 0;
     this.startRound();
   }
 
-  startRound() {
-    this.s.round++;
-    let available = laughBank.filter(
-      (q) => !this.s.used.includes(contentKey(q)),
-    );
-    if (!available.length) {
-      this.s.used = [];
-      available = laughBank;
-    }
-    this.s.q = this.c.pick("laugh", available);
-    this.s.used.push(contentKey(this.s.q));
-    this.s.submissions = {};
-    this.s.answers = [];
-    this.s.pairings = [];
-    this.s.pairIndex = 0;
-    this.s.matchup = null;
-    this.s.matchupResult = null;
-    this.s.votes = {};
-    this.s.roundWinners = [];
-    this.s.champion = null;
-    this.s.championId = null;
-    this.s.roundPoints = null;
-    this.s.phase = "laughWrite";
-    this.s.deadline = this.c.now() + this.s.writeSeconds * 1000;
+  touch() {
+    this.s.interaction++;
+    this.s.step++;
   }
 
-  makePairings(ids: string[]): string[][] {
-    const pairs: string[][] = [];
-    for (let i = 0; i < ids.length; i += 2) {
-      if (i + 1 < ids.length) pairs.push([ids[i], ids[i + 1]]);
-      else pairs.push([ids[i]]);
+  startRound() {
+    const s = this.s;
+    s.round++;
+    let available = laughBank.filter(
+      (q) => !s.used.includes(contentKey(q)),
+    );
+    if (!available.length) {
+      s.used = [];
+      available = laughBank;
     }
-    return pairs;
+    s.q = this.c.pick("laugh", available);
+    s.used.push(contentKey(s.q));
+    s.submissions = {};
+    s.answers = [];
+    s.pairings = [];
+    s.pairIndex = 0;
+    s.matchup = null;
+    s.matchupResult = null;
+    s.votes = {};
+    s.roundWinners = [];
+    s.pendingPoints = {};
+    s.roundPoints = {};
+    s.byeCounts = {};
+    s.byeAwards = [];
+    s.normalTie = null;
+    s.voteStage = null;
+    s.matchupId = 0;
+    s.champion = null;
+    s.championId = null;
+    s.phase = "laughWrite";
+    s.deadline = this.c.now() + s.writeSeconds * 1000;
+    this.touch();
   }
 
   answer(id: string) {
@@ -94,90 +109,198 @@ export class Laugh extends Game {
     );
   }
 
+  connectedEligibleVoters(m: { a: string; b: string }) {
+    return this.eligibleVoters(m).filter((p: string) =>
+      this.c.connected(p),
+    );
+  }
+
+  allConnectedEligibleVoted() {
+    const m = this.s.matchup;
+    if (!m) return false;
+    const connected = this.connectedEligibleVoters(m);
+    return (
+      connected.length > 0 &&
+      connected.every((p: string) => this.s.votes[p] !== undefined)
+    );
+  }
+
+  addPending(id: string, points: number) {
+    if (!id || points <= 0) return;
+    this.s.pendingPoints[id] = (this.s.pendingPoints[id] || 0) + points;
+  }
+
+  awardBye(answerId: string) {
+    const answer = this.answer(answerId);
+    if (!answer) return;
+    this.addPending(answer.author, WIN_REWARD);
+    this.s.byeAwards.push({
+      answerId,
+      author: answer.author,
+      points: WIN_REWARD,
+    });
+  }
+
   startTournament() {
+    const s = this.s;
     const entries = shuffle(
-      Object.entries<string>(this.s.submissions).map(([author, text]) => ({
+      Object.entries<string>(s.submissions).map(([author, text]) => ({
         author,
         text,
       })),
     );
-    this.s.answers = entries.map((e, i) => ({
-      ...e,
-      id: "a" + i,
-    }));
-    this.s.matchup = null;
-    this.s.matchupResult = null;
-    this.s.votes = {};
-    this.s.pairings = [];
-    this.s.pairIndex = 0;
-    this.s.roundWinners = [];
-    this.s.champion = null;
-    this.s.championId = null;
+    s.answers = entries.map((e, i) => ({ ...e, id: "a" + i }));
+    s.matchup = null;
+    s.matchupResult = null;
+    s.votes = {};
+    s.pairings = [];
+    s.pairIndex = 0;
+    s.roundWinners = [];
+    s.champion = null;
+    s.championId = null;
+    s.pendingPoints = {};
+    s.roundPoints = {};
+    s.byeCounts = Object.fromEntries(
+      s.answers.map((a: Answer) => [a.id, 0]),
+    );
+    s.byeAwards = [];
+    s.matchupId = 0;
+    s.normalTie = null;
+    s.voteStage = null;
     if (entries.length === 0) {
-      this.s.roundPoints = 0;
-      this.s.phase = "laughRoundReveal";
-      this.s.deadline = null;
+      s.phase = "laughRoundReveal";
+      s.deadline = null;
+      this.touch();
       return;
     }
     if (entries.length === 1) {
-      this.finishRound(this.s.answers[0].id);
+      const only = s.answers[0].id;
+      s.byeCounts[only] = 1;
+      this.awardBye(only);
+      this.finishRound(only);
       return;
     }
-    this.s.slot = this.s.answers.map((a: Answer) => a.id);
-    this.s.pairings = this.makePairings(this.s.slot);
-    this.advanceBracket();
+    this.buildLevel(s.answers.map((a: Answer) => a.id));
   }
 
-  advanceBracket() {
+  buildLevel(candidates: string[]) {
     const s = this.s;
-    if (s.matchupResult) {
-      s.roundWinners.push(s.matchupResult.winner);
-      s.matchupResult = null;
-      s.matchup = null;
-      s.votes = {};
-      s.pairIndex++;
-    }
-    while (s.pairIndex < s.pairings.length) {
-      const pair = s.pairings[s.pairIndex];
-      if (pair.length === 1) {
-        s.roundWinners.push(pair[0]);
-        s.pairIndex++;
-        continue;
-      }
-      s.matchup = { a: pair[0], b: pair[1] };
-      s.votes = {};
-      s.matchupResult = null;
-      s.phase = "laughVote";
-      s.deadline = this.c.now() + VOTE_MS;
-      return;
-    }
-    if (s.roundWinners.length === 1) {
-      this.finishRound(s.roundWinners[0]);
-      return;
-    }
-    s.slot = s.roundWinners;
-    s.roundWinners = [];
-    s.pairings = this.makePairings(s.slot);
+    s.pairings = [];
     s.pairIndex = 0;
-    this.advanceBracket();
+    s.matchup = null;
+    s.matchupResult = null;
+    s.votes = {};
+    s.normalTie = null;
+    if (candidates.length <= 1) {
+      if (candidates.length === 1) this.finishRound(candidates[0]);
+      return;
+    }
+    let pool = shuffle([...candidates]);
+    if (pool.length % 2 === 1) {
+      const minByes = Math.min(
+        ...pool.map((id) => s.byeCounts[id] || 0),
+      );
+      const eligible = pool.filter(
+        (id) => (s.byeCounts[id] || 0) === minByes,
+      );
+      const byeId = eligible[0];
+      s.byeCounts[byeId] = (s.byeCounts[byeId] || 0) + 1;
+      s.roundWinners.push(byeId);
+      this.awardBye(byeId);
+      pool = pool.filter((id) => id !== byeId);
+    }
+    for (let i = 0; i < pool.length; i += 2) {
+      s.pairings.push([pool[i], pool[i + 1]]);
+    }
+    if (!s.pairings.length) {
+      const champion = s.roundWinners[0];
+      if (champion) this.finishRound(champion);
+      return;
+    }
+    this.startMatchup();
   }
 
-  finishRound(championId: string) {
-    const champion = this.answer(championId) || null;
-    this.s.champion = champion;
-    this.s.championId = championId;
-    this.s.roundPoints = champion ? 1 : 0;
-    if (champion)
-      this.s.scores[champion.author] =
-        (this.s.scores[champion.author] || 0) + 1;
-    this.s.phase = "laughRoundReveal";
-    this.s.deadline = null;
-    this.s.matchup = null;
-    this.s.matchupResult = null;
-    this.s.votes = {};
+  startMatchup() {
+    const s = this.s;
+    const pair = s.pairings[s.pairIndex];
+    s.matchup = { a: pair[0], b: pair[1] };
+    s.matchupId = (s.matchupId || 0) + 1;
+    s.voteStage = "normal";
+    s.votes = {};
+    s.normalTie = null;
+    s.matchupResult = null;
+    s.phase = "laughVote";
+    s.deadline = this.c.now() + s.voteSeconds * 1000;
+    this.touch();
   }
 
-  resolveMatchup() {
+  startRunoff(normalTie: { [key: string]: number }) {
+    const s = this.s;
+    s.voteStage = "runoff";
+    s.votes = {};
+    s.normalTie = { ...normalTie };
+    s.phase = "laughVoteRunoff";
+    s.deadline = this.c.now() + s.voteSeconds * 1000;
+    this.touch();
+  }
+
+  finalizeMatchup(
+    winner: string,
+    counts: Record<string, number>,
+    opts: {
+      runoff: boolean;
+      tie: boolean;
+      tieBreak?: boolean;
+      noVote?: boolean;
+      normalTie?: Record<string, number> | null;
+      voteRewardVoters: string[];
+    },
+  ) {
+    const s = this.s;
+    const m = s.matchup;
+    if (!m) return;
+    const text = (id: string) => this.answer(id)?.text || "";
+    const author = this.answer(winner)?.author;
+    let authorPoints = 0;
+    if (!opts.noVote && author) {
+      authorPoints = WIN_REWARD;
+      this.addPending(author, WIN_REWARD);
+    }
+    for (const voter of opts.voteRewardVoters) {
+      this.addPending(voter, VOTE_REWARD);
+    }
+    const eligible = this.eligibleVoters(m);
+    const connected = this.connectedEligibleVoters(m);
+    const votesCast = eligible.filter(
+      (p: string) => s.votes[p] !== undefined,
+    ).length;
+    s.matchupResult = {
+      matchupId: s.matchupId,
+      a: m.a,
+      b: m.b,
+      textA: text(m.a),
+      textB: text(m.b),
+      counts,
+      winner,
+      winnerText: text(winner),
+      tie: opts.tie,
+      tieBreak: Boolean(opts.tieBreak),
+      runoff: opts.runoff,
+      noVote: Boolean(opts.noVote),
+      normalTie: opts.normalTie || null,
+      votesCast,
+      eligible: eligible.length,
+      connectedEligible: connected.length,
+      voteRewards: [...opts.voteRewardVoters],
+      voteRewardPoints: VOTE_REWARD,
+      winRewardPoints: authorPoints,
+    };
+    s.phase = "laughVoteResult";
+    s.deadline = this.c.now() + RESULT_MS;
+    this.touch();
+  }
+
+  resolveNormalVote() {
     const s = this.s;
     const m = s.matchup;
     if (!m) return;
@@ -187,43 +310,179 @@ export class Laugh extends Game {
       const choice = s.votes[voter];
       if (typeof choice === "string" && choice in counts) counts[choice]++;
     }
-    let winner: string;
-    let tieBreak = false;
     if (counts[m.a] === counts[m.b]) {
-      tieBreak = true;
-      winner = randomInt(2) === 0 ? m.a : m.b;
-    } else {
-      winner = counts[m.a] > counts[m.b] ? m.a : m.b;
+      this.startRunoff(counts);
+      return;
     }
-    const text = (id: string) => this.answer(id)?.text || "";
-    s.matchupResult = {
-      a: m.a,
-      b: m.b,
-      textA: text(m.a),
-      textB: text(m.b),
-      counts,
-      winner,
-      winnerText: text(winner),
-      tie: counts[m.a] === counts[m.b],
-      tieBreak,
-      votesCast: eligible.filter((p: string) => s.votes[p] !== undefined).length,
-      eligible: eligible.length,
-    };
-    s.phase = "laughVoteResult";
-    s.deadline = this.c.now() + RESULT_MS;
+    const winner = counts[m.a] > counts[m.b] ? m.a : m.b;
+    const voteRewardVoters = eligible.filter(
+      (p: string) => s.votes[p] === winner,
+    );
+    this.finalizeMatchup(winner, counts, {
+      runoff: false,
+      tie: false,
+      normalTie: null,
+      voteRewardVoters: voteRewardVoters,
+    });
+  }
+
+  resolveRunoffVote(voter: string, target: string) {
+    const s = this.s;
+    const m = s.matchup;
+    if (!m) return;
+    const counts: Record<string, number> = { [m.a]: 0, [m.b]: 0 };
+    counts[target] = 1;
+    this.finalizeMatchup(target, counts, {
+      runoff: true,
+      tie: false,
+      normalTie: s.normalTie,
+      voteRewardVoters: [voter],
+    });
+  }
+
+  resolveNoVoteRunoff() {
+    const s = this.s;
+    const m = s.matchup;
+    if (!m) return;
+    const winner = randomInt(2) === 0 ? m.a : m.b;
+    const counts: Record<string, number> = { [m.a]: 0, [m.b]: 0 };
+    this.finalizeMatchup(winner, counts, {
+      runoff: true,
+      tie: true,
+      tieBreak: true,
+      noVote: true,
+      normalTie: s.normalTie,
+      voteRewardVoters: [],
+    });
+  }
+
+  advanceBracket() {
+    const s = this.s;
+    if (s.matchupResult) {
+      s.roundWinners.push(s.matchupResult.winner);
+      s.matchup = null;
+      s.matchupResult = null;
+      s.votes = {};
+      s.normalTie = null;
+      s.pairIndex++;
+    }
+    if (s.pairIndex < s.pairings.length) {
+      this.startMatchup();
+      return;
+    }
+    const candidates = [...s.roundWinners];
+    s.roundWinners = [];
+    if (candidates.length === 1) {
+      this.finishRound(candidates[0]);
+      return;
+    }
+    if (!candidates.length) {
+      s.phase = "laughRoundReveal";
+      s.deadline = null;
+      this.touch();
+      return;
+    }
+    this.buildLevel(candidates);
+  }
+
+  finishRound(championId: string) {
+    const s = this.s;
+    if (s.phase === "laughRoundReveal") return;
+    for (const [pid, points] of Object.entries<number>(
+      s.pendingPoints || {},
+    )) {
+      s.scores[pid] = (s.scores[pid] || 0) + points;
+    }
+    s.roundPoints = Object.fromEntries(
+      this.c.participants.map((p: string) => [
+        p,
+        Number(s.pendingPoints?.[p] || 0),
+      ]),
+    );
+    s.pendingPoints = {};
+    s.champion = this.answer(championId) || null;
+    s.championId = championId;
+    s.phase = "laughRoundReveal";
+    s.deadline = null;
+    s.matchup = null;
+    s.matchupResult = null;
+    s.votes = {};
+    s.pairings = [];
+    s.pairIndex = 0;
+    s.roundWinners = [];
+    s.normalTie = null;
+    this.touch();
   }
 
   nextRound() {
     if (this.s.round >= this.s.rounds) {
       this.highest();
+      if (this.s.phase !== "tie") {
+        this.s.phase = "finished";
+        this.s.deadline = null;
+        this.touch();
+      }
       return;
     }
     this.startRound();
   }
 
+  expireIfDue() {
+    const s = this.s;
+    if (
+      s.deadline !== null &&
+      this.c.now() >= s.deadline &&
+      [
+        "laughWrite",
+        "laughVote",
+        "laughVoteRunoff",
+        "laughVoteResult",
+      ].includes(s.phase)
+    ) {
+      s.deadline = null;
+      this.timeout();
+      return true;
+    }
+    return false;
+  }
+
+  timeout() {
+    const s = this.s;
+    if (s.phase === "laughWrite") this.startTournament();
+    else if (s.phase === "laughVote") this.resolveNormalVote();
+    else if (s.phase === "laughVoteRunoff") this.resolveNoVoteRunoff();
+    else if (s.phase === "laughVoteResult") this.advanceBracket();
+  }
+
+  tick() {
+    const s = this.s;
+    if (s.phase === "laughVote" && this.allConnectedEligibleVoted()) {
+      this.resolveNormalVote();
+      return true;
+    }
+    if (
+      s.deadline !== null &&
+      this.c.now() >= s.deadline &&
+      [
+        "laughWrite",
+        "laughVote",
+        "laughVoteRunoff",
+        "laughVoteResult",
+      ].includes(s.phase)
+    ) {
+      s.deadline = null;
+      this.timeout();
+      return true;
+    }
+    return false;
+  }
+
   action(id: string, a: Action) {
     if (this.resolveTie(id, a)) return;
     const s = this.s;
+    if (this.expireIfDue()) {
+      throw new PlayerError("خلص وقت هالمرحلة");
+    }
     if (s.phase === "laughVoteResult") {
       requireThat(a.type === "next", "استنّى نتيجة المبارزة");
       this.host(id);
@@ -242,7 +501,6 @@ export class Laugh extends Game {
     if (s.phase === "laughWrite") {
       requireThat(a.type === "answer", "اكتب جوابك أول");
       this.participant(id);
-      requireThat(this.c.now() < s.deadline, "خلص وقت الكتابة");
       requireThat(
         s.submissions[id] === undefined,
         "بعثت جوابك من قبل",
@@ -256,6 +514,7 @@ export class Laugh extends Game {
         "في جواب متل هيدا، غيّر الصياغة شوي",
       );
       s.submissions[id] = text;
+      this.touch();
       if (
         Object.keys(s.submissions).length === this.c.participants.length
       ) {
@@ -263,12 +522,18 @@ export class Laugh extends Game {
       }
       return;
     }
-    if (s.phase === "laughVote") {
+    if (s.phase === "laughVote" || s.phase === "laughVoteRunoff") {
       requireThat(a.type === "vote", "صوّت لجواب واحد");
       this.participant(id);
-      requireThat(this.c.now() < s.deadline, "خلص وقت التصويت");
+      requireThat(this.c.connected(id), "لازم تكون متصل لتصوّت");
       const m = s.matchup;
       requireThat(m, "ما في مبارزة هلّق");
+      if (a.matchupId !== undefined) {
+        requireThat(
+          a.matchupId === s.matchupId,
+          "تغيّرت المبارزة. جرّب مرة تانية",
+        );
+      }
       requireThat(
         a.target === m.a || a.target === m.b,
         "اختار جواب من المبارزة",
@@ -280,18 +545,17 @@ export class Laugh extends Game {
       );
       requireThat(s.votes[id] === undefined, "صوّتّ من قبل");
       s.votes[id] = a.target;
-      if (eligible.every((p: string) => s.votes[p] !== undefined)) {
-        this.resolveMatchup();
+      this.touch();
+      if (s.phase === "laughVoteRunoff") {
+        this.resolveRunoffVote(id, a.target);
+        return;
+      }
+      if (this.allConnectedEligibleVoted()) {
+        this.resolveNormalVote();
       }
       return;
     }
     throw new PlayerError("اللعبة مش جاهزة");
-  }
-
-  timeout() {
-    if (this.s.phase === "laughWrite") this.startTournament();
-    else if (this.s.phase === "laughVote") this.resolveMatchup();
-    else if (this.s.phase === "laughVoteResult") this.advanceBracket();
   }
 
   view(id: string | null) {
@@ -304,8 +568,10 @@ export class Laugh extends Game {
       round: s.round,
       rounds: s.rounds,
       prompt: s.q?.prompt,
+      rewards: { vote: VOTE_REWARD, win: WIN_REWARD },
       ...(s.phase === "laughWrite" ||
       s.phase === "laughVote" ||
+      s.phase === "laughVoteRunoff" ||
       s.phase === "laughVoteResult"
         ? { deadline: s.deadline }
         : {}),
@@ -318,9 +584,21 @@ export class Laugh extends Game {
         total: this.c.participants.length,
       };
     }
-    if (s.phase === "laughVote") {
+    const inVote =
+      s.phase === "laughVote" || s.phase === "laughVoteRunoff";
+    if (inVote) {
       const m = s.matchup;
       const eligible = m ? this.eligibleVoters(m) : [];
+      const connected = m ? this.connectedEligibleVoters(m) : [];
+      const voted =
+        participant &&
+        s.votes[id as string] !== undefined;
+      const canVote =
+        participant &&
+        !!id &&
+        this.c.connected(id) &&
+        eligible.includes(id) &&
+        !voted;
       return {
         ...base,
         matchup: m
@@ -329,15 +607,17 @@ export class Laugh extends Game {
               b: { id: m.b, text: this.answer(m.b)?.text || "" },
             }
           : null,
+        matchupId: s.matchupId,
+        voteStage: s.voteStage,
+        normalTie: s.voteStage === "runoff" ? s.normalTie : undefined,
         matchNumber: s.pairIndex + 1,
         matchTotal: s.pairings.length,
-        canVote:
-          participant &&
-          eligible.includes(id as string) &&
-          s.votes[id as string] === undefined,
-        voted: participant && s.votes[id as string] !== undefined,
+        canVote,
+        voted,
         votesReceived: Object.keys(s.votes || {}).length,
-        votesTotal: eligible.length,
+        votesTotal: connected.length,
+        eligibleTotal: eligible.length,
+        connectedEligible: connected.length,
       };
     }
     if (s.phase === "laughVoteResult") {
@@ -364,7 +644,8 @@ export class Laugh extends Game {
           author: a.author,
           text: a.text,
         })),
-        roundPoints: s.roundPoints || 0,
+        roundPoints: { ...s.roundPoints },
+        byeAwards: [...(s.byeAwards || [])],
       };
     }
     if (s.phase === "tie") {

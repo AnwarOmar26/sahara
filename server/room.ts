@@ -493,7 +493,10 @@ export class Room {
           Number(settings.rounds) <= 20 &&
           Number.isInteger(Number(settings.seconds)) &&
           Number(settings.seconds) >= 10 &&
-          Number(settings.seconds) <= 120,
+          Number(settings.seconds) <= 120 &&
+          Number.isInteger(Number(settings.laughVoteSeconds)) &&
+          Number(settings.laughVoteSeconds) >= 5 &&
+          Number(settings.laughVoteSeconds) <= 120,
         "إعدادات ضحّكني مش صحيحة",
       );
     if (data.game === "court")

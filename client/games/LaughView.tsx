@@ -16,11 +16,15 @@ export default function LaughView({ room, act, name }: Props) {
   }, [g.round]);
 
   const result = g.result;
+  const runoff = g.phase === "laughVoteRunoff";
   const percent = (votes: number) => {
     const total = result ? result.counts[result.a] + result.counts[result.b] : 0;
     if (!total) return 0;
     return Math.round((votes / total) * 100);
   };
+  const roundPointEntries = Object.entries<number>(g.roundPoints || {}).filter(
+    ([, points]) => points > 0,
+  );
 
   return (
     <div className="laugh">
@@ -77,7 +81,7 @@ export default function LaughView({ room, act, name }: Props) {
         </>
       )}
 
-      {g.phase === "laughVote" && g.matchup && (
+      {(g.phase === "laughVote" || runoff) && g.matchup && (
         <>
           <div className="laugh-status">
             <span className="pill">
@@ -86,14 +90,30 @@ export default function LaughView({ room, act, name }: Props) {
             <span className="pill">
               أصوات: {g.votesReceived} / {g.votesTotal}
             </span>
+            {runoff && <span className="pill">جولة فاصلة</span>}
           </div>
+          {runoff && (
+            <p className="notice">
+              {g.normalTie &&
+              g.normalTie[g.matchup.a] === 0 &&
+              g.normalTie[g.matchup.b] === 0
+                ? "ما وصّل ولا صوت بالمبارزة الأصلية — جولة فاصلة: أول صوت صحيح بيحسم!"
+                : `تعادل ${g.normalTie?.[g.matchup.a] ?? 0} — ${g.normalTie?.[g.matchup.b] ?? 0} بالتصويت — جولة فاصلة: أول صوت صحيح بيحسم المبارزة!`}
+            </p>
+          )}
           <div className="laugh-duel">
             {[g.matchup.a, g.matchup.b].map((option: any, index: number) => (
               <button
                 key={option.id}
                 className={`laugh-option ${index === 0 ? "one" : "two"}`}
                 disabled={!g.canVote || g.voted}
-                onClick={() => void act({ type: "vote", target: option.id })}
+                onClick={() =>
+                  void act({
+                    type: "vote",
+                    target: option.id,
+                    matchupId: g.matchupId,
+                  })
+                }
               >
                 <small>الجواب {index === 0 ? "أ" : "ب"}</small>
                 <span>{option.text}</span>
@@ -101,11 +121,13 @@ export default function LaughView({ room, act, name }: Props) {
             ))}
           </div>
           {g.voted && (
-            <p className="success">صوّتك مسجّل. ناطرين باقي الرفقة.</p>
+            <p className="success">صوّتك مسجّل. ناطرين باقي المتصلين.</p>
           )}
           {!g.voted && playing && !g.canVote && (
             <p className="notice">
-              إنت من أصحاب أحد الجوابين بهالمبارزة — استنّى الباقيين يصوّتوا.
+              {room.players.find((p: any) => p.id === id)?.connected === false
+                ? "إنترنتك فاصل — لازم ترجع تتصل لتصوّت."
+                : "إنت من أصحاب أحد الجوابين بهالمبارزة — استنّى الباقيين يصوّتوا."}
             </p>
           )}
           {!playing && (
@@ -116,7 +138,9 @@ export default function LaughView({ room, act, name }: Props) {
             </p>
           )}
           <p className="muted laugh-progress">
-            اختاروا الجواب الأضحك. صاحب الجوابين ما بيصوّت بمبارزته.
+            تصويت صح للجواب الرابح: +{g.rewards?.vote ?? 1} · فوز بمبارزة: +
+            {g.rewards?.win ?? 2} لصاحب الجواب. صاحب الجوابين ما بيصوّت
+            بمبارزته.
           </p>
         </>
       )}
@@ -127,9 +151,13 @@ export default function LaughView({ room, act, name }: Props) {
             <p>نتيجة المبارزة</p>
             <h2>{result.winnerText}</h2>
             <p>
-              {result.tie
-                ? "تعادل بالأصوات — القرعة اختارت هالجواب!"
-                : "هالجواب كسب المبارزة!"}
+              {result.noVote
+                ? "ما في أصوات — القرعة قدّمت هالجواب بلا نقاط."
+                : result.runoff
+                  ? "الجولة الفاصلة حسمت المبارزة!"
+                  : result.tie
+                    ? "تعادل بالأصوات — القرعة اختارت هالجواب!"
+                    : "هالجواب كسب المبارزة!"}
             </p>
           </div>
           <div className="laugh-result-bars">
@@ -159,8 +187,30 @@ export default function LaughView({ room, act, name }: Props) {
               );
             })}
           </div>
+          <div className="notice laugh-result-rewards">
+            {result.noVote ? (
+              <p>ما في نقاط بهالمبارزة لأنها انحسمت بلا أصوات.</p>
+            ) : (
+              <>
+                <p>
+                  فوز المبارزة: +{result.winRewardPoints} لصاحب الجواب الرابح.
+                </p>
+                <p>
+                  {result.voteRewards.length
+                    ? `تصويت صح: +${result.voteRewardPoints} لـ ${result.voteRewards
+                        .map((pid: string) => name(pid))
+                        .join("، ")}`
+                    : "ما في تصويت صح بهالمبارزة."}
+                </p>
+              </>
+            )}
+            <small className="muted">
+              النقاط بتنضاف لنتيجة الجولة وقت الكشف — الأجوبة بتضلّ سرّية.
+            </small>
+          </div>
           <p className="muted laugh-progress">
-            أصوات محسوبة: {result.votesCast} من {result.eligible}
+            أصوات محسوبة: {result.votesCast} من {result.connectedEligible}{" "}
+            متصل
           </p>
           {host ? (
             <Button onClick={() => void act({ type: "next" })}>كمّل</Button>
@@ -179,18 +229,24 @@ export default function LaughView({ room, act, name }: Props) {
               <p>الأضحك هالجولة</p>
               <h2>{g.champion.text}</h2>
               <p>
-                قال: <b>{name(g.champion.author)}</b> · +١ نقطة
+                قال: <b>{name(g.champion.author)}</b>
               </p>
             </div>
           ) : (
             <div className="answer-reveal">
               <p>نتيجة الجولة</p>
-              <h2>{g.roundPoints > 0 ? "جواب وحيد خد النقطة!" : "ما في أجوبة هالجولة"}</h2>
-              <p>
-                {g.roundPoints > 0
-                  ? "جواب واحد بس وصل، فخد صاحبه النقطة."
-                  : "ما وصل ولا جواب قبل ما يخلص الوقت."}
-              </p>
+              <h2>ما في أجوبة هالجولة</h2>
+              <p>ما وصل ولا جواب قبل ما يخلص الوقت.</p>
+            </div>
+          )}
+          {g.byeAwards && g.byeAwards.length > 0 && (
+            <div className="notice laugh-byes">
+              <h3>تأهّل مباشر (Bye)</h3>
+              {g.byeAwards.map((b: any) => (
+                <p key={b.answerId}>
+                  {name(b.author)} تأهّل مباشرة وربح +{b.points} بدون مبارزة.
+                </p>
+              ))}
             </div>
           )}
           {g.answers.length > 0 && (
@@ -205,6 +261,17 @@ export default function LaughView({ room, act, name }: Props) {
                 >
                   <span>{a.text}</span>
                   <small>{name(a.author)}</small>
+                </div>
+              ))}
+            </div>
+          )}
+          {roundPointEntries.length > 0 && (
+            <div className="laugh-answer-list panel">
+              <h3>نقاط هالجولة</h3>
+              {roundPointEntries.map(([pid, points]) => (
+                <div className="laugh-answer-row" key={pid}>
+                  <span>{name(pid)}</span>
+                  <small>+{points}</small>
                 </div>
               ))}
             </div>

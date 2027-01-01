@@ -687,7 +687,7 @@ test.describe.serial("phone browsers over the local server", () => {
                 (await host.locator(".laugh-answer-list").count()),
             )
             .toBeGreaterThan(0);
-          if ((await host.locator(".laugh-answer-list").count()) === 1) break;
+          if ((await host.locator(".laugh-answer-list").count()) >= 1) break;
           for (let guard = 0; guard < 10; guard++) {
             if ((await host.locator(".laugh-duel").count()) === 0) break;
             for (const p of pages) {
@@ -714,9 +714,13 @@ test.describe.serial("phone browsers over the local server", () => {
           matchups++;
         }
         expect(matchups).toBeGreaterThan(0);
-        await expect(host.locator(".laugh-answer-list")).toBeVisible();
-        await expect(host.locator(".laugh-answer-row")).toHaveCount(5);
-        await expect(host.locator(".laugh-answer-list")).toContainText("جواب تجربة");
+        await expect(host.locator(".laugh-answer-list").first()).toBeVisible();
+        await expect(
+          host.locator(".laugh-answer-row").filter({ hasText: "جواب تجربة" }),
+        ).toHaveCount(5);
+        await expect(host.locator(".laugh-answer-list").first()).toContainText(
+          "جواب تجربة",
+        );
       }
       if (game === "المحكمة") {
         await expect(host.locator(".court-case")).toBeVisible();

@@ -233,6 +233,7 @@ export const defaultSettings: Settings = {
   winkAccuseAfterFirst: true,
   hotpotatoLives: 3,
   hotpotatoSpeed: "normal",
+  laughVoteSeconds: 20,
   careerTeams: false,
   careerReverse: false,
   careerInterval: 5,
