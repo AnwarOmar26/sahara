@@ -24,7 +24,7 @@ import {
 import { makeGame } from "./games/index.ts";
 import { Store } from "./store.ts";
 import { baraBank } from "./banks.ts";
-import { drawContent } from "./content.ts";
+import { drawContent, drawWeightedContent } from "./content.ts";
 const hash = (text: string) => createHash("sha256").update(text).digest("hex");
 type Player = {
   id: string;
@@ -104,6 +104,22 @@ export class Room {
       pick: <T>(key: string, items: T[]): T => {
         requireThat(items.length > 0, "ما في محتوى متاح");
         const { selected, history } = drawContent(items, this.used[key] || [], randomInt);
+        this.used[key] = history;
+        return selected;
+      },
+      pickWeighted: <T>(
+        key: string,
+        groups: { weight: number; items: T[] }[],
+      ): T => {
+        requireThat(
+          groups.some((group) => group.weight > 0 && group.items.length > 0),
+          "ما في محتوى متاح",
+        );
+        const { selected, history } = drawWeightedContent(
+          groups,
+          this.used[key] || [],
+          randomInt,
+        );
         this.used[key] = history;
         return selected;
       },

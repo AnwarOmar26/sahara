@@ -1,5 +1,15 @@
 import { Game, clean, norm, requireThat, type Action } from "./base.ts";
 import { careers, type CareerCard } from "../banks.ts";
+import {
+  CAREER_LEVELS,
+  CAREER_LEVEL_VALUES,
+  CAREER_MIXED_CASUAL_WEIGHTS,
+} from "../../shared/catalog.ts";
+
+const isCompetitiveMixed = (level: unknown) =>
+  level === "mixedCompetitive" || level === "mixed-competitive";
+const isMixedLevel = (level: unknown) =>
+  level === "mixed" || isCompetitiveMixed(level);
 
 const simplify = (s: string) =>
   norm(s)
@@ -63,9 +73,10 @@ export class Career extends Game {
     const cfg = this.c.settings;
     requireThat(
       ["type", "buzz", "bet"].includes(String(this.mode)) &&
-        ["easy", "medium", "hard", "expert", "mixed"].includes(
+        ((CAREER_LEVEL_VALUES as readonly string[]).includes(
           String(cfg.careerLevel),
-        ),
+        ) ||
+          isCompetitiveMixed(cfg.careerLevel)),
     );
     requireThat(
       ["careerTeams", "careerReverse"].every(
@@ -102,7 +113,18 @@ export class Career extends Game {
     const level = this.c.settings.careerLevel;
     return careers.filter(
       (p) =>
-        !this.s.used.includes(p.id) && (level === "mixed" || p.level === level),
+        !this.s.used.includes(p.id) && (isMixedLevel(level) || p.level === level),
+    );
+  }
+  pickCard(available: CareerCard[]) {
+    if (this.c.settings.careerLevel !== "mixed")
+      return this.c.pick("career", available);
+    return this.c.pickWeighted(
+      "career",
+      CAREER_LEVELS.map((level) => ({
+        weight: CAREER_MIXED_CASUAL_WEIGHTS[level],
+        items: available.filter((p) => p.level === level),
+      })),
     );
   }
   canReplace() {
@@ -125,7 +147,7 @@ export class Career extends Game {
       s.phase = "tie";
       return;
     }
-    const card = this.c.pick("career", this.available());
+    const card = this.pickCard(this.available());
     if (replace) s.scores = { ...s.roundScores };
     else s.roundScores = { ...s.scores };
     s.used.push(card.id);

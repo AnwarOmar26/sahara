@@ -238,6 +238,21 @@ test.describe.serial("phone browsers over the local server", () => {
     };
     for (const mode of ["type", "bet", "buzz"]) {
       await host.getByRole("button", { name: /مين اللاعب/ }).click();
+      const level = host.getByLabel("مستوى اللاعبين");
+      await expect(level).toHaveValue("mixed");
+      await expect(level.locator("option")).toHaveText([
+        "سهل · نجوم معروفين",
+        "متوسّط",
+        "صعب",
+        "خبير",
+        "متنوّع",
+        "متنوّع تنافسي",
+      ]);
+      if (mode === "type") {
+        await level.selectOption("mixedCompetitive");
+        await expect(level).toHaveValue("mixedCompetitive");
+        await level.selectOption("mixed");
+      }
       await host.getByLabel("طريقة الجواب").selectOption(mode);
       await host.getByLabel(/ثواني لكل كشف/).fill("20");
       if (mode === "buzz") {

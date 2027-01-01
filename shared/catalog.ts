@@ -128,9 +128,22 @@ export const needsJudge = (
   settings: Settings,
 ) => game.judge || (game.id === "career" && settings.careerMode === "buzz");
 export type Settings = Record<string, string | number | boolean>;
+export const CAREER_LEVELS = ["easy", "medium", "hard", "expert"] as const;
+export type CareerTier = (typeof CAREER_LEVELS)[number];
+export const CAREER_MIXED_CASUAL_WEIGHTS: Record<CareerTier, number> = {
+  easy: 40,
+  medium: 40,
+  hard: 15,
+  expert: 5,
+};
+export const CAREER_LEVEL_VALUES = [
+  ...CAREER_LEVELS,
+  "mixed",
+  "mixedCompetitive",
+] as const;
 export const defaultSettings: Settings = {
   careerMode: "type",
-  careerLevel: "easy",
+  careerLevel: "mixed",
   careerTeams: false,
   careerReverse: false,
   careerInterval: 5,

@@ -302,7 +302,8 @@ export default function Lobby({
                         <option value="medium">متوسّط</option>
                         <option value="hard">صعب</option>
                         <option value="expert">خبير</option>
-                        <option value="mixed">كلّ المستويات</option>
+                        <option value="mixed">متنوّع</option>
+                        <option value="mixedCompetitive">متنوّع تنافسي</option>
                       </select>
                     </label>
                     {field("rounds", "عدد المسيرات", 1, 40)}

@@ -32,7 +32,14 @@ test("career bank has 800 distinct playable names with Arabic and Latin answers"
       card.name,
     );
   }
-  for (const careerLevel of ["easy", "medium", "hard", "expert", "mixed"]) {
+  for (const careerLevel of [
+    "easy",
+    "medium",
+    "hard",
+    "expert",
+    "mixed",
+    "mixedCompetitive",
+  ]) {
     const { g } = fixture("career", 4, {
       careerLevel,
       rounds: 40,
@@ -297,6 +304,10 @@ function fixture(game: GameId, n = 4, settings: any = {}) {
     settings: { ...defaultSettings, ...settings },
     now: () => now,
     pick: <T>(_key: string, items: T[]) => items[0],
+    pickWeighted: <T>(
+      _key: string,
+      groups: { weight: number; items: T[] }[],
+    ) => groups.find((group) => group.items.length > 0)!.items[0],
     finish: (winners: string[], scores: any) => {
       result = { winners, scores };
     },

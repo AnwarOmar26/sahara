@@ -17,9 +17,14 @@ import {
 } from "../server/banks.ts";
 import {
   drawContent,
+  drawWeightedContent,
   contentKey,
   USED_HISTORY_LIMIT,
 } from "../server/content.ts";
+import {
+  CAREER_LEVELS,
+  CAREER_MIXED_CASUAL_WEIGHTS,
+} from "../shared/catalog.ts";
 
 function lcg(seed: number) {
   let state = seed >>> 0;
@@ -76,6 +81,115 @@ function simulate(
   };
 }
 
+function simulateWeighted(
+  label: string,
+  groups: { level: string; weight: number; items: any[] }[],
+  matches: number,
+  rounds: number,
+  seed: number,
+) {
+  const random = lcg(seed);
+  const index = (size: number) => Math.floor(random() * size);
+  let seen: string[] = [];
+  const order: any[] = [];
+  const tierCounts: Record<string, number> = {};
+  let immediateRepeats = 0;
+  let last = "";
+  let exhaustionEvents = 0;
+  for (let m = 0; m < matches; m++) {
+    for (let r = 0; r < rounds; r++) {
+      const result = drawWeightedContent(groups, seen, index);
+      if (result.exhausted) exhaustionEvents++;
+      const chosen: any = result.selected;
+      const key = contentKey(chosen);
+      if (key === last) immediateRepeats++;
+      last = key;
+      order.push(chosen);
+      tierCounts[chosen.level] = (tierCounts[chosen.level] || 0) + 1;
+      seen = result.history;
+    }
+  }
+  const keys = order.map((item) => contentKey(item));
+  const unique = new Set(keys).size;
+  let minGap: number | null = null;
+  const lastSeen = new Map<string, number>();
+  keys.forEach((key, i) => {
+    if (lastSeen.has(key)) {
+      const gap = i - lastSeen.get(key)!;
+      minGap = minGap === null ? gap : Math.min(minGap, gap);
+    }
+    lastSeen.set(key, i);
+  });
+  const draws = order.length;
+  const tierPercentages = Object.fromEntries(
+    ["easy", "medium", "hard", "expert"].map((tier) => [
+      tier,
+      Number((((tierCounts[tier] || 0) / draws) * 100).toFixed(2)),
+    ]),
+  );
+  return {
+    label,
+    poolSize: groups.reduce((sum, group) => sum + group.items.length, 0),
+    draws,
+    unique,
+    duplicates: draws - unique,
+    immediateRepeats,
+    poolExhaustionDraws: exhaustionEvents,
+    minRepeatGap: minGap,
+    tierCounts: Object.fromEntries(
+      ["easy", "medium", "hard", "expert"].map((tier) => [
+        tier,
+        tierCounts[tier] || 0,
+      ]),
+    ),
+    tierPercentages,
+    cap: USED_HISTORY_LIMIT,
+  };
+}
+
+function measureDistribution(
+  label: string,
+  groups: { level: string; weight: number; items: any[] }[],
+  draws: number,
+  seed: number,
+) {
+  const random = lcg(seed);
+  const index = (size: number) => Math.floor(random() * size);
+  const tierCounts: Record<string, number> = {};
+  for (let i = 0; i < draws; i++) {
+    const result = drawWeightedContent(groups, [], index);
+    tierCounts[result.selected.level] = (tierCounts[result.selected.level] || 0) + 1;
+  }
+  return {
+    label,
+    distribution: true,
+    poolSize: groups.reduce((sum, group) => sum + group.items.length, 0),
+    draws,
+    tierCounts: Object.fromEntries(
+      ["easy", "medium", "hard", "expert"].map((tier) => [
+        tier,
+        tierCounts[tier] || 0,
+      ]),
+    ),
+    tierPercentages: Object.fromEntries(
+      ["easy", "medium", "hard", "expert"].map((tier) => [
+        tier,
+        Number((((tierCounts[tier] || 0) / draws) * 100).toFixed(2)),
+      ]),
+    ),
+  };
+}
+
+const careerWeightedGroups = CAREER_LEVELS.map((level) => ({
+  level,
+  weight: CAREER_MIXED_CASUAL_WEIGHTS[level],
+  items: careers.filter((card) => card.level === level),
+}));
+const careerUniformGroups = CAREER_LEVELS.map((level) => ({
+  level,
+  weight: careers.filter((card) => card.level === level).length,
+  items: careers.filter((card) => card.level === level),
+}));
 const quickFull = [
   ...curated,
   ...partyQuiz.filter((q: any) => q.id.startsWith("party-")),
@@ -105,7 +219,40 @@ const results = [
     10,
     111,
   ),
-  simulate("Career mixed (10×10)", careers, 10, 10, 112),
+  simulate("Career competitive mixed (10×10)", careers, 10, 10, 112),
+  simulateWeighted(
+    "Career casual mixed (10×10)",
+    careerWeightedGroups,
+    10,
+    10,
+    116,
+  ),
+  simulateWeighted(
+    "Career casual mixed full cycle (80×10)",
+    careerWeightedGroups,
+    80,
+    10,
+    117,
+  ),
+  simulateWeighted(
+    "Career casual mixed after renewal (81×10)",
+    careerWeightedGroups,
+    81,
+    10,
+    118,
+  ),
+  measureDistribution(
+    "Career casual mixed distribution (25000 fresh draws)",
+    careerWeightedGroups,
+    25_000,
+    119,
+  ),
+  measureDistribution(
+    "Career competitive mixed distribution (25000 fresh draws)",
+    careerUniformGroups,
+    25_000,
+    120,
+  ),
   {
     ...(simulate(
       "Bara smallest category " +
@@ -143,7 +290,17 @@ fs.writeFileSync(
   "output/content-expansion/simulation.json",
   JSON.stringify(results, null, 2),
 );
-for (const row of results)
+for (const row of results) {
+  if (row.distribution) {
+    console.log(
+      `${row.label} | pool=${row.poolSize} draws=${row.draws} | tiers=${JSON.stringify(row.tierCounts)} pct=${JSON.stringify(row.tierPercentages)}`,
+    );
+    continue;
+  }
   console.log(
-    `${row.label} | pool=${row.poolSize} draws=${row.draws} unique=${row.unique} duplicates=${row.duplicates} immediate=${row.immediateRepeats} exhaust=${row.poolExhaustionDraws} minGap=${row.minRepeatGap}`,
+    `${row.label} | pool=${row.poolSize} draws=${row.draws} unique=${row.unique} duplicates=${row.duplicates} immediate=${row.immediateRepeats} exhaust=${row.poolExhaustionDraws} minGap=${row.minRepeatGap}` +
+      (row.tierCounts
+        ? ` | tiers=${JSON.stringify(row.tierCounts)} pct=${JSON.stringify(row.tierPercentages)}`
+        : ""),
   );
+}

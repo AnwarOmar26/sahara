@@ -69,3 +69,79 @@ export function drawContent<T>(
     history: [...history, contentKey(selected)].slice(-USED_HISTORY_LIMIT),
   };
 }
+
+export type WeightedPool<T> = { weight: number; items: T[] };
+
+/**
+ * Weighted selection without replacement across independent groups.
+ * A group whose fresh items are exhausted drops out and its weight is
+ * redistributed proportionally among the remaining available groups.
+ * When every group is exhausted, only keys from the eligible pools are
+ * renewed (unrelated history is preserved) and the immediately previous item
+ * is skipped when another eligible item exists.
+ */
+export function drawWeightedContent<T>(
+  groups: WeightedPool<T>[],
+  seen: string[],
+  index: (size: number) => number,
+) {
+  const usable = groups
+    .filter(
+      (group) =>
+        Number.isFinite(group.weight) &&
+        group.weight > 0 &&
+        group.items.length > 0,
+    )
+    .map((group) => ({ weight: group.weight, items: group.items }));
+  if (!usable.length) throw new RangeError("No eligible weighted content");
+
+  const used = new Set(seen);
+  const eligible = new Set(
+    usable.flatMap((group) => group.items.map((item) => contentKey(item))),
+  );
+  let pools = usable
+    .map((group) => ({
+      weight: group.weight,
+      items: group.items.filter((item) => !used.has(contentKey(item))),
+    }))
+    .filter((group) => group.items.length > 0);
+  let history = seen;
+  let exhausted = false;
+
+  if (!pools.length) {
+    exhausted = true;
+    history = seen.filter((key) => !eligible.has(key));
+    const last = seen.at(-1);
+    const skipLast = eligible.size > 1 && last !== undefined;
+    pools = usable
+      .map((group) => ({
+        weight: group.weight,
+        items: skipLast
+          ? group.items.filter((item) => contentKey(item) !== last)
+          : group.items,
+      }))
+      .filter((group) => group.items.length > 0);
+    if (!pools.length)
+      pools = usable.map((group) => ({
+        weight: group.weight,
+        items: group.items,
+      }));
+  }
+
+  const totalWeight = pools.reduce((sum, group) => sum + group.weight, 0);
+  let draw = index(totalWeight);
+  let selectedPool = pools[pools.length - 1];
+  for (const pool of pools) {
+    if (draw < pool.weight) {
+      selectedPool = pool;
+      break;
+    }
+    draw -= pool.weight;
+  }
+  const selected = selectedPool.items[index(selectedPool.items.length)];
+  return {
+    selected,
+    exhausted,
+    history: [...history, contentKey(selected)].slice(-USED_HISTORY_LIMIT),
+  };
+}

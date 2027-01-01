@@ -8,6 +8,10 @@ export type Context = {
   settings: Settings;
   now: () => number;
   pick: <T>(key: string, items: T[]) => T;
+  pickWeighted: <T>(
+    key: string,
+    groups: { weight: number; items: T[] }[],
+  ) => T;
   finish: (winners: string[], scores: Record<string, number>) => void;
   connected: (id: string) => boolean;
 };

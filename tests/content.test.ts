@@ -3,7 +3,11 @@ import assert from "node:assert/strict";
 import { Quiz } from "../server/games/quiz.ts";
 import { Room } from "../server/room.ts";
 import { Store } from "../server/store.ts";
-import { contentKey, USED_HISTORY_LIMIT } from "../server/content.ts";
+import {
+  contentKey,
+  drawWeightedContent,
+  USED_HISTORY_LIMIT,
+} from "../server/content.ts";
 import {
   artistWords,
   baraBank,
@@ -20,8 +24,21 @@ import {
   tabooBank,
   thirtyExpansion,
 } from "../server/banks.ts";
-import { matchesPlayer } from "../server/games/career.ts";
-import { defaultSettings } from "../shared/catalog.ts";
+import { Career, matchesPlayer } from "../server/games/career.ts";
+import {
+  CAREER_LEVELS,
+  CAREER_LEVEL_VALUES,
+  CAREER_MIXED_CASUAL_WEIGHTS,
+  defaultSettings,
+} from "../shared/catalog.ts";
+
+function seeded(seed: number) {
+  let state = seed >>> 0;
+  return () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 0x100000000;
+  };
+}
 
 const count = (items: any[], key: string | ((x: any) => string)) => {
   const out: Record<string, number> = {};
@@ -349,6 +366,250 @@ test("players restored from SQLite keep expanded bank state and selection histor
     assert.deepEqual(view.game.options, before.options);
     assert.deepEqual(restored.used.quiz, room.used.quiz);
     // A restored player can still resume and continue.
+    restored.resume();
+    assert.equal(restored.paused, false);
+  } finally {
+    store.close();
+  }
+});
+
+test("mixed career options use weighted casual and uniform competitive selection", () => {
+  assert.equal(defaultSettings.careerLevel, "mixed");
+  const run = (settings: any = {}) => {
+    const calls: any[] = [];
+    const c: any = {
+      participants: ["p0", "p1"],
+      judge: null,
+      host: () => "p0",
+      settings: { ...defaultSettings, ...settings },
+      now: () => 0,
+      connected: () => true,
+      finish: () => {},
+      pick: (key: string, items: any[]) => {
+        calls.push({ type: "pick", key, items });
+        return items[0];
+      },
+      pickWeighted: (key: string, groups: any[]) => {
+        calls.push({ type: "pickWeighted", key, groups });
+        return groups.find((group) => group.items.length > 0)!.items[0];
+      },
+    };
+    const game = new Career(c);
+    game.start();
+    return { game, calls };
+  };
+
+  const casual = run();
+  assert.equal(casual.calls.length, 1);
+  assert.equal(casual.calls[0].type, "pickWeighted");
+  assert.equal(casual.calls[0].key, "career");
+  assert.deepEqual(
+    casual.calls[0].groups.map((group: any) => group.weight),
+    CAREER_LEVELS.map((level) => CAREER_MIXED_CASUAL_WEIGHTS[level]),
+  );
+  assert.deepEqual(
+    casual.calls[0].groups.map((group: any) => group.items.length),
+    CAREER_LEVELS.map(
+      (level) => careers.filter((card) => card.level === level).length,
+    ),
+  );
+  casual.calls[0].groups.forEach((group: any, i: number) => {
+    assert.ok(
+      group.items.every((card: any) => card.level === CAREER_LEVELS[i]),
+      CAREER_LEVELS[i],
+    );
+  });
+
+  const competitive = run({ careerLevel: "mixedCompetitive" });
+  assert.equal(competitive.calls[0].type, "pick");
+  assert.equal(competitive.calls[0].items.length, careers.length);
+  assert.equal(
+    new Set(competitive.calls[0].items.map((card: any) => card.level)).size,
+    4,
+  );
+  const alias = run({ careerLevel: "mixed-competitive" });
+  assert.equal(alias.calls[0].type, "pick");
+  assert.equal(alias.calls[0].items.length, careers.length);
+
+  for (const level of CAREER_LEVELS) {
+    const single = run({ careerLevel: level });
+    assert.equal(single.calls[0].type, "pick");
+    assert.equal(
+      single.calls[0].items.length,
+      careers.filter((card) => card.level === level).length,
+    );
+    assert.ok(
+      single.calls[0].items.every((card: any) => card.level === level),
+      level,
+    );
+  }
+  assert.throws(() => run({ careerLevel: "unknown" }));
+  assert.ok(
+    (CAREER_LEVEL_VALUES as readonly string[]).includes("mixedCompetitive"),
+  );
+});
+
+test("weighted casual selection follows 40/40/15/5 weights and redistributes empty tiers", () => {
+  const cards: Record<string, string[]> = {
+    easy: ["e1", "e2"],
+    medium: ["m1", "m2"],
+    hard: ["h1", "h2"],
+    expert: ["x1", "x2"],
+  };
+  const groups = CAREER_LEVELS.map((level) => ({
+    weight: CAREER_MIXED_CASUAL_WEIGHTS[level],
+    items: cards[level],
+  }));
+  const pickAt = (
+    draw: number,
+    seen: string[] = [],
+    pools: typeof groups = groups,
+  ) => {
+    let call = 0;
+    return drawWeightedContent(pools, seen, (size) => {
+      assert.ok(size > 0);
+      return call++ === 0 ? draw : 0;
+    }).selected;
+  };
+  assert.equal(pickAt(0), "e1");
+  assert.equal(pickAt(39), "e1");
+  assert.equal(pickAt(40), "m1");
+  assert.equal(pickAt(79), "m1");
+  assert.equal(pickAt(80), "h1");
+  assert.equal(pickAt(94), "h1");
+  assert.equal(pickAt(95), "x1");
+  assert.equal(pickAt(99), "x1");
+
+  // Exhausted easy history removes its weight and renormalizes the rest (40/15/5 => 60).
+  assert.equal(pickAt(0, ["e1", "e2"]), "m1");
+  assert.equal(pickAt(39, ["e1", "e2"]), "m1");
+  assert.equal(pickAt(40, ["e1", "e2"]), "h1");
+  assert.equal(pickAt(54, ["e1", "e2"]), "h1");
+  assert.equal(pickAt(55, ["e1", "e2"]), "x1");
+  assert.equal(pickAt(59, ["e1", "e2"]), "x1");
+
+  // Empty/missing tiers are skipped safely.
+  const withoutEasy = CAREER_LEVELS.map((level) => ({
+    weight: CAREER_MIXED_CASUAL_WEIGHTS[level],
+    items: level === "easy" ? [] : cards[level],
+  }));
+  assert.equal(pickAt(0, [], withoutEasy), "m1");
+  assert.equal(pickAt(54, [], withoutEasy), "h1");
+  assert.equal(pickAt(59, [], withoutEasy), "x1");
+  assert.throws(
+    () => drawWeightedContent([{ weight: 40, items: [] }], [], () => 0),
+    /No eligible weighted content/,
+  );
+});
+
+test("weighted casual selection matches the measured 40/40/15/5 distribution", () => {
+  const groups = CAREER_LEVELS.map((level) => ({
+    weight: CAREER_MIXED_CASUAL_WEIGHTS[level],
+    items: Array.from({ length: 100 }, (_, i) => `${level}-${i}`),
+  }));
+  const random = seeded(0x5eed);
+  const index = (size: number) => Math.floor(random() * size);
+  const counts: Record<string, number> = {
+    easy: 0,
+    medium: 0,
+    hard: 0,
+    expert: 0,
+  };
+  const total = 10_000;
+  for (let i = 0; i < total; i++) {
+    const result = drawWeightedContent(groups, [], index);
+    const level = result.selected.split("-")[0];
+    counts[level]++;
+  }
+  assert.ok(counts.easy / total >= 0.385 && counts.easy / total <= 0.415, JSON.stringify(counts));
+  assert.ok(counts.medium / total >= 0.385 && counts.medium / total <= 0.415, JSON.stringify(counts));
+  assert.ok(counts.hard / total >= 0.135 && counts.hard / total <= 0.165, JSON.stringify(counts));
+  assert.ok(counts.expert / total >= 0.04 && counts.expert / total <= 0.06, JSON.stringify(counts));
+});
+
+test("weighted casual selection avoids repeat exhaustion and stops drawing used easy cards", () => {
+  const smallGroups = CAREER_LEVELS.map((level) => ({
+    weight: CAREER_MIXED_CASUAL_WEIGHTS[level],
+    items: [0, 1].map((n) => `${level}-${n}`),
+  }));
+  const random = seeded(0xc0ffee);
+  const index = (size: number) => Math.floor(random() * size);
+  let history: string[] = [];
+  const picks: string[] = [];
+  const exhausted: boolean[] = [];
+  for (let i = 0; i < 12; i++) {
+    const result = drawWeightedContent(smallGroups, history, index);
+    picks.push(result.selected);
+    history = result.history;
+    exhausted.push(result.exhausted);
+  }
+  assert.equal(new Set(picks.slice(0, 8)).size, 8);
+  assert.ok(exhausted.slice(0, 8).every((value) => value === false));
+  assert.equal(exhausted[8], true);
+  for (let i = 1; i < picks.length; i++)
+    assert.notEqual(picks[i], picks[i - 1]);
+
+  const groups = CAREER_LEVELS.map((level) => ({
+    weight: CAREER_MIXED_CASUAL_WEIGHTS[level],
+    items: careers.filter((card) => card.level === level),
+  }));
+  const easySeen = careers
+    .filter((card) => card.level === "easy")
+    .map((card) => contentKey(card));
+  const randomReal = seeded(0xea5);
+  const indexReal = (size: number) => Math.floor(randomReal() * size);
+  let seen = easySeen;
+  let last = "";
+  const selected = new Set<string>();
+  for (let i = 0; i < 400; i++) {
+    const result = drawWeightedContent(groups, seen, indexReal);
+    assert.equal(result.selected.level === "easy", false);
+    assert.equal(result.exhausted, false);
+    const key = contentKey(result.selected);
+    assert.notEqual(key, last);
+    last = key;
+    selected.add(key);
+    seen = result.history;
+  }
+  assert.equal(selected.size, 400);
+});
+
+test("career casual mixed preserves history across matches and SQLite restore", () => {
+  const store = new Store(":memory:");
+  try {
+    const room = new Room(store, "test-host");
+    const host = room.join("s-host", { name: "Host", hostCode: "test-host" });
+    const guest = room.join("s-guest", { name: "Guest" });
+    const drawFour = () => {
+      room.command(host.id, {
+        type: "start",
+        game: "career",
+        participants: [host.id, guest.id],
+        judge: null,
+        settings: { ...defaultSettings, rounds: 5 },
+      });
+      const game = room.game as any;
+      assert.equal(game.s.used.length, 1);
+      for (let i = 0; i < 3; i++) game.next();
+      return [...game.s.used] as string[];
+    };
+    const first = drawFour();
+    assert.equal(first.length, 4);
+    room.command(host.id, { type: "cancel", confirm: true });
+    assert.deepEqual(room.used.career, first.map(contentKey));
+
+    const second = drawFour();
+    assert.equal(new Set([...first, ...second]).size, 8);
+    assert.equal(room.used.career.length, 8);
+    const activeCard = (room.game as any).s.card.id;
+    const activeHistory = [...room.used.career];
+    room.persist();
+
+    const restored = new Room(store, "test-host");
+    assert.equal(restored.paused, true);
+    assert.equal(restored.match?.game, "career");
+    assert.deepEqual(restored.used.career, activeHistory);
+    assert.equal((restored.game as any).s.card.id, activeCard);
     restored.resume();
     assert.equal(restored.paused, false);
   } finally {
