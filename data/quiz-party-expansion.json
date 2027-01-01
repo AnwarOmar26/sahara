@@ -1,0 +1,6207 @@
+[
+  {
+    "id": "party-exp-1",
+    "category": "lebanon",
+    "question": "بأي مدينة لبنانية موجود قصر بعلبك الأثري؟",
+    "answer": "بعلبك",
+    "options": [
+      "بعلبك",
+      "جبيل",
+      "صور",
+      "طرابلس"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-2",
+    "category": "lebanon",
+    "question": "شو اسم الجبل المشهور بالتزلج بلبنان؟",
+    "answer": "الأرز",
+    "options": [
+      "الأرز",
+      "صنّين",
+      "الريحان",
+      "الكرمل"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-3",
+    "category": "lebanon",
+    "question": "شو اسم النهر اللي بيمرق ببيروت؟",
+    "answer": "نهر بيروت",
+    "options": [
+      "نهر بيروت",
+      "نهر الليطاني",
+      "نهر العاصي",
+      "نهر الحاصباني"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-4",
+    "category": "lebanon",
+    "question": "شو اسم أشهر ساحة بوسط بيروت؟",
+    "answer": "ساحة الشهداء",
+    "options": [
+      "ساحة الشهداء",
+      "ساحة النجمة",
+      "ساحة رياض الصلح",
+      "ساحة الأسطى"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-5",
+    "category": "lebanon",
+    "question": "شو المكوّن الأساسي بالتبولة؟",
+    "answer": "البقدونس",
+    "options": [
+      "البقدونس",
+      "الخس",
+      "الملفوف",
+      "السبانخ"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-6",
+    "category": "lebanon",
+    "question": "شو البهار اللي بيعطي الفتوش طعمة حامضة؟",
+    "answer": "السماق",
+    "options": [
+      "السماق",
+      "الكمون",
+      "القرفة",
+      "الكاري"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-7",
+    "category": "lebanon",
+    "question": "أي نوع جبنة مشهورة بمناقيش لبنان؟",
+    "answer": "الجبنة العكاوي",
+    "options": [
+      "الجبنة العكاوي",
+      "البارميزان",
+      "الموزاريلا",
+      "الشيدر"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-8",
+    "category": "lebanon",
+    "question": "شو اسم الحلوى اللبنانية اللي بتتعمل من السميد والقطر؟",
+    "answer": "النمورة",
+    "options": [
+      "النمورة",
+      "البقلاوة",
+      "الكنافة",
+      "المعمول"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-9",
+    "category": "lebanon",
+    "question": "شو اسم المشروب اللبناني اللي بينعمل من التوت الحامض؟",
+    "answer": "عصير التوت",
+    "options": [
+      "عصير التوت",
+      "الجلاب",
+      "قمر الدين",
+      "التمر هندي"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-10",
+    "category": "lebanon",
+    "question": "شو اسم العاصمة الاقتصادية التقليدية للبنان؟",
+    "answer": "بيروت",
+    "options": [
+      "بيروت",
+      "طرابلس",
+      "زحلة",
+      "صيدا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-11",
+    "category": "lebanon",
+    "question": "شو اسم المدينة اللبنانية المشهورة بالقلعة البحرية؟",
+    "answer": "صيدا",
+    "options": [
+      "صيدا",
+      "جبيل",
+      "بعلبك",
+      "طرابلس"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-12",
+    "category": "lebanon",
+    "question": "بأي محافظة لبنانية موجودة مغارة جعيتا؟",
+    "answer": "جبل لبنان",
+    "options": [
+      "جبل لبنان",
+      "البقاع",
+      "الشمال",
+      "الجنوب"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-13",
+    "category": "lebanon",
+    "question": "شو اسم البلد اللي على حدود لبنان من الشرق؟",
+    "answer": "سوريا",
+    "options": [
+      "سوريا",
+      "فلسطين",
+      "تركيا",
+      "الأردن"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-14",
+    "category": "lebanon",
+    "question": "شو اسم البلد اللي على حدود لبنان من الجنوب؟",
+    "answer": "فلسطين",
+    "options": [
+      "فلسطين",
+      "سوريا",
+      "الأردن",
+      "مصر"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-15",
+    "category": "lebanon",
+    "question": "شو اسم البحر اللي على غرب لبنان؟",
+    "answer": "البحر المتوسط",
+    "options": [
+      "البحر المتوسط",
+      "البحر الأحمر",
+      "بحر العرب",
+      "البحر الأسود"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-16",
+    "category": "lebanon",
+    "question": "شو عاصمة محافظة الشمال بلبنان؟",
+    "answer": "طرابلس",
+    "options": [
+      "طرابلس",
+      "زحلة",
+      "صيدا",
+      "صور"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-17",
+    "category": "lebanon",
+    "question": "شو عاصمة البقاع بلبنان؟",
+    "answer": "زحلة",
+    "options": [
+      "زحلة",
+      "طرابلس",
+      "جبيل",
+      "صيدا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-18",
+    "category": "lebanon",
+    "question": "شو اسم القرية اللبنانية المشهورة بمولد جبران خليل جبران؟",
+    "answer": "بشري",
+    "options": [
+      "بشري",
+      "دير القمر",
+      "مجدل شمس",
+      "عمشيت"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-19",
+    "category": "lebanon",
+    "question": "شو اسم الشاعر اللبناني صاحب كتاب النبي؟",
+    "answer": "جبران خليل جبران",
+    "options": [
+      "جبران خليل جبران",
+      "ميخائيل نعيمة",
+      "إيليا أبو ماضي",
+      "سعيد عقل"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-20",
+    "category": "lebanon",
+    "question": "شو اسم الأرزة الموجودة على العلم اللبناني؟",
+    "answer": "أرزة خضراء",
+    "options": [
+      "أرزة خضراء",
+      "أرزة حمراء",
+      "نخلة خضراء",
+      "زيتونة خضراء"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-21",
+    "category": "lebanon",
+    "question": "كم لون بعلم لبنان؟",
+    "answer": "3",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "5"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-22",
+    "category": "lebanon",
+    "question": "شو اسم الطبق اللبناني المصنوع من ورق العنب؟",
+    "answer": "ورق عنب",
+    "options": [
+      "ورق عنب",
+      "كبة",
+      "فتة",
+      "مجدّرة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-23",
+    "category": "lebanon",
+    "question": "شو اسم السد اللبناني المبني على نهر الليطاني؟",
+    "answer": "سد القرعون",
+    "options": [
+      "سد القرعون",
+      "سد شبروح",
+      "سد بسري",
+      "سد بلعا"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-24",
+    "category": "lebanon",
+    "question": "شو اسم المدينة اللبنانية المشهورة بصناعة الصابون؟",
+    "answer": "طرابلس",
+    "options": [
+      "طرابلس",
+      "صور",
+      "زحلة",
+      "صيدا"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-25",
+    "category": "lebanon",
+    "question": "شو اسم المدينة الفينيقية المشهورة بصناعة الأرجوان؟",
+    "answer": "صور",
+    "options": [
+      "صور",
+      "جبيل",
+      "بعلبك",
+      "طرابلس"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-26",
+    "category": "lebanon",
+    "question": "شو اسم الملكة الفينيقية الأسطورية مؤسسة قرطاج؟",
+    "answer": "عليسة",
+    "options": [
+      "عليسة",
+      "زنوبيا",
+      "كليوباترا",
+      "بلقيس"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-27",
+    "category": "lebanon",
+    "question": "شو اللغة التي كان يتحدثها الفينيقيون؟",
+    "answer": "الفينيقية",
+    "options": [
+      "الفينيقية",
+      "الآرامية",
+      "اليونانية",
+      "العربية"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-28",
+    "category": "lebanon",
+    "question": "أي بلدة لبنانية فيها قصر فخر الدين المعني؟",
+    "answer": "دير القمر",
+    "options": [
+      "دير القمر",
+      "بشري",
+      "مجدل شمس",
+      "عمشيت"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-29",
+    "category": "lebanon",
+    "question": "شو اسم النهر اللبناني الذي يمر في وادي قاديشا؟",
+    "answer": "نهر قاديشا",
+    "options": [
+      "نهر قاديشا",
+      "نهر الليطاني",
+      "نهر العاصي",
+      "نهر الأولي"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-30",
+    "category": "lebanon",
+    "question": "شو اسم أقدم جامعة في بيروت؟",
+    "answer": "الجامعة الأميركية في بيروت",
+    "options": [
+      "الجامعة الأميركية في بيروت",
+      "الجامعة اللبنانية",
+      "جامعة القديس يوسف",
+      "جامعة بيروت العربية"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-31",
+    "category": "lebanon",
+    "question": "شو اسم النشيد الوطني اللبناني؟",
+    "answer": "كلنا للوطن للعلى للعلم",
+    "options": [
+      "كلنا للوطن للعلى للعلم",
+      "موطني",
+      "يا لبنان",
+      "لبنان يا قلب"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-32",
+    "category": "lebanon",
+    "question": "بأي سنة استقلّ لبنان؟",
+    "answer": "1943",
+    "options": [
+      "1943",
+      "1920",
+      "1958",
+      "1975"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-33",
+    "category": "lebanon",
+    "question": "بأي سنة انتهت الحرب الأهلية اللبنانية؟",
+    "answer": "1990",
+    "options": [
+      "1990",
+      "1982",
+      "1989",
+      "1992"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-34",
+    "category": "lebanon",
+    "question": "بأي سنة انفجر مرفأ بيروت؟",
+    "answer": "2020",
+    "options": [
+      "2020",
+      "2019",
+      "2021",
+      "2018"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-35",
+    "category": "lebanon",
+    "question": "بأي سنة صدر قانون الانتخابات النيابية الحالي؟",
+    "answer": "2017",
+    "options": [
+      "2017",
+      "2022",
+      "2018",
+      "2015"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-36",
+    "category": "lebanon",
+    "question": "قبالة أي مدينة لبنانية موجودة محمية جزر النخيل؟",
+    "answer": "طرابلس",
+    "options": [
+      "طرابلس",
+      "صور",
+      "صيدا",
+      "جبيل"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-37",
+    "category": "lebanon",
+    "question": "شو اسم النهر اللبناني اللي بينبع من بعلبك ويمرق بسوريا؟",
+    "answer": "نهر العاصي",
+    "options": [
+      "نهر العاصي",
+      "نهر الليطاني",
+      "نهر الحاصباني",
+      "نهر الكلب"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-38",
+    "category": "lebanon",
+    "question": "شو اسم أعلى قمة جبلية بلبنان؟",
+    "answer": "القرنة السوداء",
+    "options": [
+      "القرنة السوداء",
+      "جبل صنين",
+      "جبل الشيخ",
+      "جبل الريحان"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-39",
+    "category": "lebanon",
+    "question": "شو اسم المدينة الساحلية المشهورة بمعبدها الفينيقي؟",
+    "answer": "جبيل",
+    "options": [
+      "جبيل",
+      "صيدا",
+      "زحلة",
+      "بشري"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-40",
+    "category": "lebanon",
+    "question": "شو اسم الدير اللبناني المشهور بمنحدرات وادي قاديشا؟",
+    "answer": "دير مار أنطونيوس قزحيا",
+    "options": [
+      "دير مار أنطونيوس قزحيا",
+      "دير مار إلياس",
+      "دير سيدة النورية",
+      "دير مار سركيس"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-41",
+    "category": "lebanon",
+    "question": "شو اسم القلعة الصليبية المشرفة على نهر الليطاني؟",
+    "answer": "قلعة الشقيف",
+    "options": [
+      "قلعة الشقيف",
+      "قلعة تبنين",
+      "قلعة صيدا",
+      "قلعة بعلبك"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-42",
+    "category": "lebanon",
+    "question": "شو اسم المدينة اللبنانية التي كانت تعرف ببيبلوس؟",
+    "answer": "جبيل",
+    "options": [
+      "جبيل",
+      "زحلة",
+      "طرابلس",
+      "بشري"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-43",
+    "category": "food",
+    "question": "شو اسم الفاكهة الحامضة اللي منعصرها عالسلطة؟",
+    "answer": "الليمون",
+    "options": [
+      "الليمون",
+      "الموز",
+      "التفاح",
+      "التمر"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-44",
+    "category": "food",
+    "question": "شو اسم الخضرة الحمراء اللي بتدخل بالسلطة؟",
+    "answer": "البندورة",
+    "options": [
+      "البندورة",
+      "الكوسا",
+      "الباذنجان",
+      "الفجل"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-45",
+    "category": "food",
+    "question": "شو اسم الحبوب اللي بينعمل منها الفلافل؟",
+    "answer": "الحمص",
+    "options": [
+      "الحمص",
+      "العدس",
+      "الأرز",
+      "الفاصولياء"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-46",
+    "category": "food",
+    "question": "شو اسم الخبز اللبناني الرقيق؟",
+    "answer": "خبز الصاج",
+    "options": [
+      "خبز الصاج",
+      "خبز التوست",
+      "خبز البرغر",
+      "خبز الذرة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-47",
+    "category": "food",
+    "question": "شو المكوّن الأساسي بالحمص؟",
+    "answer": "الحمص",
+    "options": [
+      "الحمص",
+      "العدس",
+      "الفاصولياء",
+      "الرز"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-48",
+    "category": "food",
+    "question": "شو اسم الفاكهة الصيفية الحمراء الكبيرة اللي فيها بذور سوداء؟",
+    "answer": "البطيخ",
+    "options": [
+      "البطيخ",
+      "البرتقال",
+      "العنب",
+      "الموز"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-49",
+    "category": "food",
+    "question": "شو اسم الفاكهة الصفراء الطويلة اللي بيحبها القرد؟",
+    "answer": "الموز",
+    "options": [
+      "الموز",
+      "التفاح",
+      "الكرز",
+      "الخوخ"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-50",
+    "category": "food",
+    "question": "شو اسم الحليب المخمّر؟",
+    "answer": "اللبن",
+    "options": [
+      "اللبن",
+      "العصير",
+      "الشاي",
+      "القشطة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-51",
+    "category": "food",
+    "question": "شو اسم الجبنة البيضاء المالحة المشهورة باليونان؟",
+    "answer": "الفيتا",
+    "options": [
+      "الفيتا",
+      "البرغر",
+      "الموزاريلا",
+      "الشيدر"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-52",
+    "category": "food",
+    "question": "شو اسم الحلو اللبناني مع القشطة والقطر؟",
+    "answer": "الكنافة الناعمة",
+    "options": [
+      "الكنافة الناعمة",
+      "البسكويت",
+      "الكعك",
+      "الخبز"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-53",
+    "category": "food",
+    "question": "شو اسم الخضرة اللي بتعمل دموع؟",
+    "answer": "البصل",
+    "options": [
+      "البصل",
+      "الخيار",
+      "الجزر",
+      "الذرة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-54",
+    "category": "food",
+    "question": "شو اسم الفاكهة اللي بشرتها فيها خطوط خضراء وحمراء؟",
+    "answer": "البطيخ",
+    "options": [
+      "البطيخ",
+      "التفاح",
+      "الفراولة",
+      "الموز"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-55",
+    "category": "food",
+    "question": "شو اسم المشروب الساخن الأكثر شيوعاً بالصباح؟",
+    "answer": "القهوة",
+    "options": [
+      "القهوة",
+      "الليموناضة",
+      "عصير البرتقال",
+      "المياه الغازية"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-56",
+    "category": "food",
+    "question": "شو اسم الحبوب اللي بينعمل منها الخبز؟",
+    "answer": "القمح",
+    "options": [
+      "القمح",
+      "الأرز",
+      "العدس",
+      "الفول"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-57",
+    "category": "food",
+    "question": "شو اسم السائل الأبيض اللي بينشرب مع القهوة؟",
+    "answer": "الحليب",
+    "options": [
+      "الحليب",
+      "العسل",
+      "الخل",
+      "الزيت"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-58",
+    "category": "food",
+    "question": "شو اسم الفاكهة اللي بيطلع منها زيت الزيتون؟",
+    "answer": "الزيتون",
+    "options": [
+      "الزيتون",
+      "السمسم",
+      "الجوز",
+      "الفول السوداني"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-59",
+    "category": "food",
+    "question": "شو اسم المكسرات اللي بتدخل بالبقلاوة؟",
+    "answer": "الفستق الحلبي",
+    "options": [
+      "الفستق الحلبي",
+      "الكاجو",
+      "البندق",
+      "الجوز"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-60",
+    "category": "food",
+    "question": "شو اسم السمك المشهور بعلبته؟",
+    "answer": "التونة",
+    "options": [
+      "التونة",
+      "السلمون",
+      "الهامور",
+      "السلطان إبراهيم"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-61",
+    "category": "food",
+    "question": "شو اسم الأكل الإيطالي الدائري اللي عليه جبنة وصلصة؟",
+    "answer": "البيتزا",
+    "options": [
+      "البيتزا",
+      "الفلافل",
+      "الشاورما",
+      "السوشي"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-62",
+    "category": "food",
+    "question": "شو اسم الأكل الياباني اللي فيه أرز وسمك؟",
+    "answer": "السوشي",
+    "options": [
+      "السوشي",
+      "البيتزا",
+      "التبولة",
+      "الكباب"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-63",
+    "category": "food",
+    "question": "شو اسم الفاكهة الحمراء الصغيرة اللي عليها بذور بالخارج؟",
+    "answer": "الفراولة",
+    "options": [
+      "الفراولة",
+      "العنب",
+      "الموز",
+      "الليمون"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-64",
+    "category": "food",
+    "question": "شو اسم الصوص المصنوع من الطحينة؟",
+    "answer": "الطرطور",
+    "options": [
+      "الطرطور",
+      "الكاتشب",
+      "المايونيز",
+      "الخردل"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-65",
+    "category": "food",
+    "question": "شو اسم الصلصة البيضاء اللي تقدم مع السمك؟",
+    "answer": "الطرطور",
+    "options": [
+      "الطرطور",
+      "الكاتشب",
+      "المايونيز",
+      "الخردل"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-66",
+    "category": "food",
+    "question": "شو اسم المشروم؟",
+    "answer": "الفطر",
+    "options": [
+      "الفطر",
+      "البازلاء",
+      "الفاصولياء",
+      "الذرة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-67",
+    "category": "food",
+    "question": "شو اسم الفاكهة اللي قشرتها بنية ولحمها أخضر؟",
+    "answer": "الكيوي",
+    "options": [
+      "الكيوي",
+      "المانغا",
+      "البرتقال",
+      "الكرز"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-68",
+    "category": "food",
+    "question": "شو اسم الخضرة البرتقالية اللي بتدخل بالسلطة والشوربة؟",
+    "answer": "الجزر",
+    "options": [
+      "الجزر",
+      "الخيار",
+      "الباذنجان",
+      "الملفوف"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-69",
+    "category": "food",
+    "question": "شو اسم البهار الأسود الحار اللي يستخدم بالطبخ؟",
+    "answer": "الفلفل الأسود",
+    "options": [
+      "الفلفل الأسود",
+      "القرفة",
+      "الكمون",
+      "السماق"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-70",
+    "category": "food",
+    "question": "شو اسم الحبوب الصفراء اللي بتعمل بوشار؟",
+    "answer": "الذرة",
+    "options": [
+      "الذرة",
+      "الحمص",
+      "الفول",
+      "العدس"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-71",
+    "category": "food",
+    "question": "شو اسم الفاكهة الكبيرة اللي قشرتها خضراء من برا وحمراء من جوا؟",
+    "answer": "البطيخ",
+    "options": [
+      "البطيخ",
+      "الكرز",
+      "التفاح",
+      "الخوخ"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-72",
+    "category": "food",
+    "question": "شو الفرق الأساسي بين الكبة النية والكبة المقلية؟",
+    "answer": "النية ما بتتنقى",
+    "options": [
+      "النية ما بتتنقى",
+      "النية حلوة",
+      "المقلية بلا برغل",
+      "النية بلا لحم"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-73",
+    "category": "food",
+    "question": "أي نوع من الأرز مستخدم بالمجدرة؟",
+    "answer": "الأرز المصري",
+    "options": [
+      "الأرز المصري",
+      "الأرز البسمتي",
+      "الأرز الأسود",
+      "الأرز الياسمين"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-74",
+    "category": "food",
+    "question": "شو اسم الأكلة اللبنانية اللي فيها حمص وخبز ولبن؟",
+    "answer": "فتة الحمص",
+    "options": [
+      "فتة الحمص",
+      "تبولة",
+      "مجدّرة",
+      "مناقيش"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-75",
+    "category": "food",
+    "question": "أي مكوّن بيعطي الشاورما نكهة الثوم؟",
+    "answer": "التوم",
+    "options": [
+      "التوم",
+      "الليمون",
+      "السمسم",
+      "الكمون"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-76",
+    "category": "food",
+    "question": "شو اسم العجينة اللي بتتعمل منها المعجنات؟",
+    "answer": "العجين",
+    "options": [
+      "العجين",
+      "الطحينة",
+      "اللبن",
+      "السميد"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-77",
+    "category": "food",
+    "question": "أي نوع من اللبن بيستخدم بالطبخ؟",
+    "answer": "اللبن الرائب",
+    "options": [
+      "اللبن الرائب",
+      "لبن الخض",
+      "الحليب المحلى",
+      "القشطة"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-78",
+    "category": "food",
+    "question": "شو اسم بهار لونه أصفر ويستخدم مع الأرز؟",
+    "answer": "الكركم",
+    "options": [
+      "الكركم",
+      "القرفة",
+      "السماق",
+      "الفلفل الأسود"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-79",
+    "category": "food",
+    "question": "شو اسم الحلوى التركية المصنوعة من السميد المحشو؟",
+    "answer": "البقلاوة",
+    "options": [
+      "البقلاوة",
+      "الكنافة",
+      "المهلبية",
+      "النمورة"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-80",
+    "category": "food",
+    "question": "شو اسم المشروب اللبناني اللي ينشرب بالصيف وبلونه أحمر؟",
+    "answer": "الجلاب",
+    "options": [
+      "الجلاب",
+      "القهوة",
+      "الشاي",
+      "الحليب"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-81",
+    "category": "food",
+    "question": "شو اسم البهار اللي بيدخل بالقهوة العربية؟",
+    "answer": "الهيل",
+    "options": [
+      "الهيل",
+      "الكمون",
+      "الكاري",
+      "السماق"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-82",
+    "category": "food",
+    "question": "شو اسم الفاكهة الاستوائية اللي قشرتها شوكية؟",
+    "answer": "الأناناس",
+    "options": [
+      "الأناناس",
+      "المانغوستين",
+      "الرمان",
+      "التين"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-83",
+    "category": "food",
+    "question": "شو اسم نوع التفاح الأخضر الحامض؟",
+    "answer": "الغراني سميث",
+    "options": [
+      "الغراني سميث",
+      "الفوجي",
+      "الغالا",
+      "الريد دليشس"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-84",
+    "category": "food",
+    "question": "شو اسم الحلوى الشرقية المصنوعة من شعر العجين والقشطة؟",
+    "answer": "عثملية",
+    "options": [
+      "عثملية",
+      "كنافة",
+      "بقلاوة",
+      "نمورة"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-85",
+    "category": "food",
+    "question": "شو اسم الأكلة اللبنانية اللي تعتمد على الكرشة؟",
+    "answer": "فتة الكرشة",
+    "options": [
+      "فتة الكرشة",
+      "فتة الحمص",
+      "الشيش برك",
+      "المقلوبة"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-86",
+    "category": "food",
+    "question": "شو اسم الصلصة الأساسية بالباستا الكربونارا؟",
+    "answer": "البيض والجبن",
+    "options": [
+      "البيض والجبن",
+      "الطماطم",
+      "الطحينة",
+      "الصويا"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-87",
+    "category": "food",
+    "question": "شو اسم الفطر الأغلى في العالم؟",
+    "answer": "الكمأة",
+    "options": [
+      "الكمأة",
+      "الفطر الأبيض",
+      "الفطر المحاري",
+      "المشروم"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-88",
+    "category": "food",
+    "question": "شو اسم التوابل الأغلى في العالم؟",
+    "answer": "الزعفران",
+    "options": [
+      "الزعفران",
+      "الفلفل الأسود",
+      "القرفة",
+      "الكمون"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-89",
+    "category": "food",
+    "question": "شو اسم البهار الحامض الأساسي بسلطة الفتوش؟",
+    "answer": "السماق",
+    "options": [
+      "السماق",
+      "الكركم",
+      "الكمون",
+      "الزنجبيل"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-90",
+    "category": "science",
+    "question": "شو اسم الغاز الأكثر وجوداً في الهواء؟",
+    "answer": "النيتروجين",
+    "options": [
+      "النيتروجين",
+      "الأكسجين",
+      "الهيليوم",
+      "ثاني أكسيد الكربون"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-91",
+    "category": "science",
+    "question": "شو اسم الكوكب اللي منعيش عليه؟",
+    "answer": "الأرض",
+    "options": [
+      "الأرض",
+      "المريخ",
+      "الزهرة",
+      "المشتري"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-92",
+    "category": "science",
+    "question": "شو اسم النجم اللي بيطلع بالنهار وبيعطينا الضوء والدفا؟",
+    "answer": "الشمس",
+    "options": [
+      "الشمس",
+      "القمر",
+      "المريخ",
+      "نجم القطب"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-93",
+    "category": "science",
+    "question": "شو اسم حالة الماء لما يتجمّد؟",
+    "answer": "الجليد",
+    "options": [
+      "الجليد",
+      "البخار",
+      "الضباب",
+      "السحاب"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-94",
+    "category": "science",
+    "question": "شو اسم حالة الماء لما يغلي؟",
+    "answer": "البخار",
+    "options": [
+      "البخار",
+      "الجليد",
+      "الندى",
+      "الضباب"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-95",
+    "category": "science",
+    "question": "أي عضو بيساعدنا نشمّ الروايح؟",
+    "answer": "الأنف",
+    "options": [
+      "الأنف",
+      "الأذن",
+      "العين",
+      "اللسان"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-96",
+    "category": "science",
+    "question": "أي عضو بيساعدنا نسوق؟",
+    "answer": "العين",
+    "options": [
+      "العين",
+      "الأذن",
+      "الأنف",
+      "الجلد"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-97",
+    "category": "science",
+    "question": "شو اسم السائل الأحمر بجسم الإنسان؟",
+    "answer": "الدم",
+    "options": [
+      "الدم",
+      "اللعاب",
+      "العرق",
+      "الدموع"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-98",
+    "category": "science",
+    "question": "أي حاسة نستخدمها لنعرف طعم الأكل؟",
+    "answer": "التذوّق",
+    "options": [
+      "التذوّق",
+      "الشم",
+      "السمع",
+      "اللمس"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-99",
+    "category": "science",
+    "question": "شو اسم الحيوان اللي بيبيض؟",
+    "answer": "الدجاج",
+    "options": [
+      "الدجاج",
+      "القط",
+      "الكلب",
+      "الحصان"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-100",
+    "category": "science",
+    "question": "شو اسم عملية نبات يصنع فيها غذاءه بضوء الشمس؟",
+    "answer": "البناء الضوئي",
+    "options": [
+      "البناء الضوئي",
+      "التنفس",
+      "التخمر",
+      "الهضم"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-101",
+    "category": "science",
+    "question": "شو اسم المادة اللي بتغطي جسم الأسماك؟",
+    "answer": "الحراشف",
+    "options": [
+      "الحراشف",
+      "الريش",
+      "الفرو",
+      "الصوف"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-102",
+    "category": "science",
+    "question": "شو اسم الجهاز اللي بيضخ الدم بجسم الإنسان؟",
+    "answer": "القلب",
+    "options": [
+      "القلب",
+      "الرئة",
+      "الكبد",
+      "المعدة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-103",
+    "category": "science",
+    "question": "شو اسم السائل اللي بيحمي العين ويرطبها؟",
+    "answer": "الدموع",
+    "options": [
+      "الدموع",
+      "العرق",
+      "اللعاب",
+      "المخاط"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-104",
+    "category": "science",
+    "question": "أي لون بينتج لما نخلط أزرق وأصفر؟",
+    "answer": "الأخضر",
+    "options": [
+      "الأخضر",
+      "البرتقالي",
+      "البنفسجي",
+      "الأبيض"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-105",
+    "category": "science",
+    "question": "أي لون بينتج لما نخلط أحمر وأزرق؟",
+    "answer": "البنفسجي",
+    "options": [
+      "البنفسجي",
+      "الأخضر",
+      "البرتقالي",
+      "الرمادي"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-106",
+    "category": "science",
+    "question": "أي لون بينتج لما نخلط أحمر وأصفر؟",
+    "answer": "البرتقالي",
+    "options": [
+      "البرتقالي",
+      "الأخضر",
+      "البنفسجي",
+      "الأزرق"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-107",
+    "category": "science",
+    "question": "شو اسم القوة اللي بتشد الأشياء نحو الأرض؟",
+    "answer": "الجاذبية",
+    "options": [
+      "الجاذبية",
+      "المغناطيسية",
+      "الكهرباء",
+      "الاحتكاك"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-108",
+    "category": "science",
+    "question": "شو اسم الجهاز اللي بيقيس الوقت؟",
+    "answer": "الساعة",
+    "options": [
+      "الساعة",
+      "البوصلة",
+      "الميزان",
+      "المسطرة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-109",
+    "category": "science",
+    "question": "شو اسم الجهاز اللي بيشير للجهات؟",
+    "answer": "البوصلة",
+    "options": [
+      "البوصلة",
+      "الساعة",
+      "الميزان",
+      "المجهر"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-110",
+    "category": "science",
+    "question": "شو اسم الأداة اللي تكبّر الأشياء الصغيرة؟",
+    "answer": "المجهر",
+    "options": [
+      "المجهر",
+      "التلسكوب",
+      "الميزان",
+      "المنظار"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-111",
+    "category": "science",
+    "question": "شو اسم الأداة اللي تقرّب الأجرام البعيدة؟",
+    "answer": "التلسكوب",
+    "options": [
+      "التلسكوب",
+      "المجهر",
+      "الميزان",
+      "السماعة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-112",
+    "category": "science",
+    "question": "شو اسم المادة اللي بتخلينا نشوف من خلال الزجاج؟",
+    "answer": "الشفافية",
+    "options": [
+      "الشفافية",
+      "العتمة",
+      "الصلابة",
+      "المرونة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-113",
+    "category": "science",
+    "question": "شو اسم الكوكب اللي بيلف حولو حلقة مشهورة؟",
+    "answer": "زحل",
+    "options": [
+      "زحل",
+      "الأرض",
+      "عطارد",
+      "المريخ"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-114",
+    "category": "science",
+    "question": "شو اسم الكوكب الأزرق الكبير؟",
+    "answer": "نبتون",
+    "options": [
+      "نبتون",
+      "المريخ",
+      "الزهرة",
+      "عطارد"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-115",
+    "category": "science",
+    "question": "شو اسم الوحدة المستخدمة لقياس قوة التيار؟",
+    "answer": "الأمبير",
+    "options": [
+      "الأمبير",
+      "الفولت",
+      "الواط",
+      "الأوم"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-116",
+    "category": "science",
+    "question": "شو اسم الوحدة المستخدمة لقياس الجهد الكهربائي؟",
+    "answer": "الفولت",
+    "options": [
+      "الفولت",
+      "الأمبير",
+      "الواط",
+      "الجول"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-117",
+    "category": "science",
+    "question": "شو اسم الوحدة المستخدمة لقياس الطاقة؟",
+    "answer": "الجول",
+    "options": [
+      "الجول",
+      "النيوتن",
+      "الواط",
+      "الباسكال"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-118",
+    "category": "science",
+    "question": "شو اسم الوحدة المستخدمة لقياس القوة؟",
+    "answer": "النيوتن",
+    "options": [
+      "النيوتن",
+      "الجول",
+      "الواط",
+      "الأوم"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-119",
+    "category": "science",
+    "question": "شو اسم الغاز اللي بيساعد على الاشتعال؟",
+    "answer": "الأكسجين",
+    "options": [
+      "الأكسجين",
+      "النيتروجين",
+      "ثاني أكسيد الكربون",
+      "الهيليوم"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-120",
+    "category": "science",
+    "question": "شو اسم المادة اللي بتعطي العظم قوته؟",
+    "answer": "الكالسيوم",
+    "options": [
+      "الكالسيوم",
+      "الحديد",
+      "الصوديوم",
+      "البوتاسيوم"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-121",
+    "category": "science",
+    "question": "شو اسم المادة اللي بتعطي الدم لونه الأحمر؟",
+    "answer": "الهيموغلوبين",
+    "options": [
+      "الهيموغلوبين",
+      "الميلانين",
+      "الكيراتين",
+      "الأنسولين"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-122",
+    "category": "science",
+    "question": "أي عضو بينقي الدم من السموم؟",
+    "answer": "الكبد",
+    "options": [
+      "الكبد",
+      "المعدة",
+      "الرئة",
+      "القلب"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-123",
+    "category": "science",
+    "question": "أي عضو بيساعد على تنقية الدم من الفضلات وبينتج البول؟",
+    "answer": "الكليتان",
+    "options": [
+      "الكليتان",
+      "الرئة",
+      "الكبد",
+      "المعدة"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-124",
+    "category": "science",
+    "question": "شو اسم أكبر شريان بالجسم؟",
+    "answer": "الأبهر",
+    "options": [
+      "الأبهر",
+      "الشعيرات",
+      "الوريد الأجوف",
+      "الشريان الرئوي"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-125",
+    "category": "science",
+    "question": "شو اسم العضو اللي بيساعدنا على التنفس؟",
+    "answer": "الرئتان",
+    "options": [
+      "الرئتان",
+      "المعدة",
+      "الكليتان",
+      "الكبد"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-126",
+    "category": "science",
+    "question": "شو اسم أكبر عظمة بجسم الإنسان؟",
+    "answer": "عظم الفخذ",
+    "options": [
+      "عظم الفخذ",
+      "عظمة العضد",
+      "الترقوة",
+      "عظمة الساق"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-127",
+    "category": "science",
+    "question": "شو اسم أصغر عظمة بجسم الإنسان؟",
+    "answer": "عظمة الركاب",
+    "options": [
+      "عظمة الركاب",
+      "العضد",
+      "الترقوة",
+      "السلامية"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-128",
+    "category": "science",
+    "question": "شو اسم الغدة اللي بتنظّم metabolism الجسم؟",
+    "answer": "الغدة الدرقية",
+    "options": [
+      "الغدة الدرقية",
+      "البنكرياس",
+      "الكظرية",
+      "النخامية"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-129",
+    "category": "science",
+    "question": "شو اسم الهرمون اللي بينقل السكر من الدم للخلايا؟",
+    "answer": "الأنسولين",
+    "options": [
+      "الأنسولين",
+      "الأدرينالين",
+      "الغلاوكاغون",
+      "التستوستيرون"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-130",
+    "category": "science",
+    "question": "شو اسم العالم الذي اخترع الديناميت؟",
+    "answer": "ألفريد نوبل",
+    "options": [
+      "ألفريد نوبل",
+      "توماس إديسون",
+      "نيكولا تسلا",
+      "مايكل فاراداي"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-131",
+    "category": "science",
+    "question": "شو اسم العالم الذي اكتشف قانون الطفو؟",
+    "answer": "أرخميدس",
+    "options": [
+      "أرخميدس",
+      "نيوتن",
+      "غاليليو",
+      "أينشتاين"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-132",
+    "category": "science",
+    "question": "شو اسم العالم الذي اكتشف الإلكترون؟",
+    "answer": "جوزيف طومسون",
+    "options": [
+      "جوزيف طومسون",
+      "رذرفورد",
+      "بور",
+      "دالتون"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-133",
+    "category": "science",
+    "question": "شو اسم العالم الذي صاغ مبدأ عدم اليقين؟",
+    "answer": "فيرنر هايزنبرغ",
+    "options": [
+      "فيرنر هايزنبرغ",
+      "ألبرت أينشتاين",
+      "نيلز بور",
+      "ماكس بلانك"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-134",
+    "category": "science",
+    "question": "شو اسم العالم الذي وضع جدول الدوري للعناصر؟",
+    "answer": "مندلييف",
+    "options": [
+      "مندلييف",
+      "لافوازيه",
+      "دالتون",
+      "أفوجادرو"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-135",
+    "category": "science",
+    "question": "شو اسم الوحدة المستخدمة لقياس الضغط؟",
+    "answer": "الباسكال",
+    "options": [
+      "الباسكال",
+      "الجول",
+      "النيوتن",
+      "الواط"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-136",
+    "category": "science",
+    "question": "شو اسم الغاز اللي بيسبب الاحتباس الحراري الأكبر من النشاط البشري؟",
+    "answer": "ثاني أكسيد الكربون",
+    "options": [
+      "ثاني أكسيد الكربون",
+      "الأكسجين",
+      "النيتروجين",
+      "الأرغون"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-137",
+    "category": "science",
+    "question": "شو اسم الظاهرة اللي بتحصل لما ينكسر الضوء داخل قطرة ماء؟",
+    "answer": "قوس قزح",
+    "options": [
+      "قوس قزح",
+      "الشفق القطبي",
+      "السراب",
+      "الخسوف"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-138",
+    "category": "geography",
+    "question": "شو اسم القارة اللي فيها الصين؟",
+    "answer": "آسيا",
+    "options": [
+      "آسيا",
+      "أفريقيا",
+      "أوروبا",
+      "أميركا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-139",
+    "category": "geography",
+    "question": "شو اسم القارة اللي فيها مصر؟",
+    "answer": "أفريقيا",
+    "options": [
+      "أفريقيا",
+      "آسيا",
+      "أوروبا",
+      "أستراليا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-140",
+    "category": "geography",
+    "question": "شو اسم القارة اللي فيها البرازيل؟",
+    "answer": "أميركا الجنوبية",
+    "options": [
+      "أميركا الجنوبية",
+      "أميركا الشمالية",
+      "أفريقيا",
+      "أوروبا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-141",
+    "category": "geography",
+    "question": "شو اسم القارة اللي فيها فرنسا؟",
+    "answer": "أوروبا",
+    "options": [
+      "أوروبا",
+      "آسيا",
+      "أفريقيا",
+      "أستراليا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-142",
+    "category": "geography",
+    "question": "شو اسم القارة اللي فيها أستراليا؟",
+    "answer": "أستراليا",
+    "options": [
+      "أستراليا",
+      "آسيا",
+      "أفريقيا",
+      "أميركا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-143",
+    "category": "geography",
+    "question": "شو اسم الصحراء الكبرى بأي قارة؟",
+    "answer": "أفريقيا",
+    "options": [
+      "أفريقيا",
+      "آسيا",
+      "أوروبا",
+      "أستراليا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-144",
+    "category": "geography",
+    "question": "شو اسم أطول نهر في العالم؟",
+    "answer": "النيل",
+    "options": [
+      "النيل",
+      "الدانوب",
+      "الفرات",
+      "الغانج"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-145",
+    "category": "geography",
+    "question": "شو اسم أكبر غابة مطيرة بالعالم؟",
+    "answer": "الأمازون",
+    "options": [
+      "الأمازون",
+      "الكونغو",
+      "سيبيريا",
+      "بورنيو"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-146",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته مدريد؟",
+    "answer": "إسبانيا",
+    "options": [
+      "إسبانيا",
+      "البرتغال",
+      "فرنسا",
+      "إيطاليا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-147",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته روما؟",
+    "answer": "إيطاليا",
+    "options": [
+      "إيطاليا",
+      "اليونان",
+      "إسبانيا",
+      "تركيا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-148",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته باريس؟",
+    "answer": "فرنسا",
+    "options": [
+      "فرنسا",
+      "بلجيكا",
+      "سويسرا",
+      "النمسا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-149",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته برلين؟",
+    "answer": "ألمانيا",
+    "options": [
+      "ألمانيا",
+      "النمسا",
+      "سويسرا",
+      "هولندا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-150",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته لندن؟",
+    "answer": "بريطانيا",
+    "options": [
+      "بريطانيا",
+      "أيرلندا",
+      "فرنسا",
+      "هولندا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-151",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته أثينا؟",
+    "answer": "اليونان",
+    "options": [
+      "اليونان",
+      "إيطاليا",
+      "تركيا",
+      "مصر"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-152",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته القاهرة؟",
+    "answer": "مصر",
+    "options": [
+      "مصر",
+      "السودان",
+      "المغرب",
+      "الأردن"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-153",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته الرياض؟",
+    "answer": "السعودية",
+    "options": [
+      "السعودية",
+      "الإمارات",
+      "الكويت",
+      "قطر"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-154",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته أنقرة؟",
+    "answer": "تركيا",
+    "options": [
+      "تركيا",
+      "اليونان",
+      "بلغاريا",
+      "سوريا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-155",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته طهران؟",
+    "answer": "إيران",
+    "options": [
+      "إيران",
+      "العراق",
+      "باكستان",
+      "أفغانستان"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-156",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته نيودلهي؟",
+    "answer": "الهند",
+    "options": [
+      "الهند",
+      "باكستان",
+      "بنغلاديش",
+      "نيبال"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-157",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته بكين؟",
+    "answer": "الصين",
+    "options": [
+      "الصين",
+      "اليابان",
+      "كوريا الجنوبية",
+      "تايلاند"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-158",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته كوالالمبور؟",
+    "answer": "ماليزيا",
+    "options": [
+      "ماليزيا",
+      "إندونيسيا",
+      "تايلاند",
+      "الفلبين"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-159",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته جاكرتا؟",
+    "answer": "إندونيسيا",
+    "options": [
+      "إندونيسيا",
+      "ماليزيا",
+      "الفلبين",
+      "فيتنام"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-160",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته مانيلا؟",
+    "answer": "الفلبين",
+    "options": [
+      "الفلبين",
+      "إندونيسيا",
+      "ماليزيا",
+      "تايلاند"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-161",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته هانوي؟",
+    "answer": "فيتنام",
+    "options": [
+      "فيتنام",
+      "تايلاند",
+      "كمبوديا",
+      "لاوس"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-162",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته سيول؟",
+    "answer": "كوريا الجنوبية",
+    "options": [
+      "كوريا الجنوبية",
+      "كوريا الشمالية",
+      "اليابان",
+      "الصين"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-163",
+    "category": "geography",
+    "question": "شو اسم أكبر جزيرة في العالم؟",
+    "answer": "غرينلاند",
+    "options": [
+      "غرينلاند",
+      "مدغشقر",
+      "بورنيو",
+      "بافين"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-164",
+    "category": "geography",
+    "question": "شو اسم أكبر بحيرة عذبة بالعالم بالمساحة؟",
+    "answer": "سوبيريور",
+    "options": [
+      "سوبيريور",
+      "فيكتوريا",
+      "بايكال",
+      "ميشيغان"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-165",
+    "category": "geography",
+    "question": "شو اسم أعمق بحيرة في العالم؟",
+    "answer": "بايكال",
+    "options": [
+      "بايكال",
+      "سوبيريور",
+      "فيكتوريا",
+      "تيغان"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-166",
+    "category": "geography",
+    "question": "شو اسم أعلى قمة في العالم؟",
+    "answer": "إيفرست",
+    "options": [
+      "إيفرست",
+      "كيليمنجارو",
+      "مونت بلان",
+      "إلبروس"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-167",
+    "category": "geography",
+    "question": "شو اسم أعلى قمة في أفريقيا؟",
+    "answer": "كيليمنجارو",
+    "options": [
+      "كيليمنجارو",
+      "إيفرست",
+      "مونت بلان",
+      "إلبروس"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-168",
+    "category": "geography",
+    "question": "شو اسم البلد اللي فيه مدينة البتراء؟",
+    "answer": "الأردن",
+    "options": [
+      "الأردن",
+      "سوريا",
+      "لبنان",
+      "فلسطين"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-169",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته أستانا؟",
+    "answer": "كازاخستان",
+    "options": [
+      "كازاخستان",
+      "أوزبكستان",
+      "قيرغيزستان",
+      "منغوليا"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-170",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته تبليسي؟",
+    "answer": "جورجيا",
+    "options": [
+      "جورجيا",
+      "أرمينيا",
+      "أذربيجان",
+      "تركيا"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-171",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته يريفان؟",
+    "answer": "أرمينيا",
+    "options": [
+      "أرمينيا",
+      "جورجيا",
+      "أذربيجان",
+      "إيران"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-172",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته باكو؟",
+    "answer": "أذربيجان",
+    "options": [
+      "أذربيجان",
+      "أرمينيا",
+      "جورجيا",
+      "تركمانستان"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-173",
+    "category": "geography",
+    "question": "شو اسم البلد اللي عاصمته مابوتو؟",
+    "answer": "موزمبيق",
+    "options": [
+      "موزمبيق",
+      "أنغولا",
+      "زامبيا",
+      "تنزانيا"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-174",
+    "category": "animals",
+    "question": "شو اسم الحيوان الملقب بملك الغابة؟",
+    "answer": "الأسد",
+    "options": [
+      "الأسد",
+      "النمر",
+      "الفيل",
+      "الدب"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-175",
+    "category": "animals",
+    "question": "شو اسم الحيوان صاحب أطول رقبة؟",
+    "answer": "الزرافة",
+    "options": [
+      "الزرافة",
+      "الفيل",
+      "الحصان",
+      "الجمل"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-176",
+    "category": "animals",
+    "question": "شو اسم الحيوان اللي بيحمل بيته على ظهره؟",
+    "answer": "السلحفاة",
+    "options": [
+      "السلحفاة",
+      "الأرنب",
+      "القطة",
+      "الكلب"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-177",
+    "category": "animals",
+    "question": "شو اسم الحيوان اللي بيفرز العسل؟",
+    "answer": "النحل",
+    "options": [
+      "النحل",
+      "النمل",
+      "الفراشة",
+      "العنكبوت"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-178",
+    "category": "animals",
+    "question": "شو اسم الطائر اللي ما بيطير وبيسكن القطب الجنوبي؟",
+    "answer": "البطريق",
+    "options": [
+      "البطريق",
+      "النعامة",
+      "الببغاء",
+      "الحمامة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-179",
+    "category": "animals",
+    "question": "شو اسم الحيوان المعروف بخرطومه الطويل؟",
+    "answer": "الفيل",
+    "options": [
+      "الفيل",
+      "الزرافة",
+      "الحصان",
+      "الجمل"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-180",
+    "category": "animals",
+    "question": "شو اسم الحيوان اللي بيتغذى على الخيزران؟",
+    "answer": "الباندا",
+    "options": [
+      "الباندا",
+      "الأسد",
+      "النمر",
+      "الدب القطبي"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-181",
+    "category": "animals",
+    "question": "شو اسم الحيوان اللي بيعيش بالماء والبر؟",
+    "answer": "الضفدع",
+    "options": [
+      "الضفدع",
+      "الأسد",
+      "الجمل",
+      "النمر"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-182",
+    "category": "animals",
+    "question": "شو اسم الطائر اللي بيقلد كلام الإنسان؟",
+    "answer": "الببغاء",
+    "options": [
+      "الببغاء",
+      "العصفور",
+      "البطة",
+      "الديك"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-183",
+    "category": "animals",
+    "question": "شو اسم الحيوان اللي بيعطي الحليب؟",
+    "answer": "البقرة",
+    "options": [
+      "البقرة",
+      "الدجاجة",
+      "السمكة",
+      "النحلة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-184",
+    "category": "animals",
+    "question": "شو اسم الحيوان اللي بيعمل عشّه من أغصان الشجر؟",
+    "answer": "العصفور",
+    "options": [
+      "العصفور",
+      "السمكة",
+      "الأرنب",
+      "السلحفاة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-185",
+    "category": "animals",
+    "question": "شو اسم الحيوان اللي عنده سنام؟",
+    "answer": "الجمل",
+    "options": [
+      "الجمل",
+      "الحصان",
+      "البقرة",
+      "الكلب"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-186",
+    "category": "animals",
+    "question": "شو اسم الحيوان اللي بيقفز ويحمل صغيرو بكيس؟",
+    "answer": "الكنغر",
+    "options": [
+      "الكنغر",
+      "الأرنب",
+      "الفأر",
+      "القرد"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-187",
+    "category": "animals",
+    "question": "شو اسم الحيوان اللي بيغيّر لون جلده؟",
+    "answer": "الحرباء",
+    "options": [
+      "الحرباء",
+      "الأسد",
+      "الكلب",
+      "الحصان"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-188",
+    "category": "animals",
+    "question": "شو اسم الحشرة اللي تنسج بيتاً بخيوطها؟",
+    "answer": "العنكبوت",
+    "options": [
+      "العنكبوت",
+      "النحلة",
+      "الفراشة",
+      "النملة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-189",
+    "category": "animals",
+    "question": "شو اسم الحيوان اللي بيقضي الشتاء نائماً؟",
+    "answer": "الدب",
+    "options": [
+      "الدب",
+      "الحصان",
+      "الأسد",
+      "الذئب"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-190",
+    "category": "animals",
+    "question": "شو اسم الحيوان اللي بيصدَ بالليل؟",
+    "answer": "البومة",
+    "options": [
+      "البومة",
+      "الصقر",
+      "الحمامة",
+      "البطة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-191",
+    "category": "animals",
+    "question": "شو اسم الحيوان اللي عنده خطوط سوداء وبرتقالية؟",
+    "answer": "النمر",
+    "options": [
+      "النمر",
+      "الفيل",
+      "الدب",
+      "الجمل"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-192",
+    "category": "animals",
+    "question": "شو اسم أكبر حيوان على الأرض؟",
+    "answer": "الحوت الأزرق",
+    "options": [
+      "الحوت الأزرق",
+      "الفيل الأفريقي",
+      "الزرافة",
+      "القرش الأبيض"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-193",
+    "category": "animals",
+    "question": "شو اسم أسرع حيوان بري؟",
+    "answer": "الفهد",
+    "options": [
+      "الفهد",
+      "الأسد",
+      "الحصان",
+      "الغزال"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-194",
+    "category": "animals",
+    "question": "شو اسم الطائر الأسرع في العالم أثناء الانقضاض؟",
+    "answer": "الشاهين",
+    "options": [
+      "الشاهين",
+      "النسر",
+      "الصقر",
+      "العقاب"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-195",
+    "category": "animals",
+    "question": "شو اسم الحيوان الذي ينام واقفاً؟",
+    "answer": "الحصان",
+    "options": [
+      "الحصان",
+      "الأسد",
+      "الكلب",
+      "القط"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-196",
+    "category": "animals",
+    "question": "شو اسم الحيوان البحري الذي يملك ثلاثة قلوب؟",
+    "answer": "الأخطبوط",
+    "options": [
+      "الأخطبوط",
+      "الدلفين",
+      "القرش",
+      "الحوت"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-197",
+    "category": "animals",
+    "question": "شو اسم الطائر الذي يضع أكبر بيضة؟",
+    "answer": "النعامة",
+    "options": [
+      "النعامة",
+      "البطريق",
+      "الديك",
+      "النسر"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-198",
+    "category": "animals",
+    "question": "شو اسم الحيوان الذي يرى في الظلام أفضل من الإنسان؟",
+    "answer": "البومة",
+    "options": [
+      "البومة",
+      "الحمامة",
+      "البطة",
+      "الدجاجة"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-199",
+    "category": "animals",
+    "question": "شو اسم الحيوان الذي يستخدم صدى الصوت لتحديد الطريق؟",
+    "answer": "الخفاش",
+    "options": [
+      "الخفاش",
+      "الفيل",
+      "الجمل",
+      "الببغاء"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-200",
+    "category": "animals",
+    "question": "شو اسم الحيوان الذي يعيش في مستعمرات ويصنع العسل؟",
+    "answer": "النحل",
+    "options": [
+      "النحل",
+      "النمل الأبيض",
+      "العنكبوت",
+      "الجراد"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-201",
+    "category": "animals",
+    "question": "شو اسم الحيوان الذي يستطيع تجديد أطرافه؟",
+    "answer": "نجم البحر",
+    "options": [
+      "نجم البحر",
+      "الأخطبوط",
+      "السلحفاة",
+      "القرش"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-202",
+    "category": "animals",
+    "question": "شو اسم الثديي الوحيد الذي يبيض؟",
+    "answer": "خلد الماء",
+    "options": [
+      "خلد الماء",
+      "الكنغر",
+      "الخفاش",
+      "الحوت"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-203",
+    "category": "animals",
+    "question": "شو اسم الطائر الذي يستطيع الطيران إلى الخلف؟",
+    "answer": "الطنان",
+    "options": [
+      "الطنان",
+      "البطريق",
+      "النعامة",
+      "البومة"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-204",
+    "category": "animals",
+    "question": "شو اسم الحيوان الذي يملك بصمات تشبه بصمات الإنسان؟",
+    "answer": "الكوالا",
+    "options": [
+      "الكوالا",
+      "الشمبانزي",
+      "الغوريلا",
+      "الدلفين"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-205",
+    "category": "screen",
+    "question": "شو اسم الشخصية الرئيسية بفيلم Frozen؟",
+    "answer": "إلسا",
+    "options": [
+      "إلسا",
+      "آنا",
+      "أولاف",
+      "كريستوف"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-206",
+    "category": "screen",
+    "question": "شو اسم رفيق وودي المفضّل بفيلم Toy Story؟",
+    "answer": "باز",
+    "options": [
+      "باز",
+      "جيسي",
+      "سلينكي",
+      "هام"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-207",
+    "category": "screen",
+    "question": "شو اسم الأسد الصغير بفيلم The Lion King؟",
+    "answer": "سيمبا",
+    "options": [
+      "سيمبا",
+      "موفاسا",
+      "سكار",
+      "تيمون"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-208",
+    "category": "screen",
+    "question": "شو اسم السمكة المفقودة بفيلم Finding Nemo؟",
+    "answer": "نيمو",
+    "options": [
+      "نيمو",
+      "دوري",
+      "مارلين",
+      "بروس"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-209",
+    "category": "screen",
+    "question": "شو اسم الفتاة اللي فقدت حذاءها الزجاجي بفيلم Cinderella؟",
+    "answer": "سندريلا",
+    "options": [
+      "سندريلا",
+      "رابونزل",
+      "بياض الثلج",
+      "أورورا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-210",
+    "category": "screen",
+    "question": "شو اسم بطل فيلم Spider-Man الحقيقي؟",
+    "answer": "بيتر باركر",
+    "options": [
+      "بيتر باركر",
+      "توني ستارك",
+      "بروس واين",
+      "ستيف روجرز"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-211",
+    "category": "screen",
+    "question": "شو اسم مدينة سبونج بوب؟",
+    "answer": "بيكيني بوتوم",
+    "options": [
+      "بيكيني بوتوم",
+      "أتلانتس",
+      "غوثام",
+      "أم الطنافس"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-212",
+    "category": "screen",
+    "question": "شو اسم القط الرمادي الشهير الذي يطارد الفأر؟",
+    "answer": "توم",
+    "options": [
+      "توم",
+      "سيلفستر",
+      "غارفيلد",
+      "باغز"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-213",
+    "category": "screen",
+    "question": "شو اسم القط والفأر الشهيرين؟",
+    "answer": "توم وجيري",
+    "options": [
+      "توم وجيري",
+      "باغز وتويتي",
+      "دونالد وميكي",
+      "سيلفستر وتويتي"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-214",
+    "category": "screen",
+    "question": "من أخرج فيلم Jurassic Park؟",
+    "answer": "ستيفن سبيلبرغ",
+    "options": [
+      "ستيفن سبيلبرغ",
+      "جيمس كاميرون",
+      "كريستوفر نولان",
+      "ريدلي سكوت"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-215",
+    "category": "screen",
+    "question": "من أخرج فيلم Inception؟",
+    "answer": "كريستوفر نولان",
+    "options": [
+      "كريستوفر نولان",
+      "ستيفن سبيلبرغ",
+      "مارتن سكورسيزي",
+      "دينيس فيلنوف"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-216",
+    "category": "screen",
+    "question": "من أخرج فيلم The Dark Knight؟",
+    "answer": "كريستوفر نولان",
+    "options": [
+      "كريستوفر نولان",
+      "تيم بيرتون",
+      "زاك سنايدر",
+      "جوس ويدون"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-217",
+    "category": "screen",
+    "question": "من أخرج فيلم Avatar؟",
+    "answer": "جيمس كاميرون",
+    "options": [
+      "جيمس كاميرون",
+      "ستيفن سبيلبرغ",
+      "بيتر جاكسون",
+      "ريدلي سكوت"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-218",
+    "category": "screen",
+    "question": "من أخرج فيلم Pulp Fiction؟",
+    "answer": "كوينتن تارانتينو",
+    "options": [
+      "كوينتن تارانتينو",
+      "مارتن سكورسيزي",
+      "ديفيد فينشر",
+      "فرانسيس فورد كوبولا"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-219",
+    "category": "screen",
+    "question": "من أخرج فيلم The Godfather؟",
+    "answer": "فرانسيس فورد كوبولا",
+    "options": [
+      "فرانسيس فورد كوبولا",
+      "مارتن سكورسيزي",
+      "سيدني لوميت",
+      "روبرت ألتمان"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-220",
+    "category": "screen",
+    "question": "من أخرج فيلم Parasite؟",
+    "answer": "بونغ جون هو",
+    "options": [
+      "بونغ جون هو",
+      "بارك تشان ووك",
+      "كيم كي دوك",
+      "لي تشانغ دونغ"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-221",
+    "category": "screen",
+    "question": "أي فيلم فاز بأوسكار أفضل فيلم سنة 2020؟",
+    "answer": "Parasite",
+    "options": [
+      "Parasite",
+      "1917",
+      "Joker",
+      "Once Upon a Time in Hollywood"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-222",
+    "category": "screen",
+    "question": "أي فيلم فاز بأول جائزة أوسكار لأفضل فيلم؟",
+    "answer": "Wings",
+    "options": [
+      "Wings",
+      "The Jazz Singer",
+      "Metropolis",
+      "Sunrise"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-223",
+    "category": "screen",
+    "question": "من هو المخرج الياباني صاحب فيلم Seven Samurai؟",
+    "answer": "أكيرا كوروساوا",
+    "options": [
+      "أكيرا كوروساوا",
+      "هاياو ميازاكي",
+      "تاكيشي كيتانو",
+      "ماكوتو شينكاي"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-224",
+    "category": "arabic-screen",
+    "question": "شو اسم الضيعة الخيالية بمسلسل ضيعة ضايعة؟",
+    "answer": "أم الطنافس الفوقا",
+    "options": [
+      "أم الطنافس الفوقا",
+      "أم الطنافس التحتا",
+      "جبيل",
+      "الضبع"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-225",
+    "category": "arabic-screen",
+    "question": "شو اسم الممثل السوري الذي لعب دور جبل شيخ الجبل بالهيبة؟",
+    "answer": "تيم حسن",
+    "options": [
+      "تيم حسن",
+      "عباس النوري",
+      "باسم ياخور",
+      "أيمن زيدان"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-226",
+    "category": "arabic-screen",
+    "question": "شو اسم الحي بمسلسل باب الحارة؟",
+    "answer": "حارة الضبع",
+    "options": [
+      "حارة الضبع",
+      "حارة الشهداء",
+      "حارة الأرز",
+      "حارة الزيتون"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-227",
+    "category": "arabic-screen",
+    "question": "شو اسم بطل مسلسل الهيبة؟",
+    "answer": "جبل شيخ الجبل",
+    "options": [
+      "جبل شيخ الجبل",
+      "جبل صخرة",
+      "جبل وادي",
+      "جبل العروس"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-228",
+    "category": "arabic-screen",
+    "question": "شو اسم الفنانة اللبنانية صاحبة أغنية بكتب اسمك يا حبيبي؟",
+    "answer": "فيروز",
+    "options": [
+      "فيروز",
+      "ماجدة الرومي",
+      "نجوى كرم",
+      "نوال الزغبي"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-229",
+    "category": "arabic-screen",
+    "question": "شو اسم الفنانة اللبنانية صاحبة أغنية نسّم علينا الهوا؟",
+    "answer": "فيروز",
+    "options": [
+      "فيروز",
+      "ماجدة الرومي",
+      "نجوى كرم",
+      "نوال الزغبي"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-230",
+    "category": "arabic-screen",
+    "question": "شو اسم الأخوين اللذين لحّنا معظم أغاني فيروز الكلاسيكية؟",
+    "answer": "الأخوان رحباني",
+    "options": [
+      "الأخوان رحباني",
+      "الأخوان فليفل",
+      "الأخوان صابر",
+      "الأخوان صالح"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-231",
+    "category": "arabic-screen",
+    "question": "شو اسم الممثل السوري الذي لعب دور أبو عصام بباب الحارة؟",
+    "answer": "عباس النوري",
+    "options": [
+      "عباس النوري",
+      "باسم ياخور",
+      "أيمن زيدان",
+      "تيم حسن"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-232",
+    "category": "arabic-screen",
+    "question": "شو اسم الممثل الذي لعب دور جودة بضيعة ضايعة؟",
+    "answer": "باسم ياخور",
+    "options": [
+      "باسم ياخور",
+      "تيم حسن",
+      "أيمن رضا",
+      "بشار إسماعيل"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-233",
+    "category": "arabic-screen",
+    "question": "أي مسلسل سوري يدور حول عائلة شامية وحارة دمشقية؟",
+    "answer": "باب الحارة",
+    "options": [
+      "باب الحارة",
+      "الهيبة",
+      "ضيعة ضايعة",
+      "التغريبة الفلسطينية"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-234",
+    "category": "arabic-screen",
+    "question": "شو اسم الفنان المصري الملقب بموسيقار الأجيال؟",
+    "answer": "محمد عبد الوهاب",
+    "options": [
+      "محمد عبد الوهاب",
+      "أم كلثوم",
+      "عبد الحليم حافظ",
+      "فريد الأطرش"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-235",
+    "category": "arabic-screen",
+    "question": "شو اسم الفنانة المصرية الملقبة بكوكب الشرق؟",
+    "answer": "أم كلثوم",
+    "options": [
+      "أم كلثوم",
+      "فيروز",
+      "وردة الجزائرية",
+      "أسمهان"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-236",
+    "category": "music",
+    "question": "شو اسم الآلة الموسيقية ذات المفاتيح البيضاء والسودا؟",
+    "answer": "البيانو",
+    "options": [
+      "البيانو",
+      "الكمان",
+      "الطبلة",
+      "العود"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-237",
+    "category": "arabic-screen",
+    "question": "من كتب قصيدة الأطلال التي غناها عبد الحليم حافظ؟",
+    "answer": "إبراهيم ناجي",
+    "options": [
+      "إبراهيم ناجي",
+      "أحمد شوقي",
+      "محمود درويش",
+      "نزار قباني"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-238",
+    "category": "music",
+    "question": "شو اسم الآلة الوترية المشهورة بالشرق العربي؟",
+    "answer": "العود",
+    "options": [
+      "العود",
+      "الترومبيت",
+      "الطبلة",
+      "الفلوت"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-239",
+    "category": "music",
+    "question": "شو اسم الفرقة الإنجليزية الشهيرة من ليفربول؟",
+    "answer": "The Beatles",
+    "options": [
+      "The Beatles",
+      "Queen",
+      "ABBA",
+      "U2"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-240",
+    "category": "music",
+    "question": "شو اسم المغنية الأمريكية الملقبة بملكة البوب؟",
+    "answer": "مادونا",
+    "options": [
+      "مادونا",
+      "بيونسيه",
+      "تايلور سويفت",
+      "شاكيرا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-241",
+    "category": "music",
+    "question": "شو اسم مغني البوب الكندي صاحب أغنية Baby؟",
+    "answer": "جاستن بيبر",
+    "options": [
+      "جاستن بيبر",
+      "إد شيران",
+      "شون مينديز",
+      "ذا ويكند"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-242",
+    "category": "music",
+    "question": "من هو الملحن الألماني الذي أكمل تسع سيمفونيات؟",
+    "answer": "بيتهوفن",
+    "options": [
+      "بيتهوفن",
+      "موتسارت",
+      "باخ",
+      "شوبان"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-243",
+    "category": "music",
+    "question": "من هو الملحن النمساوي صاحب أوبرا زواج فيغارو؟",
+    "answer": "موتسارت",
+    "options": [
+      "موتسارت",
+      "بيتهوفن",
+      "فيردي",
+      "فاغنر"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-244",
+    "category": "music",
+    "question": "ما اسم الألبوم الأشهر لمايكل جاكسون سنة 1982؟",
+    "answer": "Thriller",
+    "options": [
+      "Thriller",
+      "Bad",
+      "Dangerous",
+      "Off the Wall"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-245",
+    "category": "music",
+    "question": "ما اسم المغني البريطاني صاحب أغنية Shape of You؟",
+    "answer": "إد شيران",
+    "options": [
+      "إد شيران",
+      "سام سميث",
+      "هاري ستايلز",
+      "ذا ويكند"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-246",
+    "category": "music",
+    "question": "من هو المؤلف الإيطالي صاحب أوبرا عايدة؟",
+    "answer": "فيردي",
+    "options": [
+      "فيردي",
+      "بوتشيني",
+      "موتسارت",
+      "فاغنر"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-247",
+    "category": "cartoons",
+    "question": "شو اسم صديق سبونج بوب نجم البحر؟",
+    "answer": "باتريك",
+    "options": [
+      "باتريك",
+      "بسيط",
+      "سكوييدوارد",
+      "مستر سلطعون"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-248",
+    "category": "cartoons",
+    "question": "شو اسم الفأر الأشهر اللي بيحب الجبنة؟",
+    "answer": "جيري",
+    "options": [
+      "جيري",
+      "ميكي",
+      "توم",
+      "باغز"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-249",
+    "category": "cartoons",
+    "question": "شو اسم القطة الشهيرة بفيلم Tom and Jerry؟",
+    "answer": "توم",
+    "options": [
+      "توم",
+      "جيري",
+      "سيلفستر",
+      "غارفيلد"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-250",
+    "category": "cartoons",
+    "question": "شو اسم الشاب اللي بيحلّ ألغاز مع أصدقائه بفيلم Scooby-Doo؟",
+    "answer": "شاغي",
+    "options": [
+      "شاغي",
+      "فريد",
+      "دافني",
+      "فيلما"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-251",
+    "category": "cartoons",
+    "question": "شو اسم البطل الخارق اللي بيطير ببدلة حمراء وزرقاء؟",
+    "answer": "سوبرمان",
+    "options": [
+      "سوبرمان",
+      "باتمان",
+      "سبايدرمان",
+      "آيرون مان"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-252",
+    "category": "cartoons",
+    "question": "شو اسم بطلة فيلم Moana؟",
+    "answer": "موانا",
+    "options": [
+      "موانا",
+      "إلسا",
+      "آنا",
+      "رابونزل"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-253",
+    "category": "cartoons",
+    "question": "شو اسم الأسد الشرير بفيلم The Lion King؟",
+    "answer": "سكار",
+    "options": [
+      "سكار",
+      "موفاسا",
+      "سيمبا",
+      "تيمون"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-254",
+    "category": "cartoons",
+    "question": "شو اسم بطل مسلسل Dragon Ball؟",
+    "answer": "غوكو",
+    "options": [
+      "غوكو",
+      "ناروتو",
+      "لوفي",
+      "إيتشيغو"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-255",
+    "category": "cartoons",
+    "question": "شو اسم مؤلف سلسلة Harry Potter؟",
+    "answer": "ج. ك. رولينغ",
+    "options": [
+      "ج. ك. رولينغ",
+      "ج. ر. ر. تولكين",
+      "ستيفن كينغ",
+      "سوزان كولينز"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-256",
+    "category": "cartoons",
+    "question": "شو اسم قرية النينجا بمسلسل Naruto؟",
+    "answer": "قرية الورق",
+    "options": [
+      "قرية الورق",
+      "قرية الرمل",
+      "قرية الضباب",
+      "قرية السحاب"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-257",
+    "category": "cartoons",
+    "question": "شو اسم القرصان صاحب قبعة القش بمسلسل One Piece؟",
+    "answer": "لوفي",
+    "options": [
+      "لوفي",
+      "زورو",
+      "ناروتو",
+      "غوكو"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-258",
+    "category": "cartoons",
+    "question": "شو اسم بطل مسلسل Detective Conan؟",
+    "answer": "كونان إيدوغاوا",
+    "options": [
+      "كونان إيدوغاوا",
+      "شينيتشي كودو",
+      "ران موري",
+      "كايتو كيد"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-259",
+    "category": "cartoons",
+    "question": "شو اسم الاستوديو الياباني الشهير صاحب فيلم Spirited Away؟",
+    "answer": "استوديو جيبلي",
+    "options": [
+      "استوديو جيبلي",
+      "توهو",
+      "بونز",
+      "مادهاوس"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-260",
+    "category": "cartoons",
+    "question": "شو اسم مؤلف مانغا Berserk؟",
+    "answer": "كينتارو ميورا",
+    "options": [
+      "كينتارو ميورا",
+      "إييتشيرو أودا",
+      "ماساشي كيشيموتو",
+      "تاكيهيكو إينوي"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-261",
+    "category": "games",
+    "question": "شو اسم صانع ألعاب Mario؟",
+    "answer": "نينتندو",
+    "options": [
+      "نينتندو",
+      "سوني",
+      "سيغا",
+      "مايكروسوفت"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-262",
+    "category": "games",
+    "question": "شو اسم اللعبة الشهيرة اللي فيها بناء مكعبات؟",
+    "answer": "Minecraft",
+    "options": [
+      "Minecraft",
+      "Roblox",
+      "Fortnite",
+      "Among Us"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-263",
+    "category": "games",
+    "question": "شو اسم اللعبة اللي بيصير فيها خائن بين الطاقم؟",
+    "answer": "Among Us",
+    "options": [
+      "Among Us",
+      "Valorant",
+      "Minecraft",
+      "FIFA"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-264",
+    "category": "games",
+    "question": "شو اسم اللعبة اللي بتهبط فيها صناديق وتدبّس فيها؟",
+    "answer": "Tetris",
+    "options": [
+      "Tetris",
+      "Chess",
+      "Pong",
+      "Pac-Man"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-265",
+    "category": "games",
+    "question": "شو اسم الشخصية الشهيرة اللي بتاكل النقاط وتهرب من الأشباح؟",
+    "answer": "باك مان",
+    "options": [
+      "باك مان",
+      "ماريو",
+      "سونيك",
+      "لينك"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-266",
+    "category": "games",
+    "question": "شو اسم الشركة المطوّرة للعبة GTA؟",
+    "answer": "Rockstar Games",
+    "options": [
+      "Rockstar Games",
+      "EA",
+      "Ubisoft",
+      "Activision"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-267",
+    "category": "games",
+    "question": "شو اسم الشركة المطوّرة للعبة FIFA سابقاً؟",
+    "answer": "EA Sports",
+    "options": [
+      "EA Sports",
+      "Konami",
+      "Ubisoft",
+      "2K"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-268",
+    "category": "games",
+    "question": "شو اسم الشركة المطوّرة للعبة Valorant؟",
+    "answer": "Riot Games",
+    "options": [
+      "Riot Games",
+      "Blizzard",
+      "Valve",
+      "Epic Games"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-269",
+    "category": "games",
+    "question": "شو اسم اللعبة اللي بتعتمد على بناء الجدران وحماية الأبراج؟",
+    "answer": "Clash Royale",
+    "options": [
+      "Clash Royale",
+      "PUBG",
+      "Minecraft",
+      "Tetris"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-270",
+    "category": "games",
+    "question": "شو اسم البطل الرئيسي بسلسلة The Legend of Zelda؟",
+    "answer": "لينك",
+    "options": [
+      "لينك",
+      "زيلدا",
+      "ماريو",
+      "سونيك"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-271",
+    "category": "tech",
+    "question": "شو اسم الشركة المصنعة لأجهزة iPhone؟",
+    "answer": "Apple",
+    "options": [
+      "Apple",
+      "Samsung",
+      "Huawei",
+      "Xiaomi"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-272",
+    "category": "tech",
+    "question": "شو اسم نظام التشغيل الأشهر للهواتف من غوغل؟",
+    "answer": "Android",
+    "options": [
+      "Android",
+      "iOS",
+      "Windows",
+      "Linux"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-273",
+    "category": "tech",
+    "question": "شو اسم التطبيق الأشهر للفيديوهات القصيرة؟",
+    "answer": "TikTok",
+    "options": [
+      "TikTok",
+      "واتساب",
+      "تلغرام",
+      "سناب شات"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-274",
+    "category": "tech",
+    "question": "شو اسم تطبيق المحادثات الشهير باللون الأخضر؟",
+    "answer": "واتساب",
+    "options": [
+      "واتساب",
+      "إنستغرام",
+      "تلغرام",
+      "تويتر"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-275",
+    "category": "tech",
+    "question": "شو اسم الموقع الأشهر لمشاهدة الفيديوهات؟",
+    "answer": "YouTube",
+    "options": [
+      "YouTube",
+      "Wikipedia",
+      "Amazon",
+      "Google"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-276",
+    "category": "tech",
+    "question": "شو اسم الشركة المالكة لواتساب؟",
+    "answer": "Meta",
+    "options": [
+      "Meta",
+      "Google",
+      "Microsoft",
+      "Apple"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-277",
+    "category": "tech",
+    "question": "شو اسم التطبيق اللي بيتشارك فيه الصور مع الأصدقاء؟",
+    "answer": "إنستغرام",
+    "options": [
+      "إنستغرام",
+      "تلغرام",
+      "يوتيوب",
+      "جيميل"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-278",
+    "category": "tech",
+    "question": "شو اسم مؤسس فيسبوك؟",
+    "answer": "مارك زوكربيرغ",
+    "options": [
+      "مارك زوكربيرغ",
+      "جيف بيزوس",
+      "إيلون ماسك",
+      "بيل غيتس"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-279",
+    "category": "tech",
+    "question": "شو اسم مؤسس مايكروسوفت؟",
+    "answer": "بيل غيتس",
+    "options": [
+      "بيل غيتس",
+      "ستيف جوبز",
+      "مارك زوكربيرغ",
+      "لاري بيدج"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-280",
+    "category": "tech",
+    "question": "شو اسم الرئيس التنفيذي الشهير لشركة تسلا؟",
+    "answer": "إيلون ماسك",
+    "options": [
+      "إيلون ماسك",
+      "ستيف جوبز",
+      "جيف بيزوس",
+      "مارك زوكربيرغ"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-281",
+    "category": "tech",
+    "question": "شو اسم الشركة المطوّرة لنظام ويندوز؟",
+    "answer": "مايكروسوفت",
+    "options": [
+      "مايكروسوفت",
+      "أبل",
+      "غوغل",
+      "آي بي إم"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-282",
+    "category": "tech",
+    "question": "شو اسم أول هاتف ذكي من أبل؟",
+    "answer": "iPhone",
+    "options": [
+      "iPhone",
+      "Galaxy",
+      "Nokia",
+      "BlackBerry"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-283",
+    "category": "tech",
+    "question": "شو اسم أشهر محرك بحث على الإنترنت؟",
+    "answer": "Google",
+    "options": [
+      "Google",
+      "Bing",
+      "Yahoo",
+      "DuckDuckGo"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-284",
+    "category": "everyday",
+    "question": "شو اسم الأداة اللي بنشرب فيها الشاي؟",
+    "answer": "كاسة",
+    "options": [
+      "كاسة",
+      "ملعقة",
+      "صحن",
+      "قنينة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-285",
+    "category": "everyday",
+    "question": "شو اسم الأداة اللي بنأكل فيها الشوربة؟",
+    "answer": "ملعقة",
+    "options": [
+      "ملعقة",
+      "شوكة",
+      "سكين",
+      "مقص"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-286",
+    "category": "everyday",
+    "question": "شو اسم الجهاز اللي بيحفظ الأكل بارداً؟",
+    "answer": "الثلاجة",
+    "options": [
+      "الثلاجة",
+      "الغسالة",
+      "المكواة",
+      "الفرن"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-287",
+    "category": "everyday",
+    "question": "شو اسم الأداة اللي بتنظف فيها الملابس؟",
+    "answer": "الغسالة",
+    "options": [
+      "الغسالة",
+      "الثلاجة",
+      "الميكروويف",
+      "المكنسة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-288",
+    "category": "everyday",
+    "question": "شو اسم الأداة اللي بنقص فيها الورق؟",
+    "answer": "المقص",
+    "options": [
+      "المقص",
+      "المطرقة",
+      "المفك",
+      "المنشار"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-289",
+    "category": "everyday",
+    "question": "شو اسم المكان اللي بننام فيه؟",
+    "answer": "السرير",
+    "options": [
+      "السرير",
+      "الطاولة",
+      "الكرسي",
+      "الخزانة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-290",
+    "category": "everyday",
+    "question": "شو اسم الشيء اللي بيحفظ الماء بارداً أو ساخناً؟",
+    "answer": "الترمس",
+    "options": [
+      "الترمس",
+      "الصحن",
+      "الملعقة",
+      "المنديل"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-291",
+    "category": "everyday",
+    "question": "شو اسم الأداة اللي بنكتب فيها عالدفتر؟",
+    "answer": "القلم",
+    "options": [
+      "القلم",
+      "المسطرة",
+      "الممحاة",
+      "المقص"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-292",
+    "category": "everyday",
+    "question": "شو اسم الأداة اللي بنقيس فيها درجة الحرارة؟",
+    "answer": "ميزان الحرارة",
+    "options": [
+      "ميزان الحرارة",
+      "البارومتر",
+      "البوصلة",
+      "المسطرة"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-293",
+    "category": "everyday",
+    "question": "شو اسم الأداة اللي بنقيس فيها الأمطار؟",
+    "answer": "مقياس المطر",
+    "options": [
+      "مقياس المطر",
+      "ميزان الحرارة",
+      "البوصلة",
+      "مقياس الضغط"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-294",
+    "category": "everyday",
+    "question": "شو اسم الأداة اللي بتحدد اتجاه الرياح؟",
+    "answer": "دوارة الرياح",
+    "options": [
+      "دوارة الرياح",
+      "ميزان الحرارة",
+      "البوصلة",
+      "المجهر"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-295",
+    "category": "everyday",
+    "question": "شو اسم المادة اللي بننظف فيها الأسنان؟",
+    "answer": "معجون الأسنان",
+    "options": [
+      "معجون الأسنان",
+      "الصابون",
+      "الشامبو",
+      "المنظف"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-296",
+    "category": "everyday",
+    "question": "شو اسم المادة اللي بنغسل فيها الشعر؟",
+    "answer": "الشامبو",
+    "options": [
+      "الشامبو",
+      "الصابون",
+      "معجون الأسنان",
+      "الغسول"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-297",
+    "category": "brands",
+    "question": "شو اسم الشركة المشهورة بشعار التفاحة المقضومة؟",
+    "answer": "Apple",
+    "options": [
+      "Apple",
+      "Samsung",
+      "Sony",
+      "LG"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-298",
+    "category": "brands",
+    "question": "شو اسم الشركة المشهورة بعلامة السيف؟",
+    "answer": "Nike",
+    "options": [
+      "Nike",
+      "Adidas",
+      "Puma",
+      "Reebok"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-299",
+    "category": "brands",
+    "question": "شو اسم الشركة المشهورة بثلاثة خطوط؟",
+    "answer": "Adidas",
+    "options": [
+      "Adidas",
+      "Nike",
+      "Puma",
+      "New Balance"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-300",
+    "category": "brands",
+    "question": "شو اسم الشركة المشهورة بمشروب غازي أحمر؟",
+    "answer": "Coca-Cola",
+    "options": [
+      "Coca-Cola",
+      "Pepsi",
+      "Fanta",
+      "Sprite"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-301",
+    "category": "brands",
+    "question": "شو اسم الشركة المشهورة بقهوة عالمية؟",
+    "answer": "Starbucks",
+    "options": [
+      "Starbucks",
+      "McDonald's",
+      "KFC",
+      "Subway"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-302",
+    "category": "brands",
+    "question": "شو اسم شركة الهواتف الكورية الجنوبية الشهيرة؟",
+    "answer": "Samsung",
+    "options": [
+      "Samsung",
+      "Nokia",
+      "Sony",
+      "HTC"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-303",
+    "category": "brands",
+    "question": "شو اسم الشركة المصنعة للسيارات الألمانية بشعار النجمة الثلاثية؟",
+    "answer": "Mercedes-Benz",
+    "options": [
+      "Mercedes-Benz",
+      "BMW",
+      "Audi",
+      "Volkswagen"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-304",
+    "category": "brands",
+    "question": "شو اسم الشركة المصنعة للسيارات اليابانية بشعار الهوندا؟",
+    "answer": "Honda",
+    "options": [
+      "Honda",
+      "Toyota",
+      "Nissan",
+      "Mazda"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-305",
+    "category": "brands",
+    "question": "شو اسم الشركة المصنعة للسيارات الإيطالية بشعار الحصان الجامح؟",
+    "answer": "Ferrari",
+    "options": [
+      "Ferrari",
+      "Lamborghini",
+      "Fiat",
+      "Alfa Romeo"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-306",
+    "category": "brands",
+    "question": "شو اسم الشركة المصنعة للسيارات الألمانية بشعار الدائرة الزرقاء والبيضاء؟",
+    "answer": "BMW",
+    "options": [
+      "BMW",
+      "Mercedes-Benz",
+      "Audi",
+      "Porsche"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-307",
+    "category": "brands",
+    "question": "شو اسم علامة الأزياء الرياضية بشعار النمر؟",
+    "answer": "Puma",
+    "options": [
+      "Puma",
+      "Nike",
+      "Adidas",
+      "Reebok"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-308",
+    "category": "brands",
+    "question": "شو اسم الشركة المالكة لعلامة نتفليكس؟",
+    "answer": "Netflix",
+    "options": [
+      "Netflix",
+      "Disney",
+      "Amazon",
+      "Hulu"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-309",
+    "category": "logic",
+    "question": "إذا كان عندك 3 تفاحات وأعطيت صاحبك تفاحة، كم تفاحة بتبقى معك؟",
+    "answer": "2",
+    "options": [
+      "2",
+      "3",
+      "1",
+      "0"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-310",
+    "category": "logic",
+    "question": "شو الشيء اللي كل ما أخذت منه كبر؟",
+    "answer": "الحفرة",
+    "options": [
+      "الحفرة",
+      "الكرة",
+      "الصندوق",
+      "البالون"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-311",
+    "category": "logic",
+    "question": "شو الشيء اللي بيمشي دائماً وما بيرجع لورا؟",
+    "answer": "الوقت",
+    "options": [
+      "الوقت",
+      "القطار",
+      "الإنسان",
+      "الريح"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-312",
+    "category": "logic",
+    "question": "إذا كان اليوم الاثنين، شو بيصير بعده يومين؟",
+    "answer": "الأربعاء",
+    "options": [
+      "الأربعاء",
+      "الثلاثاء",
+      "الخميس",
+      "الجمعة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-313",
+    "category": "logic",
+    "question": "كم ربعاً بخمسة أرباع؟",
+    "answer": "5",
+    "options": [
+      "5",
+      "4",
+      "3",
+      "2"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-314",
+    "category": "logic",
+    "question": "شيء إذا دخل الماء لم يبتل، شو هو؟",
+    "answer": "الظل",
+    "options": [
+      "الظل",
+      "الإسفنج",
+      "الورق",
+      "الخشب"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-315",
+    "category": "logic",
+    "question": "بيت بلا أبواب ولا نوافذ، ما هو؟",
+    "answer": "بيت الشعر؟ لا، بيضة",
+    "options": [
+      "بيت الشعر؟ لا، بيضة",
+      "خيمة",
+      "صندوق",
+      "قلعة"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-316",
+    "category": "sports",
+    "question": "شو اسم الرياضة اللي بتلعب فيها الكرة بالقدم؟",
+    "answer": "كرة القدم",
+    "options": [
+      "كرة القدم",
+      "كرة السلة",
+      "التنس",
+      "السباحة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-317",
+    "category": "sports",
+    "question": "شو اسم الرياضة اللي بتلعب فيها الكرة بالسلة؟",
+    "answer": "كرة السلة",
+    "options": [
+      "كرة السلة",
+      "كرة اليد",
+      "البيسبول",
+      "الكريكيت"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-318",
+    "category": "sports",
+    "question": "شو اسم السباحة الأشهر في الألعاب الأولمبية؟",
+    "answer": "السباحة الحرة",
+    "options": [
+      "السباحة الحرة",
+      "الغطس",
+      "الجمباز",
+      "المصارعة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-319",
+    "category": "sports",
+    "question": "شو اسم الدولة التي استضافت كأس العالم 2022؟",
+    "answer": "قطر",
+    "options": [
+      "قطر",
+      "السعودية",
+      "الإمارات",
+      "مصر"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-320",
+    "category": "sports",
+    "question": "كم شوطاً بمباراة كرة السلة NBA؟",
+    "answer": "4",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "5"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-321",
+    "category": "sports",
+    "question": "ما اسم اللعبة التي تستخدم فيها المضرب والريشة؟",
+    "answer": "الريشة الطائرة",
+    "options": [
+      "الريشة الطائرة",
+      "التنس",
+      "الاسكواش",
+      "كرة الطاولة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-322",
+    "category": "sports",
+    "question": "كم عدد لاعبي فريق كرة السلة داخل الملعب؟",
+    "answer": "5",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "4"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-323",
+    "category": "sports",
+    "question": "كم دقيقة في مباراة كرة القدم؟",
+    "answer": "90",
+    "options": [
+      "90",
+      "80",
+      "100",
+      "120"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-324",
+    "category": "sports",
+    "question": "شو اسم الملعب الشهير في لندن الخاص بفريق إنجلترا؟",
+    "answer": "ويمبلي",
+    "options": [
+      "ويمبلي",
+      "أولد ترافورد",
+      "أنفيلد",
+      "ستامفورد بريدج"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-325",
+    "category": "sports",
+    "question": "شو اسم الرياضة التي يستخدم فيها الحزام الأسود؟",
+    "answer": "الكاراتيه",
+    "options": [
+      "الكاراتيه",
+      "الملاكمة",
+      "التنس",
+      "الجولف"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-326",
+    "category": "history",
+    "question": "شو اسم الهرم الأكبر بمصر؟",
+    "answer": "هرم خوفو",
+    "options": [
+      "هرم خوفو",
+      "هرم خفرع",
+      "هرم منقرع",
+      "هرم سقارة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-327",
+    "category": "history",
+    "question": "مين أول رئيس لمصر بعد ثورة 1952؟",
+    "answer": "محمد نجيب",
+    "options": [
+      "محمد نجيب",
+      "جمال عبد الناصر",
+      "أنور السادات",
+      "حسني مبارك"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-328",
+    "category": "history",
+    "question": "بأي سنة بدأت الحرب العالمية الأولى؟",
+    "answer": "1914",
+    "options": [
+      "1914",
+      "1918",
+      "1939",
+      "1945"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-329",
+    "category": "history",
+    "question": "بأي سنة بدأت الحرب العالمية الثانية؟",
+    "answer": "1939",
+    "options": [
+      "1939",
+      "1945",
+      "1914",
+      "1918"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-330",
+    "category": "history",
+    "question": "بأي سنة تأسست الدولة السعودية الأولى؟",
+    "answer": "1744",
+    "options": [
+      "1744",
+      "1932",
+      "1902",
+      "1818"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-331",
+    "category": "history",
+    "question": "بأي سنة تأسست المملكة العربية السعودية الحديثة؟",
+    "answer": "1932",
+    "options": [
+      "1932",
+      "1744",
+      "1902",
+      "1924"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-332",
+    "category": "history",
+    "question": "بأي سنة هبط الإنسان على القمر؟",
+    "answer": "1969",
+    "options": [
+      "1969",
+      "1961",
+      "1972",
+      "1957"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-333",
+    "category": "history",
+    "question": "بأي سنة انتهت الحرب الباردة؟",
+    "answer": "1991",
+    "options": [
+      "1991",
+      "1989",
+      "1985",
+      "2001"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-334",
+    "category": "history",
+    "question": "بأي سنة سقطت القسطنطينية؟",
+    "answer": "1453",
+    "options": [
+      "1453",
+      "1492",
+      "1517",
+      "1204"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-335",
+    "category": "history",
+    "question": "بأي سنة وقعت معركة حطين؟",
+    "answer": "1187",
+    "options": [
+      "1187",
+      "1291",
+      "1099",
+      "1453"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-336",
+    "category": "history",
+    "question": "بأي سنة انتهت الخلافة العثمانية وأُعلنت الجمهورية التركية؟",
+    "answer": "1923",
+    "options": [
+      "1923",
+      "1918",
+      "1924",
+      "1908"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-337",
+    "category": "football",
+    "question": "شو اسم المنتخب اللي فاز بكأس العالم 2018؟",
+    "answer": "فرنسا",
+    "options": [
+      "فرنسا",
+      "كرواتيا",
+      "ألمانيا",
+      "البرازيل"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-338",
+    "category": "football",
+    "question": "شو اسم المنتخب اللي فاز بكأس العالم 2014؟",
+    "answer": "ألمانيا",
+    "options": [
+      "ألمانيا",
+      "الأرجنتين",
+      "البرازيل",
+      "إسبانيا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-339",
+    "category": "football",
+    "question": "شو اسم المنتخب اللي فاز بكأس العالم 2010؟",
+    "answer": "إسبانيا",
+    "options": [
+      "إسبانيا",
+      "هولندا",
+      "ألمانيا",
+      "إيطاليا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-340",
+    "category": "football",
+    "question": "شو اسم اللاعب البرتغالي الشهير صاحب الرقم 7؟",
+    "answer": "كريستيانو رونالدو",
+    "options": [
+      "كريستيانو رونالدو",
+      "ليونيل ميسي",
+      "نيمار",
+      "مبابي"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-341",
+    "category": "football",
+    "question": "شو اسم اللاعب الأرجنتيني الشهير صاحب الرقم 10؟",
+    "answer": "ليونيل ميسي",
+    "options": [
+      "ليونيل ميسي",
+      "دييغو مارادونا",
+      "سيرجيو أغويرو",
+      "أنخل دي ماريا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-342",
+    "category": "football",
+    "question": "شو اسم النادي الإنجليزي اللي ملعبه أنفيلد؟",
+    "answer": "ليفربول",
+    "options": [
+      "ليفربول",
+      "مانشستر يونايتد",
+      "أرسنال",
+      "تشيلسي"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-343",
+    "category": "football",
+    "question": "شو اسم النادي الإسباني اللي ملعبه كامب نو؟",
+    "answer": "برشلونة",
+    "options": [
+      "برشلونة",
+      "ريال مدريد",
+      "أتلتيكو مدريد",
+      "إشبيلية"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-344",
+    "category": "football",
+    "question": "شو اسم النادي الإيطالي اللي ملعبه سان سيرو؟",
+    "answer": "ميلان",
+    "options": [
+      "ميلان",
+      "يوفنتوس",
+      "نابولي",
+      "روما"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-345",
+    "category": "football",
+    "question": "شو اسم اللاعب المصري الشهير بلقب الملك المصري؟",
+    "answer": "محمد صلاح",
+    "options": [
+      "محمد صلاح",
+      "محمود تريزيغيه",
+      "أحمد حجازي",
+      "عمر مرموش"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-346",
+    "category": "football",
+    "question": "من فاز بكأس العالم 2006؟",
+    "answer": "إيطاليا",
+    "options": [
+      "إيطاليا",
+      "فرنسا",
+      "ألمانيا",
+      "البرازيل"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-347",
+    "category": "football",
+    "question": "من فاز بكأس العالم 2002؟",
+    "answer": "البرازيل",
+    "options": [
+      "البرازيل",
+      "ألمانيا",
+      "تركيا",
+      "كوريا الجنوبية"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-348",
+    "category": "football",
+    "question": "من فاز بكأس العالم 1998؟",
+    "answer": "فرنسا",
+    "options": [
+      "فرنسا",
+      "البرازيل",
+      "كرواتيا",
+      "هولندا"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-349",
+    "category": "football",
+    "question": "من فاز بدوري أبطال أوروبا 2019؟",
+    "answer": "ليفربول",
+    "options": [
+      "ليفربول",
+      "توتنهام",
+      "ريال مدريد",
+      "بايرن ميونيخ"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-350",
+    "category": "football",
+    "question": "من هو الهداف التاريخي للدوري الإنجليزي الممتاز؟",
+    "answer": "آلان شيرر",
+    "options": [
+      "آلان شيرر",
+      "هاري كين",
+      "محمد صلاح",
+      "سيرجيو أغويرو"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-351",
+    "category": "football",
+    "question": "أي نادي فاز بدوري أبطال أوروبا 2005؟",
+    "answer": "ليفربول",
+    "options": [
+      "ليفربول",
+      "ميلان",
+      "ريال مدريد",
+      "برشلونة"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-352",
+    "category": "football",
+    "question": "من سجل هدف الفوز لريال مدريد في نهائي دوري أبطال أوروبا 2014؟",
+    "answer": "غاريث بيل",
+    "options": [
+      "غاريث بيل",
+      "رونالدو",
+      "راموس",
+      "بنزيما"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-353",
+    "category": "football",
+    "question": "من فاز بالكرة الذهبية سنة 2018؟",
+    "answer": "لوكا مودريتش",
+    "options": [
+      "لوكا مودريتش",
+      "كريستيانو رونالدو",
+      "ليونيل ميسي",
+      "أنطوان غريزمان"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-354",
+    "category": "table",
+    "question": "كم عدد قطع الشطرنج لكل لاعب في البداية؟",
+    "answer": "16",
+    "options": [
+      "16",
+      "15",
+      "14",
+      "12"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-355",
+    "category": "table",
+    "question": "شو اسم القطعة الأقوى من حيث الحركة بالشطرنج؟",
+    "answer": "الملكة",
+    "options": [
+      "الملكة",
+      "القلعة",
+      "الحصان",
+      "الفيل"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-356",
+    "category": "table",
+    "question": "كم عدد المربعات على رقعة الشطرنج؟",
+    "answer": "64",
+    "options": [
+      "64",
+      "63",
+      "81",
+      "49"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-357",
+    "category": "table",
+    "question": "شو اسم اللعبة التي تستخدم فيها 52 ورقة؟",
+    "answer": "الكوتشينة",
+    "options": [
+      "الكوتشينة",
+      "الشطرنج",
+      "الطاولة الزهر",
+      "الدومينو"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-358",
+    "category": "table",
+    "question": "كم عدد لاعبي الشطرنج في المباراة؟",
+    "answer": "2",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-359",
+    "category": "table",
+    "question": "كم عدد المربعات البيضاء على رقعة الشطرنج؟",
+    "answer": "32",
+    "options": [
+      "32",
+      "30",
+      "31",
+      "33"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-360",
+    "category": "table",
+    "question": "شو اسم الحركة الخاصة بالشطرنج بين الملك والقلعة؟",
+    "answer": "التبييت",
+    "options": [
+      "التبييت",
+      "الترقية",
+      "الأكل",
+      "الكش"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-361",
+    "category": "table",
+    "question": "كم نقطة تساوي الملكة في طريقة حساب النقاط؟",
+    "answer": "9",
+    "options": [
+      "9",
+      "5",
+      "3",
+      "1"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-362",
+    "category": "table",
+    "question": "كم عدد حجارة اللاعب الواحد في الطاولة الزهر؟",
+    "answer": "15",
+    "options": [
+      "15",
+      "12",
+      "10",
+      "16"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-363",
+    "category": "table",
+    "question": "كم عدد كرات البلياردو في مثلث البداية مع البيضاء؟",
+    "answer": "16",
+    "options": [
+      "16",
+      "15",
+      "14",
+      "12"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-364",
+    "category": "table",
+    "question": "شو اسم القطعة التي تتحرك بشكل حرف L في الشطرنج؟",
+    "answer": "الحصان",
+    "options": [
+      "الحصان",
+      "الفيل",
+      "القلعة",
+      "الوزير"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-365",
+    "category": "table",
+    "question": "ما اسم الهدف في الشطرنج الذي يعني تهديد الملك؟",
+    "answer": "الكش",
+    "options": [
+      "الكش",
+      "التكشين",
+      "الأسر",
+      "الترقية"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  }
+]

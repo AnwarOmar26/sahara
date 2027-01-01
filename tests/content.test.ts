@@ -1,0 +1,276 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { Room } from "../server/room.ts";
+import { Store } from "../server/store.ts";
+import { contentKey, USED_HISTORY_LIMIT } from "../server/content.ts";
+import {
+  artistWords,
+  baraBank,
+  bluffBank,
+  careers,
+  coinBank,
+  curated,
+  imported,
+  original,
+  partyBluff,
+  partyQuiz,
+  prompts,
+  tabooBank,
+  thirtyExpansion,
+} from "../server/banks.ts";
+import { matchesPlayer } from "../server/games/career.ts";
+import { defaultSettings } from "../shared/catalog.ts";
+
+const count = (items: any[], key: string | ((x: any) => string)) => {
+  const out: Record<string, number> = {};
+  for (const item of items) {
+    const k = typeof key === "function" ? key(item) : item[key];
+    out[k] = (out[k] || 0) + 1;
+  }
+  return out;
+};
+
+test("expanded content banks pass structural validity and minimum coverage", () => {
+  assert.ok(partyQuiz.length >= 400, `party quiz ${partyQuiz.length}`);
+  assert.equal(partyBluff.length, 250);
+  assert.ok(coinBank.length >= 350);
+  assert.equal(tabooBank.length, 400);
+  assert.ok(prompts.length >= 400);
+  assert.ok(artistWords.length >= 400);
+  assert.equal(careers.length, 800);
+  assert.ok(baraBank.length >= 16);
+  assert.ok(baraBank.reduce((n, x) => n + x.items.length, 0) >= 1000);
+  assert.ok(thirtyExpansion.knowledge.general.medium.length > 0);
+  assert.ok(thirtyExpansion.auction.football.easy.length > 0);
+  assert.ok(thirtyExpansion.careers.medium.length > 0);
+
+  assert.equal(new Set(partyQuiz.map((q) => q.id)).size, partyQuiz.length);
+  assert.equal(
+    new Set(partyQuiz.map((q) => contentKey(q.question))).size,
+    partyQuiz.length,
+  );
+  for (const q of [...curated, ...partyQuiz]) {
+    assert.equal(q.options.length, 4, q.id);
+    assert.equal(new Set(q.options.map(contentKey)).size, 4, q.id);
+    assert.equal(q.options.filter((o: string) => contentKey(o) === contentKey(q.answer)).length, 1, q.id);
+  }
+  assert.equal(new Set(partyBluff.map((q) => contentKey(q.question))).size, partyBluff.length);
+  assert.ok(partyBluff.every((q) => q.category === "party" && q.options === undefined));
+  assert.equal(imported.length, 355); // 357 source questions minus 2 exact duplicates
+  assert.equal(bluffBank.length + partyBluff.length, 290);
+  assert.equal(prompts.length, artistWords.length - 29);
+  assert.equal(new Set(prompts.map(contentKey)).size, prompts.length);
+  assert.equal(new Set(artistWords.map(contentKey)).size, artistWords.length);
+  assert.equal(new Set(tabooBank.map((x) => contentKey(x.word))).size, tabooBank.length);
+  for (const card of tabooBank) {
+    assert.equal(card.forbidden.length, 5, card.word);
+    assert.equal(new Set(card.forbidden.map(contentKey)).size, 5, card.word);
+    assert.ok(!card.forbidden.map(contentKey).includes(contentKey(card.word)), card.word);
+  }
+  for (const c of coinBank) {
+    assert.equal(typeof c.answer, "number", c.id);
+    assert.ok(Number.isFinite(c.answer) && c.answer >= 0, c.id);
+  }
+  assert.equal(new Set(coinBank.map((q) => contentKey(q.question))).size, coinBank.length);
+  assert.deepEqual(Object.keys(count(coinBank, "category")).sort(), [
+    "أكل وحياة يومية",
+    "ألعاب وسهرات",
+    "الرياضة",
+    "لبنان والعالم",
+    "مسلسلات وسينما وموسيقى",
+  ].sort());
+});
+
+test("difficulty and category balance supports ordinary party play", () => {
+  const quiz = count(partyQuiz, "difficulty");
+  assert.ok(quiz.easy / partyQuiz.length >= 0.5 && quiz.easy / partyQuiz.length <= 0.63);
+  assert.ok(quiz.medium / partyQuiz.length >= 0.27 && quiz.medium / partyQuiz.length <= 0.37);
+  assert.ok(quiz.hard / partyQuiz.length >= 0.07, JSON.stringify(quiz));
+  assert.ok(Object.keys(count(partyQuiz, "category")).length >= 15);
+  const bluff = count(partyBluff, "difficulty");
+  assert.equal(bluff.easy, 150);
+  assert.equal(bluff.medium, 73);
+  assert.equal(bluff.hard, 27);
+  const coins = count(coinBank, (q) => q.difficulty || (q.easy ? "easy" : "medium"));
+  assert.ok(coins.easy >= 200 && coins.medium >= 100 && coins.hard >= 30, JSON.stringify(coins));
+  assert.ok(coinBank.filter((q) => q.easy).length >= 200);
+  assert.ok(careers.filter((c) => c.level === "easy").length >= 60);
+  assert.ok(careers.filter((c) => c.level === "expert").length >= 170);
+});
+
+test("normalized content keys ignore Arabic diacritics, punctuation and common variants", () => {
+  assert.equal(contentKey("ما عاصمة لبنان؟"), contentKey("ما عاصمة لبنان"));
+  assert.equal(contentKey("أَكْرِمْ بِضَيْفٍ"), contentKey("اكرم بضيف"));
+  assert.equal(contentKey("مدرسة"), contentKey("مدرسه"));
+  assert.equal(contentKey("مستشفى"), contentKey("مستشفي"));
+  assert.notEqual(contentKey("ما عاصمة لبنان؟"), contentKey("ما عاصمة الأردن؟"));
+});
+
+test("content selection avoids normalized duplicates and immediate repeats after exhaustion", () => {
+  const store = new Store(":memory:");
+  const room = new Room(store, "test-host");
+  try {
+    const host = room.join("s-host", { name: "Host", hostCode: "test-host" });
+    const guest = room.join("s-guest", { name: "Guest" });
+    room.command(host.id, {
+      type: "start",
+      game: "quick",
+      participants: [host.id, guest.id],
+      judge: null,
+      settings: { ...defaultSettings, partyQuestions: true, rounds: 5 },
+    });
+    const ctx = room.context();
+    const items = [
+      { id: "a", question: "سؤال تجريبي أول؟" },
+      { id: "b", question: "سؤال تجريبي تاني؟" },
+      { id: "c", question: "سؤال تجريبي تالت؟" },
+    ];
+    const picks: string[] = [];
+    for (let i = 0; i < 12; i++) picks.push(ctx.pick("pick-unit", items).id);
+    assert.equal(new Set(picks.slice(0, 3)).size, 3);
+    for (let i = 1; i < picks.length; i++)
+      assert.notEqual(picks[i], picks[i - 1], "immediate repeat after exhaustion");
+
+    // Same normalized question with different ids is treated as one content item.
+    const duplicate = [
+      { id: "d1", question: "شو عاصمة لبنان؟" },
+      { id: "d2", question: "شو عاصمة لبنان" },
+    ];
+    const first = ctx.pick("pick-dup", duplicate);
+    assert.equal(room.used["pick-dup"].length, 1);
+    assert.equal(room.used["pick-dup"][0], contentKey(first.question));
+    room.command(host.id, { type: "cancel", confirm: true });
+  } finally {
+    store.close();
+  }
+});
+
+test("consecutive matches do not repeat quiz questions until the pool requires it", () => {
+  const store = new Store(":memory:");
+  const room = new Room(store, "test-host");
+  try {
+    const host = room.join("s-host", { name: "Host", hostCode: "test-host" });
+    const guest = room.join("s-guest", { name: "Guest" });
+    const seen: string[] = [];
+    for (let i = 0; i < 12; i++) {
+      room.command(host.id, {
+        type: "start",
+        game: "quick",
+        participants: [host.id, guest.id],
+        judge: null,
+        settings: { ...defaultSettings, partyQuestions: true, rounds: 1 },
+      });
+      seen.push(contentKey(room.view(host.id).game.question));
+      room.command(host.id, { type: "cancel", confirm: true });
+    }
+    assert.equal(new Set(seen).size, seen.length);
+    assert.ok(room.used.quiz.length >= 12);
+    assert.ok(partyQuiz.length <= USED_HISTORY_LIMIT);
+  } finally {
+    store.close();
+  }
+});
+
+test("Quick and Finger share quiz history and small category pools exhaust cleanly", () => {
+  const store = new Store(":memory:");
+  const room = new Room(store, "test-host");
+  try {
+    const host = room.join("s-host", { name: "Host", hostCode: "test-host" });
+    const guest = room.join("s-guest", { name: "Guest" });
+    const third = room.join("s-third", { name: "Third" });
+    room.command(host.id, {
+      type: "start",
+      game: "quick",
+      participants: [host.id, guest.id],
+      judge: null,
+      settings: { ...defaultSettings, partyQuestions: true, rounds: 1 },
+    });
+    const quickQuestion = contentKey(room.view(host.id).game.question);
+    room.command(host.id, { type: "cancel", confirm: true });
+
+    room.command(host.id, {
+      type: "start",
+      game: "finger",
+      participants: [guest.id, third.id],
+      judge: host.id,
+      settings: { ...defaultSettings, partyQuestions: true, rounds: 1 },
+    });
+    const fingerQuestion = contentKey(room.view(host.id).game.question);
+    assert.notEqual(fingerQuestion, quickQuestion);
+    assert.ok(room.used.quiz.includes(quickQuestion));
+    assert.ok(room.used.quiz.includes(fingerQuestion));
+  } finally {
+    store.close();
+  }
+});
+
+test("difficulty filters and shared Thirty expansion pools stay playable", () => {
+  assert.ok(coinBank.filter((q) => q.easy).length >= 200);
+  assert.ok(coinBank.filter((q) => !q.easy).length >= 150);
+  assert.equal(new Set(partyBluff.map((q) => q.category)).size, 1);
+  for (const difficulty of ["easy", "medium", "hard"] as const) {
+    for (const category of ["general", "football", "clash"] as const) {
+      assert.ok(thirtyExpansion.knowledge[category][difficulty].length >= 5);
+      for (const item of thirtyExpansion.knowledge[category][difficulty]) {
+        assert.ok(item.question && item.answer);
+      }
+      assert.ok(thirtyExpansion.auction[category][difficulty].length > 0);
+      for (const item of thirtyExpansion.auction[category][difficulty]) {
+        assert.ok(item.answers.length >= 3);
+      }
+    }
+    assert.ok(thirtyExpansion.careers[difficulty].length > 0);
+  }
+  assert.ok(original.STAGES.length === 4);
+  assert.ok(original.FOOTBALL_CAREERS.easy.length > 0);
+});
+
+test("players restored from SQLite keep expanded bank state and selection history", () => {
+  const store = new Store(":memory:");
+  try {
+    const room = new Room(store, "test-host");
+    const host = room.join("s-host", { name: "Host", hostCode: "test-host" });
+    const guest = room.join("s-guest", { name: "Guest" });
+    room.command(host.id, {
+      type: "start",
+      game: "quick",
+      participants: [host.id, guest.id],
+      judge: null,
+      settings: { ...defaultSettings, partyQuestions: true, rounds: 5 },
+    });
+    const before = room.view(host.id).game;
+    room.persist();
+    const restored = new Room(store, "test-host");
+    const view = restored.view(host.id);
+    assert.equal(restored.paused, true);
+    assert.equal(restored.match.game, "quick");
+    assert.equal(view.game.question, before.question);
+    assert.deepEqual(view.game.options, before.options);
+    assert.deepEqual(restored.used.quiz, room.used.quiz);
+    // A restored player can still resume and continue.
+    restored.resume();
+    assert.equal(restored.paused, false);
+  } finally {
+    store.close();
+  }
+});
+
+test("all 800 football careers are distinct and match Arabic/Latin answers", () => {
+  assert.equal(careers.length, 800);
+  assert.equal(new Set(careers.map((c) => c.id)).size, 800);
+  assert.equal(new Set(careers.map((c) => contentKey(c.name))).size, 800);
+  assert.equal(new Set(careers.map((c) => contentKey(c.ar))).size, 800);
+  for (const card of careers) {
+    assert.ok(matchesPlayer(card, card.name), card.name);
+    assert.ok(matchesPlayer(card, card.ar), card.name);
+    assert.match(card.ar, /[\u0621-\u064a]/u);
+    assert.ok(card.clubs.length >= 3);
+    assert.ok(card.clubs.every((club, i) => club.year <= 2025 && (!i || card.clubs[i - 1].year <= club.year)));
+    assert.ok(!card.clubs.some((club, i) => i > 0 && club.club === card.clubs[i - 1].club));
+  }
+  // New entries beyond the original 500 are selectable in every expanded pool.
+  assert.ok(careers.slice(500).length === 300);
+  for (const level of ["easy", "medium", "hard", "expert"] as const) {
+    assert.ok(careers.filter((c) => c.level === level).length >= 40);
+  }
+});

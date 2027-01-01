@@ -1,5 +1,6 @@
 import { Game, requireThat, type Action } from "./base.ts";
 import { tabooBank } from "../banks.ts";
+import { contentKey } from "../content.ts";
 export class Taboo extends Game {
   id = "taboo" as const;
   start() {
@@ -20,14 +21,16 @@ export class Taboo extends Game {
     ];
   }
   card() {
-    let available = tabooBank.filter((c) => !this.s.used.includes(c.word));
+    let available = tabooBank.filter(
+      (c) => !this.s.used.includes(contentKey(c.word)),
+    );
     if (!available.length) {
       this.s.used = [];
       available = tabooBank;
     }
     this.s.card = this.c.pick("taboo", available);
     this.s.cardSeq = (this.s.cardSeq || 0) + 1;
-    this.s.used.push(this.s.card.word);
+    this.s.used.push(contentKey(this.s.card.word));
   }
   end() {
     this.s.deadline = null;

@@ -1,5 +1,6 @@
 import { Game, requireThat, shuffle, type Action } from "./base.ts";
 import { curated, imported, partyQuiz } from "../banks.ts";
+import { contentKey } from "../content.ts";
 export function speedPoints(elapsed: number, duration: number) {
   return elapsed < 0 || elapsed >= duration
     ? 0
@@ -32,12 +33,14 @@ export class Quiz extends Game {
     const category =
       this.s.categories[(this.s.round - 1) % this.s.categories.length];
     const available = bank.filter(
-      (q: any) => q.category === category && !this.s.used.includes(q.question),
+      (q: any) =>
+        q.category === category &&
+        !this.s.used.includes(contentKey(q.question)),
     );
     requireThat(available.length, "خلصت أسئلة هالفئة بهالمباراة");
     this.s.q = structuredClone(this.c.pick("quiz", available));
     if (this.s.q.options) this.s.q.options = shuffle(this.s.q.options);
-    this.s.used.push(this.s.q.question);
+    this.s.used.push(contentKey(this.s.q.question));
     this.s.answers = {};
     this.s.blocked = [];
     this.s.buzz = null;

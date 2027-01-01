@@ -1,6 +1,6 @@
 ﻿import { test, expect, type Browser, type Page } from "@playwright/test";
 import fs from "node:fs";
-const bank = ["quiz-curated", "quiz-party"].flatMap((file) =>
+const bank = ["quiz-curated", "quiz-party", "quiz-party-expansion"].flatMap((file) =>
   JSON.parse(fs.readFileSync("data/" + file + ".json", "utf8")),
 );
 let pages: Page[] = [];

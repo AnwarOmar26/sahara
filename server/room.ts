@@ -24,6 +24,7 @@ import {
 import { makeGame } from "./games/index.ts";
 import { Store } from "./store.ts";
 import { baraBank } from "./banks.ts";
+import { contentKey, USED_HISTORY_LIMIT } from "./content.ts";
 const hash = (text: string) => createHash("sha256").update(text).digest("hex");
 type Player = {
   id: string;
@@ -103,16 +104,24 @@ export class Room {
       pick: <T>(key: string, items: T[]): T => {
         requireThat(items.length > 0, "ما في محتوى متاح");
         const seen = this.used[key] || [];
-        const keyOf = (v: any) =>
-          typeof v === "string"
-            ? v
-            : v.id || v.question || v.word || JSON.stringify(v);
+        // Normalized content keys prevent whitespace, diacritic, punctuation or
+        // spelling variants of the same prompt from repeating in a session.
+        const keyOf = (v: any) => contentKey(v);
         const fresh = items.filter((item) => !seen.includes(keyOf(item)));
-        const selected = shuffle(fresh.length ? fresh : items)[0];
+        let pool = fresh.length ? fresh : items;
+        // After exhausting the eligible pool, avoid an immediate repeat when an
+        // alternative exists instead of allowing the same item twice in a row.
+        if (!fresh.length && pool.length > 1) {
+          const last = seen.at(-1);
+          const withoutLast = pool.filter((item) => keyOf(item) !== last);
+          if (withoutLast.length) pool = withoutLast;
+        }
+        const selected = shuffle(pool)[0];
+        const chosen = keyOf(selected);
         this.used[key] = [
-          ...seen.filter((id) => id !== keyOf(selected)),
-          keyOf(selected),
-        ].slice(-1500);
+          ...seen.filter((id) => id !== chosen),
+          chosen,
+        ].slice(-USED_HISTORY_LIMIT);
         return selected;
       },
       finish: (w: string[], s: Record<string, number>) => this.complete(w, s),

@@ -1,10 +1,24 @@
 import fs from "node:fs";
+import { contentKey } from "./content.ts";
 const read = (f: string) =>
   JSON.parse(fs.readFileSync(new URL("../data/" + f, import.meta.url), "utf8"));
 export const original = read("thirty-original.json");
-export const baraBank: { name: string; items: string[] }[] =
+// Keep the historical source file untouched, but suppress duplicate clues in play.
+for (const level of Object.keys(original.FOOTBALL_CAREERS)) {
+  const seen = new Set<string>();
+  original.FOOTBALL_CAREERS[level] = original.FOOTBALL_CAREERS[level].filter(
+    (row: string[]) => {
+      const key = contentKey(row[0]);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    },
+  );
+}
+export const thirtyExpansion = read("thirty-expansion.json");
+export const baraOriginalBank: { name: string; items: string[] }[] =
   read("bara-original.json").base;
-export const imported = read("quiz-imported.json");
+const importedRaw = read("quiz-imported.json");
 // Apply corrections to both live pools without altering the original HTML or exports.
 const corrections = [
   {
@@ -33,13 +47,22 @@ const corrections = [
   },
 ];
 for (const fix of corrections) {
-  const entry = imported.find((q: { id: string }) => q.id === fix.id);
+  const entry = importedRaw.find((q: { id: string }) => q.id === fix.id);
   const row = original[entry.source.bank][entry.category][entry.source.index];
   if (row[0] !== entry.question || row[1] !== entry.answer)
     throw new Error("Check original question mapping " + fix.id);
   row[0] = entry.question = fix.question;
   row[1] = entry.answer = fix.answer ?? entry.answer;
 }
+// Keep the historical 357-question export intact, but do not serve two exact duplicates
+// in the live Finger pool.
+const duplicateImportedIds = new Set([
+  "original-football-h-33",
+  "original-football-q-61",
+]);
+export const imported = importedRaw.filter(
+  (q: { id: string }) => !duplicateImportedIds.has(q.id),
+);
 // Furnace became a troop in August 2025. Date the original auction explicitly.
 original.A.clash[1][0] =
   "سمِّ بطاقات مبانٍ بكلاش رويال قبل تحديث آب ٢٠٢٥، وقت كان الفرن مبنى.";
@@ -56,11 +79,20 @@ export const partyQuiz = [
     partySelection[q.category]?.includes(Number(q.id.split("-").at(-1))),
   ),
   ...read("quiz-party.json"),
+  ...read("quiz-party-expansion.json"),
 ];
-export const partyBluff = read("bluff-party.json");
-export const prompts: string[] = read("drawing-prompts.json");
-export const tabooBank: { word: string; forbidden: string[] }[] =
-  read("taboo.json");
+export const partyBluff = [
+  ...read("bluff-party.json"),
+  ...read("bluff-party-expansion.json"),
+];
+export const prompts: string[] = [
+  ...read("drawing-prompts.json"),
+  ...read("drawing-prompts-expansion.json"),
+];
+export const tabooBank: { word: string; forbidden: string[] }[] = [
+  ...read("taboo.json"),
+  ...read("taboo-expansion.json"),
+];
 export const bluffBank = read("bluff.json");
 export const coinBank: {
   id: string;
@@ -68,11 +100,41 @@ export const coinBank: {
   question: string;
   answer: number;
   easy?: boolean;
+  difficulty?: string;
   explanation?: string;
   calculation?: string;
-}[] = read("coins.json");
+}[] = [...read("coins.json"), ...read("coins-expansion.json")];
 
-export const artistWords: string[] = read("artist-words.json");
+export const artistWords: string[] = [
+  ...read("artist-words.json"),
+  ...read("artist-words-expansion.json"),
+];
+
+function mergeBaraBank() {
+  const expansion = read("bara-expansion.json");
+  const merged = baraOriginalBank.map((topic: { name: string; items: string[] }) => ({
+    name: topic.name,
+    items: [...topic.items],
+  }));
+  for (const extension of expansion.extend || []) {
+    const target = merged.find((topic) => topic.name === extension.name);
+    if (!target) throw new Error("Unknown Bara expansion category: " + extension.name);
+    const seen = new Set(target.items.map((word) => word.trim()));
+    for (const word of extension.items) {
+      if (!seen.has(word)) {
+        seen.add(word);
+        target.items.push(word);
+      }
+    }
+  }
+  for (const topic of expansion.add || []) {
+    if (merged.some((existing) => existing.name === topic.name))
+      throw new Error("Duplicate Bara expansion category: " + topic.name);
+    merged.push({ name: topic.name, items: [...topic.items] });
+  }
+  return merged;
+}
+export const baraBank: { name: string; items: string[] }[] = mergeBaraBank();
 export type CareerCard = {
   id: string;
   name: string;

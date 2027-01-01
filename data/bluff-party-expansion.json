@@ -1,0 +1,2312 @@
+[
+  {
+    "id": "bluff-party-exp-1",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أطول نهر في أوروبا؟",
+    "answer": "نهر الفولغا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-2",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أكبر جزيرة بالعالم؟",
+    "answer": "غرينلاند",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-3",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أصغر قارة بالعالم؟",
+    "answer": "أستراليا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-4",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي اخترع الورق؟",
+    "answer": "الصين",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-5",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي اخترع النودلز سريعة التحضير؟",
+    "answer": "اليابان",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-6",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أول دولة منحت النساء حق التصويت؟",
+    "answer": "نيوزيلندا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-7",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المشروب الغازي اللي اخترعه الصيدلي جون بيمبرتون؟",
+    "answer": "كوكاكولا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-8",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المدينة الإيطالية اللي نشأت فيها البيتزا؟",
+    "answer": "نابولي",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-9",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي يعتبر موطن البطاطس الأصلي؟",
+    "answer": "بيرو",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-10",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي يعتبر موطن الطماطم الأصلي؟",
+    "answer": "المكسيك",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-11",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي يعتبر موطن الشوكولاتة الأصلي؟",
+    "answer": "المكسيك",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-12",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي يعتبر موطن القهوة الأصلي؟",
+    "answer": "إثيوبيا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-13",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي يعتبر موطن الأناناس الأصلي؟",
+    "answer": "البرازيل",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-14",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي يعتبر موطن الفانيليا الأصلي؟",
+    "answer": "المكسيك",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-15",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الفاكهة اللي بشرتها خشبية وبتحتوي على بذرة كبيرة صلبة؟",
+    "answer": "الأفوكادو",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-16",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم التوابل الأغلى في العالم؟",
+    "answer": "الزعفران",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-17",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الفطر الأغلى في العالم؟",
+    "answer": "الكمأة",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-18",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم العسل الأكثر شهرة في نيوزيلندا؟",
+    "answer": "عسل المانوكا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-19",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم السمكة اللي تنتفخ كالبالون عند الخطر؟",
+    "answer": "السمكة المنتفخة",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-20",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الحيوان البحري اللي عنده ثلاثة قلوب ودمه أزرق؟",
+    "answer": "الأخطبوط",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-21",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الحيوان اللي بينام وعين وحدة مفتوحة؟",
+    "answer": "الدلفين",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-22",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الحيوان اللي ما بيقدر يمشي للخلف؟",
+    "answer": "الكنغر",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-23",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الحيوان اللي عنده أقوى عضّة بين الحيوانات البرية؟",
+    "answer": "التمساح",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-24",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الطائر اللي بيقدر يطير للخلف؟",
+    "answer": "الطنان",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-25",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الطائر اللي ما بيقدر يطير وبيسكن القطب الجنوبي؟",
+    "answer": "البطريق",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-26",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الحشرة اللي بتتواصل برقصات خاصة؟",
+    "answer": "النحلة",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-27",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الثديي الوحيد اللي بيبيض فعلياً؟",
+    "answer": "خلد الماء",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-28",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الحيوان اللي عنده بصمات مثل بصمات الإنسان؟",
+    "answer": "الكوالا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-29",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الطائر الوطني لنيوزيلندا؟",
+    "answer": "الكيوي",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-30",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الشجرة الموجودة على علم لبنان؟",
+    "answer": "الأرز",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-31",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المدينة اللبنانية المشهورة بصابونها؟",
+    "answer": "طرابلس",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-32",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المدينة اللبنانية المشهورة بمعابدها الرومانية؟",
+    "answer": "بعلبك",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-33",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المدينة اللبنانية اللي فيها قلعة البحر؟",
+    "answer": "صيدا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-34",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المدينة اللبنانية المشهورة بقلعة موسى؟",
+    "answer": "دير القمر",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-35",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلدة اللبنانية اللي انولد فيها جبران خليل جبران؟",
+    "answer": "بشري",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-36",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المتحف الوطني اللبناني؟",
+    "answer": "متحف بيروت الوطني",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-37",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الساحة الشهيرة بوسط بيروت؟",
+    "answer": "ساحة الشهداء",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-38",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الحي البيروتي المشهور بمقاهيه؟",
+    "answer": "الحمرا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-39",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المدينة الفينيقية المشهورة بصناعة الأرجوان؟",
+    "answer": "صور",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-40",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المدينة الفينيقية المشهورة بالأبجدية؟",
+    "answer": "جبيل",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-41",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الجزيرة الطبيعية قبالة طرابلس؟",
+    "answer": "جزر النخيل",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-42",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المطبخ اللبناني الشهير بمقبلاته الصغيرة؟",
+    "answer": "المازة",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-43",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الصلصة البيضاء اللي بتتاكل مع السمك المشوي؟",
+    "answer": "الطرطور",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-44",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الأرز اللبناني المطبوخ مع الشعرية؟",
+    "answer": "الرز بالشعرية",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-45",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الكريم اللبناني اللي يتقدم مع الفاكهة والمكسرات؟",
+    "answer": "القشطة",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-46",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الحلوى اللبنانية المصنوعة من السميد والقطر؟",
+    "answer": "النمورة",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-47",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الحلوى اللبنانية المصنوعة من الجبن والسميد؟",
+    "answer": "حلاوة الجبن",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-48",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الحلوى اللبنانية المحشوة بالتمر؟",
+    "answer": "المعمول",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-49",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي ينتمي إليه طبق الكسكس؟",
+    "answer": "المغرب",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-50",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي ينتمي إليه طبق السوشي؟",
+    "answer": "اليابان",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-51",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي ينتمي إليه طبق الباييلا؟",
+    "answer": "إسبانيا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-52",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي ينتمي إليه طبق الغولاش؟",
+    "answer": "المجر",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-53",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي ينتمي إليه طبق الموساكا؟",
+    "answer": "اليونان",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-54",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي ينتمي إليه طبق الفلافل؟",
+    "answer": "مصر",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-55",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي يشتهر بحلوى التراميسو؟",
+    "answer": "إيطاليا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-56",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي يشتهر بالكرواسون؟",
+    "answer": "فرنسا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-57",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي يشتهر بالوافل؟",
+    "answer": "بلجيكا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-58",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي يشتهر بالدونات؟",
+    "answer": "الولايات المتحدة",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-59",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي يشتهر بالبيتزا؟",
+    "answer": "إيطاليا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-60",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي يشتهر بالكيمتشي؟",
+    "answer": "كوريا الجنوبية",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-61",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي يشتهر بالساموسا؟",
+    "answer": "الهند",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-62",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي يشتهر بالدمبلنغ؟",
+    "answer": "الصين",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-63",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي يشتهر بالبافلوفا؟",
+    "answer": "نيوزيلندا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-64",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي يشتهر بالتشوروس؟",
+    "answer": "إسبانيا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-65",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المدينة المشهورة بالكنافة النابلسية؟",
+    "answer": "نابلس",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-66",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المدينة المشهورة بالبقلاوة؟",
+    "answer": "غازي عنتاب",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-67",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المدينة اللي فيها الكولوسيوم؟",
+    "answer": "روما",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-68",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المدينة اللي فيها تمثال الحرية؟",
+    "answer": "نيويورك",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-69",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المدينة اللي فيها دار أوبرا سيدني؟",
+    "answer": "سيدني",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-70",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المدينة اللي فيها برج بيزا المائل؟",
+    "answer": "بيزا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-71",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي فيه أهرامات الجيزة؟",
+    "answer": "مصر",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-72",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي فيه مدينة البتراء؟",
+    "answer": "الأردن",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-73",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي فيه مدينة قرطاج الأثرية؟",
+    "answer": "تونس",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-74",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي فيه جامع قرطبة الكبير؟",
+    "answer": "إسبانيا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-75",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي فيه قصر الحمراء؟",
+    "answer": "إسبانيا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-76",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي فيه تاج محل؟",
+    "answer": "الهند",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-77",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي فيه سور الصين العظيم؟",
+    "answer": "الصين",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-78",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي فيه جبل فوجي؟",
+    "answer": "اليابان",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-79",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي فيه مدينة ماتشو بيتشو؟",
+    "answer": "بيرو",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-80",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي فيه شلالات نياغرا؟",
+    "answer": "كندا والولايات المتحدة",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-81",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أكبر محيط بالعالم؟",
+    "answer": "المحيط الهادئ",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-82",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أكبر صحراء حارة بالعالم؟",
+    "answer": "الصحراء الكبرى",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-83",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أكبر غابة مطيرة بالعالم؟",
+    "answer": "الأمازون",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-84",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أعلى قمة في أفريقيا؟",
+    "answer": "كيليمنجارو",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-85",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أعلى قمة في أوروبا؟",
+    "answer": "إلبروس",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-86",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أطول سلسلة جبال في العالم؟",
+    "answer": "الأنديز",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-87",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أكبر بحيرة عذبة بالعالم بالمساحة؟",
+    "answer": "بحيرة سوبيريور",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-88",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أعمق بحيرة بالعالم؟",
+    "answer": "بحيرة بايكال",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-89",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أكبر دولة عربية بالمساحة؟",
+    "answer": "الجزائر",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-90",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أصغر دولة بالعالم؟",
+    "answer": "الفاتيكان",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-91",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الدولة الوحيدة اللي بتشغل قارة كاملة؟",
+    "answer": "أستراليا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-92",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي عاصمته أنقرة؟",
+    "answer": "تركيا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-93",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي عاصمته أثينا؟",
+    "answer": "اليونان",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-94",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي عاصمته لشبونة؟",
+    "answer": "البرتغال",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-95",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي عاصمته أوسلو؟",
+    "answer": "النرويج",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-96",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي عاصمته ستوكهولم؟",
+    "answer": "السويد",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-97",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي عاصمته هلسنكي؟",
+    "answer": "فنلندا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-98",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي عاصمته دبلن؟",
+    "answer": "أيرلندا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-99",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي عاصمته برلين؟",
+    "answer": "ألمانيا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-100",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي عاصمته فيينا؟",
+    "answer": "النمسا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-101",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي عاصمته برن؟",
+    "answer": "سويسرا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-102",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي عاصمته أمستردام؟",
+    "answer": "هولندا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-103",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم البلد اللي عنده أطول ساحل بالعالم؟",
+    "answer": "كندا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-104",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم المحيط اللي فيه أعمق نقطة على الأرض؟",
+    "answer": "المحيط الهادئ",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-105",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الدولة المكوّنة من جزيرتين رئيسيتين في المحيط الهادئ؟",
+    "answer": "نيوزيلندا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-106",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم الشجرة التي يستخرج منها المطاط الطبيعي؟",
+    "answer": "شجرة الهيفيا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-107",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أكبر بلد منتج للقهوة بالعالم؟",
+    "answer": "البرازيل",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-108",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أكبر بلد منتج للكاكاو بالعالم؟",
+    "answer": "ساحل العاج",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-109",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أكبر بلد منتج للأرز بالعالم؟",
+    "answer": "الصين",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-110",
+    "category": "party",
+    "difficulty": "easy",
+    "question": "شو اسم أكبر بلد منتج للزيتون بالعالم؟",
+    "answer": "إسبانيا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-111",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم أول شخص فاز بجائزتي نوبل بمجالين مختلفين؟",
+    "answer": "ماري كوري",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-112",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم أول فيلم رسوم متحركة طويل من إنتاج ديزني؟",
+    "answer": "سنو وايت والأقزام السبعة",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-113",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم مؤسس شركة أمازون؟",
+    "answer": "جيف بيزوس",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-114",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم مؤسس شركة فيسبوك؟",
+    "answer": "مارك زوكربيرغ",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-115",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم مؤسس شركة مايكروسوفت؟",
+    "answer": "بيل غيتس",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-116",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الشريك المؤسس لشركة أبل مع ستيف وزنياك؟",
+    "answer": "ستيف جوبز",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-117",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الشركة المصنعة لمعالجات سنابدراغون؟",
+    "answer": "كوالكوم",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-118",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم نظام تشغيل غوغل للهواتف؟",
+    "answer": "أندرويد",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-119",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم مخترع شبكة الويب العالمية؟",
+    "answer": "تيم بيرنرز-لي",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-120",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الجامعة الأقدم في المغرب؟",
+    "answer": "جامعة القرويين",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-121",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الملك البابلي صاحب المسلة الشهيرة بالقوانين؟",
+    "answer": "حمورابي",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-122",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم أول رائد فضاء في التاريخ؟",
+    "answer": "يوري غاغارين",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-123",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم أول امرأة سافرت إلى الفضاء؟",
+    "answer": "فالنتينا تيريشكوفا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-124",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم أقرب مجرة حلزونية كبيرة لمجرتنا؟",
+    "answer": "أندروميدا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-125",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الغاز المعروف بغاز الضحك؟",
+    "answer": "أكسيد النيتروز",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-126",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم العنصر الأكثر وفرة في القشرة الأرضية؟",
+    "answer": "الأكسجين",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-127",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم العضو المسؤول عن إفراز الأنسولين؟",
+    "answer": "البنكرياس",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-128",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم البروتين الذي ينقل الأكسجين في الدم؟",
+    "answer": "الهيموغلوبين",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-129",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الفيتامين الذي يصنعه الجلد بمساعدة الشمس؟",
+    "answer": "فيتامين د",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-130",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الفيتامين الموجود بكثرة في الحمضيات؟",
+    "answer": "فيتامين سي",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-131",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم مخترع الديناميت؟",
+    "answer": "ألفريد نوبل",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-132",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الرسام الهولندي صاحب لوحة ليلة النجوم؟",
+    "answer": "فان غوخ",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-133",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم أول منتخب فاز بكأس العالم لكرة القدم؟",
+    "answer": "أوروغواي",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-134",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم اللاعب الوحيد الذي سجّل 13 هدفاً في نسخة واحدة من كأس العالم؟",
+    "answer": "جوست فونتين",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-135",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم اللاعب البرازيلي المعروف بلقب الظاهرة؟",
+    "answer": "رونالدو نازاريو",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-136",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم النادي الإنجليزي الملقب بالشياطين الحمر؟",
+    "answer": "مانشستر يونايتد",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-137",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم النادي الإسباني الملقب بالملكي؟",
+    "answer": "ريال مدريد",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-138",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم النادي الألماني الملقب بالبافاري؟",
+    "answer": "بايرن ميونيخ",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-139",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم اللاعب المصري الذي فاز بجائزة أفضل لاعب في أفريقيا مرتين؟",
+    "answer": "محمد صلاح",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-140",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الرياضة اليابانية التقليدية التي يعتمد فيها المصارعان على دفع الخصم خارج الحلبة؟",
+    "answer": "السومو",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-141",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم أول امرأة عبرت المحيط الأطلسي طيراناً بمفردها؟",
+    "answer": "أميليا إيرهارت",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-142",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الطيار الأمريكي الذي عبر المحيط الأطلسي بمفرده سنة 1927؟",
+    "answer": "تشارلز ليندبيرغ",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-143",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم قائد سفينة تايتانيك وقت غرقها؟",
+    "answer": "إدوارد سميث",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-144",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم أول إمبراطور لروما؟",
+    "answer": "أغسطس",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-145",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم أول رئيس للولايات المتحدة؟",
+    "answer": "جورج واشنطن",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-146",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الملك الإنجليزي الذي وقّع الماغنا كارتا؟",
+    "answer": "الملك جون",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-147",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم ملكة بريطانيا الأطول حكماً؟",
+    "answer": "إليزابيث الثانية",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-148",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الإمبراطور الفرنسي الذي هُزم في معركة واترلو؟",
+    "answer": "نابليون بونابرت",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-149",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم أول رائد فضاء أمريكي؟",
+    "answer": "آلان شيبارد",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-150",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم أول محطة فضائية في التاريخ؟",
+    "answer": "ساليوت 1",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-151",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم التلسكوب الفضائي الكبير الذي أُطلق سنة 1990؟",
+    "answer": "هابل",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-152",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم المسبار الذي غادر حدود النظام الشمسي أولاً؟",
+    "answer": "فوياجر 1",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-153",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الكوكب الأشد حرارة في المجموعة الشمسية؟",
+    "answer": "الزهرة",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-154",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الكوكب الذي يملك أكبر عدد من الأقمار المؤكدة حتى 2025؟",
+    "answer": "زحل",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-155",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم العالم الذي وضع نظرية النسبية؟",
+    "answer": "ألبرت أينشتاين",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-156",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم العالم الذي اكتشف قانون الجذب العام؟",
+    "answer": "إسحاق نيوتن",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-157",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم العالمة التي اكتشفت عنصري الراديوم والبولونيوم؟",
+    "answer": "ماري كوري",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-158",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم أول عنصر في الجدول الدوري؟",
+    "answer": "الهيدروجين",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-159",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الغاز النبيل الأكثر وفرة في الغلاف الجوي؟",
+    "answer": "الأرغون",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-160",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الوحدة الأساسية لقياس شدة التيار الكهربائي؟",
+    "answer": "الأمبير",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-161",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم وحدة قياس القدرة الكهربائية؟",
+    "answer": "الواط",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-162",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم وحدة قياس الطاقة في الغذاء؟",
+    "answer": "السعرة الحرارية",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-163",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم العملية التي تتحول فيها المادة من غاز إلى سائل؟",
+    "answer": "التكاثف",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-164",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم أكبر غدة في جسم الإنسان؟",
+    "answer": "الكبد",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-165",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الجزء المسؤول عن التوازن في الدماغ؟",
+    "answer": "المخيخ",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-166",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم السائل الذي يحيط بالدماغ والحبل الشوكي؟",
+    "answer": "السائل النخاعي",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-167",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الخلايا المسؤولة عن نقل الإشارات العصبية؟",
+    "answer": "العصبونات",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-168",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم القناة التي تربط الأذن الوسطى بالحلق؟",
+    "answer": "قناة استاكيوس",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-169",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم البروتين الذي يبني الشعر والأظافر؟",
+    "answer": "الكيراتين",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-170",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الصبغة الطبيعية التي تعطي الجلد لونه؟",
+    "answer": "الميلانين",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-171",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم المدينة الإيطالية التي ظهرت فيها النهضة الفنية؟",
+    "answer": "فلورنسا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-172",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الكاتب الإنجليزي صاحب مسرحية هاملت؟",
+    "answer": "ويليام شكسبير",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-173",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الكاتب الروسي صاحب رواية الحرب والسلام؟",
+    "answer": "ليو تولستوي",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-174",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الكاتبة الإنجليزية صاحبة رواية فرانكشتاين؟",
+    "answer": "ماري شيلي",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-175",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الكاتب التشيكي صاحب رواية المحاكمة؟",
+    "answer": "فرانز كافكا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-176",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الرواية التي كتبها جورج أورويل عن الأخ الأكبر؟",
+    "answer": "1984",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-177",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الرواية التي كتبها جورج أورويل عن المزرعة؟",
+    "answer": "مزرعة الحيوان",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-178",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الكاتب اللبناني صاحب كتاب النبي؟",
+    "answer": "جبران خليل جبران",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-179",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الشاعر الفلسطيني صاحب قصيدة سجل أنا عربي؟",
+    "answer": "محمود درويش",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-180",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الأديب السوداني صاحب رواية موسم الهجرة إلى الشمال؟",
+    "answer": "الطيب صالح",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-181",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الفيلسوف اليوناني الذي درّس أفلاطون؟",
+    "answer": "سقراط",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-182",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الفيلسوف اليوناني الذي درّس الإسكندر الأكبر؟",
+    "answer": "أرسطو",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-183",
+    "category": "party",
+    "difficulty": "medium",
+    "question": "شو اسم الإمبراطور الروماني الذي بنى جداراً شمال بريطانيا؟",
+    "answer": "هادريان",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-184",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم أول دولة في العالم اعترفت بالولايات المتحدة الأميركية؟",
+    "answer": "المغرب",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-185",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم الكاتب الروماني صاحب ملحمة الإنيادة؟",
+    "answer": "فرجيل",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-186",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم الطبيب اليوناني المعروف بأبي الطب؟",
+    "answer": "أبقراط",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-187",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم العالم المسلم الذي وضع أسس علم البصريات؟",
+    "answer": "الحسن بن الهيثم",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-188",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم العالم المسلم الذي وصف الدورة الدموية الصغرى؟",
+    "answer": "ابن النفيس",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-189",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم الرحالة المغربي صاحب رحلة تحفة النظار؟",
+    "answer": "ابن بطوطة",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-190",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم مخترع التلفاز الميكانيكي؟",
+    "answer": "جون لوجي بيرد",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-191",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم أول رائد فضاء خرج من مركبته في الفضاء؟",
+    "answer": "أليكسي ليونوف",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-192",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم أول رائدة فضاء أميركية؟",
+    "answer": "سالي رايد",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-193",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم أول محطة فضائية مأهولة لفترات طويلة؟",
+    "answer": "مير",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-194",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم أول مسبار هبط بنجاح على سطح المريخ؟",
+    "answer": "فايكنغ 1",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-195",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم أول مركبة هبطت على سطح الزهرة؟",
+    "answer": "فينيرا 7",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-196",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم ثاني أكبر قمر لكوكب المشتري؟",
+    "answer": "كاليستو",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-197",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم الكوكب الصخري الأكبر في المجموعة الشمسية؟",
+    "answer": "الأرض",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-198",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم الكوكب الذي يدور حول الشمس بأعلى سرعة مدارية؟",
+    "answer": "عطارد",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-199",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم الغاز الرئيسي في الغلاف الجوي للمريخ؟",
+    "answer": "ثاني أكسيد الكربون",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-200",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم العنصر ذي العدد الذري 26؟",
+    "answer": "الحديد",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-201",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم العنصر الذي رمزه Ag؟",
+    "answer": "الفضة",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-202",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم العالم الذي اقترح نموذج الذرة الكوكبي؟",
+    "answer": "رذرفورد",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-203",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم العضية المسؤولة عن إنتاج الطاقة في الخلية؟",
+    "answer": "الميتوكوندريا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-204",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم أول فيلم طويل ناطق بالكامل؟",
+    "answer": "The Jazz Singer",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-205",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم أول فيلم فاز بجائزة الأوسكار لأفضل فيلم؟",
+    "answer": "Wings",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-206",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم مخرج فيلم Citizen Kane؟",
+    "answer": "أورسون ويلز",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-207",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم المخرج الياباني صاحب فيلم Seven Samurai؟",
+    "answer": "أكيرا كوروساوا",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-208",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم مؤلف أوبرا كارمن؟",
+    "answer": "جورج بيزيه",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-209",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم العالم الذي اكتشف الإلكترون؟",
+    "answer": "جوزيف جون طومسون",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  },
+  {
+    "id": "bluff-party-exp-210",
+    "category": "party",
+    "difficulty": "hard",
+    "question": "شو اسم أول قمر صناعي أميركي؟",
+    "answer": "إكسبلورر 1",
+    "source": {
+      "kind": "editorial-offline",
+      "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
+    }
+  }
+]

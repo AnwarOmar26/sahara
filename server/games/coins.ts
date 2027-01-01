@@ -1,5 +1,6 @@
 import { Game, requireThat, shuffle, type Action } from "./base.ts";
 import { coinBank } from "../banks.ts";
+import { contentKey } from "../content.ts";
 
 export class Coins extends Game {
   id = "coins" as const;
@@ -12,7 +13,8 @@ export class Coins extends Game {
     const s = this.s;
     const available = coinBank.filter(
       (q) =>
-        (!this.c.settings.partyQuestions || q.easy) && !s.used.includes(q.id),
+        (!this.c.settings.partyQuestions || q.easy) &&
+        !s.used.includes(contentKey(q.question)),
     );
     if (!s.categories?.length)
       s.categories = shuffle([...new Set(available.map((q) => q.category))]);
@@ -21,7 +23,7 @@ export class Coins extends Game {
       "coins",
       available.filter((q) => q.category === category),
     );
-    s.used.push(s.card.id);
+    s.used.push(contentKey(s.card.question));
     Object.assign(s, {
       round: s.used.length,
       phase: "estimate",

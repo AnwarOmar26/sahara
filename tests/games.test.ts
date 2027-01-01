@@ -9,6 +9,7 @@ import {
   original,
   curated,
   baraBank,
+  baraOriginalBank,
   artistWords,
   prompts,
 } from "../server/banks.ts";
@@ -17,9 +18,9 @@ import { imported, coinBank, partyQuiz } from "../server/banks.ts";
 import { careers } from "../server/banks.ts";
 import { matchesPlayer } from "../server/games/career.ts";
 
-test("career bank has 500 distinct playable names with Arabic and Latin answers", () => {
-  assert.equal(new Set(careers.map((q) => q.name)).size, 500);
-  assert.equal(new Set(careers.map((q) => q.id)).size, 500);
+test("career bank has 800 distinct playable names with Arabic and Latin answers", () => {
+  assert.equal(new Set(careers.map((q) => q.name)).size, 800);
+  assert.equal(new Set(careers.map((q) => q.id)).size, 800);
   for (const card of careers) {
     assert.ok(matchesPlayer(card, card.ar) && matchesPlayer(card, card.name));
     assert.match(card.ar, /\p{Script=Arabic}/u);
@@ -329,10 +330,12 @@ test("all original files hash-match import manifest; complete banks retained", (
     );
   assert.equal(manifest.quizQuestions, 357);
   assert.equal(
-    baraBank.reduce((n, t) => n + t.items.length, 0),
+    baraOriginalBank.reduce((n, t) => n + t.items.length, 0),
     671,
   );
-  assert.equal(baraBank.length, 10);
+  assert.equal(baraOriginalBank.length, 10);
+  assert.ok(baraBank.length > 10);
+  assert.ok(baraBank.reduce((n, t) => n + t.items.length, 0) > 671);
   assert.equal(original.STAGES.length, 4);
   assert.ok(original.A.football.length > 100);
 });
@@ -382,11 +385,7 @@ test("party and full modes support 40 questions without repeats", () => {
         if (partyQuestions) {
           if (game === "coins") assert.equal(card.easy, true);
           else if (game === "bluff") assert.equal(card.category, "party");
-          else
-            assert.ok(
-              partyQuiz.some((q) => q.id === card.id) &&
-                card.category !== "science",
-            );
+          else assert.ok(partyQuiz.some((q) => q.id === card.id));
         }
         questions.add(card.question);
         g.timeout();
@@ -774,8 +773,8 @@ test("Thirty undo restores score and question before official completion", () =>
 
 test("drawing games use independent, unique Arabic banks", () => {
   for (const [bank, min] of [
-    [artistWords, 160],
-    [prompts, 120],
+    [artistWords, 400],
+    [prompts, 400],
   ] as const) {
     assert.ok(bank.length >= min);
     assert.equal(new Set(bank).size, bank.length);

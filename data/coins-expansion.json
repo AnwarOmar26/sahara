@@ -1,0 +1,2346 @@
+[
+  {
+    "id": "coin-exp-1",
+    "question": "كم عدد أهرامات الجيزة الرئيسية؟",
+    "answer": 3,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-2",
+    "question": "كم عدد عجائب الدنيا السبع القديمة؟",
+    "answer": 7,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-3",
+    "question": "كم عدد الصلوات المفروضة باليوم؟",
+    "answer": 5,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-4",
+    "question": "كم عدد سور القرآن الكريم؟",
+    "answer": 114,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-5",
+    "question": "كم عدد أجزاء القرآن الكريم؟",
+    "answer": 30,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-6",
+    "question": "كم عدد الأنبياء المذكورين بالقرآن؟",
+    "answer": 25,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-7",
+    "question": "كم عدد الأشهر الحرم؟",
+    "answer": 4,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-8",
+    "question": "كم عدد الدول المستقلة في أفريقيا؟",
+    "answer": 54,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-9",
+    "question": "كم عدد الدول المستقلة في أميركا الجنوبية؟",
+    "answer": 12,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-10",
+    "question": "كم عدد الولايات الأميركية؟",
+    "answer": 50,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-11",
+    "question": "كم عدد أيام شهر كانون الأول؟",
+    "answer": 31,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-12",
+    "question": "كم يبلغ ارتفاع قمة إيفرست بالأمتار تقريباً؟",
+    "answer": 8849,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-13",
+    "question": "كم يبلغ طول نهر النيل بالكيلومتر تقريباً؟",
+    "answer": 6650,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-14",
+    "question": "كم يوماً يدوم عيد الأضحى؟",
+    "answer": 4,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-15",
+    "question": "كم يوم بالسنة العادية؟",
+    "answer": 365,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-16",
+    "question": "كم ساعة باليوم؟",
+    "answer": 24,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-17",
+    "question": "كم دقيقة بالساعة؟",
+    "answer": 60,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-18",
+    "question": "كم ثانية بالدقيقة؟",
+    "answer": 60,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-19",
+    "question": "كم قارة بالعالم؟",
+    "answer": 7,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-20",
+    "question": "كم لون بقوس قزح؟",
+    "answer": 7,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-21",
+    "question": "كم يوم بالأسبوع؟",
+    "answer": 7,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-22",
+    "question": "كم شهر بالسنة؟",
+    "answer": 12,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-23",
+    "question": "كم فصل بالسنة؟",
+    "answer": 4,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-24",
+    "question": "كم جهة رئيسية بالبوصلة؟",
+    "answer": 4,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-25",
+    "question": "كم ضلع بالمربع؟",
+    "answer": 4,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-26",
+    "question": "كم ضلع بالمثلث؟",
+    "answer": 3,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-27",
+    "question": "كم يوم بشهر نيسان؟",
+    "answer": 30,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-28",
+    "question": "كم يوم بشهر شباط بالسنة العادية؟",
+    "answer": 28,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-29",
+    "question": "كم عدد المحافظات اللبنانية؟",
+    "answer": 8,
+    "category": "لبنان والعالم",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-30",
+    "question": "كم عدد الدول الأعضاء في الناتو حتى 2024؟",
+    "answer": 32,
+    "category": "لبنان والعالم",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-31",
+    "question": "كم عدد كواكب المجموعة الشمسية؟",
+    "answer": 8,
+    "category": "لبنان والعالم",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-32",
+    "question": "كم عدد المناطق الزمنية في روسيا؟",
+    "answer": 11,
+    "category": "لبنان والعالم",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-33",
+    "question": "كم عدد الولايات في أستراليا؟",
+    "answer": 6,
+    "category": "لبنان والعالم",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-34",
+    "question": "كم عدد المقاطعات في كندا؟",
+    "answer": 10,
+    "category": "لبنان والعالم",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-35",
+    "question": "كم عدد الكانتونات في سويسرا؟",
+    "answer": 26,
+    "category": "لبنان والعالم",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-36",
+    "question": "كم يبلغ ارتفاع برج خليفة بالأمتار؟",
+    "answer": 828,
+    "category": "لبنان والعالم",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-37",
+    "question": "كم عدد طوابق برج خليفة؟",
+    "answer": 163,
+    "category": "لبنان والعالم",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-38",
+    "question": "كم عدد مواقع التراث العالمي في لبنان؟",
+    "answer": 6,
+    "category": "لبنان والعالم",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-39",
+    "question": "كم عدد أعضاء الأمم المتحدة؟",
+    "answer": 193,
+    "category": "لبنان والعالم",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-40",
+    "question": "كم عدد الدول الأعضاء بجامعة الدول العربية؟",
+    "answer": 22,
+    "category": "لبنان والعالم",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-41",
+    "question": "بأي سنة تأسست منظمة الأمم المتحدة؟",
+    "answer": 1945,
+    "category": "لبنان والعالم",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-42",
+    "question": "بأي سنة تأسست جامعة الدول العربية؟",
+    "answer": 1945,
+    "category": "لبنان والعالم",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-43",
+    "question": "بأي سنة اعتمد الإعلان العالمي لحقوق الإنسان؟",
+    "answer": 1948,
+    "category": "لبنان والعالم",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-44",
+    "question": "بأي سنة استقلّت الجزائر؟",
+    "answer": 1962,
+    "category": "لبنان والعالم",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-45",
+    "question": "بأي سنة استقلّت تونس؟",
+    "answer": 1956,
+    "category": "لبنان والعالم",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-46",
+    "question": "بأي سنة استقلّ المغرب؟",
+    "answer": 1956,
+    "category": "لبنان والعالم",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-47",
+    "question": "بأي سنة تأسست دولة الإمارات العربية المتحدة؟",
+    "answer": 1971,
+    "category": "لبنان والعالم",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-48",
+    "question": "بأي سنة اتحدت ألمانيا الشرقية والغربية؟",
+    "answer": 1990,
+    "category": "لبنان والعالم",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-49",
+    "question": "بأي سنة انهار الاتحاد السوفيتي؟",
+    "answer": 1991,
+    "category": "لبنان والعالم",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-50",
+    "question": "بأي سنة تأسست منظمة الصحة العالمية؟",
+    "answer": 1948,
+    "category": "لبنان والعالم",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-51",
+    "question": "كم لاعباً بفريق كرة السلة داخل الملعب؟",
+    "answer": 5,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-52",
+    "question": "كم لاعباً بفريق الكرة الطائرة داخل الملعب؟",
+    "answer": 6,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-53",
+    "question": "كم لاعباً بفريق كرة اليد داخل الملعب؟",
+    "answer": 7,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-54",
+    "question": "كم دقيقة بالربع الواحد بمباراة NBA؟",
+    "answer": 12,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-55",
+    "question": "كم شوط بمباراة كرة القدم العادية؟",
+    "answer": 2,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-56",
+    "question": "كم بطولة كأس عالم ربحت ألمانيا للرجال؟",
+    "answer": 4,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-57",
+    "question": "كم بطولة كأس عالم ربحت إيطاليا للرجال؟",
+    "answer": 4,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-58",
+    "question": "كم بطولة كأس عالم ربحت الأرجنتين للرجال؟",
+    "answer": 3,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-59",
+    "question": "كم بطولة كأس عالم ربحت فرنسا للرجال؟",
+    "answer": 2,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-60",
+    "question": "كم بطولة كأس عالم ربحت أوروغواي للرجال؟",
+    "answer": 2,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-61",
+    "question": "كم بطولة كأس عالم ربحت إنجلترا للرجال؟",
+    "answer": 1,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-62",
+    "question": "كم بطولة كأس عالم ربحت إسبانيا للرجال؟",
+    "answer": 1,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-63",
+    "question": "كم لاعباً بفريق الرغبي بالاتحاد داخل الملعب؟",
+    "answer": 15,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-64",
+    "question": "كم حفرة بالجولة الكاملة بملعب غولف؟",
+    "answer": 18,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-65",
+    "question": "كم متراً طول حوض السباحة الأولمبي؟",
+    "answer": 50,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-66",
+    "question": "كل كم سنة تقام الألعاب الأولمبية الصيفية؟",
+    "answer": 4,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-67",
+    "question": "كل كم سنة تقام كأس العالم لكرة القدم؟",
+    "answer": 4,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-68",
+    "question": "كم لاعباً بفريق البيسبول داخل الملعب؟",
+    "answer": 9,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-69",
+    "question": "كم متراً ارتفاع سلة كرة السلة القياسية عن الأرض؟",
+    "answer": 3.05,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-70",
+    "question": "كم عدد الأشواط بمباراة البيسبول العادية؟",
+    "answer": 9,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-71",
+    "question": "كم لاعباً بالملعب لكل فريق بمباراة كرة القدم؟",
+    "answer": 11,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-72",
+    "question": "كم ركلة ترجيح سجّلت الأرجنتين بنهائي مونديال 2022؟",
+    "answer": 4,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-73",
+    "question": "من أي مسافة بالأمتار تُحتسب رمية الثلاث نقاط بالباسكت؟",
+    "answer": 6.75,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-74",
+    "question": "كم لاعبة بفريق كرة الطائرة النسائية داخل الملعب؟",
+    "answer": 6,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-75",
+    "question": "كم فرداً بفريق التتابع 4×100 متر؟",
+    "answer": 4,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-76",
+    "question": "كم لاعباً بفريق هوكي الجليد داخل الملعب؟",
+    "answer": 6,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-77",
+    "question": "كم بطولة كأس عالم ربحت البرازيل للرجال؟",
+    "answer": 5,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-78",
+    "question": "كم دقيقة بشوط كرة السلة الجامعية NCAA؟",
+    "answer": 20,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-79",
+    "question": "كم سنتيمتراً طول ملعب تنس؟",
+    "answer": 23.77,
+    "category": "الرياضة",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-80",
+    "question": "بأي سنة فازت الأرجنتين بكأس العالم لأول مرة؟",
+    "answer": 1978,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-81",
+    "question": "بأي سنة فازت فرنسا بكأس العالم لأول مرة؟",
+    "answer": 1998,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-82",
+    "question": "بأي سنة فازت إسبانيا بكأس العالم؟",
+    "answer": 2010,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-83",
+    "question": "بأي سنة فازت البرازيل بكأس العالم لأول مرة؟",
+    "answer": 1958,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-84",
+    "question": "كم منتخباً شارك بمونديال قطر 2022؟",
+    "answer": 32,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-85",
+    "question": "كم منتخباً سيشارك بكأس العالم 2026؟",
+    "answer": 48,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-86",
+    "question": "كم دقيقة مجموع الوقت الإضافي بمباراة كرة القدم؟",
+    "answer": 30,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-87",
+    "question": "كم مباراة تلعب فرق دوري من 10 فرق ذهاباً وإياباً؟",
+    "answer": 90,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-88",
+    "question": "كم نقطة للفوز بالشوط الأول بالكرة الطائرة؟",
+    "answer": 25,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-89",
+    "question": "كم مجموعة يحتاج لاعب التنس للفوز ببطولة كبرى للرجال؟",
+    "answer": 3,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-90",
+    "question": "كم متراً طول ماراثون 1908 الأولمبي؟",
+    "answer": 42.195,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-91",
+    "question": "كم لاعباً بفريق كرة الماء داخل الحوض؟",
+    "answer": 7,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-92",
+    "question": "كم لاعباً بفريق الهوكي الميداني داخل الملعب؟",
+    "answer": 11,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-93",
+    "question": "كم نقطة للفوز بالشوط الخامس بالكرة الطائرة؟",
+    "answer": 15,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-94",
+    "question": "كم عدد لاعبي فريق الكريكيت داخل الملعب؟",
+    "answer": 11,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-95",
+    "question": "بأي سنة أُقيم أول كأس عالم للرجال؟",
+    "answer": 1930,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-96",
+    "question": "بأي سنة أُقيمت أول بطولة أوروبية للرجال؟",
+    "answer": 1960,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-97",
+    "question": "بأي سنة تأسس الاتحاد الدولي لكرة القدم FIFA؟",
+    "answer": 1904,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-98",
+    "question": "كم منتخباً شارك بأول كأس عالم سنة 1930؟",
+    "answer": 13,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-99",
+    "question": "بأي سنة فاز ليفربول بدوري أبطال أوروبا للمرة السادسة؟",
+    "answer": 2019,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-100",
+    "question": "بأي سنة فاز ريال مدريد بدوري أبطال أوروبا للمرة العاشرة؟",
+    "answer": 2014,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-101",
+    "question": "كم متراً طول مضمار ألعاب القوى القياسي؟",
+    "answer": 400,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-102",
+    "question": "كم كيلوغراماً وزن كرة السلة الرسمية للرجال تقريباً؟",
+    "answer": 0.62,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-103",
+    "question": "كم متراً طول ملعب كرة القدم الموصى به من الفيفا؟",
+    "answer": 105,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-104",
+    "question": "كم لاعباً يستطيع الفريق تبديلهم بمباراة رسمية حديثة؟",
+    "answer": 5,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-105",
+    "question": "كم دقيقة تستمر فترتان بالهوكي على الجليد؟",
+    "answer": 60,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-106",
+    "question": "كم متراً ارتفاع الشبكة بمنتصف ملعب التنس؟",
+    "answer": 0.914,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-107",
+    "question": "كم دقيقة طول الوقت الإضافي الواحد بمباراة NBA؟",
+    "answer": 5,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-108",
+    "question": "كم رمية حرة مجانية عند ارتكاب خطأ داخل قوس الثلاثة؟",
+    "answer": 2,
+    "category": "الرياضة",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-109",
+    "question": "بأي سنة تأسس نادي ريال مدريد؟",
+    "answer": 1902,
+    "category": "الرياضة",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-110",
+    "question": "بأي سنة تأسس نادي برشلونة؟",
+    "answer": 1899,
+    "category": "الرياضة",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-111",
+    "question": "بأي سنة تأسس نادي ليفربول؟",
+    "answer": 1892,
+    "category": "الرياضة",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-112",
+    "question": "بأي سنة تأسس نادي مانشستر يونايتد باسمه الحالي؟",
+    "answer": 1902,
+    "category": "الرياضة",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-113",
+    "question": "كم سنة مرّت بين لقب الأرجنتين 1986 ولقب 2022؟",
+    "answer": 36,
+    "category": "الرياضة",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-114",
+    "question": "بأي سنة فازت ألمانيا بكأس العالم للمرة الرابعة؟",
+    "answer": 2014,
+    "category": "الرياضة",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-115",
+    "question": "بأي سنة فازت إيطاليا بكأس العالم للمرة الرابعة؟",
+    "answer": 2006,
+    "category": "الرياضة",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-116",
+    "question": "كم حرفاً بكلمة سينما؟",
+    "answer": 5,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-117",
+    "question": "كم دورة لجوائز الأوسكار أقيمت حتى 2024؟",
+    "answer": 96,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-118",
+    "question": "كم أوسكاراً ربح فيلم Titanic؟",
+    "answer": 11,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-119",
+    "question": "كم أوسكاراً ربح فيلم Ben-Hur؟",
+    "answer": 11,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-120",
+    "question": "كم أوسكاراً ربح فيلم Return of the King؟",
+    "answer": 11,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-121",
+    "question": "كم جزءاً بثلاثية The Lord of the Rings؟",
+    "answer": 3,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-122",
+    "question": "كم جزءاً بسلسلة The Godfather؟",
+    "answer": 3,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-123",
+    "question": "كم جزءاً بسلسلة Shrek الأساسية؟",
+    "answer": 4,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-124",
+    "question": "كم موسماً لمسلسل Stranger Things حتى 2025؟",
+    "answer": 5,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-125",
+    "question": "كم موسماً لمسلسل Breaking Bad؟",
+    "answer": 5,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-126",
+    "question": "كم موسماً لمسلسل The Office الأمريكي؟",
+    "answer": 9,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-127",
+    "question": "كم موسماً لمسلسل How I Met Your Mother؟",
+    "answer": 9,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-128",
+    "question": "كم موسماً لمسلسل Seinfeld؟",
+    "answer": 9,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-129",
+    "question": "كم مرة فاز ليوناردو دي كابريو بأوسكار أفضل ممثل؟",
+    "answer": 1,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-130",
+    "question": "كم مرة فاز توم هانكس بأوسكار أفضل ممثل؟",
+    "answer": 2,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-131",
+    "question": "كم مرة فاز دينزل واشنطن بأوسكار؟",
+    "answer": 2,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-132",
+    "question": "كم مرة فاز ستيفن سبيلبرغ بأوسكار أفضل مخرج؟",
+    "answer": 2,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-133",
+    "question": "كم مرة فازت ميريل ستريب بأوسكار تمثيل؟",
+    "answer": 3,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-134",
+    "question": "كم مرة فاز جاك نيكلسون بأوسكار أفضل ممثل رئيسي؟",
+    "answer": 2,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-135",
+    "question": "كم مرة فاز مارلون براندو بأوسكار أفضل ممثل؟",
+    "answer": 2,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-136",
+    "question": "كم حرفاً بأبجدية الموسيقى؟",
+    "answer": 7,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-137",
+    "question": "كم وتراً بآلة الكمان؟",
+    "answer": 4,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-138",
+    "question": "كم وتراً بآلة التشيلو؟",
+    "answer": 4,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-139",
+    "question": "كم نغمة بالسلم الموسيقي الطبيعي؟",
+    "answer": 7,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-140",
+    "question": "كم إطاراً بالثانية بفيلم السينما التقليدي؟",
+    "answer": 24,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-141",
+    "question": "كم جزءاً بسلسلة Pirates of the Caribbean الرئيسية؟",
+    "answer": 5,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-142",
+    "question": "كم جزءاً بسلسلة John Wick حتى 2023؟",
+    "answer": 4,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-143",
+    "question": "كم جزءاً بسلسلة The Matrix؟",
+    "answer": 4,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-144",
+    "question": "كم جزءاً بسلسلة Rambo؟",
+    "answer": 5,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-145",
+    "question": "بأي سنة صدر أول فيلم رسوم متحركة طويل من ديزني Snow White؟",
+    "answer": 1937,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-146",
+    "question": "بأي سنة تأسست شركة ديزني؟",
+    "answer": 1923,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-147",
+    "question": "بأي سنة أقيم أول عرض سينمائي مدفوع للأخوين لوميير؟",
+    "answer": 1895,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-148",
+    "question": "بأي سنة صدر أول فيلم صوتي The Jazz Singer؟",
+    "answer": 1927,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-149",
+    "question": "بأي سنة صدر فيلم The Godfather؟",
+    "answer": 1972,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-150",
+    "question": "بأي سنة صدر فيلم Pulp Fiction؟",
+    "answer": 1994,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-151",
+    "question": "بأي سنة صدر فيلم Inception؟",
+    "answer": 2010,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-152",
+    "question": "بأي سنة صدر فيلم Avatar الأول؟",
+    "answer": 2009,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-153",
+    "question": "بأي سنة صدر فيلم Jurassic Park؟",
+    "answer": 1993,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-154",
+    "question": "بأي سنة صدر فيلم The Lion King؟",
+    "answer": 1994,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-155",
+    "question": "بأي سنة صدر فيلم Spirited Away؟",
+    "answer": 2001,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-156",
+    "question": "بأي سنة بدأ عرض مسلسل Breaking Bad؟",
+    "answer": 2008,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-157",
+    "question": "بأي سنة بدأ عرض مسلسل Friends؟",
+    "answer": 1994,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-158",
+    "question": "بأي سنة بدأ عرض مسلسل Game of Thrones؟",
+    "answer": 2011,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-159",
+    "question": "بأي سنة بدأ عرض مسلسل Squid Game؟",
+    "answer": 2021,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-160",
+    "question": "بأي سنة صدر ألبوم Thriller لمايكل جاكسون؟",
+    "answer": 1982,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-161",
+    "question": "بأي سنة توفي مايكل جاكسون؟",
+    "answer": 2009,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-162",
+    "question": "بأي سنة توفيت أم كلثوم؟",
+    "answer": 1975,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-163",
+    "question": "بأي سنة انطلقت قناة MTV؟",
+    "answer": 1981,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-164",
+    "question": "بأي سنة تأسست فرقة Beatles؟",
+    "answer": 1960,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-165",
+    "question": "كم عدد أعضاء فرقة Beatles؟",
+    "answer": 4,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-166",
+    "question": "كم عدد أعضاء فرقة ABBA؟",
+    "answer": 4,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-167",
+    "question": "بأي سنة توفي محمد عبد الوهاب؟",
+    "answer": 1991,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-168",
+    "question": "بأي سنة توفي عبد الحليم حافظ؟",
+    "answer": 1977,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-169",
+    "question": "بأي سنة تأسست قناة الجزيرة؟",
+    "answer": 1996,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-170",
+    "question": "بأي سنة تأسست شركة نتفليكس؟",
+    "answer": 1997,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-171",
+    "question": "بأي سنة تأسس موقع يوتيوب؟",
+    "answer": 2005,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-172",
+    "question": "بأي سنة عُرضت أول حلقة من Doctor Who؟",
+    "answer": 1963,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-173",
+    "question": "كم دورة لجوائز الأوسكار أقيمت حتى 2025؟",
+    "answer": 97,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-174",
+    "question": "بأي سنة تأسست أكاديمية فنون وعلوم الصور المتحركة؟",
+    "answer": 1927,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-175",
+    "question": "بأي سنة أقيمت أول جوائز أوسكار؟",
+    "answer": 1929,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-176",
+    "question": "بأي سنة تأسست فرقة Queen؟",
+    "answer": 1970,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-177",
+    "question": "بأي سنة صدر ألبوم Abbey Road؟",
+    "answer": 1969,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-178",
+    "question": "بأي سنة صدر فيلم The Dark Knight؟",
+    "answer": 2008,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-179",
+    "question": "بأي سنة صدر فيلم Interstellar؟",
+    "answer": 2014,
+    "category": "مسلسلات وسينما وموسيقى",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-180",
+    "question": "كم بطاقة حمراء بشدّة لعب من 52 ورقة؟",
+    "answer": 26,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-181",
+    "question": "كم بطاقة سوداء بشدّة لعب من 52 ورقة؟",
+    "answer": 26,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-182",
+    "question": "كم بطاقة صورة بكل لون بشدّة 52 ورقة؟",
+    "answer": 3,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-183",
+    "question": "كم ملكة Queen بشدّة 52 ورقة؟",
+    "answer": 4,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-184",
+    "question": "كم آس Ace بشدّة 52 ورقة؟",
+    "answer": 4,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-185",
+    "question": "كم ورقة رقمية من 2 إلى 10 بكل لون؟",
+    "answer": 9,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-186",
+    "question": "كم جوكر عادةً بشدّة لعب عادية؟",
+    "answer": 2,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-187",
+    "question": "كم حجر نرد منستخدم بطاولة الزهر؟",
+    "answer": 2,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-188",
+    "question": "كم نقطة بالطاولة الزهر؟",
+    "answer": 24,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-189",
+    "question": "كم بيدقاً لكل لاعب بشطرنج؟",
+    "answer": 8,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-190",
+    "question": "كم قلعة لكل لاعب بشطرنج؟",
+    "answer": 2,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-191",
+    "question": "كم فيلاً لكل لاعب بشطرنج؟",
+    "answer": 2,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-192",
+    "question": "كم حصاناً لكل لاعب بشطرنج؟",
+    "answer": 2,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-193",
+    "question": "كم وزيراً لكل لاعب بشطرنج؟",
+    "answer": 1,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-194",
+    "question": "كم ملكاً لكل لاعب بشطرنج؟",
+    "answer": 1,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-195",
+    "question": "كم جيباً بطاولة البلياردو؟",
+    "answer": 6,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-196",
+    "question": "كم كرة مخططة بمثلث البلياردو 8-ball بلا البيضا؟",
+    "answer": 7,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-197",
+    "question": "كم كرة سادة بمثلث البلياردو 8-ball بلا البيضا؟",
+    "answer": 7,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-198",
+    "question": "كم قطاعاً مرقّماً بلوح الدارتس؟",
+    "answer": 20,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-199",
+    "question": "كم أعلى نقطة ممكنة برمية دارت واحدة؟",
+    "answer": 60,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-200",
+    "question": "كم قنينة بولينغ بالصف القياسي؟",
+    "answer": 10,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-201",
+    "question": "كم نقطة للفوز بالشوط الواحد بكرة الطاولة؟",
+    "answer": 11,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-202",
+    "question": "كم قطعة خشبية ببرج جينغا بالبداية؟",
+    "answer": 54,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-203",
+    "question": "كم رقماً على عجلة الروليت الأوروبية؟",
+    "answer": 37,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-204",
+    "question": "كم لوناً بالشدّة الواحدة؟",
+    "answer": 4,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-205",
+    "question": "كم رتبة مختلفة بشدّة 52 ورقة؟",
+    "answer": 13,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-206",
+    "question": "كم لاعياً بكرة الطاولة الفردية؟",
+    "answer": 1,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-207",
+    "question": "كم اختياراً بلعبة حجر ورقة مقص؟",
+    "answer": 3,
+    "category": "ألعاب وسهرات",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-208",
+    "question": "بأي سنة أُصدرت لعبة Pac-Man الأصلية؟",
+    "answer": 1980,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-209",
+    "question": "بأي سنة أُصدرت لعبة Tetris الأصلية؟",
+    "answer": 1984,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-210",
+    "question": "بأي سنة أُصدرت لعبة Super Mario Bros؟",
+    "answer": 1985,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-211",
+    "question": "بأي سنة أُصدرت لعبة Minecraft رسمياً؟",
+    "answer": 2011,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-212",
+    "question": "بأي سنة تأسست شركة Sony؟",
+    "answer": 1946,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-213",
+    "question": "بأي سنة أُصدر جهاز PlayStation الأول؟",
+    "answer": 1994,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-214",
+    "question": "بأي سنة أُصدر جهاز PlayStation 2؟",
+    "answer": 2000,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-215",
+    "question": "بأي سنة أُطلق جهاز Xbox؟",
+    "answer": 2001,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-216",
+    "question": "بأي سنة أُطلق جهاز Xbox 360؟",
+    "answer": 2005,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-217",
+    "question": "بأي سنة أُطلق جهاز Nintendo Switch؟",
+    "answer": 2017,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-218",
+    "question": "بأي سنة أُصدرت لعبة GTA V؟",
+    "answer": 2013,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-219",
+    "question": "بأي سنة أُصدرت أول لعبة The Legend of Zelda؟",
+    "answer": 1986,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-220",
+    "question": "بأي سنة أُصدرت أول لعبة Sonic the Hedgehog؟",
+    "answer": 1991,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-221",
+    "question": "بأي سنة أُصدرت لعبة Fortnite؟",
+    "answer": 2017,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-222",
+    "question": "بأي سنة أُصدرت لعبة Among Us؟",
+    "answer": 2018,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-223",
+    "question": "بأي سنة تأسست شركة Nintendo؟",
+    "answer": 1889,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-224",
+    "question": "بأي سنة أُصدرت لعبة Pong؟",
+    "answer": 1972,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-225",
+    "question": "بأي سنة تأسست شركة Riot Games؟",
+    "answer": 2006,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-226",
+    "question": "بأي سنة أُصدرت لعبة Clash Royale؟",
+    "answer": 2016,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-227",
+    "question": "بأي سنة أُصدرت لعبة PUBG؟",
+    "answer": 2017,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-228",
+    "question": "بأي سنة أُصدرت لعبة Candy Crush Saga؟",
+    "answer": 2012,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-229",
+    "question": "بأي سنة تأسست شركة Blizzard Entertainment؟",
+    "answer": 1991,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-230",
+    "question": "بأي سنة أُصدرت أول لعبة Final Fantasy؟",
+    "answer": 1987,
+    "category": "ألعاب وسهرات",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-231",
+    "question": "بأي سنة أُطلق جهاز Game Boy؟",
+    "answer": 1989,
+    "category": "ألعاب وسهرات",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-232",
+    "question": "بأي سنة أُصدر جهاز Famicom باليابان؟",
+    "answer": 1983,
+    "category": "ألعاب وسهرات",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-233",
+    "question": "بأي سنة أُصدرت لعبة Doom الأصلية؟",
+    "answer": 1993,
+    "category": "ألعاب وسهرات",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-234",
+    "question": "بأي سنة أُصدرت لعبة Half-Life؟",
+    "answer": 1998,
+    "category": "ألعاب وسهرات",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-235",
+    "question": "بأي سنة أُصدرت لعبة World of Warcraft؟",
+    "answer": 2004,
+    "category": "ألعاب وسهرات",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-236",
+    "question": "بأي سنة تأسست شركة Valve؟",
+    "answer": 1996,
+    "category": "ألعاب وسهرات",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-237",
+    "question": "بأي سنة أُصدرت لعبة The Sims الأولى؟",
+    "answer": 2000,
+    "category": "ألعاب وسهرات",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-238",
+    "question": "كم كوباً بنصف ليتر؟",
+    "answer": 2,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-239",
+    "question": "كم ملعقة صغيرة بملعقة كبيرة؟",
+    "answer": 3,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-240",
+    "question": "كم غراماً بالكيلو الواحد؟",
+    "answer": 1000,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-241",
+    "question": "كم غراماً بنصف كيلو؟",
+    "answer": 500,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-242",
+    "question": "كم ملليلتراً بالليتر الواحد؟",
+    "answer": 1000,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-243",
+    "question": "كم سنتيمتراً بالمتر الواحد؟",
+    "answer": 100,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-244",
+    "question": "كم متراً بالكيلومتر الواحد؟",
+    "answer": 1000,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-245",
+    "question": "كم دقيقة بربع ساعة؟",
+    "answer": 15,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-246",
+    "question": "كم دقيقة بنصف ساعة؟",
+    "answer": 30,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-247",
+    "question": "كم ثانية بربع دقيقة؟",
+    "answer": 15,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-248",
+    "question": "كم يوماً بشهر أيلول؟",
+    "answer": 30,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-249",
+    "question": "كم يوماً بشهر تموز؟",
+    "answer": 31,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-250",
+    "question": "كم يوماً بشهر كانون الأول؟",
+    "answer": 31,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-251",
+    "question": "كم أصابع باليد الواحدة؟",
+    "answer": 5,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-252",
+    "question": "كم أصابع بالإيدين؟",
+    "answer": 10,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-253",
+    "question": "كم أصابع بالقدمين؟",
+    "answer": 10,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-254",
+    "question": "كم عيناً بالإنسان؟",
+    "answer": 2,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-255",
+    "question": "كم أذنين بالإنسان؟",
+    "answer": 2,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-256",
+    "question": "كم سنّاً لبنية عند الطفل؟",
+    "answer": 20,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-257",
+    "question": "كم كوباً بليتر إذا كان الكوب 250 مل؟",
+    "answer": 4,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-258",
+    "question": "كم ربعاً برغيف الخبز؟",
+    "answer": 4,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-259",
+    "question": "كم نصفاً بحبّة التفاح؟",
+    "answer": 2,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-260",
+    "question": "كم شقفة بثلث بيتزا من 12 شقفة؟",
+    "answer": 4,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-261",
+    "question": "كم حصّة بربع كيكة مقسومة 8 حصص؟",
+    "answer": 2,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-262",
+    "question": "كم ساعة بنصف يوم؟",
+    "answer": 12,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-263",
+    "question": "كم شهراً بنصف سنة؟",
+    "answer": 6,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-264",
+    "question": "كم أسبوعاً بالسنة التقريبية؟",
+    "answer": 52,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-265",
+    "question": "كم يوماً بالسنة الكبيسة؟",
+    "answer": 366,
+    "category": "أكل وحياة يومية",
+    "difficulty": "easy",
+    "easy": true
+  },
+  {
+    "id": "coin-exp-266",
+    "question": "كم دقيقة بثلاثة أرباع الساعة؟",
+    "answer": 45,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-267",
+    "question": "كم ثانية بخمس دقائق؟",
+    "answer": 300,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-268",
+    "question": "كم ساعة بـ180 دقيقة؟",
+    "answer": 3,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-269",
+    "question": "كم أسبوعاً بـ21 يوماً؟",
+    "answer": 3,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-270",
+    "question": "كم ملليلتراً بثلاثة أرباع ليتر؟",
+    "answer": 750,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-271",
+    "question": "كم سنتيمتراً بـ2.5 متر؟",
+    "answer": 250,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-272",
+    "question": "كم متراً بـ4.2 كيلومتر؟",
+    "answer": 4200,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-273",
+    "question": "كم دقيقة من 10:15 لـ11:05؟",
+    "answer": 50,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-274",
+    "question": "كم ساعة من 8 الصبح لـ3 العصر؟",
+    "answer": 7,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-275",
+    "question": "كم يوماً من الاثنين للجمعة إذا حسبنا الطرفين؟",
+    "answer": 5,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-276",
+    "question": "كم ربع ساعة بثلاث ساعات؟",
+    "answer": 12,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-277",
+    "question": "كم غراماً بعلبتين وزن كل واحدة 175 غراماً؟",
+    "answer": 350,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-278",
+    "question": "كم لتراً بست قناني كل واحدة نصف ليتر؟",
+    "answer": 3,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-279",
+    "question": "كم شقفة بثلاث بيتزات كل واحدة 6 شقف؟",
+    "answer": 18,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-280",
+    "question": "كم كوباً لو شرب 5 أشخاص كوبين لكل واحد؟",
+    "answer": 10,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-281",
+    "question": "كم غراماً بثلاثة أرباع كيلو؟",
+    "answer": 750,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-282",
+    "question": "كم دقيقة من 7:30 لـ8:10؟",
+    "answer": 40,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-283",
+    "question": "كم ساعة بنصف يومين؟",
+    "answer": 24,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-284",
+    "question": "كم شهراً بثلاث سنوات؟",
+    "answer": 36,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-285",
+    "question": "كم غراماً بست بيضات إذا وزن البيضة 50 غراماً؟",
+    "answer": 300,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-286",
+    "question": "كم كوب دقيق لو ضاعفنا وصفة تحتاج كوبين؟",
+    "answer": 4,
+    "category": "أكل وحياة يومية",
+    "difficulty": "medium",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-287",
+    "question": "كم غراماً تقريباً بـ12 أونصة؟",
+    "answer": 340,
+    "category": "أكل وحياة يومية",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-288",
+    "question": "كم سنتيمتراً بـ6 أقدام؟",
+    "answer": 182.88,
+    "category": "أكل وحياة يومية",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-289",
+    "question": "كم متراً تقريباً بالميل الواحد؟",
+    "answer": 1609,
+    "category": "أكل وحياة يومية",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-290",
+    "question": "كم ملليلتراً تقريباً بنصف جالون أميركي؟",
+    "answer": 1892,
+    "category": "أكل وحياة يومية",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-291",
+    "question": "كم غراماً تقريباً بخمسة باوند؟",
+    "answer": 2268,
+    "category": "أكل وحياة يومية",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-292",
+    "question": "كم ثانية باليوم الكامل؟",
+    "answer": 86400,
+    "category": "أكل وحياة يومية",
+    "difficulty": "hard",
+    "easy": false
+  },
+  {
+    "id": "coin-exp-293",
+    "question": "كم دقيقة بالسنة العادية؟",
+    "answer": 525600,
+    "category": "أكل وحياة يومية",
+    "difficulty": "hard",
+    "easy": false
+  }
+]

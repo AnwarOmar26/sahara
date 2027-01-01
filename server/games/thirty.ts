@@ -1,5 +1,5 @@
 import { Game, requireThat, type Action } from "./base.ts";
-import { original } from "../banks.ts";
+import { original, thirtyExpansion } from "../banks.ts";
 export class Thirty extends Game {
   id = "thirty" as const;
   start() {
@@ -43,34 +43,64 @@ export class Thirty extends Game {
     const cat = String(this.c.settings.category),
       level = String(this.c.settings.difficulty);
     let pool: any[];
+    const extraCareers = (thirtyExpansion.careers?.[level] || []).map(
+      (item: any, i: number) => ({
+        id: `career-exp-${level}-${i}`,
+        text: "احزر اللاعب من مسيرته: " + item.clue,
+        answer: item.answer,
+      }),
+    );
+    const extraKnowledge = (
+      thirtyExpansion.knowledge?.[cat]?.[level] || []
+    ).map((item: any, i: number) => ({
+      id: `know-exp-${cat}-${level}-${i}`,
+      text: item.question,
+      answer: item.answer,
+    }));
     if (this.s.stage === 3 && cat === "football")
-      pool = original.FOOTBALL_CAREERS[level].map(
-        ([text, answer]: string[], i: number) => ({
-          id: `career-${level}-${i}`,
-          text: "احزر اللاعب من مسيرته: " + text,
-          answer,
-        }),
-      );
+      pool = [
+        ...original.FOOTBALL_CAREERS[level].map(
+          ([text, answer]: string[], i: number) => ({
+            id: `career-${level}-${i}`,
+            text: "احزر اللاعب من مسيرته: " + text,
+            answer,
+          }),
+        ),
+        ...extraCareers,
+      ];
     else if (this.s.stage === 1)
-      pool = original.AUCTION_LEVELS[level]
-        .filter((i: number) => cat === "football" || i < 6)
-        .map((i: number) => ({
-          id: `auction-${cat}-${level}-${i}`,
-          text: original.A[cat][i][0],
-          answer: original.A[cat][i][1],
-          openEnded: cat === "football" && !!original.A[cat][i][2],
-        }));
+      pool = [
+        ...original.AUCTION_LEVELS[level]
+          .filter((i: number) => cat === "football" || i < 6)
+          .map((i: number) => ({
+            id: `auction-${cat}-${level}-${i}`,
+            text: original.A[cat][i][0],
+            answer: original.A[cat][i][1],
+            openEnded: cat === "football" && !!original.A[cat][i][2],
+          })),
+        ...(thirtyExpansion.auction?.[cat]?.[level] || []).map(
+          (item: any, i: number) => ({
+            id: `auction-exp-${cat}-${level}-${i}`,
+            text: item.question,
+            answer: item.answers,
+            openEnded: cat === "football" && item.openEnded !== false,
+          }),
+        ),
+      ];
     else {
       const items = level === "hard" ? original.HARD[cat] : original.Q[cat];
       const indices =
         level === "hard"
           ? items.map((_: any, i: number) => i)
           : (level === "easy" ? original.EASY : original.MEDIUM)[cat];
-      pool = indices.map((i: number) => ({
-        id: `${cat}-${level}-${i}`,
-        text: items[i][0],
-        answer: items[i][1],
-      }));
+      pool = [
+        ...indices.map((i: number) => ({
+          id: `${cat}-${level}-${i}`,
+          text: items[i][0],
+          answer: items[i][1],
+        })),
+        ...extraKnowledge,
+      ];
     }
     const available = pool.filter((q) => !this.s.used.includes(q.id));
     requireThat(

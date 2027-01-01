@@ -7,6 +7,7 @@ import {
   type Action,
 } from "./base.ts";
 import { bluffBank, partyBluff } from "../banks.ts";
+import { contentKey } from "../content.ts";
 export class Bluff extends Game {
   id = "bluff" as const;
   start() {
@@ -22,9 +23,9 @@ export class Bluff extends Game {
       : [...bluffBank, ...partyBluff];
     this.s.q = this.c.pick(
       "bluff",
-      bank.filter((q: any) => !this.s.used.includes(q.id)),
+      bank.filter((q: any) => !this.s.used.includes(contentKey(q.question))),
     );
-    this.s.used.push(this.s.q.id);
+    this.s.used.push(contentKey(this.s.q.question));
     this.s.fakes = {};
     this.s.options = [];
     this.s.votes = {};
