@@ -3,9 +3,10 @@ import { Game, PlayerError, requireThat, shuffle, type Action } from "./base.ts"
 const ROLE_CONFIRM_MS = 30_000;
 const ACCUSATION_MS = 15_000;
 const MAX_ACCUSATIONS = 3;
+export const WINK_ACCUSATION_COOLDOWN_MS = 10_000;
 export const WINK_RECOVERY_GRACE_MS = 30_000;
 const DENIED = "هالحركة مش متاحة";
-const PAUSE_REASON = "لاعب فصل. منكمّل لما يرجع أو بعد مهلة قصيرة.";
+const PAUSE_REASON = "لاعب فصل. إذا ما رجع بعد المهلة، زرّ المتابعة بينهي الجولة بلا فائز.";
 
 export class Wink extends Game {
   id = "wink" as const;
@@ -31,6 +32,7 @@ export class Wink extends Game {
     this.s.step = 0;
     this.s.interaction = 0;
     this.s.accusationsStarted = 0;
+    this.s.accusationCooldownUntil = null;
     this.s.maxAccusations = MAX_ACCUSATIONS;
     this.s.accusationInitiators = [];
     this.s.accusationSeq = 0;
@@ -75,6 +77,32 @@ export class Wink extends Game {
     if (s.disconnectStartedAt === null || s.disconnectStartedAt === undefined)
       return true;
     return this.c.now() - Number(s.disconnectStartedAt) >= WINK_RECOVERY_GRACE_MS;
+  }
+
+  resumeTimers() {
+    if (this.s.phase === "reveal" || this.s.phase === "abandoned") return;
+    this.s.disconnectStartedAt = null;
+    if (this.alive().some((id: string) => !this.c.connected(id))) {
+      // The same outcome applies to every missing living player.
+      this.s.phase = "abandoned";
+      this.s.accusation = null;
+      this.s.deadline = this.c.now();
+      this.touch();
+    }
+  }
+
+  accusationMode() {
+    const s = this.s;
+    const mode = this.c.settings.winkAccusation;
+    if (
+      mode === "double" &&
+      s.phase !== "accuse" &&
+      Number(this.c.settings.winkTimer) === 0 &&
+      (s.accusationsStarted >= s.maxAccusations ||
+        this.alive().every((id: string) => s.accusationInitiators.includes(id)))
+    )
+      return "individual";
+    return mode;
   }
 
   beginPlay() {
@@ -190,6 +218,7 @@ export class Wink extends Game {
       };
     }
     this.s.accusation = null;
+    this.s.accusationCooldownUntil = this.c.now() + WINK_ACCUSATION_COOLDOWN_MS;
     this.s.phase = "play";
     this.restoreRoundTimer();
     this.touch();
@@ -300,6 +329,7 @@ export class Wink extends Game {
           "الاتهام صار فيه لاعبين",
         );
         accusation.accusers.push(id);
+        s.accusationsStarted++;
         return;
       }
       if (a.type === "accuseCancel") {
@@ -344,11 +374,14 @@ export class Wink extends Game {
     }
 
     requireThat(s.phase === "play", "اللعبة مش باللعب");
-    if (a.type === "accuseStart") {
+    if (a.type === "accuseStart" || a.type === "accuse") {
       this.participant(id);
+      requireThat(this.c.now() >= (s.accusationCooldownUntil ?? 0), "استنّى شوي قبل اتهام جديد");
+    }
+    if (a.type === "accuseStart") {
       requireThat(this.alive().includes(id), "اللاعب خارج اللعبة");
       requireThat(
-        String(this.c.settings.winkAccusation) === "double",
+        this.accusationMode() === "double",
         "بهالوضع الاتهام فردي",
       );
       requireThat(
@@ -368,7 +401,6 @@ export class Wink extends Game {
         ? Math.max(0, s.deadline - this.c.now())
         : null;
       s.accusationSeq++;
-      s.accusationsStarted++;
       s.accusationInitiators.push(id);
       s.accusation = {
         id: s.accusationSeq,
@@ -382,10 +414,9 @@ export class Wink extends Game {
       return;
     }
     if (a.type === "accuse") {
-      this.participant(id);
       requireThat(this.alive().includes(id), "اللاعب خارج اللعبة");
       requireThat(
-        String(this.c.settings.winkAccusation) === "individual",
+        this.accusationMode() === "individual",
         "بهالوضع الاتهام مزدوج",
       );
       requireThat(
@@ -407,6 +438,10 @@ export class Wink extends Game {
   }
 
   timeout() {
+    if (this.s.phase === "abandoned") {
+      this.finish([]);
+      return;
+    }
     if (this.s.phase === "roles") {
       this.beginPlay();
       return;
@@ -430,6 +465,10 @@ export class Wink extends Game {
       this.timeout();
       return true;
     }
+    if (this.s.accusationCooldownUntil != null && this.c.now() >= this.s.accusationCooldownUntil) {
+      this.s.accusationCooldownUntil = null;
+      return true;
+    }
     return false;
   }
 
@@ -439,7 +478,7 @@ export class Wink extends Game {
     const alive = this.alive();
     const participant = !!id && this.c.participants.includes(id);
     const role =
-      !reveal && participant && alive.includes(id) ? s.roles[id] : undefined;
+      !reveal && s.phase !== "abandoned" && participant && alive.includes(id) ? s.roles[id] : undefined;
     const accusation =
       s.phase === "accuse" && s.accusation
         ? {
@@ -468,16 +507,18 @@ export class Wink extends Game {
     const restrictionActive = Boolean(
       this.c.settings.winkAccuseAfterFirst && s.eliminated.length === 0,
     );
-    const mode = String(this.c.settings.winkAccusation);
+    const mode = this.accusationMode();
+    const accusationCoolingDown = this.c.now() < (s.accusationCooldownUntil ?? 0);
+    const individualEndgame = mode === "individual" && this.c.settings.winkAccusation === "double";
     const initiatorUsed = !!id && s.accusationInitiators.includes(id);
     const canStartAccusation =
       participant &&
       s.phase === "play" &&
       alive.includes(id) &&
       !restrictionActive &&
-      s.accusationsStarted < s.maxAccusations &&
-      !initiatorUsed &&
-      (mode !== "double" || alive.length >= 3);
+      !accusationCoolingDown &&
+      (mode === "individual" ||
+        (s.accusationsStarted < s.maxAccusations && !initiatorUsed && alive.length >= 3));
     return {
       phase: s.phase,
       scores: s.scores,
@@ -489,6 +530,8 @@ export class Wink extends Game {
       confirmed: !!id && s.confirmed.includes(id),
       role,
       mode,
+      individualEndgame,
+      accusationCoolingDown,
       timerMinutes: Number(this.c.settings.winkTimer) || 0,
       accuseAfterFirst: restricted,
       accusationsStarted: s.accusationsStarted,

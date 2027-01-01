@@ -1,5 +1,11 @@
 # Current handover
 
+## Wink endgame release correction
+
+- Reproduced the six-player untimed stall after three unjoined accusations, a living player disconnecting, the grace period, and host resume. Unjoined accusations leave the shared three-accusation budget intact and trigger a 10-second cooldown. Each player can still initiate only one double accusation. Untimed games fall back to individual accusations when the shared cap is reached or no living player can initiate another double accusation.
+- Disconnect behavior stays the same for both roles. If everyone living reconnects, play resumes as before. If anyone living remains absent when the host resumes after the 30-second grace, the round closes without exposing roles, picking a winner, or awarding points.
+- Focused Wink and Socket.IO regressions cover the stall, cooldown, both individual endgame paths, role parity, a legitimate win after reconnect, and exactly-once rewards. Release gate passed with 15 focused tests, 0 content errors or warnings, a successful build and 248 server tests, 10 browser scenarios, and a clean Git whitespace check. Production promotion requires a fresh live response with sessionActive explicitly false.
+
 ## Final targeted release corrections on dev (2027-01-01)
 
 - Scope: targeted corrections from the independent review of `662ef1b`; code/tests/UI/scripts commit **`4eabaed`** on `dev` followed by this docs commit. No redesign, new features, dependencies, external APIs, deployment, `main`/`production`/`v0.1.0` changes or `قرّبت!` work. The original 11 game engines/views were not edited; shared changes are limited to the Court timing defaults/settings, Lobby/catalog validation and the Wink/HotPotato/Wave/Court/Message/Laugh/Mission/open-window key fixes. All 11 original games still pass their existing tests and wire round-trip coverage.

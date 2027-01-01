@@ -28,7 +28,8 @@ export default function WinkView({ room, act, name }: Props) {
   const others = g.alive.filter((p: string) => p !== id);
   const restricted = Boolean(g.accuseAfterFirst && g.eliminated.length === 0);
   const noAttemptsLeft =
-    g.accusationsStarted >= g.maxAccusations || g.accusationUsedByYou;
+    g.mode === "double" &&
+    (g.accusationsStarted >= g.maxAccusations || g.accusationUsedByYou);
   const accuseDisabled =
     restricted ||
     noAttemptsLeft ||
@@ -51,7 +52,7 @@ export default function WinkView({ room, act, name }: Props) {
           {g.mode === "double" ? "اتهام مزدوج" : "اتهام فردي"}
         </span>
         <span className="pill">
-          اتهامات: {g.accusationsStarted} / {g.maxAccusations}
+          اتهامات مزدوجة: {g.accusationsStarted} / {g.maxAccusations}
         </span>
       </div>
 
@@ -148,6 +149,12 @@ export default function WinkView({ room, act, name }: Props) {
                 <p className="muted">
                   الاتهام بيفتح بعد أول انقتالة.{" "}
                 </p>
+              )}
+              {g.individualEndgame && (
+                <p className="muted">من هلّق الاتهام فردي. إذا غلطت، بتطلع من الجولة.</p>
+              )}
+              {g.accusationCoolingDown && (
+                <p className="muted">استنّوا شوي ليَفتح الاتهام من جديد.</p>
               )}
               {!restricted && noAttemptsLeft && (
                 <p className="muted">

@@ -7,7 +7,7 @@ import { createApp } from "../server/index.ts";
 import { defaultSettings } from "../shared/catalog.ts";
 import { ViewReceiver } from "../shared/sync.ts";
 import { messageKeywordKey } from "../server/games/message.ts";
-import { WINK_RECOVERY_GRACE_MS } from "../server/games/wink.ts";
+import { WINK_ACCUSATION_COOLDOWN_MS, WINK_RECOVERY_GRACE_MS } from "../server/games/wink.ts";
 
 async function until(condition: () => boolean, label = "state") {
   for (let i = 0; i < 600; i++) {
@@ -701,7 +701,9 @@ test("real multi-client Wink peers observe equal role behavior, accusations and 
       };
     };
     const killerAttempt = await startSummary(killer);
+    ctx.advanceClock(WINK_ACCUSATION_COOLDOWN_MS);
     const innocentAttempt = await startSummary(innocent);
+    ctx.advanceClock(WINK_ACCUSATION_COOLDOWN_MS);
     assert.equal(killerAttempt.remainingMs > 14_000, true);
     assert.equal(killerAttempt.phase, innocentAttempt.phase);
     assert.equal(killerAttempt.accusers, innocentAttempt.accusers);
@@ -709,8 +711,8 @@ test("real multi-client Wink peers observe equal role behavior, accusations and 
     assert.equal(innocentAttempt.canJoinOther, true);
     assert.equal(killerAttempt.aborted, true);
     assert.equal(innocentAttempt.aborted, true);
-    assert.equal(killerAttempt.accusationsStarted, 1);
-    assert.equal(innocentAttempt.accusationsStarted, 2);
+    assert.equal(killerAttempt.accusationsStarted, 0);
+    assert.equal(innocentAttempt.accusationsStarted, 0);
     // Repeating an already-used initiation is rejected identically for both.
     const repeatKiller = await killer.send({ type: "accuseStart" });
     const repeatInnocent = await innocent.send({ type: "accuseStart" });
@@ -874,20 +876,19 @@ test("real multi-client Wink peers observe equal role behavior, accusations and 
       assert.equal(allowedResume.ok, true, allowedResume.error);
       await ctx2.waitAll(
         everyone.filter((p) => p.id !== targetId),
-        (c) => c.state.paused === false,
-        "resumed",
+        (c) => c.state.match === null && c.state.lastResult?.game === "wink",
+        "closed without winners",
       );
       const resumedObservation = {
         paused: neutral.state.paused,
-        phase: neutral.state.game.phase,
-        deadline: neutral.state.game.deadline,
-        alive: neutral.state.game.alive,
-        eliminated: neutral.state.game.eliminated,
-        killer: neutral.state.game.killer ?? null,
+        game: neutral.state.game ?? null,
+        winners: neutral.state.lastResult.winners,
+        scores: Object.values(neutral.state.lastResult.scores),
       };
       assert.equal(resumedObservation.paused, false);
-      assert.equal(resumedObservation.phase, "play");
-      assert.ok(resumedObservation.deadline > clock.value);
+      assert.equal(resumedObservation.game, null);
+      assert.deepEqual(resumedObservation.winners, []);
+      assert.ok(resumedObservation.scores.every(score => score === 0));
       return {
         pausedObservation: {
           ...pausedObservation,
@@ -899,11 +900,7 @@ test("real multi-client Wink peers observe equal role behavior, accusations and 
           error: blockedResume.error,
         },
         allowedResume: { ok: allowedResume.ok },
-        resumedObservation: {
-          ...resumedObservation,
-          aliveLength: resumedObservation.alive.length,
-          alive: undefined,
-        },
+        resumedObservation,
       };
     } finally {
       await ctx2.close();

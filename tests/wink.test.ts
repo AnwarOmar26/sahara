@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { makeGame } from "../server/games/index.ts";
 import { defaultSettings, type GameId } from "../shared/catalog.ts";
 import type { Game } from "../server/games/base.ts";
+import { WINK_ACCUSATION_COOLDOWN_MS } from "../server/games/wink.ts";
 import { Store } from "../server/store.ts";
 import { Room } from "../server/room.ts";
 
@@ -389,7 +390,7 @@ test("wink killer can start, cancel and join accusations with equivalent bounded
   const id = started.g.s.accusation.id;
   started.g.action(killer, { type: "accuseCancel", accusationId: id });
   assert.equal(started.g.s.phase, "play");
-  assert.equal(started.g.s.accusationsStarted, 1);
+  assert.equal(started.g.s.accusationsStarted, 0);
   assert.equal(started.g.s.lastAccusation.aborted, true);
   assert.equal(started.g.s.deadline, roundDeadline);
   assert.throws(() => started.g.action(killer, { type: "accuseStart" }));
@@ -453,29 +454,32 @@ test("wink repeated accusations and cancels are bounded and do not freeze the ro
   );
   g.action(inn[0], { type: "accuseCancel", accusationId: id1 });
   assert.equal(g.s.phase, "play");
-  assert.equal(g.s.accusationsStarted, 1);
+  assert.equal(g.s.accusationsStarted, 0);
   assert.equal(g.s.lastAccusation.aborted, true);
   assert.throws(() => g.action(inn[0], { type: "accuseStart" }));
   // Remaining play time restored, not reset.
   assert.equal(g.s.deadline, f.now() + 90_000);
-  // Second and third initiators consume the bounded phase budget.
+  // Unjoined attempts keep the shared budget, with a play interval between them.
+  assert.throws(() => g.action(inn[1], { type: "accuseStart" }));
+  f.advance(WINK_ACCUSATION_COOLDOWN_MS);
   g.action(inn[1], { type: "accuseStart" });
   const id2 = g.s.accusation.id;
   assert.notEqual(id2, id1);
-  // Canceling after timeout also consumes the attempt.
+  // A timeout without a partner preserves the shared budget.
   f.advance(ACCUSATION_MS);
   assert.equal(g.s.phase, "play");
-  assert.equal(g.s.accusationsStarted, 2);
-  assert.equal(g.s.deadline, f.now() + 90_000);
+  assert.equal(g.s.accusationsStarted, 0);
+  assert.equal(g.s.deadline, f.now() + 90_000 - WINK_ACCUSATION_COOLDOWN_MS);
+  f.advance(WINK_ACCUSATION_COOLDOWN_MS);
   g.action(inn[2], { type: "accuseStart" });
   g.action(inn[2], { type: "accuseCancel", accusationId: g.s.accusation.id });
-  assert.equal(g.s.accusationsStarted, MAX_ACCUSATIONS);
-  assert.equal(g.view(inn[0]).accusationsRemaining, 0);
-  // Fourth innocent cannot open another accusation.
+  assert.equal(g.s.accusationsStarted, 0);
+  assert.equal(g.view(inn[0]).accusationsRemaining, MAX_ACCUSATIONS);
+  // The cooldown still applies to a fresh initiator.
   assert.throws(() => g.action(inn[3], { type: "accuseStart" }));
   assert.equal(g.s.phase, "play");
   // The round timer resumes and finally expires normally.
-  f.advance(90_000 - 1);
+  f.advance(90_000 - WINK_ACCUSATION_COOLDOWN_MS * 2 - 1);
   assert.equal(g.s.phase, "play");
   f.advance(1);
   assert.equal(g.s.phase, "reveal");
@@ -494,6 +498,7 @@ test("wink rejects stale accusation commands by id and by Room key", () => {
   g.action(inn[0], { type: "accuseStart" });
   const oldId = g.s.accusation.id;
   g.action(inn[0], { type: "accuseCancel", accusationId: oldId });
+  f.advance(WINK_ACCUSATION_COOLDOWN_MS);
   g.action(inn[1], { type: "accuseStart" });
   const newId = g.s.accusation.id;
   assert.notEqual(newId, oldId);
@@ -708,14 +713,14 @@ test("wink uses role-independent disconnect pauses with bounded recovery and equ
     assert.equal(restored.paused, true);
     assert.equal(restored.view(hostJoin.id).game.killer, undefined);
     assert.throws(() => restored.command(hostJoin.id, { type: "resume" }));
-    // Bounded recovery: advancing past the grace window allows the host to
-    // resume without waiting indefinitely for the disconnected identity.
+    // After grace, resuming with living players absent closes the round privately.
     clock += 30_000;
     restored.command(hostJoin.id, { type: "resume" });
     assert.equal(restored.paused, false);
-    assert.equal(restored.game!.s.phase, "play");
-    assert.equal(restored.game!.s.deadline, null);
     assert.equal(restored.view(hostJoin.id).game.killer, undefined);
+    restored.tick();
+    assert.equal(restored.match, null);
+    assert.deepEqual(restored.view(hostJoin.id).lastResult.winners, []);
 
     // Reconnect within the grace period resumes the same way.
     const store2 = new Store(":memory:");
@@ -762,5 +767,92 @@ test("wink uses role-independent disconnect pauses with bounded recovery and equ
     }
   } finally {
     store.close();
+  }
+});
+
+test("wink recovers from three unjoined accusations or ends privately after a prolonged absence", () => {
+  for (const reconnect of [false, true]) {
+    const store = new Store(":memory:");
+    try {
+      let clock = 100_000;
+      const room = new Room(store, "wink-host");
+      room.now = () => clock;
+      const players = Array.from({ length: 6 }, (_, i) =>
+        room.join("socket-" + i, { name: "Player " + i, hostCode: i ? undefined : "wink-host" }),
+      );
+      const ids = players.map(p => p.id);
+      const host = ids[0];
+      const act = (id: string, type: string, extra = {}) =>
+        room.command(id, { type, key: room.key(), matchId: room.match?.id, ...extra });
+      act(host, "start", { game: "wink", participants: ids, judge: null, settings: defaultSettings });
+      for (const id of ids) act(id, "confirm");
+      const killer = room.game!.s.killer as string;
+      const innocent = ids.filter(id => id !== killer);
+      act(innocent[0], "die");
+      for (const id of [killer, innocent[1], innocent[2]]) {
+        act(id, "accuseStart");
+        clock += ACCUSATION_MS;
+        room.tick();
+        clock += 10_000;
+        room.tick();
+      }
+      room.disconnect(killer, room.connections.get(killer)!, false);
+      assert.throws(() => act(host, "resume"));
+      clock += 30_000;
+      if (reconnect)
+        room.join("returning", { credential: players[ids.indexOf(killer)].credential });
+      act(host, "resume");
+      room.tick();
+      if (!reconnect) {
+        assert.equal(room.match, null);
+        assert.deepEqual(room.view(host).lastResult.winners, []);
+        assert.ok(room.view(host).players.every(p => p.points === 0));
+      } else {
+        assert.equal(room.view(host).game.killer, undefined);
+        assert.equal(room.view(innocent[3]).game.accusationsRemaining, 3);
+        act(innocent[3], "accuseStart");
+        act(innocent[4], "accuseJoin");
+        act(innocent[3], "accuseSelect", { target: killer });
+        act(innocent[4], "accuseSelect", { target: killer });
+        act(host, "finish");
+        assert.deepEqual(room.view(host).lastResult.winners, innocent);
+        assert.throws(() => act(host, "finish"));
+        for (const player of room.view(host).players)
+          assert.equal(player.points, innocent.includes(player.id) ? 1 : 0);
+      }
+    } finally {
+      store.close();
+    }
+  }
+});
+
+test("wink keeps a legitimate untimed endgame after both kinds of double-accusation limit", () => {
+  for (const limit of ["shared", "per-player"]) {
+    const f = fixture(limit === "shared" ? 10 : 4, { winkAccuseAfterFirst: false });
+    confirmAll(f);
+    const { g } = f;
+    const killer = g.s.killer;
+    const inn = innocents(f);
+    if (limit === "shared") {
+      for (let i = 0; i < MAX_ACCUSATIONS; i++) {
+        g.action(inn[2 * i], { type: "accuseStart" });
+        g.action(inn[2 * i + 1], { type: "accuseJoin" });
+        f.advance(ACCUSATION_MS);
+      }
+      assert.equal(g.s.accusationsStarted, MAX_ACCUSATIONS);
+    } else {
+      for (const id of f.participants) {
+        g.action(id, { type: "accuseStart" });
+        g.action(id, { type: "accuseCancel" });
+        f.advance(WINK_ACCUSATION_COOLDOWN_MS);
+      }
+      assert.equal(g.s.accusationsStarted, 0);
+    }
+    const accuser = inn.at(-1)!;
+    assert.equal(g.view(accuser).mode, "individual");
+    assert.equal(g.view(killer).mode, "individual");
+    assert.throws(() => g.action(accuser, { type: "accuseStart" }));
+    g.action(accuser, { type: "accuse", target: killer });
+    assert.equal(g.s.result.winnerSide, "innocents");
   }
 });
