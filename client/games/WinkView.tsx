@@ -6,9 +6,9 @@ type Props = { room: any; act: Send; name: (id: string) => string };
 
 const reasonText = (reason: string) =>
   reason === "accused_killer"
-    ? "البرّي عرف القاتل!"
+    ? "البرّاء عرفوا القاتل!"
     : reason === "killer_eliminated"
-      ? "القاتل انقتل بالغلط!"
+      ? "القاتل انشال!"
       : reason === "only_one_innocent"
         ? "ما ضلّ غير برّي واحد!"
         : "خلص وقّت الجولة!";
@@ -23,12 +23,20 @@ export default function WinkView({ room, act, name }: Props) {
 
   useEffect(() => {
     setAccuseOpen(false);
-  }, [g.phase]);
+  }, [g.phase, g.accusation?.id, g.accusationsStarted, g.eliminated.length]);
 
   const others = g.alive.filter((p: string) => p !== id);
   const restricted = Boolean(g.accuseAfterFirst && g.eliminated.length === 0);
+  const noAttemptsLeft =
+    g.accusationsStarted >= g.maxAccusations || g.accusationUsedByYou;
   const accuseDisabled =
-    restricted || g.alive.length < 3 || !playing || !alive;
+    restricted ||
+    noAttemptsLeft ||
+    (g.mode === "double" && g.alive.length < 3) ||
+    !playing ||
+    !alive ||
+    !g.canStartAccusation;
+  const accusation = g.accusation;
 
   return (
     <div className="wink">
@@ -37,12 +45,13 @@ export default function WinkView({ room, act, name }: Props) {
           أحياء: {g.alive.length} / {g.total}
         </span>
         {g.timerMinutes > 0 && (
-          <span className="pill">
-            وقّت الجولة: {g.timerMinutes} د
-          </span>
+          <span className="pill">وقّت الجولة: {g.timerMinutes} د</span>
         )}
         <span className="pill">
           {g.mode === "double" ? "اتهام مزدوج" : "اتهام فردي"}
+        </span>
+        <span className="pill">
+          اتهامات: {g.accusationsStarted} / {g.maxAccusations}
         </span>
       </div>
 
@@ -53,7 +62,8 @@ export default function WinkView({ room, act, name }: Props) {
             <h2>كل واحد يشوف دوره بهدوء</h2>
             <p>
               واحد منكم هو القاتل. ما تفرجي حدى على الشاشة، وضغط «فهمت دوري»
-              لمّا تخلص.
+              لمّا تخلص. البرّاء هم اللي بيقدروا يفتحوا الاتهام — القاتل بيغمز
+              بس وما بيقدر يتّهم ولا يسجّل حاله كضحية.
             </p>
           </div>
           {playing && !g.confirmed && g.role && (
@@ -62,8 +72,8 @@ export default function WinkView({ room, act, name }: Props) {
               <h2>{g.role === "killer" ? "إنت القاتل" : "إنت برّي"}</h2>
               <p>
                 {g.role === "killer"
-                  ? "غمز بهدوء للضحية. البرّي إذا شاف الغمزة بيقول انقتلت بعد ٥ ثواني."
-                  : "استنّى الغمزة. إذا شفت القاتل بيغمز عليك، استنّى ٥ ثواني وضغط «انقتلت»."}
+                  ? "غمز بهدوء للضحية. البرّي إذا شاف الغمزة بيقول انقتلت بعد ٥ ثواني. إنت ما بتقدر تفتح اتهام ولا تنضم لإتهام — خبّي دورك!"
+                  : "استنّى الغمزة. إذا شفت القاتل بيغمز عليك، استنّى ٥ ثواني وضغط «انقتلت». وإنت بتقدر تفتح اتهام ضد مشتبهك."}
               </p>
             </details>
           )}
@@ -83,7 +93,8 @@ export default function WinkView({ room, act, name }: Props) {
           )}
           {!playing && (
             <p className="muted">
-              اللاعبون عم يشوفوا أدوارهم. {g.confirmedCount} / {g.total} جاهزين.
+              اللاعبون عم يشوفوا أدوارهم. {g.confirmedCount} / {g.total}{" "}
+              جاهزين.
             </p>
           )}
         </>
@@ -97,7 +108,9 @@ export default function WinkView({ room, act, name }: Props) {
             <p>
               {restricted
                 ? "الاتهام بيفتح بعد أول انقتالة."
-                : "إذا شفت الغمزة، استنّى ٥ ثواني وبعدها اضغط «انقتلت»."}
+                : noAttemptsLeft
+                  ? "خلص عدد الاتهامات المسموحة بهاللعبة — كمّلوا بالغمزات."
+                  : "إذا شفت الغمزة، استنّى ٥ ثواني وبعدها اضغط «انقتلت». الاتهام للأبرّاء بس، وكل لاعب بيقدر يفتح اتهام مرة وحدة."}
             </p>
           </div>
 
@@ -130,12 +143,24 @@ export default function WinkView({ room, act, name }: Props) {
                   بدي اتّهم
                 </Button>
               </div>
+              {restricted && (
+                <p className="muted">
+                  الاتهام بيفتح بعد أول انقتالة.{" "}
+                </p>
+              )}
+              {!restricted && noAttemptsLeft && (
+                <p className="muted">
+                  {g.accusationUsedByYou
+                    ? "فتحت اتهامك مرة وحدة بهاللعبة — ما بتقدر تفتح تاني."
+                    : `خلص عدد الاتهامات المسموحة (${g.maxAccusations}) بهاللعبة.`}
+                </p>
+              )}
               {accuseOpen && g.mode === "individual" && !accuseDisabled && (
                 <div className="wink-accuse-list">
                   <h3>مين بتتّهم؟</h3>
                   <p className="muted">
-                    اختيارك بيضلّ مخفي. إذا كان صح البرّي بيفوزوا، وإذا كان غلط
-                    إنت بتنشال من اللعبة.
+                    اختيارك بيضلّ مخفي. إذا كان صح البرّاء بيفوزوا، وإذا كان غلط
+                    إنت بتنشال من اللعبة. عندك محاولة وحدة بس!
                   </p>
                   <div className="options">
                     {others.map((p: string) => (
@@ -198,33 +223,41 @@ export default function WinkView({ room, act, name }: Props) {
         </>
       )}
 
-      {g.phase === "accuse" && g.accusation && (
+      {g.phase === "accuse" && accusation && (
         <>
           <div className="question">
             <span>اتهام</span>
             <h2>
-              {g.accusation.accusers.length === 1
-                ? `${name(g.accusation.initiator)} عم يتّهم — مين رح ينضم؟`
+              {accusation.accusers.length === 1
+                ? `${name(accusation.initiator)} عم يتّهم — مين رح ينضم؟`
                 : "الاتهام صار مزدوج"}
             </h2>
             <p>
-              اختيارات جاهزة: {g.accusation.selectedCount} / 2. الاختيارات
-              بتضلّ مخفية لحد ما يقدّموا التنين.
+              اختيارات جاهزة: {accusation.selectedCount} / 2. الاختيارات بتضلّ
+              مخفية لحد ما يقدّموا التنين. الاتهام محدود بوقت ثابت ١٥ ثانية —
+              الانضمام ما بيمدّده، وما في إلغاء بعد ما ينضم لاعب تاني.
             </p>
           </div>
           <div className="wink-pills">
-            {g.accusation.accusers.map((p: string) => (
+            {accusation.accusers.map((p: string) => (
               <span className="pill" key={p}>
                 {name(p)}
               </span>
             ))}
           </div>
-          {playing && alive && g.accusation.canJoin && (
-            <Button onClick={() => void act({ type: "accuseJoin" })}>
+          {playing && alive && accusation.canJoin && (
+            <Button
+              onClick={() =>
+                void act({
+                  type: "accuseJoin",
+                  accusationId: accusation.id,
+                })
+              }
+            >
               انضم للاتهام
             </Button>
           )}
-          {playing && alive && g.accusation.canSelect && (
+          {playing && alive && accusation.canSelect && (
             <div className="wink-accuse-list">
               <h3>اختار مشتبهك بهدوء</h3>
               <div className="options">
@@ -232,7 +265,13 @@ export default function WinkView({ room, act, name }: Props) {
                   <Button
                     key={p}
                     kind="option"
-                    onClick={() => void act({ type: "accuseSelect", target: p })}
+                    onClick={() =>
+                      void act({
+                        type: "accuseSelect",
+                        target: p,
+                        accusationId: accusation.id,
+                      })
+                    }
                   >
                     {name(p)}
                   </Button>
@@ -242,22 +281,33 @@ export default function WinkView({ room, act, name }: Props) {
           )}
           {playing &&
             alive &&
-            g.accusation.accusers.includes(id) &&
-            g.accusation.selected && (
+            accusation.accusers.includes(id) &&
+            accusation.selected && (
               <p className="success">
                 اخترت مشتبهك. اختيارك مخفي لحد ما يخلص الاتهام.
               </p>
             )}
+          {playing && alive && accusation.canCancel && (
+            <Button
+              kind="secondary"
+              onClick={() =>
+                void act({
+                  type: "accuseCancel",
+                  accusationId: accusation.id,
+                })
+              }
+            >
+              إلغاء الاتهام
+            </Button>
+          )}
           {playing &&
             alive &&
-            id === g.accusation.initiator &&
-            g.accusation.accusers.length < 2 && (
-              <Button
-                kind="secondary"
-                onClick={() => void act({ type: "accuseCancel" })}
-              >
-                إلغاء الاتهام
-              </Button>
+            accusation.accusers.includes(id) &&
+            accusation.accusers.length === 2 &&
+            !accusation.selected && (
+              <p className="muted">
+                الاتهام صار مزدوج — اختار مشتبهك بسرعة قبل ما يخلص الوقت.
+              </p>
             )}
           {(!playing || !alive) && (
             <p className="muted">
@@ -281,7 +331,7 @@ export default function WinkView({ room, act, name }: Props) {
               القاتل كان: <b>{name(g.killer)}</b>
             </p>
           </div>
-          {g.lastAccusation && (
+          {g.lastAccusation && !g.lastAccusation.aborted && (
             <div className="notice">
               <h3>
                 {g.lastAccusation.success
@@ -322,18 +372,24 @@ export default function WinkView({ room, act, name }: Props) {
       {g.lastAccusation && g.phase === "play" && (
         <div className="notice">
           <h3>
-            {g.lastAccusation.success
-              ? "الاتهام كان صح"
-              : "الاتهام كان غلط"}
+            {g.lastAccusation.aborted
+              ? "الاتهام انلغى"
+              : g.lastAccusation.success
+                ? "الاتهام كان صح"
+                : "الاتهام كان غلط"}
           </h3>
-          {g.lastAccusation.accusers.map((p: string) => (
-            <p key={p}>
-              {name(p)} اتّهم:{" "}
-              {g.lastAccusation.targets[p]
-                ? name(g.lastAccusation.targets[p])
-                : "ما اختار"}
-            </p>
-          ))}
+          {g.lastAccusation.aborted ? (
+            <p>ما انضم لاعب تاني للاتهام، فرجعنا عاللعب.</p>
+          ) : (
+            g.lastAccusation.accusers.map((p: string) => (
+              <p key={p}>
+                {name(p)} اتّهم:{" "}
+                {g.lastAccusation.targets[p]
+                  ? name(g.lastAccusation.targets[p])
+                  : "ما اختار"}
+              </p>
+            ))
+          )}
         </div>
       )}
     </div>
