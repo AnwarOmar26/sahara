@@ -89,7 +89,7 @@ export const prompts: string[] = [
   ...read("drawing-prompts.json"),
   ...read("drawing-prompts-expansion.json"),
 ];
-export const tabooBank: { word: string; forbidden: string[] }[] = [
+export const tabooBank: { id: string; word: string; forbidden: string[] }[] = [
   ...read("taboo.json"),
   ...read("taboo-expansion.json"),
 ];

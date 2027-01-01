@@ -157,7 +157,7 @@
     "id": "bluff-party-exp-15",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم الفاكهة اللي بشرتها خشبية وبتحتوي على بذرة كبيرة صلبة؟",
+    "question": "شو اسم الفاكهة اللي قشرتها خشنة وفيها بذرة كبيرة صلبة؟",
     "answer": "الأفوكادو",
     "source": {
       "kind": "editorial-offline",
@@ -234,7 +234,7 @@
     "id": "bluff-party-exp-22",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم الحيوان اللي ما بيقدر يمشي للخلف؟",
+    "question": "شو اسم الحيوان اللي ما بيقدر يقفز للخلف؟",
     "answer": "الكنغر",
     "source": {
       "kind": "editorial-offline",
@@ -388,7 +388,7 @@
     "id": "bluff-party-exp-36",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم المتحف الوطني اللبناني؟",
+    "question": "شو اسم المتحف اللبناني الشهير اللي بيضم آثاراً من عصور ما قبل التاريخ ببيروت؟",
     "answer": "متحف بيروت الوطني",
     "source": {
       "kind": "editorial-offline",
@@ -410,7 +410,7 @@
     "id": "bluff-party-exp-38",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم الحي البيروتي المشهور بمقاهيه؟",
+    "question": "شو اسم الحي البيروتي المشهور بمقاهيه ومتاجره قرب الجامعة الأميركية؟",
     "answer": "الحمرا",
     "source": {
       "kind": "editorial-offline",
@@ -443,7 +443,7 @@
     "id": "bluff-party-exp-41",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم الجزيرة الطبيعية قبالة طرابلس؟",
+    "question": "شو اسم المحمية الطبيعية الواقعة قبالة طرابلس؟",
     "answer": "جزر النخيل",
     "source": {
       "kind": "editorial-offline",
@@ -454,7 +454,7 @@
     "id": "bluff-party-exp-42",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم المطبخ اللبناني الشهير بمقبلاته الصغيرة؟",
+    "question": "شو اسم تقليد تقديم أطباق صغيرة متنوعة أول الوجبة بالضيافة اللبنانية؟",
     "answer": "المازة",
     "source": {
       "kind": "editorial-offline",
@@ -586,7 +586,7 @@
     "id": "bluff-party-exp-54",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم البلد اللي ينتمي إليه طبق الفلافل؟",
+    "question": "شو اسم البلد اللي يشتهر بطبق الكشري؟",
     "answer": "مصر",
     "source": {
       "kind": "editorial-offline",
@@ -685,8 +685,8 @@
     "id": "bluff-party-exp-63",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم البلد اللي يشتهر بالبافلوفا؟",
-    "answer": "نيوزيلندا",
+    "question": "شو اسم البلد اللي يشتهر بطبق البوتين بالجبنة والصلصة؟",
+    "answer": "كندا",
     "source": {
       "kind": "editorial-offline",
       "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
@@ -707,7 +707,7 @@
     "id": "bluff-party-exp-65",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم المدينة المشهورة بالكنافة النابلسية؟",
+    "question": "شو اسم المدينة الفلسطينية المشهورة بالكنافة بالجبنة؟",
     "answer": "نابلس",
     "source": {
       "kind": "editorial-offline",
@@ -751,7 +751,7 @@
     "id": "bluff-party-exp-69",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم المدينة اللي فيها دار أوبرا سيدني؟",
+    "question": "شو اسم المدينة الأسترالية الساحلية المشهورة بدار الأوبرا؟",
     "answer": "سيدني",
     "source": {
       "kind": "editorial-offline",
@@ -762,7 +762,7 @@
     "id": "bluff-party-exp-70",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم المدينة اللي فيها برج بيزا المائل؟",
+    "question": "شو اسم المدينة الإيطالية اللي فيها البرج المائل الشهير؟",
     "answer": "بيزا",
     "source": {
       "kind": "editorial-offline",
@@ -927,8 +927,8 @@
     "id": "bluff-party-exp-85",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم أعلى قمة في أوروبا؟",
-    "answer": "إلبروس",
+    "question": "شو اسم أعلى قمة في جبال الألب؟",
+    "answer": "مون بلان",
     "source": {
       "kind": "editorial-offline",
       "verification": "Authored offline expansion; host may resolve disputed answers. No online fact generation."
@@ -1213,7 +1213,7 @@
     "id": "bluff-party-exp-111",
     "category": "party",
     "difficulty": "medium",
-    "question": "شو اسم أول شخص فاز بجائزتي نوبل بمجالين مختلفين؟",
+    "question": "شو اسم أول شخص فاز بجائزتي نوبل بمجالين علميين مختلفين؟",
     "answer": "ماري كوري",
     "source": {
       "kind": "editorial-offline",
@@ -1521,7 +1521,7 @@
     "id": "bluff-party-exp-139",
     "category": "party",
     "difficulty": "medium",
-    "question": "شو اسم اللاعب المصري الذي فاز بجائزة أفضل لاعب في أفريقيا مرتين؟",
+    "question": "شو اسم اللاعب المصري اللي فاز بجائزة أفضل لاعب في أفريقيا أكثر من مرة؟",
     "answer": "محمد صلاح",
     "source": {
       "kind": "editorial-offline",
@@ -2236,7 +2236,7 @@
     "id": "bluff-party-exp-204",
     "category": "party",
     "difficulty": "hard",
-    "question": "شو اسم أول فيلم طويل ناطق بالكامل؟",
+    "question": "شو اسم الفيلم الشهير سنة 1927 اللي قدّم أول حوار صوتي متزامن؟",
     "answer": "The Jazz Singer",
     "source": {
       "kind": "editorial-offline",

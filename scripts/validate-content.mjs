@@ -117,6 +117,11 @@ for (const q of coinBank) {
 
 // Taboo.
 uniqueBy("taboo", tabooBank, (q) => contentKey(q.word), "normalized word");
+const genericTabooFiller = new Set([
+  "كلمة", "اسم", "شيء", "حكي", "وصف", "معنى", "تخمين", "سؤال", "جواب",
+  "حزر", "تلميح", "إشارة", "جملة", "نقطة", "فريق", "دور", "لغة", "حرف",
+  "صوت", "حركة", "شكل", "لون", "مكان", "زمان", "شخص", "لعبة", "فكرة",
+]);
 const forbiddenUse = new Map();
 for (const q of tabooBank) {
   if (!cleanText(q.word) || !isArabic(q.word)) fail("taboo", q.id, "missing/non-Arabic word");
@@ -128,6 +133,13 @@ for (const q of tabooBank) {
     if (keys.includes(contentKey(q.word))) fail("taboo", q.id, "forbidden list contains answer word");
     if (q.forbidden.some((w) => !cleanText(w) || !isArabic(w)))
       fail("taboo", q.id, "forbidden word missing/non-Arabic");
+    const answerTokens = q.word.split(/\s+/).map(contentKey).filter(Boolean);
+    if (answerTokens.length > 1 && keys.some((k) => answerTokens.includes(k)))
+      fail("taboo", q.id, "forbidden list contains a word from the answer");
+    if (q.id?.startsWith("taboo-exp-")) {
+      const filler = q.forbidden.filter((w) => genericTabooFiller.has(w));
+      if (filler.length) fail("taboo", q.id, `generic filler forbidden: ${filler.join(", ")}`);
+    }
     for (const k of keys) forbiddenUse.set(k, (forbiddenUse.get(k) || 0) + 1);
   }
 }

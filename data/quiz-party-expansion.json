@@ -19,7 +19,7 @@
   {
     "id": "party-exp-2",
     "category": "lebanon",
-    "question": "شو اسم الجبل المشهور بالتزلج بلبنان؟",
+    "question": "شو اسم منتجع التزلج اللبناني الموجود بقضاء بشري؟",
     "answer": "الأرز",
     "options": [
       "الأرز",
@@ -36,13 +36,13 @@
   {
     "id": "party-exp-3",
     "category": "lebanon",
-    "question": "شو اسم النهر اللي بيمرق ببيروت؟",
-    "answer": "نهر بيروت",
+    "question": "شو اسم الساحة اللي فيها تمثال الشهداء بوسط بيروت؟",
+    "answer": "ساحة الشهداء",
     "options": [
-      "نهر بيروت",
-      "نهر الليطاني",
-      "نهر العاصي",
-      "نهر الحاصباني"
+      "ساحة الشهداء",
+      "ساحة النجمة",
+      "ساحة رياض الصلح",
+      "ساحة الأسطى"
     ],
     "difficulty": "easy",
     "source": {
@@ -53,11 +53,11 @@
   {
     "id": "party-exp-4",
     "category": "lebanon",
-    "question": "شو اسم أشهر ساحة بوسط بيروت؟",
-    "answer": "ساحة الشهداء",
+    "question": "شو اسم الساحة اللي فيها برج الساعة بوسط بيروت؟",
+    "answer": "ساحة النجمة",
     "options": [
-      "ساحة الشهداء",
       "ساحة النجمة",
+      "ساحة الشهداء",
       "ساحة رياض الصلح",
       "ساحة الأسطى"
     ],
@@ -155,13 +155,13 @@
   {
     "id": "party-exp-10",
     "category": "lebanon",
-    "question": "شو اسم العاصمة الاقتصادية التقليدية للبنان؟",
-    "answer": "بيروت",
+    "question": "شو اسم الحلوى اللبنانية اللي بتتعمل من الجبنة والسميد والقطر؟",
+    "answer": "حلاوة الجبن",
     "options": [
-      "بيروت",
-      "طرابلس",
-      "زحلة",
-      "صيدا"
+      "حلاوة الجبن",
+      "النمورة",
+      "المعمول",
+      "البقلاوة"
     ],
     "difficulty": "easy",
     "source": {
@@ -172,7 +172,7 @@
   {
     "id": "party-exp-11",
     "category": "lebanon",
-    "question": "شو اسم المدينة اللبنانية المشهورة بالقلعة البحرية؟",
+    "question": "شو اسم المدينة اللبنانية اللي فيها قلعة صليبية مبنية على جزيرة صغيرة قبالة المرفأ؟",
     "answer": "صيدا",
     "options": [
       "صيدا",
@@ -580,7 +580,7 @@
   {
     "id": "party-exp-35",
     "category": "lebanon",
-    "question": "بأي سنة صدر قانون الانتخابات النيابية الحالي؟",
+    "question": "بأي سنة أُقرّ قانون الانتخابات النيابية اللبناني اللي اعتمد النظام النسبي؟",
     "answer": "2017",
     "options": [
       "2017",
@@ -784,13 +784,13 @@
   {
     "id": "party-exp-47",
     "category": "food",
-    "question": "شو المكوّن الأساسي بالحمص؟",
-    "answer": "الحمص",
+    "question": "شو اسم الفاكهة المجففة اللي بتطلع من العنب؟",
+    "answer": "الزبيب",
     "options": [
-      "الحمص",
-      "العدس",
-      "الفاصولياء",
-      "الرز"
+      "الزبيب",
+      "التين",
+      "المشمش",
+      "التمر"
     ],
     "difficulty": "easy",
     "source": {
@@ -903,13 +903,13 @@
   {
     "id": "party-exp-54",
     "category": "food",
-    "question": "شو اسم الفاكهة اللي بشرتها فيها خطوط خضراء وحمراء؟",
-    "answer": "البطيخ",
+    "question": "شو اسم الفاكهة الحمراء الصغيرة اللي بتطلع على شكل أزواج بعناقيد؟",
+    "answer": "الكرز",
     "options": [
-      "البطيخ",
-      "التفاح",
+      "الكرز",
       "الفراولة",
-      "الموز"
+      "التوت",
+      "المشمش"
     ],
     "difficulty": "easy",
     "source": {
@@ -1090,13 +1090,13 @@
   {
     "id": "party-exp-65",
     "category": "food",
-    "question": "شو اسم الصلصة البيضاء اللي تقدم مع السمك؟",
-    "answer": "الطرطور",
+    "question": "شو اسم العشبة الخضراء اللي بتعطي طعمة منعشة للتبولة والسلطات؟",
+    "answer": "النعنع",
     "options": [
-      "الطرطور",
-      "الكاتشب",
-      "المايونيز",
-      "الخردل"
+      "النعنع",
+      "القرفة",
+      "الكمون",
+      "الكاري"
     ],
     "difficulty": "easy",
     "source": {
@@ -1107,13 +1107,13 @@
   {
     "id": "party-exp-66",
     "category": "food",
-    "question": "شو اسم المشروم؟",
-    "answer": "الفطر",
+    "question": "شو اسم الفاكهة اللي بينعمل منها المربى وبتنشرب بالشتوية؟",
+    "answer": "التين",
     "options": [
-      "الفطر",
-      "البازلاء",
-      "الفاصولياء",
-      "الذرة"
+      "التين",
+      "المشمش",
+      "الخوخ",
+      "التفاح"
     ],
     "difficulty": "easy",
     "source": {
@@ -1192,13 +1192,13 @@
   {
     "id": "party-exp-71",
     "category": "food",
-    "question": "شو اسم الفاكهة الكبيرة اللي قشرتها خضراء من برا وحمراء من جوا؟",
-    "answer": "البطيخ",
+    "question": "شو اسم الفاكهة اللي قشرتها خشنة من برا وفيها نوى كبير وبذرة صلبة؟",
+    "answer": "الأفوكادو",
     "options": [
-      "البطيخ",
-      "الكرز",
-      "التفاح",
-      "الخوخ"
+      "الأفوكادو",
+      "الكيوي",
+      "المانغا",
+      "الجوز"
     ],
     "difficulty": "easy",
     "source": {
@@ -1209,13 +1209,13 @@
   {
     "id": "party-exp-72",
     "category": "food",
-    "question": "شو الفرق الأساسي بين الكبة النية والكبة المقلية؟",
-    "answer": "النية ما بتتنقى",
+    "question": "شو اسم الطبق اللبناني اللي بيتكوّن من برغل ناعم ولحم نيء وبصل؟",
+    "answer": "الكبة النية",
     "options": [
-      "النية ما بتتنقى",
-      "النية حلوة",
-      "المقلية بلا برغل",
-      "النية بلا لحم"
+      "الكبة النية",
+      "الكبة المقلية",
+      "الكبة بالصينية",
+      "الكبة باللبن"
     ],
     "difficulty": "medium",
     "source": {
@@ -1226,13 +1226,13 @@
   {
     "id": "party-exp-73",
     "category": "food",
-    "question": "أي نوع من الأرز مستخدم بالمجدرة؟",
-    "answer": "الأرز المصري",
+    "question": "شو اسم الطبق اللبناني اللي بيتعمل من العدس والبرغل والبصل المقلي؟",
+    "answer": "المجدّرة",
     "options": [
-      "الأرز المصري",
-      "الأرز البسمتي",
-      "الأرز الأسود",
-      "الأرز الياسمين"
+      "المجدّرة",
+      "الفتة",
+      "التبولة",
+      "الكبة"
     ],
     "difficulty": "medium",
     "source": {
@@ -1260,13 +1260,13 @@
   {
     "id": "party-exp-75",
     "category": "food",
-    "question": "أي مكوّن بيعطي الشاورما نكهة الثوم؟",
-    "answer": "التوم",
+    "question": "شو اسم الصلصة البيضاء اللي بتتاكل مع الشاورما؟",
+    "answer": "الثومية",
     "options": [
-      "التوم",
-      "الليمون",
-      "السمسم",
-      "الكمون"
+      "الثومية",
+      "الطرطور",
+      "الكاتشب",
+      "المايونيز"
     ],
     "difficulty": "medium",
     "source": {
@@ -1277,13 +1277,13 @@
   {
     "id": "party-exp-76",
     "category": "food",
-    "question": "شو اسم العجينة اللي بتتعمل منها المعجنات؟",
-    "answer": "العجين",
+    "question": "شو اسم العجينة الرقيقة المستخدمة بطبقات البقلاوة؟",
+    "answer": "رقائق جلاش",
     "options": [
-      "العجين",
-      "الطحينة",
-      "اللبن",
-      "السميد"
+      "رقائق جلاش",
+      "عجين البيتزا",
+      "خبز صاج",
+      "عجينة الكعك"
     ],
     "difficulty": "medium",
     "source": {
@@ -1328,7 +1328,7 @@
   {
     "id": "party-exp-79",
     "category": "food",
-    "question": "شو اسم الحلوى التركية المصنوعة من السميد المحشو؟",
+    "question": "شو اسم الحلوى الشرقية المصنوعة من طبقات رقّ رقيقة وفستق وقطر؟",
     "answer": "البقلاوة",
     "options": [
       "البقلاوة",
@@ -1498,13 +1498,13 @@
   {
     "id": "party-exp-89",
     "category": "food",
-    "question": "شو اسم البهار الحامض الأساسي بسلطة الفتوش؟",
-    "answer": "السماق",
+    "question": "شو اسم الصلصة الشرق آسيوية المخمّرة المصنوعة من فول الصويا؟",
+    "answer": "صلصة الصويا",
     "options": [
-      "السماق",
-      "الكركم",
-      "الكمون",
-      "الزنجبيل"
+      "صلصة الصويا",
+      "الطحينة",
+      "الليمون",
+      "الثومية"
     ],
     "difficulty": "hard",
     "source": {
@@ -1685,7 +1685,7 @@
   {
     "id": "party-exp-100",
     "category": "science",
-    "question": "شو اسم عملية نبات يصنع فيها غذاءه بضوء الشمس؟",
+    "question": "شو اسم العملية اللي بيصنع فيها النبات غذاءه بضوء الشمس؟",
     "answer": "البناء الضوئي",
     "options": [
       "البناء الضوئي",
@@ -1889,7 +1889,7 @@
   {
     "id": "party-exp-112",
     "category": "science",
-    "question": "شو اسم المادة اللي بتخلينا نشوف من خلال الزجاج؟",
+    "question": "شو اسم خاصية الزجاج اللي بتخلينا نشوف من خلاله؟",
     "answer": "الشفافية",
     "options": [
       "الشفافية",
@@ -1923,7 +1923,7 @@
   {
     "id": "party-exp-114",
     "category": "science",
-    "question": "شو اسم الكوكب الأزرق الكبير؟",
+    "question": "أي كوكب من هدول مشهور بلونه الأزرق الغامق وعواصفه القوية؟",
     "answer": "نبتون",
     "options": [
       "نبتون",
@@ -2161,7 +2161,7 @@
   {
     "id": "party-exp-128",
     "category": "science",
-    "question": "شو اسم الغدة اللي بتنظّم metabolism الجسم؟",
+    "question": "شو اسم الغدة اللي بتنظّم عمليات الأيض بالجسم؟",
     "answer": "الغدة الدرقية",
     "options": [
       "الغدة الدرقية",
@@ -2399,13 +2399,13 @@
   {
     "id": "party-exp-142",
     "category": "geography",
-    "question": "شو اسم القارة اللي فيها أستراليا؟",
+    "question": "شو اسم أصغر قارة بالعالم؟",
     "answer": "أستراليا",
     "options": [
       "أستراليا",
       "آسيا",
       "أفريقيا",
-      "أميركا"
+      "أوروبا"
     ],
     "difficulty": "easy",
     "source": {
@@ -2433,7 +2433,7 @@
   {
     "id": "party-exp-144",
     "category": "geography",
-    "question": "شو اسم أطول نهر في العالم؟",
+    "question": "شو اسم أطول نهر في أفريقيا؟",
     "answer": "النيل",
     "options": [
       "النيل",
@@ -3215,7 +3215,7 @@
   {
     "id": "party-exp-190",
     "category": "animals",
-    "question": "شو اسم الحيوان اللي بيصدَ بالليل؟",
+    "question": "شو اسم الحيوان اللي بيصطاد بالليل؟",
     "answer": "البومة",
     "options": [
       "البومة",
@@ -3402,7 +3402,7 @@
   {
     "id": "party-exp-201",
     "category": "animals",
-    "question": "شو اسم الحيوان الذي يستطيع تجديد أطرافه؟",
+    "question": "شو اسم الحيوان البحري اللي بيقدر يعيد تكوين جسم كامل من جزء من دراعو؟",
     "answer": "نجم البحر",
     "options": [
       "نجم البحر",
@@ -3419,7 +3419,7 @@
   {
     "id": "party-exp-202",
     "category": "animals",
-    "question": "شو اسم الثديي الوحيد الذي يبيض؟",
+    "question": "شو اسم الثديي اللي بيبيض وبيمشي على منقارو؟",
     "answer": "خلد الماء",
     "options": [
       "خلد الماء",
@@ -3555,7 +3555,7 @@
   {
     "id": "party-exp-210",
     "category": "screen",
-    "question": "شو اسم بطل فيلم Spider-Man الحقيقي؟",
+    "question": "شو اسم الاسم الحقيقي لسبايدرمان؟",
     "answer": "بيتر باركر",
     "options": [
       "بيتر باركر",
@@ -3742,7 +3742,7 @@
   {
     "id": "party-exp-221",
     "category": "screen",
-    "question": "أي فيلم فاز بأوسكار أفضل فيلم سنة 2020؟",
+    "question": "أي فيلم فاز بأوسكار أفضل فيلم بحفل سنة 2020؟",
     "answer": "Parasite",
     "options": [
       "Parasite",
@@ -4218,13 +4218,13 @@
   {
     "id": "party-exp-249",
     "category": "cartoons",
-    "question": "شو اسم القطة الشهيرة بفيلم Tom and Jerry؟",
-    "answer": "توم",
+    "question": "شو اسم بطل مسلسل Pokémon اللي بيجمع البوكيمونات؟",
+    "answer": "آش",
     "options": [
-      "توم",
-      "جيري",
-      "سيلفستر",
-      "غارفيلد"
+      "آش",
+      "غوكو",
+      "ناروتو",
+      "لوفي"
     ],
     "difficulty": "easy",
     "source": {
@@ -4235,7 +4235,7 @@
   {
     "id": "party-exp-250",
     "category": "cartoons",
-    "question": "شو اسم الشاب اللي بيحلّ ألغاز مع أصدقائه بفيلم Scooby-Doo؟",
+    "question": "شو اسم الشاب اللي بيحلّ ألغاز مع أصدقائه بكارتون Scooby-Doo؟",
     "answer": "شاغي",
     "options": [
       "شاغي",
@@ -4371,7 +4371,7 @@
   {
     "id": "party-exp-258",
     "category": "cartoons",
-    "question": "شو اسم بطل مسلسل Detective Conan؟",
+    "question": "شو اسم المحقق الصغير اللي بيحل الجرائم بمسلسل Detective Conan؟",
     "answer": "كونان إيدوغاوا",
     "options": [
       "كونان إيدوغاوا",
@@ -4524,13 +4524,13 @@
   {
     "id": "party-exp-267",
     "category": "games",
-    "question": "شو اسم الشركة المطوّرة للعبة FIFA سابقاً؟",
-    "answer": "EA Sports",
+    "question": "شو اسم الشركة اللي طوّرت لعبة Minecraft؟",
+    "answer": "Mojang",
     "options": [
-      "EA Sports",
-      "Konami",
-      "Ubisoft",
-      "2K"
+      "Mojang",
+      "Riot Games",
+      "Valve",
+      "Ubisoft"
     ],
     "difficulty": "medium",
     "source": {
@@ -4779,13 +4779,13 @@
   {
     "id": "party-exp-282",
     "category": "tech",
-    "question": "شو اسم أول هاتف ذكي من أبل؟",
-    "answer": "iPhone",
+    "question": "شو اسم نظام التشغيل اللي بتستخدمه هواتف آيفون؟",
+    "answer": "iOS",
     "options": [
-      "iPhone",
-      "Galaxy",
-      "Nokia",
-      "BlackBerry"
+      "iOS",
+      "Android",
+      "Windows",
+      "Linux"
     ],
     "difficulty": "medium",
     "source": {
@@ -5051,7 +5051,7 @@
   {
     "id": "party-exp-298",
     "category": "brands",
-    "question": "شو اسم الشركة المشهورة بعلامة السيف؟",
+    "question": "شو اسم الشركة المشهورة بعلامة الصح (السووش)؟",
     "answer": "Nike",
     "options": [
       "Nike",
@@ -5102,7 +5102,7 @@
   {
     "id": "party-exp-301",
     "category": "brands",
-    "question": "شو اسم الشركة المشهورة بقهوة عالمية؟",
+    "question": "شو اسم سلسلة المقاهي العالمية اللي شعارها حورية البحر؟",
     "answer": "Starbucks",
     "options": [
       "Starbucks",
@@ -5153,7 +5153,7 @@
   {
     "id": "party-exp-304",
     "category": "brands",
-    "question": "شو اسم الشركة المصنعة للسيارات اليابانية بشعار الهوندا؟",
+    "question": "شو اسم شركة السيارات اليابانية اللي شعارها حرف H؟",
     "answer": "Honda",
     "options": [
       "Honda",
@@ -5204,7 +5204,7 @@
   {
     "id": "party-exp-307",
     "category": "brands",
-    "question": "شو اسم علامة الأزياء الرياضية بشعار النمر؟",
+    "question": "شو اسم علامة الأزياء الرياضية اللي شعارها قطة برية قافزة؟",
     "answer": "Puma",
     "options": [
       "Puma",
@@ -5220,14 +5220,14 @@
   },
   {
     "id": "party-exp-308",
-    "category": "brands",
-    "question": "شو اسم الشركة المالكة لعلامة نتفليكس؟",
+    "category": "screen",
+    "question": "شو اسم المنصة اللي اشتهرت بمسلسل Stranger Things؟",
     "answer": "Netflix",
     "options": [
       "Netflix",
-      "Disney",
-      "Amazon",
-      "Hulu"
+      "Disney+",
+      "Shahid",
+      "Prime Video"
     ],
     "difficulty": "medium",
     "source": {
@@ -5306,13 +5306,13 @@
   {
     "id": "party-exp-313",
     "category": "logic",
-    "question": "كم ربعاً بخمسة أرباع؟",
-    "answer": "5",
+    "question": "عندك 3 كرات حمراء و2 كرات زرقاء. قدّيش كرة لازم تشيل عشان يصير عندك عدد متساوٍ من اللونين؟",
+    "answer": "1",
     "options": [
-      "5",
-      "4",
+      "1",
+      "2",
       "3",
-      "2"
+      "0"
     ],
     "difficulty": "easy",
     "source": {
@@ -5340,10 +5340,10 @@
   {
     "id": "party-exp-315",
     "category": "logic",
-    "question": "بيت بلا أبواب ولا نوافذ، ما هو؟",
-    "answer": "بيت الشعر؟ لا، بيضة",
+    "question": "شو الشيء اللي عنده قشرة بس بلا أبواب ولا نوافذ؟",
+    "answer": "بيضة",
     "options": [
-      "بيت الشعر؟ لا، بيضة",
+      "بيضة",
       "خيمة",
       "صندوق",
       "قلعة"
@@ -5391,13 +5391,13 @@
   {
     "id": "party-exp-318",
     "category": "sports",
-    "question": "شو اسم السباحة الأشهر في الألعاب الأولمبية؟",
-    "answer": "السباحة الحرة",
+    "question": "شو اسم الرياضة المائية اللي بيستخدم فيها اللاعب زعانف وأنبوب تنفس؟",
+    "answer": "الغوص",
     "options": [
+      "الغوص",
       "السباحة الحرة",
-      "الغطس",
-      "الجمباز",
-      "المصارعة"
+      "كرة الماء",
+      "التجديف"
     ],
     "difficulty": "easy",
     "source": {
@@ -5425,7 +5425,7 @@
   {
     "id": "party-exp-320",
     "category": "sports",
-    "question": "كم شوطاً بمباراة كرة السلة NBA؟",
+    "question": "كم ربعاً بمباراة كرة السلة NBA؟",
     "answer": "4",
     "options": [
       "4",
@@ -5459,7 +5459,7 @@
   {
     "id": "party-exp-322",
     "category": "sports",
-    "question": "كم عدد لاعبي فريق كرة السلة داخل الملعب؟",
+    "question": "كم لاعباً بكل فريق داخل ملعب كرة السلة؟",
     "answer": "5",
     "options": [
       "5",
@@ -5510,13 +5510,13 @@
   {
     "id": "party-exp-325",
     "category": "sports",
-    "question": "شو اسم الرياضة التي يستخدم فيها الحزام الأسود؟",
+    "question": "شو اسم الفن القتالي الياباني اللي بيركّز على الضربات باليد والرجل وهو واقف؟",
     "answer": "الكاراتيه",
     "options": [
       "الكاراتيه",
-      "الملاكمة",
-      "التنس",
-      "الجولف"
+      "الجودو",
+      "التايكوندو",
+      "الملاكمة"
     ],
     "difficulty": "medium",
     "source": {
@@ -5782,7 +5782,7 @@
   {
     "id": "party-exp-341",
     "category": "football",
-    "question": "شو اسم اللاعب الأرجنتيني الشهير صاحب الرقم 10؟",
+    "question": "شو اسم اللاعب الأرجنتيني اللي قاد منتخبه للفوز بكأس العالم 2022؟",
     "answer": "ليونيل ميسي",
     "options": [
       "ليونيل ميسي",
@@ -5833,7 +5833,7 @@
   {
     "id": "party-exp-344",
     "category": "football",
-    "question": "شو اسم النادي الإيطالي اللي ملعبه سان سيرو؟",
+    "question": "أي نادٍ إيطالي من هدول بيلعب على ملعب سان سيرو؟",
     "answer": "ميلان",
     "options": [
       "ميلان",
@@ -5973,9 +5973,9 @@
     "answer": "غاريث بيل",
     "options": [
       "غاريث بيل",
-      "رونالدو",
-      "راموس",
-      "بنزيما"
+      "كريستيانو رونالدو",
+      "سيرخيو راموس",
+      "كريم بنزيما"
     ],
     "difficulty": "hard",
     "source": {
@@ -6156,7 +6156,7 @@
   {
     "id": "party-exp-363",
     "category": "table",
-    "question": "كم عدد كرات البلياردو في مثلث البداية مع البيضاء؟",
+    "question": "كم كرة بلياردو بالمجموع مع الكرة البيضاء؟",
     "answer": "16",
     "options": [
       "16",
@@ -6197,6 +6197,1587 @@
       "التكشين",
       "الأسر",
       "الترقية"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-366",
+    "category": "lebanon",
+    "question": "شو اسم المونة اللبنانية المصنوعة من باذنجان صغير محشي بالجوز؟",
+    "answer": "المكدوس",
+    "options": [
+      "المكدوس",
+      "الكبة",
+      "ورق العنب",
+      "بابا غنوج"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-367",
+    "category": "lebanon",
+    "question": "شو اسم الآلة النفخية التراثية المشهورة بعزف الدبكة اللبنانية؟",
+    "answer": "المزمار",
+    "options": [
+      "المزمار",
+      "العود",
+      "القانون",
+      "البيانو"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-368",
+    "category": "lebanon",
+    "question": "شو اسم المدينة اللبنانية المشهورة بمهرجاناتها الصيفية الدولية قرب معابدها الرومانية؟",
+    "answer": "بعلبك",
+    "options": [
+      "بعلبك",
+      "جبيل",
+      "صيدا",
+      "زحلة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-369",
+    "category": "lebanon",
+    "question": "شو اسم الحلوى اللبنانية المحشوة بالتمر أو الجوز واللي بتتاكل بأعياد الميلاد؟",
+    "answer": "المعمول",
+    "options": [
+      "المعمول",
+      "البقلاوة",
+      "الكنافة",
+      "القطايف"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-370",
+    "category": "lebanon",
+    "question": "شو اسم المقبلات اللبنانية الصغيرة اللي بتتقدم مع الأرغفة والمشروبات؟",
+    "answer": "المازة",
+    "options": [
+      "المازة",
+      "الفتة",
+      "المجدّرة",
+      "الكبة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-371",
+    "category": "cartoons",
+    "question": "شو اسم القط البرتقالي الكسول اللي بيحب اللازانيا؟",
+    "answer": "غارفيلد",
+    "options": [
+      "غارفيلد",
+      "توم",
+      "سيلفستر",
+      "فيليكس"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-372",
+    "category": "cartoons",
+    "question": "شو اسم المسلسل الكرتوني الياباني الشهير اللي بطله لاعب كرة قدم اسمه ماجد؟",
+    "answer": "الكابتن ماجد",
+    "options": [
+      "الكابتن ماجد",
+      "سلام دانك",
+      "غرندايزر",
+      "عدنان ولينا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-373",
+    "category": "cartoons",
+    "question": "شو اسم الطفلة اللي عايشة مع جدها بالجبال السويسرية بالكارتون الكلاسيكي؟",
+    "answer": "هايدي",
+    "options": [
+      "هايدي",
+      "سالي",
+      "دورا",
+      "لونا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-374",
+    "category": "cartoons",
+    "question": "شو اسم الفتاة الصغيرة اللي عاشت بمدرسة داخلية بإنجلترا بالكارتون الكلاسيكي؟",
+    "answer": "سالي",
+    "options": [
+      "سالي",
+      "هايدي",
+      "لينا",
+      "سندريلا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-375",
+    "category": "cartoons",
+    "question": "شو اسم الكلب الجبان اللي بيحب الأكل وبيحل الألغاز مع شاغي وأصدقائه؟",
+    "answer": "سكوبي دو",
+    "options": [
+      "سكوبي دو",
+      "بلوتو",
+      "غوفي",
+      "آسترو"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-376",
+    "category": "cartoons",
+    "question": "شو اسم العائلة الكرتونية الأمريكية الشهيرة بلونها الأصفر؟",
+    "answer": "عائلة سيمبسون",
+    "options": [
+      "عائلة سيمبسون",
+      "عائلة فلينستون",
+      "عائلة غريفين",
+      "عائلة جيتسون"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-377",
+    "category": "cartoons",
+    "question": "شو اسم العائلة الكرتونية الشهيرة اللي عايشة بعصر الحجر؟",
+    "answer": "عائلة فلينستون",
+    "options": [
+      "عائلة فلينستون",
+      "عائلة سيمبسون",
+      "عائلة غريفين",
+      "عائلة جيتسون"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-378",
+    "category": "cartoons",
+    "question": "شو اسم البطة الشهيرة اللي بتلبس قميص بحار وربطة عنق حمرا؟",
+    "answer": "دونالد داك",
+    "options": [
+      "دونالد داك",
+      "دافي داك",
+      "باغز باني",
+      "تويتي"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-379",
+    "category": "cartoons",
+    "question": "شو اسم الأرنب الشهير اللي بياكل جزرة وبيلعب مع دافي داك؟",
+    "answer": "باغز باني",
+    "options": [
+      "باغز باني",
+      "تويتي",
+      "سيلفستر",
+      "غارفيلد"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-380",
+    "category": "cartoons",
+    "question": "شو اسم الكناري الأصفر الصغير الشهير بمسلسل Looney Tunes؟",
+    "answer": "تويتي",
+    "options": [
+      "تويتي",
+      "باغز باني",
+      "دافي داك",
+      "سيلفستر"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-381",
+    "category": "arabic-screen",
+    "question": "شو اسم الممثل السوري الكوميدي الشهير بشخصية غوار الطوشة؟",
+    "answer": "دريد لحام",
+    "options": [
+      "دريد لحام",
+      "نهاد قلعي",
+      "باسم ياخور",
+      "أيمن رضا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-382",
+    "category": "arabic-screen",
+    "question": "شو اسم الممثل السوري اللي كان رفيق دريد لحام بشخصية حسني؟",
+    "answer": "نهاد قلعي",
+    "options": [
+      "نهاد قلعي",
+      "ياسر العظمة",
+      "أيمن زيدان",
+      "بسام كوسا"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-383",
+    "category": "arabic-screen",
+    "question": "شو اسم المسلسل الكوميدي السوري اللي قدّمه ياسر العظمة وعرض مواقف ساخرة؟",
+    "answer": "مرايا",
+    "options": [
+      "مرايا",
+      "بقعة ضوء",
+      "عيلة ست نجوم",
+      "ضيعة ضايعة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-384",
+    "category": "arabic-screen",
+    "question": "شو اسم الفنان المصري الكوميدي الشهير بشخصية اللمبي؟",
+    "answer": "محمد سعد",
+    "options": [
+      "محمد سعد",
+      "محمد هنيدي",
+      "أحمد حلمي",
+      "عادل إمام"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-385",
+    "category": "arabic-screen",
+    "question": "شو اسم بطل فيلم الإرهاب والكباب؟",
+    "answer": "عادل إمام",
+    "options": [
+      "عادل إمام",
+      "أحمد زكي",
+      "نور الشريف",
+      "محمود عبد العزيز"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-386",
+    "category": "arabic-screen",
+    "question": "شو اسم المسلسل الكوميدي المصري الشهير اللي بطله أحمد مكي في دورين؟",
+    "answer": "الكبير أوي",
+    "options": [
+      "الكبير أوي",
+      "يوميات ونيس",
+      "عايزة أتجوز",
+      "راجل وست ستات"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-387",
+    "category": "arabic-screen",
+    "question": "شو اسم المسلسل التركي الشهير اللي بيحكي عن السلطان سليمان القانوني؟",
+    "answer": "حريم السلطان",
+    "options": [
+      "حريم السلطان",
+      "قيامة أرطغرل",
+      "عروس إسطنبول",
+      "لا تترك يدي"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-388",
+    "category": "arabic-screen",
+    "question": "شو اسم المسلسل الكوميدي المصري القديم اللي بطله محمد صبحي وعائلته؟",
+    "answer": "يوميات ونيس",
+    "options": [
+      "يوميات ونيس",
+      "الكبير أوي",
+      "راجل وست ستات",
+      "عايزة أتجوز"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-389",
+    "category": "arabic-screen",
+    "question": "شو اسم المسلسل المصري الشهير اللي بيدور حول رجل ثري متزوج أربع نساء؟",
+    "answer": "الحاج متولي",
+    "options": [
+      "الحاج متولي",
+      "ليالي الحلمية",
+      "ذئاب الجبل",
+      "المال والبنون"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-390",
+    "category": "arabic-screen",
+    "question": "شو اسم برنامج اكتشاف المواهب الغنائية الشهير اللي انطلق من بيروت سنة 2003؟",
+    "answer": "ستار أكاديمي",
+    "options": [
+      "ستار أكاديمي",
+      "ذا فويس",
+      "آراب آيدول",
+      "سوبر ستار"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-391",
+    "category": "screen",
+    "question": "شو اسم المسلسل الشهير اللي بيحكي عن مجموعة أصدقاء بنيويورك وقهوة سنترال بيرك؟",
+    "answer": "Friends",
+    "options": [
+      "Friends",
+      "How I Met Your Mother",
+      "Seinfeld",
+      "The Big Bang Theory"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-392",
+    "category": "screen",
+    "question": "شو اسم المسلسل الشهير عن مدرّس كيمياء بيصنع مخدرات زرقاء مع شريكه جيسي؟",
+    "answer": "Breaking Bad",
+    "options": [
+      "Breaking Bad",
+      "Better Call Saul",
+      "Narcos",
+      "The Wire"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-393",
+    "category": "screen",
+    "question": "شو اسم الفيلم الشهير اللي لعب فيه توم هانكس دور شخص اسمه فورست؟",
+    "answer": "Forrest Gump",
+    "options": [
+      "Forrest Gump",
+      "Cast Away",
+      "The Terminal",
+      "Saving Private Ryan"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-394",
+    "category": "screen",
+    "question": "شو اسم الفيلم الشهير اللي فيه جاك وروز على متن سفينة؟",
+    "answer": "Titanic",
+    "options": [
+      "Titanic",
+      "The Notebook",
+      "Pearl Harbor",
+      "Dunkirk"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-395",
+    "category": "screen",
+    "question": "شو اسم المسلسل الشهير اللي بيدور حول صراع على العرش الحديدي؟",
+    "answer": "Game of Thrones",
+    "options": [
+      "Game of Thrones",
+      "Vikings",
+      "The Witcher",
+      "The Crown"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-396",
+    "category": "screen",
+    "question": "شو اسم الفيلم الشهير عن شاب من مومباي بيربح ببرنامج مسابقات؟",
+    "answer": "Slumdog Millionaire",
+    "options": [
+      "Slumdog Millionaire",
+      "Life of Pi",
+      "The Pursuit of Happyness",
+      "Moneyball"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-397",
+    "category": "screen",
+    "question": "شو اسم فيلم الأنيميشن الشهير عن روبوت صغير بيعيش على أرض مهجورة؟",
+    "answer": "WALL-E",
+    "options": [
+      "WALL-E",
+      "Big Hero 6",
+      "Up",
+      "Coco"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-398",
+    "category": "screen",
+    "question": "شو اسم فيلم الأنيميشن الشهير عن عائلة مكسيكية وحبها للموسيقى؟",
+    "answer": "Coco",
+    "options": [
+      "Coco",
+      "Encanto",
+      "Moana",
+      "Luca"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-399",
+    "category": "screen",
+    "question": "شو اسم المخرج الياباني صاحب فيلم Tokyo Story؟",
+    "answer": "ياسوجيرو أوزو",
+    "options": [
+      "ياسوجيرو أوزو",
+      "أكيرا كوروساوا",
+      "هاياو ميازاكي",
+      "تاكيشي كيتانو"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-400",
+    "category": "tech",
+    "question": "شو اسم التطبيق الشهير بالرسائل اللي تختفي بعد فتحها؟",
+    "answer": "سناب شات",
+    "options": [
+      "سناب شات",
+      "واتساب",
+      "تلغرام",
+      "فيسبوك"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-401",
+    "category": "tech",
+    "question": "شو اسم التطبيق اللي بيربط السائقين بالركاب لطلب سيارة؟",
+    "answer": "أوبر",
+    "options": [
+      "أوبر",
+      "طلبات",
+      "كريم",
+      "زووم"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-402",
+    "category": "tech",
+    "question": "شو اسم الحاسوب الشهير اللي أطلقته آبل سنة 1984 بشاشة صغيرة وفأرة؟",
+    "answer": "طلبات",
+    "options": [
+      "طلبات",
+      "أوبر",
+      "سبوتيفاي",
+      "نتفليكس"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-403",
+    "category": "tech",
+    "question": "شو اسم المنصة اللي أنتجت مسلسل Stranger Things؟",
+    "answer": "Netflix",
+    "options": [
+      "Netflix",
+      "Shahid",
+      "Prime Video",
+      "Disney+"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-404",
+    "category": "tech",
+    "question": "شو اسم خدمة بث الموسيقى الشهيرة بلونها الأخضر؟",
+    "answer": "سبوتيفاي",
+    "options": [
+      "سبوتيفاي",
+      "أنغامي",
+      "يوتيوب ميوزيك",
+      "ديزر"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-405",
+    "category": "tech",
+    "question": "شو اسم تطبيق المكالمات والفيديو التابع لمايكروسوفت؟",
+    "answer": "مايكروسوفت تيمز",
+    "options": [
+      "مايكروسوفت تيمز",
+      "زووم",
+      "سلاك",
+      "ديسكورد"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-406",
+    "category": "tech",
+    "question": "شو اسم المتصفح الشهير التابع لشركة غوغل؟",
+    "answer": "Chrome",
+    "options": [
+      "Chrome",
+      "Firefox",
+      "Safari",
+      "Edge"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-407",
+    "category": "tech",
+    "question": "شو اسم الشركة المالكة لموقع يوتيوب؟",
+    "answer": "Google",
+    "options": [
+      "Google",
+      "Apple",
+      "Meta",
+      "Amazon"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-408",
+    "category": "tech",
+    "question": "شو اسم أول حاسوب شخصي أطلقته آبل سنة 1984؟",
+    "answer": "Macintosh",
+    "options": [
+      "Macintosh",
+      "iPhone",
+      "iPad",
+      "Apple Watch"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-409",
+    "category": "tech",
+    "question": "شو اسم منصة التدوين القصير اللي اشتهرت بحد أقصى 140 حرفاً؟",
+    "answer": "تويتر",
+    "options": [
+      "تويتر",
+      "فيسبوك",
+      "إنستغرام",
+      "لينكد إن"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-410",
+    "category": "tech",
+    "question": "شو اسم لغة البرمجة الشهيرة اللي طوّرها جيمس غوسلينغ؟",
+    "answer": "Java",
+    "options": [
+      "Java",
+      "Python",
+      "C++",
+      "JavaScript"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-411",
+    "category": "everyday",
+    "question": "شو اسم الأداة اللي بتفتح فيها قنينة المي الغازية؟",
+    "answer": "الفتاحة",
+    "options": [
+      "الفتاحة",
+      "المبراة",
+      "المنشار",
+      "المطرقة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-412",
+    "category": "everyday",
+    "question": "شو أحسن شي تسحبه إذا انقطعت الكهرباء بالليل؟",
+    "answer": "كشاف",
+    "options": [
+      "كشاف",
+      "مكواة",
+      "غسالة",
+      "فرن"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-413",
+    "category": "everyday",
+    "question": "شو اسم الكريم اللي بتحطه على بشرتك قبل ما تروح عالشاطئ؟",
+    "answer": "واقي شمس",
+    "options": [
+      "واقي شمس",
+      "معجون أسنان",
+      "كريم حلاقة",
+      "صابون"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-414",
+    "category": "everyday",
+    "question": "شو اسم اللاصق الطبي اللي بتحطه على جرح صغير؟",
+    "answer": "بلاستر",
+    "options": [
+      "بلاستر",
+      "قطن",
+      "ربطة قماش",
+      "مقص"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-415",
+    "category": "everyday",
+    "question": "شو اسم الجهاز اللي بيسخّن الأكل بسرعة بالموجات؟",
+    "answer": "ميكروويف",
+    "options": [
+      "ميكروويف",
+      "خلّاط",
+      "محمصة",
+      "غلاية"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-416",
+    "category": "everyday",
+    "question": "شو اسم الشيء اللي بتجفف فيه إيديك بعد ما تغسلهم؟",
+    "answer": "منشفة",
+    "options": [
+      "منشفة",
+      "ملاءة",
+      "ستارة",
+      "وسادة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-417",
+    "category": "everyday",
+    "question": "وين بتروح إذا بدك تشتري دوا بوصفة طبيب؟",
+    "answer": "الصيدلية",
+    "options": [
+      "الصيدلية",
+      "المخبز",
+      "المكتبة",
+      "مصلحة البريد"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-418",
+    "category": "everyday",
+    "question": "إذا انسكبت كاسة مي عالأرض، شو الأداة الأولى اللي بتستعملها؟",
+    "answer": "ممسحة",
+    "options": [
+      "ممسحة",
+      "مكنسة",
+      "ملعقة",
+      "وسادة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-419",
+    "category": "everyday",
+    "question": "شو اسم الشيء اللي بتحطه على الشباك لتمنع الناموس؟",
+    "answer": "شبك الناموس",
+    "options": [
+      "شبك الناموس",
+      "ستارة",
+      "مصراع",
+      "زجاج"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-420",
+    "category": "everyday",
+    "question": "إذا موعدك الساعة 5 والطريق بياخد 20 دقيقة، إيمتى لازم تطلع؟",
+    "answer": "4:40",
+    "options": [
+      "4:40",
+      "4:20",
+      "5:20",
+      "5:00"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-421",
+    "category": "brands",
+    "question": "شو اسم شركة السيارات الكهربائية الشهيرة اللي اسم على اسم نيكولا؟",
+    "answer": "Tesla",
+    "options": [
+      "Tesla",
+      "Ford",
+      "Toyota",
+      "Nissan"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-422",
+    "category": "brands",
+    "question": "شو اسم العلامة الرياضية العالمية صاحبة شعار Just Do It؟",
+    "answer": "Nike",
+    "options": [
+      "Nike",
+      "Adidas",
+      "Puma",
+      "Reebok"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-423",
+    "category": "brands",
+    "question": "شو اسم الشركة اليابانية الشهيرة بإلكترونياتها وبلايستيشن؟",
+    "answer": "Sony",
+    "options": [
+      "Sony",
+      "Panasonic",
+      "Toshiba",
+      "Nintendo"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-424",
+    "category": "brands",
+    "question": "شو اسم العلامة الأمريكية الشهيرة ببنطال الجينز الأزرق؟",
+    "answer": "Levi's",
+    "options": [
+      "Levi's",
+      "Zara",
+      "H&M",
+      "Gucci"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-425",
+    "category": "brands",
+    "question": "شو اسم المشروب الغازي البرتقالي الشهير؟",
+    "answer": "Fanta",
+    "options": [
+      "Fanta",
+      "Sprite",
+      "Pepsi",
+      "7Up"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-426",
+    "category": "brands",
+    "question": "شو اسم مشروب الطاقة العالمي اللي بيجي بعلبة طويلة فضية وزرقاء؟",
+    "answer": "Red Bull",
+    "options": [
+      "Red Bull",
+      "Monster",
+      "Pepsi",
+      "Nescafé"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-427",
+    "category": "brands",
+    "question": "شو اسم العلامة الفرنسية الشهيرة بشعار التمساح الأخضر؟",
+    "answer": "Lacoste",
+    "options": [
+      "Lacoste",
+      "Nike",
+      "Puma",
+      "Adidas"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-428",
+    "category": "brands",
+    "question": "شو اسم شركة السيارات الألمانية الفاخرة بشعار الدوائر الأربع؟",
+    "answer": "Audi",
+    "options": [
+      "Audi",
+      "BMW",
+      "Mercedes-Benz",
+      "Volkswagen"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-429",
+    "category": "games",
+    "question": "شو اسم اللعبة الشهيرة اللي فيها مطابقة 3 حلويات ملونة؟",
+    "answer": "Candy Crush",
+    "options": [
+      "Candy Crush",
+      "Tetris",
+      "Sudoku",
+      "Solitaire"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-430",
+    "category": "games",
+    "question": "شو اسم القنفذ الأزرق السريع الشهير بشركة سيغا؟",
+    "answer": "سونيك",
+    "options": [
+      "سونيك",
+      "ماريو",
+      "كراش",
+      "لينك"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-431",
+    "category": "games",
+    "question": "شو اسم اللعبة الشهيرة اللي فيها سيارات بتلعب كرة قدم؟",
+    "answer": "Rocket League",
+    "options": [
+      "Rocket League",
+      "FIFA",
+      "Need for Speed",
+      "Gran Turismo"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-432",
+    "category": "games",
+    "question": "شو اسم اللعبة الشهيرة اللي فيها بطل يزرع ويصطاد ويبني مزرعة؟",
+    "answer": "Stardew Valley",
+    "options": [
+      "Stardew Valley",
+      "Minecraft",
+      "Roblox",
+      "The Sims"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-433",
+    "category": "games",
+    "question": "شو اسم اللعبة الاستراتيجية الشهيرة اللي بتقود فيها حضارة من العصر الحجري لعصر الفضاء؟",
+    "answer": "Civilization",
+    "options": [
+      "Civilization",
+      "Age of Empires",
+      "SimCity",
+      "Hearthstone"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-434",
+    "category": "games",
+    "question": "شو اسم لعبة البطاقات الاستراتيجية الشهيرة من شركة Blizzard؟",
+    "answer": "Hearthstone",
+    "options": [
+      "Hearthstone",
+      "Clash Royale",
+      "Gwent",
+      "Pokémon TCG"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-435",
+    "category": "games",
+    "question": "شو اسم بطل أول جزء من سلسلة Assassin's Creed؟",
+    "answer": "ألتير",
+    "options": [
+      "ألتير",
+      "إيزيو",
+      "كونور",
+      "إدوارد"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-436",
+    "category": "games",
+    "question": "شو اسم الشركة اليابانية المطوّرة لسلسلة Final Fantasy؟",
+    "answer": "Square Enix",
+    "options": [
+      "Square Enix",
+      "Capcom",
+      "Konami",
+      "Sega"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-437",
+    "category": "football",
+    "question": "شو اسم اللاعب البرازيلي الوحيد اللي فاز بكأس العالم 3 مرات كلاعب؟",
+    "answer": "بيليه",
+    "options": [
+      "بيليه",
+      "رونالدو نازاريو",
+      "ريفالدو",
+      "رونالدينيو"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-438",
+    "category": "football",
+    "question": "شو اسم ملعب نادي ريال مدريد؟",
+    "answer": "سانتياغو برنابيو",
+    "options": [
+      "سانتياغو برنابيو",
+      "كامب نو",
+      "سان سيرو",
+      "أنفيلد"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-439",
+    "category": "football",
+    "question": "شو اسم اللاعب الأرجنتيني صاحب هدف يد الله الشهير؟",
+    "answer": "دييغو مارادونا",
+    "options": [
+      "دييغو مارادونا",
+      "ليونيل ميسي",
+      "غابرييل باتيستوتا",
+      "سيرجيو أغويرو"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-440",
+    "category": "football",
+    "question": "شو اسم المنتخب الأفريقي اللي وصل لنصف نهائي كأس العالم 2022؟",
+    "answer": "المغرب",
+    "options": [
+      "المغرب",
+      "السنغال",
+      "الكاميرون",
+      "غانا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-441",
+    "category": "football",
+    "question": "شو اسم النادي الإسباني الأكثر تتويجاً بالدوري الأوروبي؟",
+    "answer": "إشبيلية",
+    "options": [
+      "إشبيلية",
+      "فياريال",
+      "أتلتيكو مدريد",
+      "ريال بيتيس"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-442",
+    "category": "football",
+    "question": "شو اسم اللاعب التركي صاحب أسرع هدف بتاريخ كأس العالم؟",
+    "answer": "هاكان شوكور",
+    "options": [
+      "هاكان شوكور",
+      "رونالدو نازاريو",
+      "ميروسلاف كلوزه",
+      "لويس فيغو"
+    ],
+    "difficulty": "hard",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-443",
+    "category": "sports",
+    "question": "شو اسم الرياضة اللي بتمارس على لوح فوق الموج؟",
+    "answer": "ركوب الأمواج",
+    "options": [
+      "ركوب الأمواج",
+      "الغطس",
+      "التجديف",
+      "كرة الماء"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-444",
+    "category": "sports",
+    "question": "شو اسم الرياضة الشتوية اللي بيستخدم فيها لوحين وأعواد على الثلج؟",
+    "answer": "التزلج على المنحدرات",
+    "options": [
+      "التزلج على المنحدرات",
+      "الهوكي على الجليد",
+      "التزلج بالمظلة",
+      "ركوب الدراجات"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-445",
+    "category": "sports",
+    "question": "شو اسم الرياضة اللي بتلعب فيها على طاولة صغيرة بمضرب وكرات خفيفة؟",
+    "answer": "كرة الطاولة",
+    "options": [
+      "كرة الطاولة",
+      "التنس",
+      "الاسكواش",
+      "البلياردو"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-446",
+    "category": "sports",
+    "question": "شو اسم الرياضة القتالية اليابانية اللي بتعتمد على رمي الخصم أرضاً؟",
+    "answer": "الجودو",
+    "options": [
+      "الجودو",
+      "الكاراتيه",
+      "الملاكمة",
+      "المبارزة"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-447",
+    "category": "sports",
+    "question": "شو اسم البطولة السنوية الكبرى للتنس اللي بتلعب على العشب بلندن؟",
+    "answer": "ويمبلدون",
+    "options": [
+      "ويمبلدون",
+      "رولان غاروس",
+      "أستراليا المفتوحة",
+      "أمريكا المفتوحة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-448",
+    "category": "sports",
+    "question": "شو اسم الرياضة اللي بتجمع بين السباحة والدراجة والجري؟",
+    "answer": "الترياثلون",
+    "options": [
+      "الترياثلون",
+      "الخماسي الحديث",
+      "الجمباز",
+      "التجديف"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-449",
+    "category": "logic",
+    "question": "عند عيلة 5 أولاد، وكل ولد عنده أخت وحدة بس. قدّيش ولد وبنت بالعيلة؟",
+    "answer": "6",
+    "options": [
+      "6",
+      "5",
+      "10",
+      "7"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-450",
+    "category": "logic",
+    "question": "شو الشيء اللي عنده سنان كتير وما بيعض؟",
+    "answer": "المشط",
+    "options": [
+      "المشط",
+      "الكرسي",
+      "الكتاب",
+      "الوسادة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-451",
+    "category": "logic",
+    "question": "شو الشيء اللي بيمشي بلا رجلين وبيبكي بلا عيون؟",
+    "answer": "السحاب",
+    "options": [
+      "السحاب",
+      "الجبل",
+      "البحر",
+      "القمر"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-452",
+    "category": "logic",
+    "question": "إذا كان عمر علي ضعف عمر أخوه ومجموع أعمارهم 18، قدّيش عمر علي؟",
+    "answer": "12",
+    "options": [
+      "12",
+      "9",
+      "10",
+      "14"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-453",
+    "category": "logic",
+    "question": "شو الكائن اللي بيمشي على أربع أول النهار، على إثنين نص النهار، وعلى ثلاثة آخر النهار؟",
+    "answer": "الإنسان",
+    "options": [
+      "الإنسان",
+      "القط",
+      "الحصان",
+      "الطاولة"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-454",
+    "category": "logic",
+    "question": "شو الرقم التالي بالتسلسل: 2، 6، 12، 20، ...؟",
+    "answer": "30",
+    "options": [
+      "30",
+      "28",
+      "26",
+      "32"
+    ],
+    "difficulty": "medium",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-455",
+    "category": "music",
+    "question": "شو اسم الآلة الوترية اللي بتنعزف بريشة؟",
+    "answer": "الغيتار",
+    "options": [
+      "الغيتار",
+      "الكمان",
+      "الطبلة",
+      "الناي"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-456",
+    "category": "music",
+    "question": "شو اسم المغنية البريطانية صاحبة أغنية Rolling in the Deep؟",
+    "answer": "أديل",
+    "options": [
+      "أديل",
+      "بيونسيه",
+      "تايلور سويفت",
+      "ريهانا"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-457",
+    "category": "music",
+    "question": "شو اسم الفرقة البريطانية الشهيرة صاحبة أغنية Bohemian Rhapsody؟",
+    "answer": "Queen",
+    "options": [
+      "Queen",
+      "The Beatles",
+      "Pink Floyd",
+      "The Rolling Stones"
+    ],
+    "difficulty": "easy",
+    "source": {
+      "kind": "editorial-offline",
+      "review": "Authored offline expansion; stable general knowledge; not individually externally verified"
+    }
+  },
+  {
+    "id": "party-exp-458",
+    "category": "music",
+    "question": "شو اسم المؤلف الموسيقي البولندي الشهير ببولونيزات البيانو؟",
+    "answer": "شوبان",
+    "options": [
+      "شوبان",
+      "باخ",
+      "موتسارت",
+      "فيردي"
     ],
     "difficulty": "hard",
     "source": {

@@ -31,7 +31,7 @@ const count = (items: any[], key: string | ((x: any) => string)) => {
 };
 
 test("expanded content banks pass structural validity and minimum coverage", () => {
-  assert.ok(partyQuiz.length >= 400, `party quiz ${partyQuiz.length}`);
+  assert.ok(partyQuiz.length >= 500, `party quiz ${partyQuiz.length}`);
   assert.equal(partyBluff.length, 250);
   assert.ok(coinBank.length >= 350);
   assert.equal(tabooBank.length, 400);
@@ -104,6 +104,47 @@ test("normalized content keys ignore Arabic diacritics, punctuation and common v
   assert.equal(contentKey("مدرسة"), contentKey("مدرسه"));
   assert.equal(contentKey("مستشفى"), contentKey("مستشفي"));
   assert.notEqual(contentKey("ما عاصمة لبنان؟"), contentKey("ما عاصمة الأردن؟"));
+  // Different real words must never collapse into one key.
+  assert.notEqual(contentKey("جبل"), contentKey("جمل"));
+  assert.notEqual(contentKey("سكر"), contentKey("شكر"));
+  assert.notEqual(contentKey("قلب"), contentKey("كلب"));
+  assert.notEqual(contentKey("بحر"), contentKey("بخر"));
+});
+
+test("taboo expansion cards use specific forbidden words without answer components", () => {
+  const generic = new Set([
+    "كلمة", "اسم", "شيء", "حكي", "وصف", "معنى", "تخمين", "سؤال", "جواب",
+    "حزر", "تلميح", "إشارة", "جملة", "نقطة", "فريق", "دور", "لغة", "حرف",
+    "صوت", "حركة", "شكل", "لون", "مكان", "زمان", "شخص", "لعبة", "فكرة",
+  ]);
+  const expansion = tabooBank.filter((card) => card.id.startsWith("taboo-exp-"));
+  assert.equal(expansion.length, 320);
+  for (const card of expansion) {
+    assert.equal(card.forbidden.length, 5, card.id);
+    assert.ok(card.forbidden.every((word) => !generic.has(word)), card.id);
+    const answerTokens = card.word.split(/\s+/).map(contentKey).filter(Boolean);
+    if (answerTokens.length > 1) {
+      assert.ok(card.forbidden.every((word) => !answerTokens.includes(contentKey(word))), card.id);
+    }
+  }
+});
+
+test("every content pool fits inside the shared selection history cap", () => {
+  const baraTotal = baraBank.reduce((sum, topic) => sum + topic.items.length, 0);
+  const pools = [
+    partyQuiz,
+    curated,
+    [...curated, ...partyQuiz, ...imported],
+    partyBluff,
+    bluffBank,
+    coinBank,
+    tabooBank,
+    prompts,
+    artistWords,
+    careers,
+  ];
+  for (const pool of pools) assert.ok(pool.length <= USED_HISTORY_LIMIT);
+  assert.ok(baraTotal <= USED_HISTORY_LIMIT, `bara total ${baraTotal}`);
 });
 
 test("content selection avoids normalized duplicates and immediate repeats after exhaustion", () => {

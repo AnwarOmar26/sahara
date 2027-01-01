@@ -105,8 +105,8 @@
   },
   {
     "id": "coin-exp-14",
-    "question": "كم يوماً يدوم عيد الأضحى؟",
-    "answer": 4,
+    "question": "كم ركعة بصلاة الفجر؟",
+    "answer": 2,
     "category": "لبنان والعالم",
     "difficulty": "easy",
     "easy": true
@@ -577,7 +577,7 @@
   },
   {
     "id": "coin-exp-73",
-    "question": "من أي مسافة بالأمتار تُحتسب رمية الثلاث نقاط بالباسكت؟",
+    "question": "كم متراً تبعد خط الثلاث نقاط عن السلة وفق قواعد الفيبا؟",
     "answer": 6.75,
     "category": "الرياضة",
     "difficulty": "easy",
@@ -617,7 +617,7 @@
   },
   {
     "id": "coin-exp-78",
-    "question": "كم دقيقة بشوط كرة السلة الجامعية NCAA؟",
+    "question": "كم دقيقة بشوط كرة السلة الجامعية NCAA للرجال؟",
     "answer": 20,
     "category": "الرياضة",
     "difficulty": "easy",
@@ -625,7 +625,7 @@
   },
   {
     "id": "coin-exp-79",
-    "question": "كم سنتيمتراً طول ملعب تنس؟",
+    "question": "كم متراً طول ملعب التنس من خط الأساس لخط الأساس؟",
     "answer": 23.77,
     "category": "الرياضة",
     "difficulty": "easy",
@@ -673,7 +673,7 @@
   },
   {
     "id": "coin-exp-85",
-    "question": "كم منتخباً سيشارك بكأس العالم 2026؟",
+    "question": "كم منتخباً شارك بكأس العالم 2026؟",
     "answer": 48,
     "category": "الرياضة",
     "difficulty": "medium",
@@ -713,7 +713,7 @@
   },
   {
     "id": "coin-exp-90",
-    "question": "كم متراً طول ماراثون 1908 الأولمبي؟",
+    "question": "كم كيلومتراً طول سباق الماراثون القياسي؟",
     "answer": 42.195,
     "category": "الرياضة",
     "difficulty": "medium",
@@ -833,7 +833,7 @@
   },
   {
     "id": "coin-exp-105",
-    "question": "كم دقيقة تستمر فترتان بالهوكي على الجليد؟",
+    "question": "كم دقيقة تستمر المباراة كاملة بالهوكي على الجليد؟",
     "answer": 60,
     "category": "الرياضة",
     "difficulty": "medium",
@@ -857,7 +857,7 @@
   },
   {
     "id": "coin-exp-108",
-    "question": "كم رمية حرة مجانية عند ارتكاب خطأ داخل قوس الثلاثة؟",
+    "question": "كم رمية حرة يحصل عليها الفريق عند عرقلة لاعب عم يسدد نقطتين؟",
     "answer": 2,
     "category": "الرياضة",
     "difficulty": "medium",
@@ -929,7 +929,7 @@
   },
   {
     "id": "coin-exp-117",
-    "question": "كم دورة لجوائز الأوسكار أقيمت حتى 2024؟",
+    "question": "كم حفل جوائز أوسكار أقيم حتى 2024؟",
     "answer": 96,
     "category": "مسلسلات وسينما وموسيقى",
     "difficulty": "easy",
@@ -985,8 +985,8 @@
   },
   {
     "id": "coin-exp-124",
-    "question": "كم موسماً لمسلسل Stranger Things حتى 2025؟",
-    "answer": 5,
+    "question": "كم موسماً لمسلسل Friends؟",
+    "answer": 10,
     "category": "مسلسلات وسينما وموسيقى",
     "difficulty": "easy",
     "easy": true
@@ -1177,7 +1177,7 @@
   },
   {
     "id": "coin-exp-148",
-    "question": "بأي سنة صدر أول فيلم صوتي The Jazz Singer؟",
+    "question": "بأي سنة صدر فيلم The Jazz Singer؟",
     "answer": 1927,
     "category": "مسلسلات وسينما وموسيقى",
     "difficulty": "medium",
@@ -1377,7 +1377,7 @@
   },
   {
     "id": "coin-exp-173",
-    "question": "كم دورة لجوائز الأوسكار أقيمت حتى 2025؟",
+    "question": "كم حفل جوائز أوسكار أقيم حتى 2025؟",
     "answer": 97,
     "category": "مسلسلات وسينما وموسيقى",
     "difficulty": "hard",
@@ -1433,7 +1433,7 @@
   },
   {
     "id": "coin-exp-180",
-    "question": "كم بطاقة حمراء بشدّة لعب من 52 ورقة؟",
+    "question": "كم بطاقة حمراء في شدّة كوتشينة من 52 ورقة؟",
     "answer": 26,
     "category": "ألعاب وسهرات",
     "difficulty": "easy",
@@ -1441,7 +1441,7 @@
   },
   {
     "id": "coin-exp-181",
-    "question": "كم بطاقة سوداء بشدّة لعب من 52 ورقة؟",
+    "question": "كم بطاقة سوداء في شدّة كوتشينة من 52 ورقة؟",
     "answer": 26,
     "category": "ألعاب وسهرات",
     "difficulty": "easy",
@@ -1449,7 +1449,7 @@
   },
   {
     "id": "coin-exp-182",
-    "question": "كم بطاقة صورة بكل لون بشدّة 52 ورقة؟",
+    "question": "كم بطاقة صورة بكل لون في شدّة كوتشينة من 52 ورقة؟",
     "answer": 3,
     "category": "ألعاب وسهرات",
     "difficulty": "easy",
@@ -1457,7 +1457,7 @@
   },
   {
     "id": "coin-exp-183",
-    "question": "كم ملكة Queen بشدّة 52 ورقة؟",
+    "question": "كم ملكة (Queen) في شدّة كوتشينة من 52 ورقة؟",
     "answer": 4,
     "category": "ألعاب وسهرات",
     "difficulty": "easy",
@@ -1465,7 +1465,7 @@
   },
   {
     "id": "coin-exp-184",
-    "question": "كم آس Ace بشدّة 52 ورقة؟",
+    "question": "كم آس (Ace) في شدّة كوتشينة من 52 ورقة؟",
     "answer": 4,
     "category": "ألعاب وسهرات",
     "difficulty": "easy",
@@ -1481,7 +1481,7 @@
   },
   {
     "id": "coin-exp-186",
-    "question": "كم جوكر عادةً بشدّة لعب عادية؟",
+    "question": "كم جوكر عادةً في شدّة كوتشينة عادية؟",
     "answer": 2,
     "category": "ألعاب وسهرات",
     "difficulty": "easy",
@@ -1625,7 +1625,7 @@
   },
   {
     "id": "coin-exp-204",
-    "question": "كم لوناً بالشدّة الواحدة؟",
+    "question": "كم لوناً في شدّة الكوتشينة؟",
     "answer": 4,
     "category": "ألعاب وسهرات",
     "difficulty": "easy",
@@ -1633,7 +1633,7 @@
   },
   {
     "id": "coin-exp-205",
-    "question": "كم رتبة مختلفة بشدّة 52 ورقة؟",
+    "question": "كم رتبة مختلفة في شدّة كوتشينة من 52 ورقة؟",
     "answer": 13,
     "category": "ألعاب وسهرات",
     "difficulty": "easy",
@@ -1641,7 +1641,7 @@
   },
   {
     "id": "coin-exp-206",
-    "question": "كم لاعياً بكرة الطاولة الفردية؟",
+    "question": "كم لاعباً بكل جهة بمباراة كرة الطاولة الفردية؟",
     "answer": 1,
     "category": "ألعاب وسهرات",
     "difficulty": "easy",
@@ -1897,7 +1897,7 @@
   },
   {
     "id": "coin-exp-238",
-    "question": "كم كوباً بنصف ليتر؟",
+    "question": "كم كوباً من 250 مل في نصف ليتر؟",
     "answer": 2,
     "category": "أكل وحياة يومية",
     "difficulty": "easy",
@@ -2057,16 +2057,16 @@
   },
   {
     "id": "coin-exp-258",
-    "question": "كم ربعاً برغيف الخبز؟",
-    "answer": 4,
+    "question": "كم ربع ساعة بساعتين؟",
+    "answer": 8,
     "category": "أكل وحياة يومية",
     "difficulty": "easy",
     "easy": true
   },
   {
     "id": "coin-exp-259",
-    "question": "كم نصفاً بحبّة التفاح؟",
-    "answer": 2,
+    "question": "كم نصف تفاحة بثلاث تفاحات؟",
+    "answer": 6,
     "category": "أكل وحياة يومية",
     "difficulty": "easy",
     "easy": true
