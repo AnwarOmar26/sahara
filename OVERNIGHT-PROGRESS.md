@@ -6,12 +6,12 @@ Do not touch `main`/`v0.1.0`; work only on `dev`, preserve existing games and in
 ## Approved new games — priority order
 
 1. **غمزة (`wink`)** — 4–20; roles, individual/double accusation, hidden killer, timers. — **done** (`354213f`)
-2. **مرّقها! (`hotpotato`)** — 3–20; hidden bomb timer, 15 procedural challenge types, lives, server validation. — **done** (this commit)
-3. **عَ نفس الموجة (`wave`)** — 4–20; two teams, spectrum pairs (150+). — **done** (this commit)
-4. **ضحّكني (`laugh`)** — 3–20; prompts (250+), anonymous answers, head-to-head voting. — **done** (this commit)
-5. **المحكمة (`court`)** — 5–20; roles, cases (150+ with 2+ coherent evidence), jury voting. — **done** (this commit)
-6. **الرسالة السرّية (`message`)** — 4–20; two teams, 500+ private keywords, interception game. — **done** (this commit)
-7. **المهمّة السرّية (`mission`)** — 4–20; private missions (200+), timed standalone social activity. — **done** (this commit)
+2. **مرّقها! (`hotpotato`)** — 3–20; hidden bomb timer, 15 procedural challenge types, lives, server validation. — **done** (`82b2399`)
+3. **عَ نفس الموجة (`wave`)** — 4–20; two teams, spectrum pairs (150+). — **done** (`278eef5`)
+4. **ضحّكني (`laugh`)** — 3–20; prompts (250+), anonymous answers, head-to-head voting. — **done** (`19bac60`)
+5. **المحكمة (`court`)** — 5–20; roles, cases (150+ with 2+ coherent evidence), jury voting. — **done** (`cdf441e`)
+6. **الرسالة السرّية (`message`)** — 4–20; two teams, 500+ private keywords, interception game. — **done** (`ff7b464`)
+7. **المهمّة السرّية (`mission`)** — 4–20; private missions (200+), timed standalone social activity. — **done** (`e48afd8`)
 
 ## Completed this session
 
@@ -73,20 +73,20 @@ Do not touch `main`/`v0.1.0`; work only on `dev`, preserve existing games and in
 - `npm.cmd run check` passed: build + **209/209** server tests.
 - `npm.cmd run validate:content` passed 0 errors / 0 warnings.
 - `node --import tsx scripts/content-simulation.ts` passed with 0 immediate repeats across all banks (new banks: wave 160/160 unique, laugh 250/250, court 160 draws/155 unique after exhaustion, message 920 draws/916 unique after exhaustion, mission 220/220, hotpotato 15 types 0 immediate).
-- `npm.cmd run test:browser` passed **8/8** scenarios (last full run before final view-only reveal count addition; final gate rerun pending).
+- `npm.cmd run test:browser` final gate passed **8/8** scenarios (43.3 s).
 - `git diff --check` passed.
-- All seven capture scripts completed with `errors []`; screenshot directories under ignored `output/overnight/`.
+- All seven capture scripts completed with `errors []`; screenshot directories under ignored `output/overnight/` (wink 11, hotpotato 12, wave 12, laugh 12, court 12, message 12, mission 10 PNGs).
 
 ## Known issues / notes
 
 - New games stay original, lightweight and offline; no external APIs or runtime AI.
 - Mission completion is trust-based self-report by design (party social activity); server validates timing, identity, phase and exactly-once scoring. Mission bank is subjective/social content, not fact-checked content.
-- Production promotion requires explicit `/api/info` `sessionActive:false` gate.
+- Production promotion requires explicit `/api/info` `sessionActive:false` gate. Latest live check returned `/health` 200 ok and `/api/info` 200 with `sessionActive:true`; promotion was withheld and `production` remains `49ae575` (`main 697629c`, `v0.1.0 d51fb82` unchanged). Recheck live and fast-forward `production` from the final tested `dev` commit only when `sessionActive:false`.
 
 ## Release eligibility
 
-Wink, Hotpotato, Wave, Laugh, Court, Message and Mission are implemented/tested locally; final release gate and docs update pending.
+All seven games are release-eligible locally: full gate passed on code commit `e48afd8` (validate 0/0, simulation 0 immediate repeats, 209/209 server tests, 8/8 browser scenarios, git diff --check), docs updated and per-game commits pushed to `origin/dev`. Production deployment withheld solely by the live active-session gate.
 
 ## Next action if interrupted
 
-Run final release gate on `dev` (validate:content, content simulation, check, test:browser, git diff --check), update PROGRESS/DESIGN/PROJECT_CONTEXT/README/CONTENT-REFERENCE and OVERNIGHT-PROGRESS with final results, commit docs on `dev`, push `dev`; then check live `/health` and `/api/info` for explicit `sessionActive:false`, fast-forward/push `production`, verify Render Auto-Deploy, and report.
+If live `/api/info` shows `sessionActive:false`: create/verify remote access, fast-forward `production` from the final tested `dev` commit, push `origin/production`, verify Render Auto-Deploy assets/health/API, and record live verification. If a live session is active, do not deploy; wait until it is safe.

@@ -38,6 +38,21 @@ This file records the provenance and verification limits of the content banks. I
 - Removed duplicate normalized artist additions (2) and duplicate Bara extension words while merging; source blocks remain intact.
 - Existing Clash Royale live corrections and the dated 2025 Furnace auction wording in `server/banks.ts` are preserved.
 
+## Overnight new-game banks (2027-01-01)
+
+| File | Content | Effective count | Source metadata |
+| --- | --- | --- | --- |
+| `data/spectrum-bank.json` | Wave opposing spectrum pairs | **160** pairs | `editorial-offline`; original Lebanese Arabic pair concepts; subjective party content, not externally fact-checked |
+| `data/laugh-prompts.json` | Laugh open-ended comedy prompts | **260** prompts | `editorial-offline`; original light party prompts; subjective humor, not externally verified |
+| `data/court-cases.json` | Court case titles, charges and evidence | **155** cases / **315** evidence lines | `editorial-offline`; every case has ≥2 coherent related evidence lines, unique title/charge/evidence; fictional party cases, no real persons or factual claims |
+| `data/message-keywords.json` | Secret Message private keywords | **916** words/phrases | `editorial-offline`; common Arabic words/phrases normalized-unique, Arabic-only |
+| `data/missions.json` | Secret Mission social missions | **220** missions | `editorial-offline`; original safe party social tasks, trust-based completion |
+| `server/games/hotpotatoChallenges.ts` | Procedural Hot Potato challenge types | **15** types (≥10 parameter variants each) | Original procedural Arabic templates; runtime parameters selected through `Context.pick` without repetition history |
+
+- Validation (`scripts/validate-content.mjs`): 0 errors / 0 warnings. Checks: Wave ≥150 unique unordered pairs and Arabic sides; Laugh ≥250 unique normalized prompts; Court ≥150 unique cases with ≥2 unique Arabic evidence lines each; Message ≥500 unique normalized Arabic-only keywords; Mission ≥200 unique normalized Arabic missions; Hotpotato 15 distinct types with Arabic titles/text and parameter variation in ≥14 types.
+- Deterministic repetition simulations (`scripts/content-simulation.ts`): Wave 20×8 = 160 draws → 160 unique, 0 immediate repeats; Laugh 25×10 = 250 draws → 250 unique, 0 immediate; Court 20×8 = 160 draws from 155 → 155 unique, 5 repeats only after exhaustion, 0 immediate, min gap 100; Message 92×10 = 920 draws from 916 → 916 unique, 4 repeats only after exhaustion, 0 immediate, min gap 48; Mission 22×10 = 220 draws → 220 unique, 0 immediate; Hotpotato 8×15 = 120 draws from 15 types → 0 immediate repeats, renewal works.
+- No new game content was verified against external sources because these banks are subjective party prompts/keywords/missions and fictional cases. Existing factual banks/career provenance remains as documented above.
+
 ## Repetition and performance references
 
 - Shared normalization and selection history live in [server/content.ts](../server/content.ts) and `Room.context().pick` in [server/room.ts](../server/room.ts); snapshots keep `used` history up to 1,500 normalized keys, well above every current pool size.

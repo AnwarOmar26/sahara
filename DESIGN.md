@@ -42,6 +42,10 @@ Each game card keeps one flat solid colour in both themes. Text on cards uses de
 | Telephone | `#7EA8E8` periwinkle | Mafia | `#B68BDD` violet |
 | Bluff | `#C3A4E8` lilac | Thirty | `#E7C477` sand |
 | Quick | `#B7D97D` lime | | |
+| Wink — غمزة | `#F3B36A` amber | Hot Potato — مرّقها! | `#FF7D5C` coral orange |
+| Wave — عَ نفس الموجة | `#5BB8E8` sky blue | Laugh — ضحّكني | `#F5C84F` sunflower gold |
+| Court — المحكمة | `#C3A4E8` lilac | Message — الرسالة السرّية | `#67C9B8` teal |
+| Mission — المهمّة السرّية | `#E686B3` rose | | |
 
 ## Career football field
 
@@ -106,3 +110,9 @@ Eleven game illustrations were extracted programmatically from the supplied 4×3
 - Existing layout, navigation, responsive breakpoints, button positions/dimensions, touch targets, card grid/order, RTL, Arabic copy and gameplay controls remain owned by the original app and [client/style.css](client/style.css). [client/pocket.css](client/pocket.css) is loaded after it and applies scoped `.app.pp` visual overrides only.
 - Visual coverage is complete across entry (Cloud create/join/invalid/reconnect, LAN join), lobby/guest/host controls, leaderboard, all 11 game screens, judge/host/private panels, pause/recovery, dialogs, toasts and results. No backend, database, rules, networking, auth, session or scoring behaviour was changed for the visual pass.
 - Final evidence lives in ignored `output/final-redesign/`: 14 review boards (including dedicated Career mobile/desktop and progression/reveal boards), per-theme screenshots, 360/430/390/1440 checks, extraction contact sheet, geometry comparison, contrast audit and verification logs. Physical phones are verified separately only when explicitly in scope.
+
+## Overnight seven-game addition (2027-01-01)
+
+- Added seven local original SVG illustrations to `public/art/`: `wink.svg` (1,232 bytes), `hotpotato.svg` (1,640), `wave.svg` (1,174), `laugh.svg` (1,211), `court.svg` (1,145), `message.svg` (975), `mission.svg` (966). Lobby catalog cards use each game's `art` field (SVG) with `/art/<id>.webp` fallback for the original eleven games. All assets are flat-colour original drawings with no embedded text, remote references or runtime dependencies.
+- New game views follow the same Pocket Party tokens and flat surface system in `client/pocket.css` (`.wink`, `.hotpotato`, `.wave`, `.laugh`, `.court`, `.message`, `.mission`): Arabic RTL mobile-first layouts, semantic `--pp-*` surfaces/text, accent buttons and local card colours listed above. The LTR spectrum/wave slider and result bars are isolated with `dir="ltr"` while surrounding copy stays RTL. No new fonts, libraries, external requests or images were introduced.
+- Visual verification evidence lives in ignored `output/overnight/{wink,hotpotato,wave,laugh,court,message,mission}/`: mobile 360×800, 390×844 and 430×932 screenshots in both Warm Black and Warm Cream themes for each game's primary state, extra state captures at 390×844 in both themes, and desktop `/display` 1440×900 captures in both themes. All seven capture scripts reported zero page errors and zero horizontal overflow; browser suite covers all seven games on phone contexts (8/8 scenarios).

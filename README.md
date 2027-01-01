@@ -1,6 +1,6 @@
 ﻿# Sahara (سهرة)
 
-**Active development · 11 mini-games · Lebanese Arabic · Local multiplayer**
+**Active development · 18 mini-games · Lebanese Arabic · Local multiplayer**
 
 Sahara turns a group of phones into a party game. One laptop runs the session. Friends scan a QR code, choose a name and play from their browsers. The host can switch from a drawing game to a football quiz without asking everyone to join again.
 
@@ -27,6 +27,13 @@ In **مين اللاعب؟**, clubs appear one at a time. A player can spend poi
 | أسرع جواب · Fastest Correct Answer | Choose one of four answers before time runs out. Faster correct answers earn more. |
 | حطّ مصرياتك · Place Your Coins | Estimate a number and wager virtual coins on the closest answer. |
 | مين اللاعب؟ · Guess the Footballer | Identify a player from dated career clues, individually or in teams. |
+| غمزة · Wink | One hidden killer winks; victims report after five seconds and innocents accuse in double or individual mode. |
+| مرّقها! · Hot Potato | Pass the bomb after completing a quick procedural challenge; its fuse is hidden and every boom costs a life. |
+| عَ نفس الموجة · On the Same Wave | Guide your team to a hidden point on a spectrum between two words; closer guesses score more. |
+| ضحّكني · Make Me Laugh | Write anonymous funny answers, then vote in head-to-head knockout duels until one joke wins the round. |
+| المحكمة · The Court | Argue a case with rotating judge, lawyers, defendant and jury roles; the jury votes guilty or innocent. |
+| الرسالة السرّية · Secret Message | A sender privately sees a keyword and gives a two-word clue; teammates decode it while rivals try to intercept. |
+| المهمّة السرّية · Secret Mission | Everyone receives a private timed social mission; complete it discreetly before time runs out and missions are revealed. |
 
 Each game has its own scoring rules. Every winner earns one session point when a match finishes, including each member of a winning team. Cancelled matches award no points.
 
