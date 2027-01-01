@@ -16,6 +16,7 @@ import {
   partyBluff,
   partyQuiz,
   laughBank,
+  messageBank,
   prompts,
   spectrumBank,
   tabooBank,
@@ -326,6 +327,22 @@ for (const item of courtBank) {
   }
 }
 
+// Secret Message private keywords: 500+ unique guessable Arabic words/phrases.
+uniqueBy("message", messageBank, (w) => w.id, "id");
+uniqueBy("message", messageBank, (w) => contentKey(w.word), "normalized keyword");
+if (messageBank.length < 500)
+  fail("message", "", `expected at least 500 secret keywords, got ${messageBank.length}`);
+for (const item of messageBank) {
+  if (!cleanText(item.word) || !isArabic(item.word))
+    fail("message", item.id, "missing/non-Arabic keyword");
+  if (/[^\u0600-\u06FF\s]/.test(String(item.word || "")))
+    fail("message", item.id, "non-Arabic characters in keyword");
+  if (String(item.word || "").length < 2 || String(item.word || "").length > 30)
+    fail("message", item.id, "keyword length out of range");
+  if (/\s{2,}/.test(String(item.word || "")))
+    fail("message", item.id, "double spaces in keyword");
+}
+
 const report = {
   counts: {
     hotpotatoChallengeTypes: hotpotatoTypes.length,
@@ -333,6 +350,7 @@ const report = {
     laughPrompts: laughBank.length,
     courtCases: courtBank.length,
     courtEvidence: courtBank.reduce((n, c) => n + c.evidence.length, 0),
+    messageKeywords: messageBank.length,
     quizCurated: curated.length,
     quizImported: imported.length,
     quizParty: partyQuiz.length,

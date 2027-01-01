@@ -181,6 +181,18 @@ export const catalog = [
     max: 20,
     judge: false,
   },
+  {
+    id: "message",
+    name: "الرسالة السرّية",
+    tag: "فريق يبثّ وفريق يعترض",
+    description: "كلمة سرّية عند المرسل، وتلميح بكلمتين بس. فريق البثّ يحاول يفكّ الترميز، والفريق التاني يحاول يعترض الرسالة وياخدها!",
+    icon: "Mail",
+    color: "#67c9b8",
+    art: "/art/message.svg",
+    min: 4,
+    max: 20,
+    judge: false,
+  },
 ] as const;
 export type GameId = (typeof catalog)[number]["id"];
 export const needsJudge = (

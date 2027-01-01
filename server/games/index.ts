@@ -13,6 +13,7 @@ import { HotPotato } from "./hotpotato.ts";
 import { Wave } from "./wave.ts";
 import { Laugh } from "./laugh.ts";
 import { Court } from "./court.ts";
+import { Message } from "./message.ts";
 import type { Context, Game } from "./base.ts";
 import type { GameId } from "../../shared/catalog.ts";
 export function makeGame(id: GameId, c: Context): Game {
@@ -36,6 +37,7 @@ export function makeGame(id: GameId, c: Context): Game {
     wave: Wave,
     laugh: Laugh,
     court: Court,
+    message: Message,
   };
   return new types[id](c);
 }

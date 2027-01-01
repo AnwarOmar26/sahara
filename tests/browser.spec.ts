@@ -351,6 +351,7 @@ test.describe.serial("phone browsers over the local server", () => {
       "عَ نفس الموجة",
       "ضحّكني",
       "المحكمة",
+      "الرسالة السرّية",
     ]) {
       await host.getByRole("button", { name: game, exact: false }).click();
       if (game === "غمزة")
@@ -380,6 +381,15 @@ test.describe.serial("phone browsers over the local server", () => {
           .toHaveAttribute("src", "/art/court.svg");
         await expect(host.getByLabel("عدد الجلسات (الجولات)")).toHaveValue("5");
         await expect(host.getByLabel("وقت المرافعة (ثانية)")).toHaveValue("45");
+      }
+      if (game === "الرسالة السرّية") {
+        await expect(host.locator(".game-card[data-game='message'] .game-art"))
+          .toHaveAttribute("src", "/art/message.svg");
+        await expect(host.getByLabel("عدد الجولات")).toHaveValue("6");
+        await expect(
+          host.getByLabel("وقت التلميح والتخمين (ثانية)"),
+        ).toHaveValue("30");
+        await host.getByRole("checkbox", { name: "رفيق 5" }).uncheck();
       }
       if (["أسرع إصبع", "مافيا", "تحدّي الثلاثين"].includes(game))
         await host
@@ -754,8 +764,68 @@ test.describe.serial("phone browsers over the local server", () => {
           host.getByRole("button", { name: "الجلسة الجاية" }),
         ).toBeVisible();
       }
+      if (game === "الرسالة السرّية") {
+        await host.locator(".message").waitFor();
+        await expect
+          .poll(async () => {
+            let count = 0;
+            for (const p of pages.slice(0, 4)) {
+              count += await p.getByLabel("تلميحك").count();
+            }
+            return count;
+          })
+          .toBe(1);
+        let senderPage = pages[0];
+        for (const p of pages.slice(0, 4)) {
+          if ((await p.getByLabel("تلميحك").count()) === 1) {
+            senderPage = p;
+            break;
+          }
+        }
+        const keyword = (
+          await senderPage.locator(".message-secret h2").innerText()
+        ).trim();
+        expect(keyword.length).toBeGreaterThan(1);
+        for (const p of pages) {
+          if (p === senderPage) continue;
+          await expect(p.locator(".message-secret")).toHaveCount(0);
+        }
+        await expect(pages[4].locator(".message-form")).toHaveCount(0);
+        await senderPage.getByLabel("تلميحك").fill("تلميح");
+        await senderPage
+          .getByRole("button", { name: "ابعث التلميح" })
+          .click();
+        await expect(host.locator(".message-clue")).toContainText("تلميح");
+        await expect
+          .poll(async () => {
+            let count = 0;
+            for (const p of pages.slice(0, 4)) {
+              count += await p.getByLabel("تخمين الكلمة السرّية").count();
+            }
+            return count;
+          })
+          .toBe(3);
+        await expect(
+          senderPage.getByLabel("تخمين الكلمة السرّية"),
+        ).toHaveCount(0);
+        let guesserPage = pages[0];
+        for (const p of pages.slice(0, 4)) {
+          if (p !== senderPage) {
+            guesserPage = p;
+            break;
+          }
+        }
+        await guesserPage.getByLabel("تخمين الكلمة السرّية").fill(keyword);
+        await guesserPage.getByRole("button", { name: "ابعث التخمين" }).click();
+        await expect(host.locator(".message-reveal")).toBeVisible();
+        await expect(host.locator(".message-reveal")).toContainText(keyword);
+        await expect(host.locator(".message-guess.correct")).toHaveCount(1);
+        await expect(
+          host.getByRole("button", { name: "الجولة الجاية" }),
+        ).toBeVisible();
+      }
       await cancel();
-      if (game === "عَ نفس الموجة")
+      if (game === "عَ نفس الموجة" || game === "الرسالة السرّية")
         await host.getByRole("checkbox", { name: "رفيق 5" }).check();
     }
     expect(errors).toEqual([]);

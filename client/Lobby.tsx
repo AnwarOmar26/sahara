@@ -80,10 +80,12 @@ export default function Lobby({
                   ? 40
                   : id === "court"
                     ? 45
-                    : 10,
+                    : id === "message"
+                      ? 30
+                      : 10,
       rounds: ["coins", "bluff"].includes(id)
         ? 5
-        : id === "wave"
+        : id === "wave" || id === "message"
           ? 6
           : id === "laugh"
             ? 3
@@ -121,7 +123,8 @@ export default function Lobby({
   const countValid =
     participants.length >= game.min &&
     participants.length <= game.max &&
-    (!["thirty", "wave"].includes(selected) || participants.length % 2 === 0) &&
+    (!["thirty", "wave", "message"].includes(selected) ||
+      participants.length % 2 === 0) &&
     (!careerTeams ||
       (participants.length >= 4 && participants.length % 2 === 0)) &&
     (!withJudge || (judge && online.some((p: any) => p.id === judge)));
@@ -287,6 +290,7 @@ export default function Lobby({
                         : (selected === "taboo" ||
                               selected === "thirty" ||
                               selected === "wave" ||
+                              selected === "message" ||
                               careerTeams) &&
                             participants.includes(p.id)
                           ? `فريق ${(participants.indexOf(p.id) % 2) + 1}`
@@ -298,6 +302,43 @@ export default function Lobby({
             <details className="settings" open>
               <summary>إعدادات اللعبة</summary>
               <div className="settings-grid">
+                {selected === "message" && (
+                  <>
+                    <label>
+                      عدد الجولات
+                      <select
+                        value={Number(settings.rounds)}
+                        onChange={(e) =>
+                          setSettings({
+                            ...settings,
+                            rounds: Number(e.target.value),
+                          })
+                        }
+                      >
+                        {[2, 4, 6, 8, 10, 12, 14, 16, 18, 20].map((n) => (
+                          <option key={n} value={n}>
+                            {n} جولات
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    {field(
+                      "seconds",
+                      "وقت التلميح والتخمين (ثانية)",
+                      10,
+                      120,
+                    )}
+                    <p className="muted">
+                      فريقين: كل جولة فريق بيبثّ وفريق بيعترض. المرسل بيشوف
+                      كلمة سرّية (ما حدا غير شايفها) وبيبعت تلميح من كلمة أو
+                      كلمتين بدون الكلمة نفسها. بعدها كل اللي مش مرسل عنده
+                      محاولة تخمين وحدة: إذا عضو من فريق البثّ عرفها، الفريق
+                      بياخد نقطتين؛ وإذا فريق الاعتراض عرفها أول، بياخد ٣
+                      نقاط! أول جواب صح بيحسم الجولة. الفريق صاحب أعلى مجموع
+                      بعد الجولات بيربح.
+                    </p>
+                  </>
+                )}
                 {selected === "court" && (
                   <>
                     {field("rounds", "عدد الجلسات (الجولات)", 1, 20)}

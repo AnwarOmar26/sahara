@@ -98,6 +98,7 @@ html[data-theme="dark"] {
   --pp-card-wave: #5bb8e8;
   --pp-card-laugh: #f5c84f;
   --pp-card-court: #c3a4e8;
+  --pp-card-message: #67c9b8;
 }
 
 html[data-theme="light"] {
@@ -618,6 +619,7 @@ body {
 .app.pp .game-card[data-game="wave"] { --card-bg: var(--pp-card-wave); }
 .app.pp .game-card[data-game="laugh"] { --card-bg: var(--pp-card-laugh); }
 .app.pp .game-card[data-game="court"] { --card-bg: var(--pp-card-court); }
+.app.pp .game-card[data-game="message"] { --card-bg: var(--pp-card-message); }
 
 .app.pp .game-card:hover {
   border-color: transparent;
@@ -2218,6 +2220,207 @@ body {
 .app.pp .court-award b {
   color: var(--pp-accent-text);
   font-size: 16px;
+}
+
+.app.pp .message {
+  display: grid;
+  gap: 14px;
+}
+.app.pp .message-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.app.pp .message .pill {
+  background: var(--pp-surface-2);
+  color: var(--pp-text-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.app.pp .message-teams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.app.pp .message-team {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface);
+  min-width: 0;
+}
+.app.pp .message-team.active {
+  outline: 2px solid var(--pp-accent);
+  background: var(--pp-surface-2);
+}
+.app.pp .message-team.winner {
+  outline: 2px solid var(--pp-good-text);
+}
+.app.pp .message-team-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--pp-text);
+}
+.app.pp .message-team-head strong {
+  font-family: var(--pp-font-display);
+  font-size: 26px;
+  line-height: 1;
+  color: var(--pp-accent-text);
+}
+.app.pp .message-team-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.app.pp .message-member {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--pp-surface-3);
+  color: var(--pp-text-2);
+  font-size: 12px;
+}
+.app.pp .message-member.sender {
+  background: var(--pp-accent);
+  color: #fffaf2;
+}
+.app.pp .message-member.sender small {
+  font-size: 10px;
+  opacity: 0.9;
+}
+.app.pp .message-secret {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  text-align: center;
+  padding: 18px 14px;
+  background: var(--pp-surface-2);
+}
+.app.pp .message-secret.small {
+  justify-items: start;
+  text-align: start;
+  padding: 12px 14px;
+}
+.app.pp .message-secret p {
+  color: var(--pp-text-2);
+  font-size: 13px;
+  margin: 0;
+}
+.app.pp .message-secret h2 {
+  font-family: var(--pp-font-display);
+  font-size: 34px;
+  line-height: 1.25;
+  color: var(--pp-accent-text);
+  overflow-wrap: anywhere;
+}
+.app.pp .message-secret small {
+  color: var(--pp-text-2);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.app.pp .message-form {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.app.pp .message-form label {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  color: var(--pp-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.app.pp .message-form input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--pp-border, transparent);
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+  font-size: 16px;
+  font-family: inherit;
+}
+.app.pp .message-form input:focus {
+  outline: 2px solid var(--pp-accent);
+  outline-offset: 2px;
+}
+.app.pp .message-form small {
+  color: var(--pp-text-2);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.app.pp .message-clue {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  text-align: center;
+  padding: 18px 14px;
+}
+.app.pp .message-clue h2 {
+  font-family: var(--pp-font-display);
+  font-size: 32px;
+  line-height: 1.3;
+  color: var(--pp-text);
+  overflow-wrap: anywhere;
+}
+.app.pp .message-clue p {
+  color: var(--pp-text-2);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.app.pp .message-progress,
+.app.pp .message-wait {
+  color: var(--pp-text-2);
+  font-size: 13px;
+}
+.app.pp .message-wait {
+  color: var(--pp-text);
+  line-height: 1.65;
+}
+.app.pp .message .muted {
+  color: var(--pp-text-2);
+}
+.app.pp .message-reveal h2 {
+  font-size: 21px;
+  line-height: 1.45;
+}
+.app.pp .message-guesses {
+  display: grid;
+  gap: 8px;
+}
+.app.pp .message-guesses h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--pp-text-2);
+  font-size: 13px;
+}
+.app.pp .message-guess {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.app.pp .message-guess.correct {
+  outline: 1px solid var(--pp-good-text);
+}
+.app.pp .message-guess b {
+  color: var(--pp-good-text);
+  flex: 0 0 auto;
 }
 
 /* ==========================================================================

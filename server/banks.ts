@@ -231,6 +231,8 @@ export const courtBank: {
   charge: string;
   evidence: string[];
 }[] = read("court-cases.json");
+export const messageBank: { id: string; word: string }[] =
+  read("message-keywords.json");
 export const coinBank: {
   id: string;
   category: string;

@@ -10,8 +10,8 @@ Do not touch `main`/`v0.1.0`; work only on `dev`, preserve existing games and in
 3. **عَ نفس الموجة (`wave`)** — 4–20; two teams, spectrum pairs (150+). — **done** (this commit)
 4. **ضحّكني (`laugh`)** — 3–20; prompts (250+), anonymous answers, head-to-head voting. — **done** (this commit)
 5. **المحكمة (`court`)** — 5–20; roles, cases (150+ with 2+ coherent evidence), jury voting. — **done** (this commit)
-6. **الرسالة السرّية (`message`)** — 4–20; two teams, 500+ private keywords, interception game. — next
-7. **المهمّة السرّية (`mission`)** — 4–20; private missions (200+), timed standalone social activity.
+6. **الرسالة السرّية (`message`)** — 4–20; two teams, 500+ private keywords, interception game. — **done** (this commit)
+7. **المهمّة السرّية (`mission`)** — 4–20; private missions (200+), timed standalone social activity. — next
 
 ## Completed this session
 
@@ -52,9 +52,17 @@ Do not touch `main`/`v0.1.0`; work only on `dev`, preserve existing games and in
 - Tests: `tests/court.test.ts` 5/5 passing (roles/case/privacy, guilty verdict/rotation, innocent/tie awards, timeouts/score tie/host decide, settings + Room secrecy/pause-recovery/stale/reward). Browser suite extended with 5-phone court flow (judge open vote, single juror secret vote, verdict/awards) — 8/8 scenarios passing.
 - Screenshots (ignored `output/overnight/court/`): open at 360×800, 390×844, 430×932 dark/light; vote + verdict at 390×844 dark/light; desktop `/display` 1440×900 dark/light. Capture reported `errors []`.
 
+### الرسالة السرّية (`message`)
+
+- Engine `server/games/message.ts`: 4–20 even players split into two alternating teams; even rounds 2–20 (Lobby default 6), 10–120s per clue/guess phase (default 30); rotating sender per active team; private keyword from bank drawn without repeats; clue limited to ≤2 words/≤40 chars, cannot contain the keyword or be contained by it; every non-sender (active receivers + interceptors) gets one typed guess; first normalized correct guess ends the round — active team decode +2, interceptor steal +3; all-wrong, timeout, or clue timeout → reveal with 0; host-only next/overtime/finish; team tie triggers overtime (+2 rounds); winning team members get the session point via base finish while team totals populate scores; keyword hidden from all non-sender views during clue and guess (sender keeps it; display receives none); guesses hidden until reveal.
+- Content: `data/message-keywords.json` **916** unique Arabic single-word/phrase keywords (`server/banks.ts` `messageBank`). Validation checks ≥500, unique ids/normalized words, Arabic-only characters, length/spacing; 0 errors / 0 warnings. Simulation `92 matches × 10 rounds = 920 draws`: 916 unique, 4 repeats only after exhaustion, **0 immediate repeats**, min gap 48.
+- UI `client/games/MessageView.tsx` + CSS + `/art/message.svg` + lobby settings (even rounds select, seconds, team labels, parity validation, explanation) + catalog/room validation. Team score cards with sender badge, secret keyword card, ≤2-word clue form, clue/legend card, one-attempt guess form with hidden keyword, reveal keyword/clue/solver/guesses, tie overtime; RTL mobile-first.
+- Tests: `tests/message.test.ts` 5/5 passing (private keyword/roles/clue rules, interception +3/active +2/guess privacy, timeouts/all-wrong, alternation/tie/overtime/finish, settings + Room secrecy/pause-recovery/stale/final reward). Browser suite extended with 4-player message flow (sender keyword hidden from others, clue, non-sender guess form, reveal) — 8/8 scenarios passing.
+- Screenshots (ignored `output/overnight/message/`): clue-sender at 360×800, 390×844, 430×932 dark/light; guess + reveal at 390×844 dark/light; desktop `/display` 1440×900 dark/light. Capture reported `errors []`.
+
 ## Tests actually performed
 
-- `npm.cmd run check` passed: build + **198/198** server tests.
+- `npm.cmd run check` passed: build + **204/204** server tests.
 - `npm.cmd run test:browser` passed **8/8** scenarios.
 - `npm.cmd run validate:content` passed 0 errors / 0 warnings.
 - `git diff --check` passed.
@@ -63,13 +71,13 @@ Do not touch `main`/`v0.1.0`; work only on `dev`, preserve existing games and in
 ## Known issues / notes
 
 - New games must stay original, lightweight and offline; no external APIs or runtime AI.
-- Remaining content banks not created yet: message (500+ keywords), mission (200+ missions).
+- Remaining content bank not created yet: mission (200+ missions).
 - Production promotion requires explicit `/api/info` `sessionActive:false` gate.
 
 ## Release eligibility
 
-Wink, Hotpotato, Wave, Laugh and Court are implemented/tested locally; full release gate pending after remaining games.
+Wink, Hotpotato, Wave, Laugh, Court and Message are implemented/tested locally; full release gate pending after remaining game.
 
 ## Next action if interrupted
 
-Finish current game's engine/UI/tests/art/screenshots/docs, run checks, commit on `dev`, push `dev`, update this file, then continue with **الرسالة السرّية (`message`)**.
+Finish **المهمّة السرّية (`mission`)** engine/UI/tests/art/screenshots/docs, run full release gate, commit on `dev`, push `dev`, update docs/PROGRESS, then evaluate production release gate.
