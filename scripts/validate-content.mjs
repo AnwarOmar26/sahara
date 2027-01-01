@@ -19,6 +19,7 @@ import {
   thirtyExpansion,
 } from "../server/banks.ts";
 import { contentKey } from "../server/content.ts";
+import { hotpotatoTypes } from "../server/games/hotpotatoChallenges.ts";
 
 const errors = [];
 const warnings = [];
@@ -233,8 +234,31 @@ for (const c of careers) {
   });
 }
 
+// Hot Potato procedural challenges: 15 distinct Arabic types with varied parameters.
+uniqueBy("hotpotato", hotpotatoTypes, (t) => t.id, "type id");
+if (hotpotatoTypes.length !== 15)
+  fail("hotpotato", "", `expected 15 challenge types, got ${hotpotatoTypes.length}`);
+let hotpotatoVaried = 0;
+for (const type of hotpotatoTypes) {
+  if (!cleanText(type.title) || !isArabic(type.title))
+    fail("hotpotato", type.id, "missing Arabic title");
+  const outputs = [0, 1].map((offset) =>
+    type.build((_key, items) => items[Math.min(offset, items.length - 1)]),
+  );
+  if (outputs[0] !== outputs[1]) hotpotatoVaried++;
+  for (const text of outputs) {
+    if (!cleanText(text) || !isArabic(text))
+      fail("hotpotato", type.id, "missing Arabic text");
+    if (/[{}]/.test(text)) fail("hotpotato", type.id, "unresolved placeholder");
+    if (text.length > 130) fail("hotpotato", type.id, "text too long");
+  }
+}
+if (hotpotatoVaried < 14)
+  fail("hotpotato", "", `expected parameter variation in at least 14 types, got ${hotpotatoVaried}`);
+
 const report = {
   counts: {
+    hotpotatoChallengeTypes: hotpotatoTypes.length,
     quizCurated: curated.length,
     quizImported: imported.length,
     quizParty: partyQuiz.length,

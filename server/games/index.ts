@@ -9,6 +9,7 @@ import { Bara } from "./bara.ts";
 import { Mafia } from "./mafia.ts";
 import { Thirty } from "./thirty.ts";
 import { Wink } from "./wink.ts";
+import { HotPotato } from "./hotpotato.ts";
 import type { Context, Game } from "./base.ts";
 import type { GameId } from "../../shared/catalog.ts";
 export function makeGame(id: GameId, c: Context): Game {
@@ -28,6 +29,7 @@ export function makeGame(id: GameId, c: Context): Game {
     mafia: Mafia,
     thirty: Thirty,
     wink: Wink,
+    hotpotato: HotPotato,
   };
   return new types[id](c);
 }

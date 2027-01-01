@@ -347,11 +347,18 @@ test.describe.serial("phone browsers over the local server", () => {
       "مافيا",
       "تحدّي الثلاثين",
       "غمزة",
+      "مرّقها!",
     ]) {
       await host.getByRole("button", { name: game, exact: false }).click();
       if (game === "غمزة")
         await expect(host.locator(".game-card[data-game='wink'] .game-art"))
           .toHaveAttribute("src", "/art/wink.svg");
+      if (game === "مرّقها!") {
+        await expect(host.locator(".game-card[data-game='hotpotato'] .game-art"))
+          .toHaveAttribute("src", "/art/hotpotato.svg");
+        await expect(host.getByLabel("القلوب لكل لاعب")).toHaveValue("3");
+        await expect(host.getByLabel("سرعة القنبلة")).toHaveValue("normal");
+      }
       if (["أسرع إصبع", "مافيا", "تحدّي الثلاثين"].includes(game))
         await host
           .getByLabel("مين الحكم؟ (خارج المشاركين)")
@@ -514,6 +521,33 @@ test.describe.serial("phone browsers over the local server", () => {
           host.getByRole("heading", { name: "البرّاء ربحوا!" }),
         ).toBeVisible();
         await expect(host.locator(".answer-reveal")).toContainText("القاتل كان");
+      }
+      if (game === "مرّقها!") {
+        await expect(host.locator('[role="timer"]')).toHaveCount(0);
+        await expect
+          .poll(async () => {
+            let count = 0;
+            for (const p of pages) {
+              count += await p.locator(".hotpotato-hero.holder").count();
+            }
+            return count;
+          })
+          .toBe(1);
+        let holderPage = pages[0];
+        for (const p of pages) {
+          if ((await p.locator(".hotpotato-hero.holder").count()) === 1) {
+            holderPage = p;
+            break;
+          }
+        }
+        await expect(holderPage.locator(".hotpotato-challenge")).toBeVisible();
+        const firstTarget = holderPage.locator(".hotpotato-targets button").first();
+        await expect(firstTarget).toBeDisabled();
+        await expect(firstTarget).toBeEnabled({ timeout: 7000 });
+        await expect(holderPage.locator(".hotpotato-targets button")).toHaveCount(4);
+        await firstTarget.click();
+        await expect(holderPage.locator(".hotpotato-hero.holder")).toHaveCount(0);
+        await expect(host.locator('[role="timer"]')).toHaveCount(0);
       }
       await cancel();
     }

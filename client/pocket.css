@@ -94,6 +94,7 @@ html[data-theme="dark"] {
   --pp-card-thirty: #e7c477;
   --pp-card-quick: #b7d97d;
   --pp-card-wink: #f3b36a;
+  --pp-card-hotpotato: #ff7d5c;
 }
 
 html[data-theme="light"] {
@@ -610,6 +611,7 @@ body {
 .app.pp .game-card[data-game="thirty"] { --card-bg: var(--pp-card-thirty); }
 .app.pp .game-card[data-game="quick"] { --card-bg: var(--pp-card-quick); }
 .app.pp .game-card[data-game="wink"] { --card-bg: var(--pp-card-wink); }
+.app.pp .game-card[data-game="hotpotato"] { --card-bg: var(--pp-card-hotpotato); }
 
 .app.pp .game-card:hover {
   border-color: transparent;
@@ -1357,6 +1359,200 @@ body {
 .app.pp .wink .notice {
   display: grid;
   gap: 4px;
+}
+
+.app.pp .hotpotato {
+  display: grid;
+  gap: 14px;
+}
+.app.pp .hotpotato-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.app.pp .hotpotato .pill {
+  background: var(--pp-surface-2);
+  color: var(--pp-text-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.app.pp .hotpotato-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface);
+}
+.app.pp .hotpotato-hero.holder {
+  border: 1px solid var(--pp-accent);
+}
+.app.pp .hotpotato-bomb {
+  flex: 0 0 92px;
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+}
+.app.pp .hotpotato-bomb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.app.pp .hotpotato-hero.holder .hotpotato-bomb {
+  animation: hotpotato-shake 0.8s ease-in-out infinite;
+}
+@keyframes hotpotato-shake {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+.app.pp .hotpotato-hero h2 {
+  margin: 4px 0 6px;
+  font-size: 20px;
+  line-height: 1.35;
+  color: var(--pp-text);
+}
+.app.pp .hotpotato-hero p {
+  color: var(--pp-text-2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.app.pp .hotpotato-challenge {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.app.pp .hotpotato-challenge h3 {
+  color: var(--pp-text);
+  font-size: 16px;
+}
+.app.pp .hotpotato-challenge p {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--pp-text);
+}
+.app.pp .hotpotato-challenge small {
+  color: var(--pp-text-2);
+  font-size: 12px;
+}
+.app.pp .hotpotato-pass {
+  display: grid;
+  gap: 12px;
+}
+.app.pp .hotpotato-pass .notice {
+  display: grid;
+  gap: 4px;
+}
+.app.pp .hotpotato-pass .notice h3,
+.app.pp .hotpotato-boom h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.app.pp .hotpotato-pass .notice.ready h3 {
+  color: var(--pp-good-text);
+}
+.app.pp .hotpotato-targets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.app.pp .hotpotato-players {
+  display: grid;
+  gap: 10px;
+}
+.app.pp .hotpotato-players h3,
+.app.pp .hotpotato-history h3 {
+  color: var(--pp-text-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+.app.pp .hotpotato-lives {
+  display: grid;
+  gap: 6px;
+}
+.app.pp .hotpotato-life {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+  font-size: 13px;
+}
+.app.pp .hotpotato-life.holding {
+  outline: 1px solid var(--pp-accent);
+}
+.app.pp .hotpotato-life.out {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+.app.pp .hotpotato-life.blown {
+  background: var(--pp-bad-soft, rgba(239, 129, 120, 0.2));
+}
+.app.pp .hotpotato-life .hearts {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: #e9685c;
+}
+.app.pp .hotpotato-life .hearts small {
+  color: var(--pp-text-2);
+  font-size: 12px;
+}
+.app.pp .hotpotato-boom {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  text-align: center;
+  padding: 20px 14px;
+}
+.app.pp .hotpotato-boom-mark {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #e9685c;
+  color: #fffaf2;
+  font-family: var(--pp-font-display);
+  font-size: 28px;
+  line-height: 1.2;
+}
+.app.pp .hotpotato-boom h2 {
+  color: var(--pp-text);
+  font-size: 20px;
+}
+.app.pp .hotpotato-boom p {
+  color: var(--pp-text-2);
+  font-size: 14px;
+}
+.app.pp .hotpotato-boom .hotpotato-lives {
+  width: 100%;
+  text-align: start;
+}
+.app.pp .hotpotato-history ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.app.pp .hotpotato-history li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--pp-text-2);
+}
+.app.pp .hotpotato-history li b {
+  color: var(--pp-text);
+}
+.app.pp .hotpotato-wait {
+  font-size: 13px;
 }
 
 /* ==========================================================================

@@ -285,6 +285,49 @@ export default function Lobby({
             <details className="settings" open>
               <summary>إعدادات اللعبة</summary>
               <div className="settings-grid">
+                {selected === "hotpotato" && (
+                  <>
+                    <label>
+                      القلوب لكل لاعب
+                      <select
+                        value={Number(settings.hotpotatoLives)}
+                        onChange={(e) =>
+                          setSettings({
+                            ...settings,
+                            hotpotatoLives: Number(e.target.value),
+                          })
+                        }
+                      >
+                        <option value={1}>قلب واحد</option>
+                        <option value={2}>قلبين</option>
+                        <option value={3}>٣ قلوب</option>
+                        <option value={4}>٤ قلوب</option>
+                        <option value={5}>٥ قلوب</option>
+                      </select>
+                    </label>
+                    <label>
+                      سرعة القنبلة
+                      <select
+                        value={String(settings.hotpotatoSpeed)}
+                        onChange={(e) =>
+                          setSettings({
+                            ...settings,
+                            hotpotatoSpeed: e.target.value,
+                          })
+                        }
+                      >
+                        <option value="calm">هادية — وقت أطول</option>
+                        <option value="normal">عادية</option>
+                        <option value="fast">نارية — وقت قصير</option>
+                      </select>
+                    </label>
+                    <p className="muted">
+                      القنبلة بتدوّر بين اللاعبين ووقتها سرّ! كل واحد بيوصله
+                      تحدّي سريع لازم يعمله قبل ما يمرّرها. اللي بتنفجر عنده
+                      بيخسر قلب، وآخر واحد بيضلّ عنده قلب بيربح.
+                    </p>
+                  </>
+                )}
                 {selected === "wink" && (
                   <>
                     <label>

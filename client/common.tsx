@@ -90,6 +90,7 @@ export const phases: Record<string, string> = {
   roles: "توزيع الأدوار",
   play: "اللعب",
   accuse: "وقت الاتهام",
+  boom: "بوم!",
   turn: "دور الشرح",
   between: "استراحة بين الأدوار",
   teamTie: "تعادل الفريقين",

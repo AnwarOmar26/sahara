@@ -456,6 +456,16 @@ export class Room {
           typeof settings.winkAccuseAfterFirst === "boolean",
         "إعدادات غمزة مش صحيحة",
       );
+    if (data.game === "hotpotato")
+      requireThat(
+        Number.isInteger(Number(settings.hotpotatoLives)) &&
+          Number(settings.hotpotatoLives) >= 1 &&
+          Number(settings.hotpotatoLives) <= 5 &&
+          ["calm", "normal", "fast"].includes(
+            String(settings.hotpotatoSpeed),
+          ),
+        "إعدادات مرّقها مش صحيحة",
+      );
     const ranges: Record<string, [number, number]> = {
       rounds: [1, 40],
       seconds: [3, 120],

@@ -133,6 +133,18 @@ export const catalog = [
     max: 20,
     judge: false,
   },
+  {
+    id: "hotpotato",
+    name: "مرّقها!",
+    tag: "قنبلة مخفية وقلوب على المحكّ",
+    description: "مرّر القنبلة قبل ما تنفجر! كل واحد بيستلم تحدّي سريع، والوقت مخفي — اللي بينفجر بوجهه بيخسر قلب.",
+    icon: "Bomb",
+    color: "#ff7d5c",
+    art: "/art/hotpotato.svg",
+    min: 3,
+    max: 20,
+    judge: false,
+  },
 ] as const;
 export type GameId = (typeof catalog)[number]["id"];
 export const needsJudge = (
@@ -159,6 +171,8 @@ export const defaultSettings: Settings = {
   winkAccusation: "double",
   winkTimer: 0,
   winkAccuseAfterFirst: true,
+  hotpotatoLives: 3,
+  hotpotatoSpeed: "normal",
   careerTeams: false,
   careerReverse: false,
   careerInterval: 5,
