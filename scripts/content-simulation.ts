@@ -8,6 +8,7 @@ import {
   curated,
   imported,
   knowledgeIndices,
+  laughBank,
   original,
   partyBluff,
   partyQuiz,
@@ -256,6 +257,7 @@ const results = [
     120,
   ),
   simulate("Wave spectrum pairs (20A-8)", spectrumBank, 20, 8, 116),
+  simulate("Laugh prompts (25A-10)", laughBank, 25, 10, 121),
   simulate(
     "Hot Potato challenge types (8A-15)",
     hotpotatoTypes,

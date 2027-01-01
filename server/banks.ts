@@ -223,6 +223,8 @@ export const tabooBank: { id: string; word: string; forbidden: string[] }[] = [
 export const bluffBank = read("bluff.json");
 export const spectrumBank: { id: string; left: string; right: string }[] =
   read("spectrum-bank.json");
+export const laughBank: { id: string; prompt: string }[] =
+  read("laugh-prompts.json");
 export const coinBank: {
   id: string;
   category: string;

@@ -14,6 +14,7 @@ import {
   original,
   partyBluff,
   partyQuiz,
+  laughBank,
   prompts,
   spectrumBank,
   tabooBank,
@@ -278,10 +279,22 @@ for (const pair of spectrumBank) {
     fail("wave", pair.id, "identical spectrum sides");
 }
 
+// Laugh prompts: 250+ original Arabic comedy prompts.
+uniqueBy("laugh", laughBank, (p) => p.id, "id");
+uniqueBy("laugh", laughBank, (p) => contentKey(p.prompt), "normalized prompt");
+if (laughBank.length < 250)
+  fail("laugh", "", `expected at least 250 laugh prompts, got ${laughBank.length}`);
+for (const item of laughBank) {
+  if (!cleanText(item.prompt) || !isArabic(item.prompt))
+    fail("laugh", item.id, "missing/non-Arabic prompt");
+  if (item.prompt.length > 120) fail("laugh", item.id, "prompt too long");
+}
+
 const report = {
   counts: {
     hotpotatoChallengeTypes: hotpotatoTypes.length,
     waveSpectrumPairs: spectrumBank.length,
+    laughPrompts: laughBank.length,
     quizCurated: curated.length,
     quizImported: imported.length,
     quizParty: partyQuiz.length,

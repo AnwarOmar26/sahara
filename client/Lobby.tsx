@@ -76,12 +76,16 @@ export default function Lobby({
               ? 60
               : id === "bluff"
                 ? 30
-                : 10,
+                : id === "laugh"
+                  ? 40
+                  : 10,
       rounds: ["coins", "bluff"].includes(id)
         ? 5
         : id === "wave"
           ? 6
-          : 10,
+          : id === "laugh"
+            ? 3
+            : 10,
     });
   };
   const field = (key: string, label: string, min: number, max: number) => (
@@ -290,6 +294,19 @@ export default function Lobby({
             <details className="settings" open>
               <summary>إعدادات اللعبة</summary>
               <div className="settings-grid">
+                {selected === "laugh" && (
+                  <>
+                    {field("rounds", "عدد الجولات", 1, 20)}
+                    {field("seconds", "وقت كتابة الجواب (ثانية)", 10, 120)}
+                    <p className="muted">
+                      كل جولة بيطلع سؤال مضحك، وكل اللاعبين بيكتبوا جواب سرّي
+                      بلا ما يعرفوا مين كتب شو. بعدها الأجوبة بتتبارز وجه لوجه
+                      بالتصويت: صاحب الجوابين ما بيصوّت بمبارزته، وباقي الرفقة
+                      بتختار الأضحك. كل جولة الأضحك بياخد نقطة، وبالآخر الأكتر
+                      نقاط بيربح.
+                    </p>
+                  </>
+                )}
                 {selected === "wave" && (
                   <>
                     <label>

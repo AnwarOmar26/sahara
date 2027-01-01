@@ -96,6 +96,7 @@ html[data-theme="dark"] {
   --pp-card-wink: #f3b36a;
   --pp-card-hotpotato: #ff7d5c;
   --pp-card-wave: #5bb8e8;
+  --pp-card-laugh: #f5c84f;
 }
 
 html[data-theme="light"] {
@@ -614,6 +615,7 @@ body {
 .app.pp .game-card[data-game="wink"] { --card-bg: var(--pp-card-wink); }
 .app.pp .game-card[data-game="hotpotato"] { --card-bg: var(--pp-card-hotpotato); }
 .app.pp .game-card[data-game="wave"] { --card-bg: var(--pp-card-wave); }
+.app.pp .game-card[data-game="laugh"] { --card-bg: var(--pp-card-laugh); }
 
 .app.pp .game-card:hover {
   border-color: transparent;
@@ -1774,6 +1776,193 @@ body {
 .app.pp .wave-legend .dot.guess {
   background: #a65316;
   border: 1px solid #fffaf2;
+}
+
+.app.pp .laugh {
+  display: grid;
+  gap: 14px;
+}
+.app.pp .laugh-prompt h2 {
+  font-size: 22px;
+  line-height: 1.55;
+}
+.app.pp .laugh-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.app.pp .laugh .pill {
+  background: var(--pp-surface-2);
+  color: var(--pp-text-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.app.pp .laugh-write {
+  display: grid;
+  gap: 10px;
+}
+.app.pp .laugh-write label {
+  display: grid;
+  gap: 6px;
+  color: var(--pp-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.app.pp .laugh-write input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--pp-border, transparent);
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+  font-size: 16px;
+  font-family: inherit;
+}
+.app.pp .laugh-write input:focus {
+  outline: 2px solid var(--pp-accent);
+  outline-offset: 2px;
+}
+.app.pp .laugh-write small {
+  color: var(--pp-text-2);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.app.pp .laugh-done {
+  color: var(--pp-good-text);
+  font-weight: 600;
+}
+.app.pp .laugh-progress {
+  color: var(--pp-text-2);
+  font-size: 13px;
+}
+.app.pp .laugh-duel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.app.pp .laugh-option {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-height: 150px;
+  padding: 14px 12px;
+  border: 0;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+  text-align: start;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.55;
+  cursor: pointer;
+}
+.app.pp .laugh-option.one {
+  box-shadow: inset 0 5px 0 #f3b36a;
+}
+.app.pp .laugh-option.two {
+  box-shadow: inset 0 5px 0 #5bb8e8;
+}
+.app.pp .laugh-option small {
+  color: var(--pp-text-2);
+  font-size: 11px;
+  font-weight: 600;
+}
+.app.pp .laugh-option:hover:not(:disabled) {
+  background: var(--pp-surface-3);
+}
+.app.pp .laugh-option:disabled {
+  cursor: default;
+  opacity: 0.78;
+}
+.app.pp .laugh .success {
+  color: var(--pp-good-text);
+  font-weight: 600;
+}
+.app.pp .laugh-result-title h2 {
+  font-size: 20px;
+  line-height: 1.55;
+}
+.app.pp .laugh-result-bars {
+  display: grid;
+  gap: 10px;
+}
+.app.pp .laugh-bar {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface);
+}
+.app.pp .laugh-bar.won {
+  outline: 2px solid var(--pp-good-text);
+  background: var(--pp-surface-2);
+}
+.app.pp .laugh-bar-text {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--pp-text);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.app.pp .laugh-bar-text b {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--pp-good-text);
+  color: #fffaf2;
+  font-size: 11px;
+}
+.app.pp .laugh-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--pp-surface-3);
+  overflow: hidden;
+}
+.app.pp .laugh-bar-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--pp-accent);
+}
+.app.pp .laugh-bar small {
+  color: var(--pp-text-2);
+  font-size: 12px;
+}
+.app.pp .laugh-answer-list {
+  display: grid;
+  gap: 8px;
+}
+.app.pp .laugh-answer-list h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--pp-text-2);
+  font-size: 13px;
+}
+.app.pp .laugh-answer-row {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--pp-surface-2);
+}
+.app.pp .laugh-answer-row.champion {
+  outline: 1px solid var(--pp-good-text);
+}
+.app.pp .laugh-answer-row span {
+  color: var(--pp-text);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.app.pp .laugh-answer-row small {
+  color: var(--pp-text-2);
+  font-size: 12px;
 }
 
 /* ==========================================================================

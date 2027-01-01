@@ -157,6 +157,18 @@ export const catalog = [
     max: 20,
     judge: false,
   },
+  {
+    id: "laugh",
+    name: "ضحّكني",
+    tag: "اكتب جواب يضحّك الرفقة",
+    description: "سؤال مضحك، أجوبة سرّية، ومبارزات تصويت بين جوابين وجواب. الأضحك بياخد النقطة!",
+    icon: "Laugh",
+    color: "#f5c84f",
+    art: "/art/laugh.svg",
+    min: 3,
+    max: 20,
+    judge: false,
+  },
 ] as const;
 export type GameId = (typeof catalog)[number]["id"];
 export const needsJudge = (

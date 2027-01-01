@@ -349,6 +349,7 @@ test.describe.serial("phone browsers over the local server", () => {
       "غمزة",
       "مرّقها!",
       "عَ نفس الموجة",
+      "ضحّكني",
     ]) {
       await host.getByRole("button", { name: game, exact: false }).click();
       if (game === "غمزة")
@@ -366,6 +367,12 @@ test.describe.serial("phone browsers over the local server", () => {
         await expect(host.getByLabel("عدد الجولات")).toHaveValue("6");
         await expect(host.getByLabel("وقت التخمين (ثانية)")).toHaveValue("30");
         await host.getByRole("checkbox", { name: "رفيق 5" }).uncheck();
+      }
+      if (game === "ضحّكني") {
+        await expect(host.locator(".game-card[data-game='laugh'] .game-art"))
+          .toHaveAttribute("src", "/art/laugh.svg");
+        await expect(host.getByLabel("عدد الجولات")).toHaveValue("3");
+        await expect(host.getByLabel("وقت كتابة الجواب (ثانية)")).toHaveValue("40");
       }
       if (["أسرع إصبع", "مافيا", "تحدّي الثلاثين"].includes(game))
         await host
@@ -633,6 +640,54 @@ test.describe.serial("phone browsers over the local server", () => {
         await expect(
           host.getByRole("button", { name: "الجولة الجاية" }),
         ).toBeVisible();
+      }
+      if (game === "ضحّكني") {
+        for (let i = 0; i < pages.length; i++) {
+          await pages[i].getByLabel("جوابك المضحك").fill("جواب تجربة " + (i + 1));
+          await pages[i].getByRole("button", { name: "ابعث الجواب" }).click();
+          if (i < pages.length - 1)
+            await expect(pages[i].getByText(/وصل جوابك/)).toBeVisible();
+        }
+        await expect.poll(async () => await host.locator(".laugh-duel").count()).toBe(1);
+        let matchups = 0;
+        while (matchups < 8) {
+          await expect
+            .poll(
+              async () =>
+                (await host.locator(".laugh-duel").count()) +
+                (await host.locator(".laugh-answer-list").count()),
+            )
+            .toBeGreaterThan(0);
+          if ((await host.locator(".laugh-answer-list").count()) === 1) break;
+          for (let guard = 0; guard < 10; guard++) {
+            if ((await host.locator(".laugh-duel").count()) === 0) break;
+            for (const p of pages) {
+              const option = p.locator(".laugh-option:not([disabled])").first();
+              if ((await option.count()) === 1) {
+                await option.click();
+                await expect
+                  .poll(async () => {
+                    if ((await host.locator(".laugh-duel").count()) === 0)
+                      return true;
+                    return (
+                      (await p.locator(".laugh-option:not([disabled])").count()) ===
+                      0
+                    );
+                  })
+                  .toBe(true);
+                break;
+              }
+            }
+          }
+          await expect(host.locator(".laugh-result-title")).toBeVisible();
+          await expect(host.locator(".laugh-bar.won")).toHaveCount(1);
+          await host.getByRole("button", { name: "كمّل" }).click();
+          matchups++;
+        }
+        expect(matchups).toBeGreaterThan(0);
+        await expect(host.locator(".laugh-answer-list")).toBeVisible();
+        await expect(host.locator(".laugh-answer-row")).toHaveCount(5);
+        await expect(host.locator(".laugh-answer-list")).toContainText("جواب تجربة");
       }
       await cancel();
       if (game === "عَ نفس الموجة")

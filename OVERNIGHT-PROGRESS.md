@@ -8,8 +8,8 @@ Do not touch `main`/`v0.1.0`; work only on `dev`, preserve existing games and in
 1. **غمزة (`wink`)** — 4–20; roles, individual/double accusation, hidden killer, timers. — **done** (`354213f`)
 2. **مرّقها! (`hotpotato`)** — 3–20; hidden bomb timer, 15 procedural challenge types, lives, server validation. — **done** (this commit)
 3. **عَ نفس الموجة (`wave`)** — 4–20; two teams, spectrum pairs (150+). — **done** (this commit)
-4. **ضحّكني (`laugh`)** — 3–20; prompts (250+), anonymous answers, head-to-head voting. — next
-5. **المحكمة (`court`)** — 5–20; roles, cases (150+ with 2+ coherent evidence), jury voting.
+4. **ضحّكني (`laugh`)** — 3–20; prompts (250+), anonymous answers, head-to-head voting. — **done** (this commit)
+5. **المحكمة (`court`)** — 5–20; roles, cases (150+ with 2+ coherent evidence), jury voting. — next
 6. **الرسالة السرّية (`message`)** — 4–20; two teams, 500+ private keywords, interception game.
 7. **المهمّة السرّية (`mission`)** — 4–20; private missions (200+), timed standalone social activity.
 
@@ -36,9 +36,17 @@ Do not touch `main`/`v0.1.0`; work only on `dev`, preserve existing games and in
 - Tests: `tests/wave.test.ts` 5/5 passing (teams/guide rotation/privacy, guess validation + exact zone scoring, timeouts, finish/tie/overtime/scoring, settings/Room privacy/pause-recovery/stale actions). Browser suite extended with 4-player wave flow (art/settings, guide-only target, clue→guess slider→reveal, participant restore) — **8/8** browser scenarios passing.
 - Screenshots (ignored `output/overnight/wave/`): clue-guide at 360×800, 390×844, 430×932 in dark/light; guess + reveal at 390×844 dark/light; desktop `/display` 1440×900 dark/light. Capture reported `errors []`.
 
+### ضحّكني (`laugh`)
+
+- Engine `server/games/laugh.ts`: 3–20 players; rounds 1–20 (Lobby default 3), write time 10–120s (default 40), vote time 20s, matchup result 4.5s auto-advance with host skip; anonymous shuffled answer IDs; duplicate-answer rejection using `norm`; timed write (all submit early starts tournament; 0/1 answers handled); knockout head-to-head bracket with byes, all eligible voters (participants excluding the two answer authors) must vote, timeout resolves, vote ties resolved by random tie-break; host-only next; one point per round champion; final highest score or host-resolved score tie; hidden authors until `laughRoundReveal`. Views leak no answer text to others during writing, no authors during voting/result, and never expose non-current matchup answers.
+- Content: `data/laugh-prompts.json` **260** original Arabic funny prompts (`server/banks.ts` `laughBank`). Validation: unique ids/prompts, ≥250, Arabic, clean, length ≤120; 0 errors / 0 warnings. Simulation `25 matches × 10 rounds = 250 draws`: 250 unique, 0 immediate repeats, 0 exhaustion.
+- UI `client/games/LaughView.tsx` + CSS + `/art/laugh.svg` + lobby settings (rounds, write seconds, explanation) + catalog/room validation. Write form with anonymous hint, duel cards, result bars with winner/tie copy, champion/answer reveal with authors, score list; RTL mobile-first.
+- Tests: `tests/laugh.test.ts` 5/5 passing (validation/privacy/write, 3-player bracket/bye/author exclusion/anonymity/finish, timeouts/zero-one answers/tie-break, 4-player bracket multi-matchup/ties, settings + Room pause-recovery/anonymity/stale votes/final reward). Browser suite extended with 5-phone laugh flow (write, full 5-answer bracket voting, result bars, round reveal with 5 answers, cancel) — 8/8 scenarios passing.
+- Screenshots (ignored `output/overnight/laugh/`): write at 360×800, 390×844, 430×932 dark/light; vote + reveal at 390×844 dark/light; desktop `/display` 1440×900 dark/light. Capture reported `errors []`.
+
 ## Tests actually performed
 
-- `npm.cmd run check` passed: build + **186/186** server tests.
+- `npm.cmd run check` passed: build + **192/192** server tests.
 - `npm.cmd run test:browser` passed **8/8** scenarios.
 - `npm.cmd run validate:content` passed 0 errors / 0 warnings.
 - `git diff --check` passed.
@@ -47,13 +55,13 @@ Do not touch `main`/`v0.1.0`; work only on `dev`, preserve existing games and in
 ## Known issues / notes
 
 - New games must stay original, lightweight and offline; no external APIs or runtime AI.
-- Remaining content banks not created yet: wave (150+ pairs), laugh (250+ prompts), court (150+ cases with 2+ evidence), message (500+ keywords), mission (200+ missions).
+- Remaining content banks not created yet: court (150+ cases with 2+ coherent evidence), message (500+ keywords), mission (200+ missions).
 - Production promotion requires explicit `/api/info` `sessionActive:false` gate.
 
 ## Release eligibility
 
-Wink, Hotpotato and Wave are implemented/tested locally; full release gate pending after remaining games.
+Wink, Hotpotato, Wave and Laugh are implemented/tested locally; full release gate pending after remaining games.
 
 ## Next action if interrupted
 
-Finish current game's engine/UI/tests/art/screenshots/docs, run checks, commit on `dev`, push `dev`, update this file, then continue with **ضحّكني (`laugh`)**.
+Finish current game's engine/UI/tests/art/screenshots/docs, run checks, commit on `dev`, push `dev`, update this file, then continue with **المحكمة (`court`)**.
