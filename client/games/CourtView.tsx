@@ -5,7 +5,6 @@ import type { Send } from "../net";
 type Props = { room: any; act: Send; name: (id: string) => string };
 
 const roleLabel: Record<string, string> = {
-  judge: "القاضي",
   prosecutor: "محامي الاتهام",
   defense: "محامي الدفاع",
   defendant: "المتهم",
@@ -14,30 +13,45 @@ const roleLabel: Record<string, string> = {
 };
 
 const roleHint: Record<string, string> = {
-  judge:
-    "إنت القاضي: نظّم الجلسة وخلّي الطرفين يحكوا، ولمّا يخلص الكلام افتح تصويت هيئة المحكمة.",
   prosecutor:
-    "إنت محامي الاتهام: حاول تقنع هيئة المحكمة إن الأدلة تثبت إن المتهم مجرم.",
+    "إنت محامي الاتهام: عندك وقت محدّد تعرض فيه التهمة والأدلة وتقنع هيئة المحكمة. لمّا تخلص كلمتك اضغط الزر.",
   defense:
-    "إنت محامي الدفاع: قدّم رواية بديلة تبرّئ المتهم وبيّن ضعف الأدلة.",
+    "إنت محامي الدفاع: عندك وقت محدّد تردّ على الاتهام وتدافع عن المتهم. لمّا تخلص كلمتك اضغط الزر.",
   defendant:
-    "إنت المتهم: اسمع الأدلة ودافع عن حالك بآخر كلمة مقنعة.",
+    "إنت المتهم: بكلمتك بينكشف الدليل المفاجئ، وعندك وقت محدّد تردّ عليه. لمّا تخلص كلمتك اضغط الزر.",
   juror:
-    "إنت من هيئة المحكمة: اسمع الطرفين، وبعدين صوّت بسرّية: مجرم ولا بريء؟",
+    "إنت من هيئة المحكمة: اسمع المرافعات والدليل المفاجئ، وبعدين صوّت بسرّية. النتيجة بتنعرض إجمالية بس.",
   spectator: "شاشة العرض — الجلسة عم تمشي على تلفونات اللاعبين.",
+};
+
+const phaseInstruction: Record<string, string> = {
+  courtProsecution:
+    "دور محامي الاتهام: يعرض التهمة والأدلة الأولية بصوت عالي.",
+  courtDefense:
+    "دور محامي الدفاع: يردّ على الاتهام ويقدّم روايته بصوت عالي.",
+  courtDefendant:
+    "دور المتهم: الدليل المفاجئ انكشف هلّق! يسمعه الكل ويردّ المتهم بكلمته.",
 };
 
 export default function CourtView({ room, act, name }: Props) {
   const g = room.game;
   const host = room.selfId === room.hostId;
   const roleOf = (pid: string) => {
-    if (pid === g.roles.judge) return "judge";
     if (pid === g.roles.prosecutor) return "prosecutor";
     if (pid === g.roles.defense) return "defense";
     if (pid === g.roles.defendant) return "defendant";
     if (g.jury.includes(pid)) return "juror";
     return "spectator";
   };
+  const speakerRole = (
+    {
+      courtProsecution: "prosecutor",
+      courtDefense: "defense",
+      courtDefendant: "defendant",
+    } as Record<string, string>
+  )[g.phase];
+  const speaker = g.speaker || (speakerRole ? g.roles[speakerRole] : null);
+  const evidence: string[] = g.case?.evidence || [];
 
   return (
     <div className="court">
@@ -59,10 +73,24 @@ export default function CourtView({ room, act, name }: Props) {
         <div className="court-evidence">
           <h3>الأدلة</h3>
           <ol>
-            {g.case.evidence.map((line: string, i: number) => (
-              <li key={i}>{line}</li>
-            ))}
+            {evidence.map((line: string, i: number) => {
+              const isSurprise =
+                g.surpriseRevealed &&
+                i === evidence.length - 1 &&
+                evidence.length > 1;
+              return (
+                <li key={i} className={isSurprise ? "surprise" : ""}>
+                  {isSurprise && <b>دليل مفاجئ:</b>}
+                  {line}
+                </li>
+              );
+            })}
           </ol>
+          {!g.surpriseRevealed && (
+            <small className="muted">
+              في دليل مفاجئ بينكشف بمرحلة كلمة المتهم.
+            </small>
+          )}
         </div>
       </div>
 
@@ -71,17 +99,15 @@ export default function CourtView({ room, act, name }: Props) {
           <Users size={15} /> أدوار الجلسة
         </h3>
         <div className="court-role-chips">
-          {(["judge", "prosecutor", "defense", "defendant"] as const).map(
-            (r) => (
-              <div
-                key={r}
-                className={`court-role-chip role-${r} ${g.roles[r] === room.selfId ? "own" : ""}`}
-              >
-                <small>{roleLabel[r]}</small>
-                <b>{name(g.roles[r])}</b>
-              </div>
-            ),
-          )}
+          {(["prosecutor", "defense", "defendant"] as const).map((r) => (
+            <div
+              key={r}
+              className={`court-role-chip role-${r} ${g.roles[r] === room.selfId ? "own" : ""}`}
+            >
+              <small>{roleLabel[r]}</small>
+              <b>{name(g.roles[r])}</b>
+            </div>
+          ))}
         </div>
         <div className="court-jury-row">
           <small>هيئة المحكمة</small>
@@ -106,31 +132,30 @@ export default function CourtView({ room, act, name }: Props) {
         <p>{roleHint[g.role] || roleHint.spectator}</p>
       </div>
 
-      {g.phase === "courtOpen" && (
+      {speakerRole && (
         <div className="court-actions panel">
-          {g.role === "judge" && (
-            <>
-              <p>
-                <Megaphone size={16} /> خلّي الاتهام والدفاع يحكوا بصوت عالي
-                قدّام الكل، وبعدين افتح التصويت.
-              </p>
-              {g.canOpenVote && (
-                <Button onClick={() => void act({ type: "openVote" })}>
-                  افتح تصويت هيئة المحكمة
-                </Button>
-              )}
-            </>
+          <p>
+            <Megaphone size={16} /> {phaseInstruction[g.phase]}
+          </p>
+          {g.role === speakerRole && (
+            <p>
+              <b>الدور إلك.</b> احكي بصوت عالي؛ لمّا تخلص اضغط الزر.
+            </p>
           )}
-          {g.role !== "judge" && room.selfId && (
+          {g.canFinishSpeech && (
+            <Button onClick={() => void act({ type: "finishSpeech" })}>
+              خلّصت كلمتي — التالي
+            </Button>
+          )}
+          {g.role !== speakerRole && room.selfId && (
             <p className="muted">
-              {g.role === "juror"
-                ? "استمع للطرفين بهدوء… القاضي رح يفتح التصويت لمّا يخلص الكلام."
-                : "احكي وترافع بصوت عالي. القاضي رح يفتح التصويت لمّا يخلص الكلام."}
+              المتكلّم هلّق: <b>{name(speaker)}</b>. إذا ما ضغط الزر، الوقت
+              بيكمّل لحاله وبينتقل للدور اللي بعده.
             </p>
           )}
           {!room.selfId && (
             <p className="muted">
-              شاشة العرض — القضية والأدلة ظاهرة للكل.
+              شاشة العرض — الدور هلّق لـ {name(speaker)}.
             </p>
           )}
         </div>
@@ -141,14 +166,14 @@ export default function CourtView({ room, act, name }: Props) {
           <div className="court-vote-status">
             <span className="pill">
               <Shield size={14} /> أصوات هيئة المحكمة: {g.votesReceived} /{" "}
-              {g.juryTotal}
+              {g.connectedJury}
             </span>
           </div>
           {g.canVote && (
             <>
               <p>
-                <b>شو حكمك؟</b> اختار بسرّية — ما حدى بيشوف صوتك غير بعد إعلان
-                الحكم.
+                <b>شو حكمك؟</b> اختار بسرّية — بتنعرض النتيجة إجمالية بس، وما
+                حدا بيعرف صوتك.
               </p>
               <div className="court-vote-grid">
                 <Button
@@ -172,12 +197,21 @@ export default function CourtView({ room, act, name }: Props) {
           )}
           {g.isJuror && g.voted && (
             <p className="success">
-              صوّتك مسجّل بسرّية. ناطرين باقي هيئة المحكمة.
+              صوّتك مسجّل بسرّية. ناطرين باقي هيئة المحكمة المتصلة.
             </p>
           )}
+          {g.isJuror &&
+            !g.voted &&
+            room.players.find((p: any) => p.id === room.selfId)?.connected ===
+              false && (
+              <p className="notice">
+                إنترنتك فاصل — لازم ترجع تتصل لتصوّت.
+              </p>
+            )}
           {room.selfId && g.role !== "juror" && (
             <p className="muted">
-              هيئة المحكمة عم تصوّت بسرّية هلّق. استنّوا الحكم.
+              هيئة المحكمة عم تصوّت بسرّية هلّق. استنّوا إعلان النتيجة
+              الإجمالية.
             </p>
           )}
           {!room.selfId && (
@@ -219,8 +253,7 @@ export default function CourtView({ room, act, name }: Props) {
               const total = g.counts.guilty + g.counts.innocent;
               const pct = total ? Math.round((row.value / total) * 100) : 0;
               const winner =
-                g.verdict === row.key &&
-                !(g.tie && row.key === "guilty");
+                g.verdict === row.key && !(g.tie && row.key === "guilty");
               return (
                 <div
                   key={row.key}
@@ -239,24 +272,10 @@ export default function CourtView({ room, act, name }: Props) {
               );
             })}
           </div>
-          <div className="court-voters panel">
-            <h3>أصوات هيئة المحكمة</h3>
-            <div className="court-voter-chips">
-              {g.jury.map((j: string) => (
-                <span
-                  key={j}
-                  className={`court-voter ${g.votes[j] || "none"}`}
-                >
-                  {name(j)} ·{" "}
-                  {g.votes[j] === "guilty"
-                    ? "مجرم"
-                    : g.votes[j] === "innocent"
-                      ? "بريء"
-                      : "ما صوّت"}
-                </span>
-              ))}
-            </div>
-          </div>
+          <p className="muted court-progress">
+            النتيجة إجمالية — أصوات هيئة المحكمة الفردية ما بتنعرض. أصوات
+            محسوبة: {g.counts.guilty + g.counts.innocent}.
+          </p>
           <div className="court-awards panel">
             <h3>نقاط هالجلسة</h3>
             {Object.entries<number>(g.roundPoints || {})

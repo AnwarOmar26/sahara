@@ -2076,6 +2076,18 @@ body {
   color: var(--pp-accent-text);
   font-weight: 700;
 }
+.app.pp .court-evidence li.surprise {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--pp-surface-2);
+  box-shadow: inset 3px 0 0 var(--pp-accent);
+  list-style: none;
+  margin-inline-start: -18px;
+}
+.app.pp .court-evidence li.surprise b {
+  color: var(--pp-accent-text);
+  margin-inline-end: 4px;
+}
 .app.pp .court-roster {
   display: grid;
   gap: 10px;
