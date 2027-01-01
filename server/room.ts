@@ -482,7 +482,7 @@ export class Room {
           Number(settings.rounds) <= 20 &&
           Number(settings.rounds) % 2 === 0 &&
           Number.isInteger(Number(settings.seconds)) &&
-          Number(settings.seconds) >= 10 &&
+          Number(settings.seconds) >= 0 &&
           Number(settings.seconds) <= 120,
         "إعدادات الموجة مش صحيحة",
       );
@@ -529,7 +529,10 @@ export class Room {
       );
     const ranges: Record<string, [number, number]> = {
       rounds: [1, 40],
-      seconds: [3, data.game === "mission" ? 600 : 120],
+      seconds: [
+        data.game === "wave" ? 0 : 3,
+        data.game === "mission" ? 600 : 120,
+      ],
       turnSeconds: [3, 60],
       passes: [1, 4],
       spies: [1, 22],

@@ -4,11 +4,19 @@ import { spectrumBank } from "../banks.ts";
 import { contentKey } from "../content.ts";
 
 const CLUE_MS = 45_000;
-const ZONES = [
-  { radius: 4, points: 3 },
-  { radius: 10, points: 2 },
-  { radius: 18, points: 1 },
+const MIN_SCALE = 1;
+const MAX_SCALE = 10;
+const SCORING = [
+  { distance: 0, points: 4 },
+  { distance: 1, points: 3 },
+  { distance: 2, points: 2 },
+  { distance: 3, points: 1 },
 ];
+const REASSIGN_MIN_MS = 20_000;
+
+function pointsForDistance(diff: number) {
+  return diff <= 3 ? 4 - diff : 0;
+}
 
 export class Wave extends Game {
   id = "wave" as const;
@@ -18,16 +26,19 @@ export class Wave extends Game {
     const rounds = Number(cfg.rounds);
     const seconds = Number(cfg.seconds);
     requireThat(
-      Number.isInteger(rounds) && rounds >= 2 && rounds <= 20 && rounds % 2 === 0,
+      Number.isInteger(rounds) &&
+        rounds >= 2 &&
+        rounds <= 20 &&
+        rounds % 2 === 0,
       "عدد جولات الموجة لازم يكون زوجي بين ٢ و٢٠",
     );
     requireThat(
-      Number.isInteger(seconds) && seconds >= 10 && seconds <= 120,
-      "وقت التخمين لازم يكون بين ١٠ و١٢٠ ثانية",
+      Number.isInteger(seconds) && seconds >= 0 && seconds <= 120,
+      "وقت التخمين لازم يكون بين ٠ و١٢٠ ثانية",
     );
     requireThat(
-      this.c.participants.length >= 4 && this.c.participants.length % 2 === 0,
-      "على نفس الموجة بدها ٤ لاعبين على الأقل وعدد زوجي",
+      this.c.participants.length >= 4 && this.c.participants.length <= 20,
+      "على نفس الموجة بدها من ٤ لـ٢٠ لاعب",
     );
     this.s.teams = [
       this.c.participants.filter((_: string, i: number) => i % 2 === 0),
@@ -39,13 +50,21 @@ export class Wave extends Game {
     this.s.seconds = seconds;
     this.s.used = [];
     this.s.cardSeq = 0;
+    this.s.step = 0;
+    this.s.interaction = 0;
     this.s.guess = null;
     this.s.diff = null;
     this.s.roundPoints = null;
     this.s.winnerTeam = null;
     this.s.lastResult = null;
+    this.s.guideChanges = 0;
     for (const p of this.c.participants) this.s.scores[p] = 0;
     this.startRound();
+  }
+
+  touch() {
+    this.s.interaction++;
+    this.s.step++;
   }
 
   drawCard() {
@@ -62,56 +81,95 @@ export class Wave extends Game {
   }
 
   startRound() {
-    const active = (this.s.round - 1) % 2;
-    const team = this.s.teams[active];
-    const occurrence = Math.floor((this.s.round - 1) / 2);
-    this.s.activeTeam = active;
-    this.s.guide = team[occurrence % team.length];
+    const s = this.s;
+    const active = (s.round - 1) % 2;
+    const team = s.teams[active];
+    const occurrence = Math.floor((s.round - 1) / 2);
+    s.activeTeam = active;
+    s.guide = team[occurrence % team.length];
     this.drawCard();
-    this.s.targetCenter = randomInt(20, 81);
-    this.s.guess = null;
-    this.s.diff = null;
-    this.s.roundPoints = null;
-    this.s.phase = "waveClue";
-    this.s.deadline = this.c.now() + CLUE_MS;
+    s.targetCenter = randomInt(MIN_SCALE, MAX_SCALE + 1);
+    s.guess = null;
+    s.diff = null;
+    s.roundPoints = null;
+    s.phase = "waveClue";
+    s.deadline = this.c.now() + CLUE_MS;
+    this.touch();
   }
 
   startGuess() {
     this.s.phase = "waveGuess";
-    this.s.deadline = this.c.now() + this.s.seconds * 1000;
+    this.s.deadline =
+      this.s.seconds > 0 ? this.c.now() + this.s.seconds * 1000 : null;
+    this.touch();
+  }
+
+  connectedActiveGuessers() {
+    const team = this.s.teams[this.s.activeTeam] || [];
+    return team.filter(
+      (p: string) => p !== this.s.guide && this.c.connected(p),
+    );
+  }
+
+  reassignGuideIfNeeded() {
+    const s = this.s;
+    if (s.phase !== "waveClue" || this.c.connected(s.guide)) return false;
+    if (!s.guide) return false;
+    const team = s.teams[s.activeTeam] || [];
+    const currentIndex = team.indexOf(s.guide);
+    let replacement: string | null = null;
+    for (let step = 1; step <= team.length; step++) {
+      const candidate = team[(currentIndex + step + team.length) % team.length];
+      if (candidate !== s.guide && this.c.connected(candidate)) {
+        replacement = candidate;
+        break;
+      }
+    }
+    if (!replacement) return false;
+    s.guide = replacement;
+    s.guideChanges = (s.guideChanges || 0) + 1;
+    if (
+      s.deadline !== null &&
+      s.deadline - this.c.now() < REASSIGN_MIN_MS
+    ) {
+      s.deadline = this.c.now() + REASSIGN_MIN_MS;
+    }
+    this.touch();
+    return true;
   }
 
   resolveGuess() {
-    const center = this.s.targetCenter;
-    const guess = this.s.guess;
+    const s = this.s;
+    const center = s.targetCenter;
+    const guess = s.guess;
     let diff: number | null = null;
     let points = 0;
     if (typeof guess === "number") {
       diff = Math.abs(guess - center);
-      points =
-        ZONES.find((zone) => diff !== null && diff <= zone.radius)?.points || 0;
+      points = pointsForDistance(diff);
     }
-    this.s.diff = diff;
-    this.s.roundPoints = points;
-    const active = this.s.activeTeam;
-    this.s.teamScores[active] += points;
+    s.diff = diff;
+    s.roundPoints = points;
+    const active = s.activeTeam;
+    s.teamScores[active] += points;
     for (const p of this.c.participants) {
-      const team = this.s.teams[0].includes(p) ? 0 : 1;
-      this.s.scores[p] = this.s.teamScores[team];
+      const team = s.teams[0].includes(p) ? 0 : 1;
+      s.scores[p] = s.teamScores[team];
     }
-    this.s.lastResult = {
-      round: this.s.round,
+    s.lastResult = {
+      round: s.round,
       activeTeam: active,
-      guide: this.s.guide,
-      left: this.s.card.left,
-      right: this.s.card.right,
+      guide: s.guide,
+      left: s.card.left,
+      right: s.card.right,
       targetCenter: center,
       guess,
       diff,
       points,
     };
-    this.s.phase = "waveReveal";
-    this.s.deadline = null;
+    s.phase = "waveReveal";
+    s.deadline = null;
+    this.touch();
   }
 
   nextRound() {
@@ -119,12 +177,14 @@ export class Wave extends Game {
       if (this.s.teamScores[0] === this.s.teamScores[1]) {
         this.s.phase = "waveTie";
         this.s.deadline = null;
+        this.touch();
         return;
       }
       const winnerTeam = this.s.teamScores[0] > this.s.teamScores[1] ? 0 : 1;
       this.s.winnerTeam = winnerTeam;
       this.s.phase = "finished";
       this.s.deadline = null;
+      this.touch();
       this.finish(this.s.teams[winnerTeam]);
       return;
     }
@@ -132,8 +192,26 @@ export class Wave extends Game {
     this.startRound();
   }
 
+  expireIfDue() {
+    const s = this.s;
+    if (
+      (s.phase === "waveClue" || s.phase === "waveGuess") &&
+      s.deadline !== null &&
+      this.c.now() >= s.deadline
+    ) {
+      s.deadline = null;
+      this.timeout();
+      return true;
+    }
+    return false;
+  }
+
   action(id: string, a: Action) {
     const s = this.s;
+    if (this.expireIfDue()) {
+      throw new PlayerError("خلص وقت هالمرحلة");
+    }
+    this.reassignGuideIfNeeded();
     if (s.phase === "waveTie") {
       requireThat(a.type === "overtime", "وقت الجولة الإضافية");
       this.host(id);
@@ -151,8 +229,9 @@ export class Wave extends Game {
     if (s.phase === "waveClue") {
       if (a.type === "clueReady") {
         requireThat(
-          id === s.guide || id === this.c.host(),
-          "الموجّه أو المضيف بس بيفتحوا وقت التخمين",
+          id === s.guide ||
+            (id === this.c.host() && !this.c.connected(s.guide)),
+          "الموجّه أو المضيف إذا الموجّه فاصل بس بيفتحوا وقت التخمين",
         );
         this.startGuess();
         return;
@@ -166,14 +245,16 @@ export class Wave extends Game {
         s.teams[s.activeTeam].includes(id),
         "فريقك مش عم يخمّن هالجولة",
       );
-      requireThat(id !== s.guide, "الموجّه ما بيخمّن، هو بس بيعطي تلميح");
-      requireThat(this.c.now() < s.deadline, "خلص وقت التخمين");
+      requireThat(
+        id !== s.guide,
+        "الموجّه ما بيخمّن، هو بس بيعطي تلميح",
+      );
       requireThat(
         typeof a.target === "number" &&
           Number.isInteger(a.target) &&
-          a.target >= 0 &&
-          a.target <= 100,
-        "اختار رقم بين ٠ و١٠٠",
+          a.target >= MIN_SCALE &&
+          a.target <= MAX_SCALE,
+        "اختار رقم من ١ لـ١٠",
       );
       s.guess = a.target;
       this.resolveGuess();
@@ -190,6 +271,31 @@ export class Wave extends Game {
     }
   }
 
+  tick() {
+    let changed = false;
+    if (this.reassignGuideIfNeeded()) changed = true;
+    const s = this.s;
+    if (
+      s.phase === "waveGuess" &&
+      s.deadline === null &&
+      this.connectedActiveGuessers().length === 0
+    ) {
+      s.guess = null;
+      this.resolveGuess();
+      return true;
+    }
+    if (
+      (s.phase === "waveClue" || s.phase === "waveGuess") &&
+      s.deadline !== null &&
+      this.c.now() >= s.deadline
+    ) {
+      s.deadline = null;
+      this.timeout();
+      return true;
+    }
+    return changed;
+  }
+
   view(id: string | null) {
     const s = this.s;
     const activeTeam = s.activeTeam;
@@ -201,9 +307,10 @@ export class Wave extends Game {
       : -1;
     const isGuide = !!id && id === s.guide;
     const reveal = s.phase === "waveReveal";
+    const inClue = s.phase === "waveClue";
+    const inGuess = s.phase === "waveGuess";
     const showTarget =
-      (isGuide && (s.phase === "waveClue" || s.phase === "waveGuess")) ||
-      reveal;
+      (isGuide && (inClue || inGuess)) || reveal;
     const role = !participant
       ? "spectator"
       : isGuide
@@ -211,24 +318,31 @@ export class Wave extends Game {
         : team === activeTeam
           ? "guesser"
           : "waiting";
+    const host = this.c.host();
+    const canReady =
+      inClue &&
+      !!id &&
+      (id === s.guide || (id === host && !this.c.connected(s.guide)));
     return {
       phase: s.phase,
       scores: s.scores,
-      ...(s.phase === "waveClue" || s.phase === "waveGuess"
-        ? { deadline: s.deadline }
-        : {}),
+      ...(inClue || inGuess ? { deadline: s.deadline } : {}),
       round: s.round,
       rounds: s.rounds,
       seconds: s.seconds,
+      timerEnabled: s.seconds > 0,
       teamScores: s.teamScores,
       teams: s.teams,
       activeTeam,
       guide: s.guide,
+      guideConnected: this.c.connected(s.guide),
       role,
       isGuide,
-      canGuess: s.phase === "waveGuess" && role === "guesser",
+      canReady,
+      canGuess: inGuess && role === "guesser",
+      scale: { min: MIN_SCALE, max: MAX_SCALE },
+      scoring: SCORING,
       spectrum: { left: s.card.left, right: s.card.right },
-      zones: ZONES,
       ...(showTarget ? { targetCenter: s.targetCenter } : {}),
       ...(reveal
         ? { guess: s.guess, diff: s.diff, points: s.roundPoints }

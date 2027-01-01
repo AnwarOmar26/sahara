@@ -4,14 +4,16 @@ import { Button } from "../common";
 import type { Send } from "../net";
 
 type Props = { room: any; act: Send; name: (id: string) => string };
-type Zones = { radius: number; points: number }[];
+type Scoring = { distance: number; points: number }[];
+
+const slotPos = (value: number) => ((value - 0.5) / 10) * 100;
 
 function Spectrum({
   left,
   right,
   target,
   guess,
-  zones,
+  scoring,
   interactive,
   value,
   onChange,
@@ -20,7 +22,7 @@ function Spectrum({
   right: string;
   target?: number;
   guess?: number | null;
-  zones: Zones;
+  scoring: Scoring;
   interactive?: boolean;
   value?: number;
   onChange?: (n: number) => void;
@@ -33,57 +35,66 @@ function Spectrum({
       </div>
       <div className="wave-track-wrap" dir="ltr">
         <div className="wave-track">
-          {typeof target === "number" && zones && (
-            <>
-              {[...zones]
-                .sort((a, b) => b.radius - a.radius)
-                .map((zone) => (
+          {typeof target === "number" &&
+            [...scoring]
+              .sort((a, b) => b.distance - a.distance)
+              .map((zone) => {
+                const low = Math.max(1, target - zone.distance);
+                const high = Math.min(10, target + zone.distance);
+                return (
                   <span
                     key={zone.points}
                     className={`wave-zone zone-${zone.points}`}
                     style={{
-                      left: `${Math.max(0, target - zone.radius)}%`,
-                      width: `${Math.min(100, target + zone.radius) - Math.max(0, target - zone.radius)}%`,
+                      left: `${((low - 1) / 10) * 100}%`,
+                      width: `${((high - low + 1) / 10) * 100}%`,
                     }}
                   />
-                ))}
-              <span
-                className="wave-marker target"
-                style={{ left: `${target}%` }}
-                title="الهدف"
-              >
-                <i />
-              </span>
-            </>
+                );
+              })}
+          {typeof target === "number" && (
+            <span
+              className="wave-marker target"
+              style={{ left: `${slotPos(target)}%` }}
+              title="الهدف"
+            >
+              <i />
+            </span>
           )}
           {typeof guess === "number" && (
             <span
               className="wave-marker guess"
-              style={{ left: `${guess}%` }}
+              style={{ left: `${slotPos(guess)}%` }}
               title="تخمين الفريق"
             >
               <i />
             </span>
           )}
         </div>
-        <div className="wave-ticks">
-          <span>0</span>
-          <span>25</span>
-          <span>50</span>
-          <span>75</span>
-          <span>100</span>
+        <div className="wave-ticks discrete" aria-hidden="true">
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+            <span key={n}>{n}</span>
+          ))}
         </div>
         {interactive && (
-          <input
-            className="wave-slider"
-            type="range"
-            min={0}
-            max={100}
-            step={1}
-            value={value}
-            aria-label="موضع التخمين"
-            onChange={(e) => onChange?.(Number(e.target.value))}
-          />
+          <div
+            className="wave-scale-grid"
+            role="group"
+            aria-label="اختر رقم من ١ ل١٠"
+          >
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+              <button
+                key={n}
+                type="button"
+                className={`wave-scale-button ${value === n ? "selected" : ""}`}
+                aria-label={`الموضع ${n}`}
+                aria-pressed={value === n}
+                onClick={() => onChange?.(n)}
+              >
+                {n}
+              </button>
+            ))}
+          </div>
         )}
       </div>
       {interactive && (
@@ -99,8 +110,9 @@ function Spectrum({
 const pointsText = (g: any) => {
   if (g.guess === null || g.guess === undefined)
     return "ما حدى ثبّت التخمين قبل ما يخلص الوقت!";
-  if (g.points === 3) return "بالمركز! ٣ نقاط للفريق";
-  if (g.points === 2) return "قريب كتير! نقطتين للفريق";
+  if (g.points === 4) return "بالضبط! ٤ نقاط للفريق";
+  if (g.points === 3) return "قريب كتير! ٣ نقاط للفريق";
+  if (g.points === 2) return "قريب! نقطتين للفريق";
   if (g.points === 1) return "ع الطرف! نقطة للفريق";
   return "بعيد عن الهدف… صفر هالجولة";
 };
@@ -108,9 +120,9 @@ const pointsText = (g: any) => {
 export default function WaveView({ room, act, name }: Props) {
   const g = room.game;
   const host = room.selfId === room.hostId;
-  const [guessValue, setGuessValue] = useState(50);
+  const [guessValue, setGuessValue] = useState(5);
   useEffect(() => {
-    setGuessValue(50);
+    setGuessValue(5);
   }, [g.round, g.spectrum?.left, g.spectrum?.right]);
 
   const active = Number(g.activeTeam);
@@ -118,7 +130,10 @@ export default function WaveView({ room, act, name }: Props) {
   const reveal = g.phase === "waveReveal";
   const showTarget =
     g.targetCenter !== undefined &&
-    (g.isGuide || reveal || g.phase === "waveClue" || g.phase === "waveGuess");
+    (g.isGuide ||
+      reveal ||
+      g.phase === "waveClue" ||
+      g.phase === "waveGuess");
 
   return (
     <div className="wave">
@@ -127,6 +142,9 @@ export default function WaveView({ room, act, name }: Props) {
           <Waves size={14} /> الجولة {g.round} من {g.rounds}
         </span>
         <span className="pill">{teamName(active)} عليهم الدور</span>
+        <span className="pill">
+          {g.timerEnabled ? `وقت التخمين: ${g.seconds} ث` : "بدون وقّت"}
+        </span>
       </div>
 
       <div className="wave-teams">
@@ -162,40 +180,47 @@ export default function WaveView({ room, act, name }: Props) {
             </span>
             {g.role === "guide" ? (
               <>
-                <h2>شوف الهدف… وقل تلميح واحد بس</h2>
+                <h2>شوف الهدف من ١ لـ١٠… وقل تلميح واحد بس</h2>
                 <p>
-                  قل كلمة أو جملة قصيرة بصوت عالي بتوصّل رفقتك عالهدف. ما تقول
-                  الرقم، وما تعطي تلميح تاني بعدها!
+                  الهدف رقم سري بين ١ و١٠ على الخط بين الكلمتين. قل كلمة أو
+                  جملة قصيرة بصوت عالي بتوصّل رفقتك عالرقم الصح — ما تقول الرقم
+                  نفسه، وما تعطي تلميح تاني بعدها!
                 </p>
               </>
             ) : (
               <>
                 <h2>{name(g.guide)} عم يفكّر بتلميح</h2>
                 <p>
-                  الموجّه بيشوف الهدف على الخط بين الكلمتين. استنّوا تلميحه،
-                  وبعدها فريقكم بيخمّن المكان.
+                  الموجّه بيشوف رقم الهدف من ١ لـ١٠ على الخط بين الكلمتين.
+                  استنّوا تلميحه، وبعدها فريقكم بيخمّن الرقم.
                 </p>
               </>
             )}
           </div>
+          {!g.guideConnected && g.phase === "waveClue" && (
+            <p className="notice">
+              الموجّه فاصل. إذا في لاعب متصل بنفس الفريق، الدور بينتقل إله
+              تلقائياً؛ وإذا ما في، المضيف بيفتح وقت التخمين.
+            </p>
+          )}
           <Spectrum
             left={g.spectrum.left}
             right={g.spectrum.right}
             target={showTarget ? g.targetCenter : undefined}
-            zones={g.zones}
+            scoring={g.scoring}
           />
           <div className="wave-actions">
-            {g.role === "guide" && (
+            {g.canReady && g.role === "guide" && (
               <Button onClick={() => void act({ type: "clueReady" })}>
                 قلت التلميح — افتح التخمين
               </Button>
             )}
-            {host && g.role !== "guide" && (
+            {host && g.role !== "guide" && g.canReady && (
               <Button
                 kind="secondary"
                 onClick={() => void act({ type: "clueReady" })}
               >
-                تخطّي التلميح — افتح التخمين
+                الموجّه فاصل — افتح التخمين
               </Button>
             )}
             {g.role === "waiting" && (
@@ -220,7 +245,7 @@ export default function WaveView({ room, act, name }: Props) {
             </span>
             {g.role === "guesser" ? (
               <>
-                <h2>وين الهدف برايكم؟</h2>
+                <h2>وين الهدف من ١ لـ١٠؟</h2>
                 <p>
                   تشاوروا بصوت عالي. أول واحد من فريقكم يثبّت التخمين بيحسم
                   للفريق كله.
@@ -235,8 +260,8 @@ export default function WaveView({ room, act, name }: Props) {
               <>
                 <h2>{teamName(active)} عم يخمّن…</h2>
                 <p>
-                  الموجّه هو {name(g.guide)}. الفريق بيتشاور وبيختار مكان
-                  عالخط.
+                  الموجّه هو {name(g.guide)}. الفريق بيتشاور وبعدين بيختار رقم
+                  من ١ لـ١٠.
                 </p>
               </>
             )}
@@ -245,7 +270,7 @@ export default function WaveView({ room, act, name }: Props) {
             left={g.spectrum.left}
             right={g.spectrum.right}
             target={showTarget ? g.targetCenter : undefined}
-            zones={g.zones}
+            scoring={g.scoring}
             interactive={g.role === "guesser"}
             value={guessValue}
             onChange={setGuessValue}
@@ -253,9 +278,7 @@ export default function WaveView({ room, act, name }: Props) {
           {g.role === "guesser" && (
             <div className="wave-actions">
               <Button
-                onClick={() =>
-                  void act({ type: "guess", target: guessValue })
-                }
+                onClick={() => void act({ type: "guess", target: guessValue })}
               >
                 <Check size={18} /> ثبّت التخمين
               </Button>
@@ -275,7 +298,7 @@ export default function WaveView({ room, act, name }: Props) {
                   تخمين الفريق: <b>{g.guess}</b> ·{" "}
                 </>
               )}
-              الهدف كان عند <b>{g.targetCenter}</b>
+              الهدف كان: <b>{g.targetCenter}</b> من ١٠
             </p>
           </div>
           <Spectrum
@@ -283,7 +306,7 @@ export default function WaveView({ room, act, name }: Props) {
             right={g.spectrum.right}
             target={g.targetCenter}
             guess={g.guess}
-            zones={g.zones}
+            scoring={g.scoring}
           />
           <div className="wave-legend">
             <span>
@@ -294,16 +317,16 @@ export default function WaveView({ room, act, name }: Props) {
                 <i className="dot guess" /> تخمينكم
               </span>
             )}
-            <span>المركز ٣ نقاط · قريب ٢ · الطرف ١</span>
+            <span>
+              ٤ إذا مطابق · ٣ فرق ١ · ٢ فرق ٢ · ١ فرق ٣ · ٠ أبعد
+            </span>
           </div>
           {host ? (
             <Button onClick={() => void act({ type: "next" })}>
               {g.round >= g.rounds ? "اعلن النتيجة" : "الجولة الجاية"}
             </Button>
           ) : (
-            <p className="muted">
-              ناطرين المضيف يكمل للجولة الجاية.
-            </p>
+            <p className="muted">ناطرين المضيف يكمل للجولة الجاية.</p>
           )}
         </>
       )}
@@ -312,7 +335,9 @@ export default function WaveView({ room, act, name }: Props) {
         <>
           <div className="answer-reveal">
             <p>النتيجة</p>
-            <h2>تعادل الفرق! {g.teamScores[0]} — {g.teamScores[1]}</h2>
+            <h2>
+              تعادل الفريقين! {g.teamScores[0]} — {g.teamScores[1]}
+            </h2>
             <p>بدنا جولة إضافية لحتى نعرف مين على نفس الموجة!</p>
           </div>
           {host ? (

@@ -127,7 +127,7 @@ export default function Lobby({
   const countValid =
     participants.length >= game.min &&
     participants.length <= game.max &&
-    (!["thirty", "wave", "message"].includes(selected) ||
+    (!["thirty", "message"].includes(selected) ||
       participants.length % 2 === 0) &&
     (!careerTeams ||
       (participants.length >= 4 && participants.length % 2 === 0)) &&
@@ -405,13 +405,36 @@ export default function Lobby({
                         ))}
                       </select>
                     </label>
-                    {field("seconds", "وقت التخمين (ثانية)", 10, 120)}
+                    <label>
+                      وقت التخمين (اختياري)
+                      <select
+                        value={Number(settings.seconds)}
+                        onChange={(e) =>
+                          setSettings({
+                            ...settings,
+                            seconds: Number(e.target.value),
+                          })
+                        }
+                      >
+                        <option value={0}>بدون وقّت</option>
+                        <option value={15}>١٥ ثانية</option>
+                        <option value={30}>٣٠ ثانية</option>
+                        <option value={45}>٤٥ ثانية</option>
+                        <option value={60}>دقيقة</option>
+                        <option value={90}>٩٠ ثانية</option>
+                        <option value={120}>دقيقتين</option>
+                      </select>
+                    </label>
                     <p className="muted">
-                      الفرق بتتناوب، وكل جولة واحد من الفريق بيصير «الموجّه»
-                      وبيشوف هدف مخفي على الخط بين كلمتين. هو بيقول تلميح واحد
-                      بصوت عالي، ورفقته بتخمّن المكان. كل ما كان التخمين أقرب
-                      للهدف، كسب الفريق أكتر: ٣ نقاط بالمركز، ٢ قريب، ١ على
-                      الطرف. الفريق صاحب أعلى مجموع بعد الجولات بيربح.
+                      اللاعبين بينقسموا بالتناوب ل فريقين متوازنين (الفرق بين
+                      الفريقين لاعب واحد كحد أقصى)، فالأعداد الفردية مسموحة.
+                      كل جولة فريق بيبثّ وواحد من لاعبينه بيصير «الموجّه»: بيشوف
+                      هدف مخفي رقم من ١ لـ١٠ على الخط بين كلمتين، وبيقول تلميح
+                      واحد بصوت عالي. بعدها رفقته بتخمّن رقم من ١ لـ١٠: ٤ نقاط
+                      إذا التخمين مطابق للهدف بالضبط، ٣ إذا الفرق نقطة، ٢ إذا
+                      الفرق نقطتين، ١ إذا الفرق ٣، وصفر إذا أبعد. وقت التخمين
+                      اختياري؛ وإذا الموجّه فصل، الدور بينتقل لرفيقه المتصل
+                      بالتيم.
                     </p>
                   </>
                 )}

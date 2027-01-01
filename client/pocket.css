@@ -1689,6 +1689,9 @@ body {
 .app.pp .wave-zone.zone-3 {
   background: rgba(255, 250, 242, 0.36);
 }
+.app.pp .wave-zone.zone-4 {
+  background: rgba(255, 250, 242, 0.5);
+}
 .app.pp .wave-marker {
   position: absolute;
   top: 50%;
@@ -1722,6 +1725,48 @@ body {
   justify-content: space-between;
   color: var(--pp-text-2);
   font-size: 11px;
+}
+.app.pp .wave-ticks.discrete {
+  justify-content: stretch;
+}
+.app.pp .wave-ticks.discrete span {
+  flex: 1;
+  text-align: center;
+  font-weight: 600;
+}
+.app.pp .wave-scale-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.app.pp .wave-scale-button {
+  min-height: 46px;
+  min-width: 44px;
+  border: 0;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.app.pp .wave-scale-button:hover {
+  background: var(--pp-surface-3);
+}
+.app.pp .wave-scale-button:active {
+  transform: scale(0.97);
+}
+.app.pp .wave-scale-button.selected {
+  background: var(--pp-accent);
+  color: #fffaf2;
+  box-shadow: 0 0 0 3px var(--pp-focus);
+}
+.app.pp .wave-scale-button:focus-visible {
+  outline: 3px solid var(--pp-focus);
+  outline-offset: 2px;
 }
 .app.pp .wave-slider {
   width: 100%;

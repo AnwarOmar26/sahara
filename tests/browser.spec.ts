@@ -375,8 +375,12 @@ test.describe.serial("phone browsers over the local server", () => {
         await expect(host.locator(".game-card[data-game='wave'] .game-art"))
           .toHaveAttribute("src", "/art/wave.svg");
         await expect(host.getByLabel("عدد الجولات")).toHaveValue("6");
-        await expect(host.getByLabel("وقت التخمين (ثانية)")).toHaveValue("30");
-        await host.getByRole("checkbox", { name: "رفيق 5" }).uncheck();
+        await expect(host.getByLabel("وقت التخمين (اختياري)")).toHaveValue(
+          "30",
+        );
+        await expect(
+          host.getByRole("checkbox", { name: "رفيق 5" }),
+        ).toBeChecked();
       }
       if (game === "ضحّكني") {
         await expect(host.locator(".game-card[data-game='laugh'] .game-art"))
@@ -600,7 +604,7 @@ test.describe.serial("phone browsers over the local server", () => {
         await expect
           .poll(async () => {
             let count = 0;
-            for (const p of pages.slice(0, 4)) {
+            for (const p of pages) {
               if (
                 await p
                   .getByRole("button", {
@@ -615,7 +619,7 @@ test.describe.serial("phone browsers over the local server", () => {
           })
           .toBe(1);
         let guidePage = pages[0];
-        for (const p of pages.slice(0, 4)) {
+        for (const p of pages) {
           if (
             await p
               .getByRole("button", { name: "قلت التلميح — افتح التخمين" })
@@ -627,43 +631,37 @@ test.describe.serial("phone browsers over the local server", () => {
           }
         }
         await expect(guidePage.locator(".wave-marker.target")).toHaveCount(1);
-        for (const p of pages.slice(0, 4)) {
+        for (const p of pages) {
           if (p !== guidePage)
             await expect(p.locator(".wave-marker.target")).toHaveCount(0);
         }
-        await expect(pages[4].locator(".wave-marker.target")).toHaveCount(0);
         await guidePage
           .getByRole("button", { name: "قلت التلميح — افتح التخمين" })
           .click();
         await expect
           .poll(async () => {
             let count = 0;
-            for (const p of pages.slice(0, 4)) {
-              count += await p.locator(".wave-slider").count();
+            for (const p of pages) {
+              count += await p.locator(".wave-scale-grid").count();
             }
             return count;
           })
-          .toBe(1);
+          .toBe(2);
         let guesserPage = pages[1];
-        for (const p of pages.slice(0, 4)) {
-          if ((await p.locator(".wave-slider").count()) === 1) {
+        for (const p of pages) {
+          if ((await p.locator(".wave-scale-grid").count()) === 1) {
             guesserPage = p;
             break;
           }
         }
-        await expect(guesserPage.locator(".wave-slider")).toBeVisible();
+        await expect(guesserPage.locator(".wave-scale-grid")).toBeVisible();
         await expect(guesserPage.locator(".wave-marker.target")).toHaveCount(0);
         await expect(guidePage.locator(".wave-marker.target")).toHaveCount(1);
-        await guesserPage.locator(".wave-slider").evaluate((el: any) => {
-          const setter = Object.getOwnPropertyDescriptor(
-            HTMLInputElement.prototype,
-            "value",
-          )!.set!;
-          setter.call(el, "60");
-          el.dispatchEvent(new Event("input", { bubbles: true }));
-          el.dispatchEvent(new Event("change", { bubbles: true }));
-        });
-        await expect(guesserPage.locator(".wave-guess-value b")).toHaveText("60");
+        await expect(
+          guesserPage.getByRole("button", { name: "الموضع 5" }),
+        ).toBeVisible();
+        await guesserPage.getByRole("button", { name: "الموضع 5" }).click();
+        await expect(guesserPage.locator(".wave-guess-value b")).toHaveText("5");
         await guesserPage.getByRole("button", { name: "ثبّت التخمين" }).click();
         await expect(host.locator(".wave-reveal")).toBeVisible();
         await expect(host.locator(".wave-marker.target")).toHaveCount(1);
@@ -877,7 +875,7 @@ test.describe.serial("phone browsers over the local server", () => {
         ).toBeVisible();
       }
       await cancel();
-      if (game === "عَ نفس الموجة" || game === "الرسالة السرّية")
+      if (game === "الرسالة السرّية")
         await host.getByRole("checkbox", { name: "رفيق 5" }).check();
     }
     expect(errors).toEqual([]);
