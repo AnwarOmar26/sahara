@@ -2672,6 +2672,35 @@ body {
   font-size: 14px;
   line-height: 1.65;
 }
+.app.pp .mission-review {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.app.pp .mission-review h2 {
+  color: var(--pp-text);
+  font-size: 20px;
+  line-height: 1.55;
+}
+.app.pp .mission-review p {
+  color: var(--pp-text);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.app.pp .mission-review .muted {
+  color: var(--pp-text-2);
+  font-size: 13px;
+}
+.app.pp .mission-review-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.app.pp .mission-review-actions .button {
+  width: 100%;
+  min-height: 50px;
+}
 
 /* ==========================================================================
    Results and scoreboards

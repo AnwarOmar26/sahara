@@ -874,16 +874,27 @@ test.describe.serial("phone browsers over the local server", () => {
           .poll(async () => {
             let count = 0;
             for (const p of pages) {
-              count += await p.locator(".mission-secret h2").count();
+              if (
+                await p
+                  .getByRole("button", { name: "اكشف مهمّتي" })
+                  .isVisible()
+                  .catch(() => false)
+              )
+                count++;
             }
             return count;
           })
           .toBe(5);
         const missionTexts: string[] = [];
         for (const p of pages) {
+          await expect(p.locator(".mission-secret h2")).toHaveCount(0);
+          await p.getByRole("button", { name: "اكشف مهمّتي" }).click();
+          await expect(p.locator(".mission-secret h2")).toBeVisible();
           missionTexts.push(
             (await p.locator(".mission-secret h2").innerText()).trim(),
           );
+          await p.getByRole("button", { name: "خبّي المهمّة" }).click();
+          await expect(p.locator(".mission-secret h2")).toHaveCount(0);
         }
         expect(new Set(missionTexts).size).toBe(5);
         for (let i = 0; i < pages.length; i++) {
@@ -894,14 +905,67 @@ test.describe.serial("phone browsers over the local server", () => {
         }
         for (let i = 0; i < pages.length; i++) {
           await pages[i]
-            .getByRole("button", { name: "خلصت المهمّة!" })
+            .getByRole("button", { name: "ادّعي الإنجاز" })
             .click();
           if (i < pages.length - 1)
-            await expect(pages[i].getByText(/سجّلت إنجازك/)).toBeVisible();
+            await expect(pages[i].getByText(/وصل ادّعاؤك/)).toBeVisible();
         }
-        await expect(host.locator(".mission-reveal-list")).toBeVisible();
-        await expect(host.locator(".mission-row.done")).toHaveCount(5);
-        await expect(host.locator(".mission-badge.done")).toHaveCount(5);
+        for (let claim = 0; claim < 5; claim++) {
+          await expect(host.locator(".mission-review")).toBeVisible({
+            timeout: 5000,
+          });
+          const voteLabel =
+            claim === 0 ? "أكّد الإنجاز" : "تحدَّ الإنجاز";
+          await expect
+            .poll(async () => {
+              let count = 0;
+              for (const p of pages) {
+                if (
+                  await p
+                    .getByRole("button", { name: voteLabel })
+                    .isVisible()
+                    .catch(() => false)
+                )
+                  count++;
+              }
+              return count;
+            })
+            .toBe(4);
+          for (let guard = 0; guard < 6; guard++) {
+            let clicked = false;
+            for (const p of pages) {
+              const btn = p.getByRole("button", { name: voteLabel });
+              if (await btn.isVisible().catch(() => false)) {
+                await btn.click();
+                await expect(btn).toHaveCount(0);
+                clicked = true;
+                break;
+              }
+            }
+            if (!clicked) break;
+          }
+          await expect(host.locator(".mission-review-result")).toBeVisible();
+          await expect(
+            host.locator(".mission-review-result").getByRole("heading"),
+          ).toContainText(claim === 0 ? "الإنجاز انقبل" : "الادّعاء انرفض");
+          await host.getByRole("button", { name: "كمّل" }).click();
+        }
+        await expect(host.locator(".mission-reveal-list").first()).toBeVisible();
+        await expect(
+          host.locator(".mission-reveal-list").first().locator(".mission-badge.done"),
+        ).toHaveCount(1);
+        await expect(
+          host
+            .locator(".mission-reveal-list")
+            .first()
+            .locator(".mission-badge.missed"),
+        ).toHaveCount(4);
+        await expect(host.locator(".mission-reveal-list").first()).toContainText(
+          "مقبولة +١",
+        );
+        await expect(host.locator(".mission-reveal-list").first()).toContainText(
+          "مرفوضة",
+        );
         await expect(
           host.getByRole("button", { name: "الجولة الجاية" }),
         ).toBeVisible();
