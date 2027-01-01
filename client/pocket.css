@@ -99,6 +99,7 @@ html[data-theme="dark"] {
   --pp-card-laugh: #f5c84f;
   --pp-card-court: #c3a4e8;
   --pp-card-message: #67c9b8;
+  --pp-card-mission: #e686b3;
 }
 
 html[data-theme="light"] {
@@ -620,6 +621,7 @@ body {
 .app.pp .game-card[data-game="laugh"] { --card-bg: var(--pp-card-laugh); }
 .app.pp .game-card[data-game="court"] { --card-bg: var(--pp-card-court); }
 .app.pp .game-card[data-game="message"] { --card-bg: var(--pp-card-message); }
+.app.pp .game-card[data-game="mission"] { --card-bg: var(--pp-card-mission); }
 
 .app.pp .game-card:hover {
   border-color: transparent;
@@ -2421,6 +2423,197 @@ body {
 .app.pp .message-guess b {
   color: var(--pp-good-text);
   flex: 0 0 auto;
+}
+
+.app.pp .mission {
+  display: grid;
+  gap: 14px;
+}
+.app.pp .mission-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.app.pp .mission .pill {
+  background: var(--pp-surface-2);
+  color: var(--pp-text-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.app.pp .mission-secret {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  text-align: center;
+  padding: 18px 14px;
+  background: var(--pp-surface-2);
+}
+.app.pp .mission-art {
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+}
+.app.pp .mission-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.app.pp .mission-secret p {
+  margin: 0;
+  color: var(--pp-text-2);
+  font-size: 13px;
+}
+.app.pp .mission-secret h2 {
+  color: var(--pp-text);
+  font-size: 24px;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.app.pp .mission-secret small,
+.app.pp .mission-actions small,
+.app.pp .mission-progress small {
+  color: var(--pp-text-2);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.app.pp .mission-actions {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.app.pp .mission-actions p {
+  color: var(--pp-text);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.app.pp .mission .success,
+.app.pp .mission-done {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--pp-good-text);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.app.pp .mission-display {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  text-align: center;
+  padding: 20px 14px;
+}
+.app.pp .mission-display h2 {
+  color: var(--pp-text);
+  font-size: 21px;
+  line-height: 1.45;
+}
+.app.pp .mission-display p {
+  color: var(--pp-text-2);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.app.pp .mission-progress {
+  display: grid;
+  gap: 8px;
+}
+.app.pp .mission-progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--pp-text);
+  font-size: 13px;
+}
+.app.pp .mission-progress-head span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.app.pp .mission-progress-head b {
+  color: var(--pp-accent-text);
+  font-size: 16px;
+}
+.app.pp .mission-progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--pp-surface-3);
+  overflow: hidden;
+}
+.app.pp .mission-progress-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--pp-accent);
+  transition: width 0.2s ease;
+}
+.app.pp .mission-tips {
+  padding: 12px 14px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface);
+  color: var(--pp-text-2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.app.pp .mission-tips strong {
+  color: var(--pp-text);
+}
+.app.pp .mission .muted {
+  color: var(--pp-text-2);
+}
+.app.pp .mission-reveal-list {
+  display: grid;
+  gap: 8px;
+}
+.app.pp .mission-reveal-list h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--pp-text-2);
+  font-size: 13px;
+}
+.app.pp .mission-row {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--pp-surface-2);
+}
+.app.pp .mission-row.done {
+  outline: 1px solid var(--pp-good-text);
+}
+.app.pp .mission-row.own {
+  background: var(--pp-surface-3);
+}
+.app.pp .mission-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--pp-text);
+  font-size: 13px;
+}
+.app.pp .mission-badge {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.app.pp .mission-badge.done {
+  background: var(--pp-good-text);
+  color: #fffaf2;
+}
+.app.pp .mission-badge.missed {
+  background: var(--pp-surface-3);
+  color: var(--pp-text-2);
+}
+.app.pp .mission-row p {
+  color: var(--pp-text);
+  font-size: 14px;
+  line-height: 1.65;
 }
 
 /* ==========================================================================

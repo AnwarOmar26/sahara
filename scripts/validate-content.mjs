@@ -17,6 +17,7 @@ import {
   partyQuiz,
   laughBank,
   messageBank,
+  missionBank,
   prompts,
   spectrumBank,
   tabooBank,
@@ -343,6 +344,22 @@ for (const item of messageBank) {
     fail("message", item.id, "double spaces in keyword");
 }
 
+// Secret Mission private missions: 200+ unique Arabic social missions.
+uniqueBy("mission", missionBank, (m) => m.id, "id");
+uniqueBy("mission", missionBank, (m) => contentKey(m.text), "normalized mission");
+if (missionBank.length < 200)
+  fail("mission", "", `expected at least 200 missions, got ${missionBank.length}`);
+for (const item of missionBank) {
+  if (!cleanText(item.text) || !isArabic(item.text))
+    fail("mission", item.id, "missing/non-Arabic mission");
+  if (/[^\u0600-\u06FF\s«»…،.:؛؟]/.test(String(item.text || "")))
+    fail("mission", item.id, "unexpected characters in mission");
+  if (String(item.text || "").length < 10 || String(item.text || "").length > 120)
+    fail("mission", item.id, "mission length out of range");
+  if (/[{}]/.test(String(item.text || "")))
+    fail("mission", item.id, "unresolved placeholder");
+}
+
 const report = {
   counts: {
     hotpotatoChallengeTypes: hotpotatoTypes.length,
@@ -351,6 +368,7 @@ const report = {
     courtCases: courtBank.length,
     courtEvidence: courtBank.reduce((n, c) => n + c.evidence.length, 0),
     messageKeywords: messageBank.length,
+    secretMissions: missionBank.length,
     quizCurated: curated.length,
     quizImported: imported.length,
     quizParty: partyQuiz.length,

@@ -104,13 +104,25 @@ test.describe.serial("authenticated cloud phones", () => {
     const q = bank.find((entry: any) => entry.question === question);
     expect(q).toBeTruthy();
     await expect(guest.locator(".question h2")).toHaveText(question);
-    await host.getByRole("button", { name: q.answer, exact: false }).click();
-    await guest
-      .getByRole("button", {
-        name: q.options.find((option: string) => option !== q.answer),
-        exact: false,
-      })
-      .click();
+    const clickOption = async (page: Page, option: string) => {
+      const buttons = page.locator(".options button");
+      const count = await buttons.count();
+      for (let b = 0; b < count; b++) {
+        const text = (await buttons.nth(b).innerText())
+          .replace(/\s+/g, " ")
+          .trim();
+        if (text.replace(/^[أبجد]\s*/, "") === option) {
+          await buttons.nth(b).click();
+          return;
+        }
+      }
+      throw new Error("option not found: " + option);
+    };
+    await clickOption(host, q.answer);
+    await clickOption(
+      guest,
+      q.options.find((option: string) => option !== q.answer),
+    );
     await host.getByRole("button", { name: "احسم النتيجة" }).click();
     await expect(
       host.getByRole("heading", { name: "هيدي إلكن!" }),

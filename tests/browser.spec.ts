@@ -47,13 +47,20 @@ test.describe.serial("phone browsers over the local server", () => {
     expect(q).toBeTruthy();
     for (let i = 0; i < 4; i++) {
       await expect(pages[i].locator(".question h2")).toHaveText(question);
-      await pages[i]
-        .getByRole("button", {
-          name:
-            i === 0 ? q.answer : q.options.find((o: string) => o !== q.answer),
-          exact: false,
-        })
-        .click();
+      const desired =
+        i === 0 ? q.answer : q.options.find((o: string) => o !== q.answer);
+      const buttons = pages[i].locator(".options button");
+      const count = await buttons.count();
+      let clicked = false;
+      for (let b = 0; b < count; b++) {
+        const text = (await buttons.nth(b).innerText()).replace(/\s+/g, " ").trim();
+        if (text.replace(/^[أبجد]\s*/, "") === desired) {
+          await buttons.nth(b).click();
+          clicked = true;
+          break;
+        }
+      }
+      expect(clicked).toBe(true);
     }
     await expect(
       host.getByRole("button", { name: "احسم النتيجة" }),
@@ -352,6 +359,7 @@ test.describe.serial("phone browsers over the local server", () => {
       "ضحّكني",
       "المحكمة",
       "الرسالة السرّية",
+      "المهمّة السرّية",
     ]) {
       await host.getByRole("button", { name: game, exact: false }).click();
       if (game === "غمزة")
@@ -390,6 +398,12 @@ test.describe.serial("phone browsers over the local server", () => {
           host.getByLabel("وقت التلميح والتخمين (ثانية)"),
         ).toHaveValue("30");
         await host.getByRole("checkbox", { name: "رفيق 5" }).uncheck();
+      }
+      if (game === "المهمّة السرّية") {
+        await expect(host.locator(".game-card[data-game='mission'] .game-art"))
+          .toHaveAttribute("src", "/art/mission.svg");
+        await expect(host.getByLabel("عدد الجولات")).toHaveValue("2");
+        await expect(host.getByLabel("وقت المهمّة (ثانية)")).toHaveValue("180");
       }
       if (["أسرع إصبع", "مافيا", "تحدّي الثلاثين"].includes(game))
         await host
@@ -708,7 +722,7 @@ test.describe.serial("phone browsers over the local server", () => {
       }
       if (game === "المحكمة") {
         await expect(host.locator(".court-case")).toBeVisible();
-        await expect(host.locator(".court-evidence li")).toHaveCount(2);
+        expect(await host.locator(".court-evidence li").count()).toBeGreaterThanOrEqual(2);
         await expect
           .poll(async () => {
             let count = 0;
@@ -820,6 +834,44 @@ test.describe.serial("phone browsers over the local server", () => {
         await expect(host.locator(".message-reveal")).toBeVisible();
         await expect(host.locator(".message-reveal")).toContainText(keyword);
         await expect(host.locator(".message-guess.correct")).toHaveCount(1);
+        await expect(
+          host.getByRole("button", { name: "الجولة الجاية" }),
+        ).toBeVisible();
+      }
+      if (game === "المهمّة السرّية") {
+        await host.locator(".mission").waitFor();
+        await expect
+          .poll(async () => {
+            let count = 0;
+            for (const p of pages) {
+              count += await p.locator(".mission-secret h2").count();
+            }
+            return count;
+          })
+          .toBe(5);
+        const missionTexts: string[] = [];
+        for (const p of pages) {
+          missionTexts.push(
+            (await p.locator(".mission-secret h2").innerText()).trim(),
+          );
+        }
+        expect(new Set(missionTexts).size).toBe(5);
+        for (let i = 0; i < pages.length; i++) {
+          for (let j = 0; j < pages.length; j++) {
+            if (i !== j)
+              await expect(pages[i].getByText(missionTexts[j])).toHaveCount(0);
+          }
+        }
+        for (let i = 0; i < pages.length; i++) {
+          await pages[i]
+            .getByRole("button", { name: "خلصت المهمّة!" })
+            .click();
+          if (i < pages.length - 1)
+            await expect(pages[i].getByText(/سجّلت إنجازك/)).toBeVisible();
+        }
+        await expect(host.locator(".mission-reveal-list")).toBeVisible();
+        await expect(host.locator(".mission-row.done")).toHaveCount(5);
+        await expect(host.locator(".mission-badge.done")).toHaveCount(5);
         await expect(
           host.getByRole("button", { name: "الجولة الجاية" }),
         ).toBeVisible();

@@ -82,7 +82,9 @@ export default function Lobby({
                     ? 45
                     : id === "message"
                       ? 30
-                      : 10,
+                      : id === "mission"
+                        ? 180
+                        : 10,
       rounds: ["coins", "bluff"].includes(id)
         ? 5
         : id === "wave" || id === "message"
@@ -91,7 +93,9 @@ export default function Lobby({
             ? 3
             : id === "court"
               ? 5
-              : 10,
+              : id === "mission"
+                ? 2
+                : 10,
     });
   };
   const field = (key: string, label: string, min: number, max: number) => (
@@ -302,6 +306,20 @@ export default function Lobby({
             <details className="settings" open>
               <summary>إعدادات اللعبة</summary>
               <div className="settings-grid">
+                {selected === "mission" && (
+                  <>
+                    {field("rounds", "عدد الجولات", 1, 20)}
+                    {field("seconds", "وقت المهمّة (ثانية)", 30, 600)}
+                    <p className="muted">
+                      كل لاعب بياخد مهمّة سرّية مختلفة على تلفونه — حدا ما
+                      بيشوف مهمّة التاني. لفّوا على بعض، احكوا، وراقبوا: لمّا
+                      تخلّص مهمّتك اضغط «خلصت المهمّة» بهدوء. لمّا يخلص الوقت
+                      (أو يخلّص الكل) بتنكشف المهمّات وكل مهمّة منجزة بتعطي
+                      صاحبها نقطة. بعد الجولات، الأكتر نقاط بيربح. المهمّات
+                      للتسلية والصدق بين الرفقة!
+                    </p>
+                  </>
+                )}
                 {selected === "message" && (
                   <>
                     <label>

@@ -22,6 +22,7 @@ const WaveView = lazy(() => import("./games/WaveView"));
 const LaughView = lazy(() => import("./games/LaughView"));
 const CourtView = lazy(() => import("./games/CourtView"));
 const MessageView = lazy(() => import("./games/MessageView"));
+const MissionView = lazy(() => import("./games/MissionView"));
 const Social = () => import("./games/SocialViews");
 const BluffView = lazy(() => Social().then((m) => ({ default: m.BluffView }))),
   BaraView = lazy(() => Social().then((m) => ({ default: m.BaraView }))),
@@ -429,6 +430,7 @@ export default function App() {
     laugh: LaughView,
     court: CourtView,
     message: MessageView,
+    mission: MissionView,
   };
   const View = gameViews[current?.id || "quick"];
   const pocketScreen =

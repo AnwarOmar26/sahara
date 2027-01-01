@@ -193,6 +193,18 @@ export const catalog = [
     max: 20,
     judge: false,
   },
+  {
+    id: "mission",
+    name: "المهمّة السرّية",
+    tag: "مهمّة سرّية لكل لاعب ووقت محدّد",
+    description: "كل واحد بياخد مهمّة سرّية على تلفونه ووقت محدّد لينفّذها وسط الرفقة بدون ما ينكشف. لمّا يخلص الوقت، المهمّات بتنكشف واللي خلّص مهمّته بياخد نقطة!",
+    icon: "Target",
+    color: "#e686b3",
+    art: "/art/mission.svg",
+    min: 4,
+    max: 20,
+    judge: false,
+  },
 ] as const;
 export type GameId = (typeof catalog)[number]["id"];
 export const needsJudge = (

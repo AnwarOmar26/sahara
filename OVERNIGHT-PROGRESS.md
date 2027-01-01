@@ -11,7 +11,7 @@ Do not touch `main`/`v0.1.0`; work only on `dev`, preserve existing games and in
 4. **ضحّكني (`laugh`)** — 3–20; prompts (250+), anonymous answers, head-to-head voting. — **done** (this commit)
 5. **المحكمة (`court`)** — 5–20; roles, cases (150+ with 2+ coherent evidence), jury voting. — **done** (this commit)
 6. **الرسالة السرّية (`message`)** — 4–20; two teams, 500+ private keywords, interception game. — **done** (this commit)
-7. **المهمّة السرّية (`mission`)** — 4–20; private missions (200+), timed standalone social activity. — next
+7. **المهمّة السرّية (`mission`)** — 4–20; private missions (200+), timed standalone social activity. — **done** (this commit)
 
 ## Completed this session
 
@@ -60,24 +60,33 @@ Do not touch `main`/`v0.1.0`; work only on `dev`, preserve existing games and in
 - Tests: `tests/message.test.ts` 5/5 passing (private keyword/roles/clue rules, interception +3/active +2/guess privacy, timeouts/all-wrong, alternation/tie/overtime/finish, settings + Room secrecy/pause-recovery/stale/final reward). Browser suite extended with 4-player message flow (sender keyword hidden from others, clue, non-sender guess form, reveal) — 8/8 scenarios passing.
 - Screenshots (ignored `output/overnight/message/`): clue-sender at 360×800, 390×844, 430×932 dark/light; guess + reveal at 390×844 dark/light; desktop `/display` 1440×900 dark/light. Capture reported `errors []`.
 
+### المهمّة السرّية (`mission`)
+
+- Engine `server/games/mission.ts`: 4–20 players; rounds 1–20 (Lobby default 2), mission duration 10–600s (Lobby default 180, field 30–600); each player privately receives a distinct mission from bank drawn without repeats; completion is self-only `complete` action during `missionPlay` (participant, before deadline, duplicate-safe); all participants completing ends the round early, otherwise timer ends it; `finishRound` awards +1 exactly once per completed mission; reveal exposes all missions/completion status; host-only `next`; multi-round scores accumulate; final highest score wins or host resolves score tie via base tie mechanics; `complete` and `next` actions after phase/state change rejected; host has no view or scoring privilege. Views expose only the viewer's own mission during play (none for display), and only `completed`/`completedCount` counts; missions become public only in `missionReveal`.
+- Content: `data/missions.json` **220** unique Arabic social missions (`server/banks.ts` `missionBank`). Validation: ≥200, unique ids/normalized text, Arabic-only characters, length 10–120, no placeholders; 0 errors / 0 warnings. Simulation `22 matches × 10 rounds = 220 draws`: **220 unique, 0 duplicates, 0 immediate repeats, 0 exhaustion**.
+- UI `client/games/MissionView.tsx` + CSS + `/art/mission.svg` + lobby settings (rounds, seconds, explanation) + catalog/room validation (including generic seconds range override for 600s mission). Secret mission card with local art/lock, self-complete action with success state, progress bar/count, display waiting screen, mission reveal list with completed/missed badges, ScoreList, tie state; RTL mobile-first.
+- Tests: `tests/mission.test.ts` 4/4 passing (private mission views/validation, self-only completion/duplicate/early-all finish/reveal/awards, timeout/mixed reveal/score tie/unique winner, Room secrecy/pause-recovery/stale-duplicate actions/tie decision/final reward). Browser suite extended with 5-phone mission flow (unique private missions, cross-page non-leak, all complete, reveal badges) — 8/8 scenarios passing (also made quiz option clicks robust against option-substring collisions in `browser.spec.ts` and `cloud-browser.spec.ts`, and court evidence count ≥2 assertion).
+- Screenshots (ignored `output/overnight/mission/`): play at 360×800, 390×844, 430×932 dark/light; reveal at 390×844 dark/light; desktop `/display` 1440×900 dark/light. Capture reported `errors []`.
+
 ## Tests actually performed
 
-- `npm.cmd run check` passed: build + **204/204** server tests.
-- `npm.cmd run test:browser` passed **8/8** scenarios.
+- `npm.cmd run check` passed: build + **209/209** server tests.
 - `npm.cmd run validate:content` passed 0 errors / 0 warnings.
+- `node --import tsx scripts/content-simulation.ts` passed with 0 immediate repeats across all banks (new banks: wave 160/160 unique, laugh 250/250, court 160 draws/155 unique after exhaustion, message 920 draws/916 unique after exhaustion, mission 220/220, hotpotato 15 types 0 immediate).
+- `npm.cmd run test:browser` passed **8/8** scenarios (last full run before final view-only reveal count addition; final gate rerun pending).
 - `git diff --check` passed.
-- Wink and Hotpotato capture scripts completed with `errors []`.
+- All seven capture scripts completed with `errors []`; screenshot directories under ignored `output/overnight/`.
 
 ## Known issues / notes
 
-- New games must stay original, lightweight and offline; no external APIs or runtime AI.
-- Remaining content bank not created yet: mission (200+ missions).
+- New games stay original, lightweight and offline; no external APIs or runtime AI.
+- Mission completion is trust-based self-report by design (party social activity); server validates timing, identity, phase and exactly-once scoring. Mission bank is subjective/social content, not fact-checked content.
 - Production promotion requires explicit `/api/info` `sessionActive:false` gate.
 
 ## Release eligibility
 
-Wink, Hotpotato, Wave, Laugh, Court and Message are implemented/tested locally; full release gate pending after remaining game.
+Wink, Hotpotato, Wave, Laugh, Court, Message and Mission are implemented/tested locally; final release gate and docs update pending.
 
 ## Next action if interrupted
 
-Finish **المهمّة السرّية (`mission`)** engine/UI/tests/art/screenshots/docs, run full release gate, commit on `dev`, push `dev`, update docs/PROGRESS, then evaluate production release gate.
+Run final release gate on `dev` (validate:content, content simulation, check, test:browser, git diff --check), update PROGRESS/DESIGN/PROJECT_CONTEXT/README/CONTENT-REFERENCE and OVERNIGHT-PROGRESS with final results, commit docs on `dev`, push `dev`; then check live `/health` and `/api/info` for explicit `sessionActive:false`, fast-forward/push `production`, verify Render Auto-Deploy, and report.

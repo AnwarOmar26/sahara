@@ -508,9 +508,19 @@ export class Room {
           Number(settings.seconds) <= 120,
         "إعدادات الرسالة السرّية مش صحيحة",
       );
+    if (data.game === "mission")
+      requireThat(
+        Number.isInteger(Number(settings.rounds)) &&
+          Number(settings.rounds) >= 1 &&
+          Number(settings.rounds) <= 20 &&
+          Number.isInteger(Number(settings.seconds)) &&
+          Number(settings.seconds) >= 10 &&
+          Number(settings.seconds) <= 600,
+        "إعدادات المهمّة السرّية مش صحيحة",
+      );
     const ranges: Record<string, [number, number]> = {
       rounds: [1, 40],
-      seconds: [3, 120],
+      seconds: [3, data.game === "mission" ? 600 : 120],
       turnSeconds: [3, 60],
       passes: [1, 4],
       spies: [1, 22],

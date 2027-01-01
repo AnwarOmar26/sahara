@@ -106,6 +106,8 @@ export const phases: Record<string, string> = {
   msgGuess: "فكّ الترميز ولا اعتراض؟",
   msgReveal: "الكشف",
   msgTie: "تعادل الفريقين",
+  missionPlay: "وقت المهمّات السرّية",
+  missionReveal: "كشف المهمّات",
   turn: "دور الشرح",
   between: "استراحة بين الأدوار",
   teamTie: "تعادل الفريقين",
