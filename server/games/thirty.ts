@@ -1,5 +1,5 @@
 import { Game, requireThat, type Action } from "./base.ts";
-import { original, thirtyExpansion } from "../banks.ts";
+import { knowledgeIndices, original, thirtyExpansion } from "../banks.ts";
 export class Thirty extends Game {
   id = "thirty" as const;
   start() {
@@ -89,10 +89,7 @@ export class Thirty extends Game {
       ];
     else {
       const items = level === "hard" ? original.HARD[cat] : original.Q[cat];
-      const indices =
-        level === "hard"
-          ? items.map((_: any, i: number) => i)
-          : (level === "easy" ? original.EASY : original.MEDIUM)[cat];
+      const indices = knowledgeIndices(cat, level);
       pool = [
         ...indices.map((i: number) => ({
           id: `${cat}-${level}-${i}`,

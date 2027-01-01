@@ -107,7 +107,7 @@ uniqueBy("coins", coinBank, (q) => q.id, "id");
 uniqueBy("coins", coinBank, (q) => contentKey(q.question), "normalized question");
 for (const q of coinBank) {
   if (!cleanText(q.question) || !isArabic(q.question)) fail("coins", q.id, "missing/non-Arabic question");
-  if (typeof q.answer !== "number" || !Number.isFinite(q.answer) || q.answer < 0)
+  if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 999_999_999_999)
     fail("coins", q.id, `invalid numeric answer ${q.answer}`);
   if (!cleanText(q.category)) fail("coins", q.id, "missing category");
   if (q.difficulty && !["easy", "medium", "hard"].includes(q.difficulty))
@@ -224,7 +224,7 @@ for (const c of careers) {
   }
   c.clubs.forEach((club, i) => {
     if (!cleanText(club.club)) fail("career", c.id, "empty club name");
-    if (!Number.isInteger(club.year) || club.year < 1990 || club.year > 2025)
+    if (!Number.isInteger(club.year) || club.year < 1990 || club.year > 2026)
       fail("career", c.id, `invalid club year ${club.year}`);
     if (i && club.year < c.clubs[i - 1].year)
       fail("career", c.id, "clubs not chronological");

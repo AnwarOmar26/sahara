@@ -27,7 +27,7 @@ test("career bank has 800 distinct playable names with Arabic and Latin answers"
     assert.ok(
       card.clubs.length >= 3 &&
         card.clubs.every(
-          (c, i) => c.year <= 2025 && (!i || card.clubs[i - 1].year <= c.year),
+          (c, i) => c.year <= 2026 && (!i || card.clubs[i - 1].year <= c.year),
         ),
       card.name,
     );

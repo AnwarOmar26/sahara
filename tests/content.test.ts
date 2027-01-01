@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { Quiz } from "../server/games/quiz.ts";
 import { Room } from "../server/room.ts";
 import { Store } from "../server/store.ts";
 import { contentKey, USED_HISTORY_LIMIT } from "../server/content.ts";
@@ -11,6 +12,7 @@ import {
   coinBank,
   curated,
   imported,
+  knowledgeIndices,
   original,
   partyBluff,
   partyQuiz,
@@ -38,6 +40,12 @@ test("expanded content banks pass structural validity and minimum coverage", () 
   assert.ok(prompts.length >= 400);
   assert.ok(artistWords.length >= 400);
   assert.equal(careers.length, 800);
+  assert.deepEqual(careers.find(c => c.id === "career-166277")?.clubs[0],
+    { club: "Akademiya Tolyatti", year: 2011 });
+  assert.equal(careers.find(c => c.id === "career-48280")?.clubs[0].year, 2006);
+  assert.equal(careers.find(c => c.id === "career-4380")?.clubs[0].year, 2002);
+  assert.equal(careers.find(c => c.id === "career-255901")?.clubs.at(-1)?.club, "Inter Miami");
+  assert.deepEqual(careers.find(c => c.id === "career-470607")?.clubs.slice(-2).map(c => c.club), ["Crystal Palace", "Everton"]);
   assert.ok(baraBank.length >= 16);
   assert.ok(baraBank.reduce((n, x) => n + x.items.length, 0) >= 1000);
   assert.ok(thirtyExpansion.knowledge.general.medium.length > 0);
@@ -56,7 +64,12 @@ test("expanded content banks pass structural validity and minimum coverage", () 
   }
   assert.equal(new Set(partyBluff.map((q) => contentKey(q.question))).size, partyBluff.length);
   assert.ok(partyBluff.every((q) => q.category === "party" && q.options === undefined));
-  assert.equal(imported.length, 355); // 357 source questions minus 2 exact duplicates
+  assert.equal(imported.length, 254);
+  assert.ok(!imported.some((q: any) => q.id === "original-football-q-153"));
+  for (const [level, keep, skip] of [["easy", 0, 65], ["medium", 72, 127], ["hard", 45, 46]] as const) {
+    const indices = knowledgeIndices("football", level);
+    assert.ok(indices.includes(keep) && !indices.includes(skip));
+  }
   assert.equal(bluffBank.length + partyBluff.length, 290);
   assert.equal(prompts.length, artistWords.length - 29);
   assert.equal(new Set(prompts.map(contentKey)).size, prompts.length);
@@ -69,7 +82,7 @@ test("expanded content banks pass structural validity and minimum coverage", () 
   }
   for (const c of coinBank) {
     assert.equal(typeof c.answer, "number", c.id);
-    assert.ok(Number.isFinite(c.answer) && c.answer >= 0, c.id);
+    assert.ok(Number.isInteger(c.answer) && c.answer >= 0 && c.answer <= 999_999_999_999, c.id);
   }
   assert.equal(new Set(coinBank.map((q) => contentKey(q.question))).size, coinBank.length);
   assert.deepEqual(Object.keys(count(coinBank, "category")).sort(), [
@@ -108,6 +121,8 @@ test("normalized content keys ignore Arabic diacritics, punctuation and common v
   assert.notEqual(contentKey("جبل"), contentKey("جمل"));
   assert.notEqual(contentKey("سكر"), contentKey("شكر"));
   assert.notEqual(contentKey("قلب"), contentKey("كلب"));
+  for (const [a, b] of [["على", "علي"], ["سأل", "سال"], ["من هو", "منهو"], ["٢+٣", "٢-٣"], ["آدم", "ادم"]])
+    assert.notEqual(contentKey(a), contentKey(b));
   assert.notEqual(contentKey("بحر"), contentKey("بخر"));
 });
 
@@ -168,7 +183,17 @@ test("content selection avoids normalized duplicates and immediate repeats after
     ];
     const picks: string[] = [];
     for (let i = 0; i < 12; i++) picks.push(ctx.pick("pick-unit", items).id);
-    assert.equal(new Set(picks.slice(0, 3)).size, 3);
+    for (let i = 0; i < picks.length; i += 3)
+      assert.equal(new Set(picks.slice(i, i + 3)).size, 3);
+    ctx.pick("switch", ["other"]);
+    ctx.pick("switch", ["a", "b"]);
+    ctx.pick("switch", ["a", "b"]);
+    const renewed = ctx.pick("switch", ["a", "b"]);
+    room.persist();
+    const restored = new Room(store, "test-host");
+    assert.deepEqual(restored.used.switch, ["other", renewed]);
+    assert.notEqual(restored.context().pick("switch", ["a", "b"]), renewed);
+    assert.equal(restored.context().pick("switch", ["other", "new"]), "new");
     for (let i = 1; i < picks.length; i++)
       assert.notEqual(picks[i], picks[i - 1], "immediate repeat after exhaustion");
 
@@ -245,6 +270,41 @@ test("Quick and Finger share quiz history and small category pools exhaust clean
   }
 });
 
+test("alternating full and party quizzes complete 40 draws without a repeat per match", () => {
+  const store = new Store(":memory:");
+  try {
+    const room = new Room(store, "test-host");
+    const host = room.join("s-host", { name: "Host", hostCode: "test-host" });
+    const guest = room.join("s-guest", { name: "Guest" });
+    room.command(host.id, {
+      type: "start", game: "quick", participants: [host.id, guest.id], judge: null,
+      settings: { ...defaultSettings, rounds: 40 },
+    });
+    for (let n = 0; n < 16; n++) {
+      const ctx = room.context();
+      const quiz = new Quiz({
+        ...ctx, settings: { ...ctx.settings, partyQuestions: n % 4 < 2 },
+      });
+      quiz.id = n % 2 ? "quick" : "finger";
+      quiz.start();
+      for (let i = 1; i < 40; i++) quiz.next();
+      assert.equal(new Set(quiz.s.used).size, 40);
+    }
+  } finally {
+    store.close();
+  }
+});
+
+test("live answers and Thirty mirrors retain reviewed corrections", () => {
+  for (const id of ["original-football-h-0", "original-clash-h-4", "original-football-h-7"]) {
+    const q = imported.find((row: any) => row.id === id);
+    assert.deepEqual(original[q.source.bank][q.category][q.source.index].slice(0, 2), [q.question, q.answer]);
+  }
+  assert.equal(coinBank.find(q => q.id === "coin-exp-62")?.answer, 2);
+  assert.equal(partyQuiz.find(q => q.id === "party-exp-330")?.answer, "1727");
+  assert.doesNotMatch(thirtyExpansion.knowledge.clash.easy[6].question, /الخصم/);
+});
+
 test("difficulty filters and shared Thirty expansion pools stay playable", () => {
   assert.ok(coinBank.filter((q) => q.easy).length >= 200);
   assert.ok(coinBank.filter((q) => !q.easy).length >= 150);
@@ -306,7 +366,7 @@ test("all 800 football careers are distinct and match Arabic/Latin answers", () 
     assert.ok(matchesPlayer(card, card.ar), card.name);
     assert.match(card.ar, /[\u0621-\u064a]/u);
     assert.ok(card.clubs.length >= 3);
-    assert.ok(card.clubs.every((club, i) => club.year <= 2025 && (!i || card.clubs[i - 1].year <= club.year)));
+    assert.ok(card.clubs.every((club, i) => club.year <= 2026 && (!i || card.clubs[i - 1].year <= club.year)));
     assert.ok(!card.clubs.some((club, i) => i > 0 && club.club === card.clubs[i - 1].club));
   }
   // New entries beyond the original 500 are selectable in every expanded pool.

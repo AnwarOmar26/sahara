@@ -47,7 +47,7 @@
     "id": "bluff-party-exp-5",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم البلد اللي اخترع النودلز سريعة التحضير؟",
+    "question": "بأي بلد طرحت شركة نيسّين نودلز Chicken Ramen الفورية سنة 1958؟",
     "answer": "اليابان",
     "source": {
       "kind": "editorial-offline",
@@ -58,7 +58,7 @@
     "id": "bluff-party-exp-6",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم أول دولة منحت النساء حق التصويت؟",
+    "question": "بأي بلد صوّتت النساء بانتخابات برلمانية عامة سنة 1893 قبل أي بلد مستقلّ تاني؟",
     "answer": "نيوزيلندا",
     "source": {
       "kind": "editorial-offline",
@@ -245,7 +245,7 @@
     "id": "bluff-party-exp-23",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم الحيوان اللي عنده أقوى عضّة بين الحيوانات البرية؟",
+    "question": "أي حيوان من الزواحف بيشتهر بفكّ قوي وبيعمل «لفّة الموت» ليمزّق فريسته؟",
     "answer": "التمساح",
     "source": {
       "kind": "editorial-offline",
@@ -685,7 +685,7 @@
     "id": "bluff-party-exp-63",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم البلد اللي يشتهر بطبق البوتين بالجبنة والصلصة؟",
+    "question": "من أي بلد إجت أكلة البوتين، بطاطا مقلية مع جبنة وصلصة بنّية، وتحديداً من كيبيك؟",
     "answer": "كندا",
     "source": {
       "kind": "editorial-offline",
@@ -839,7 +839,7 @@
     "id": "bluff-party-exp-77",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم البلد اللي فيه سور الصين العظيم؟",
+    "question": "بأي بلد في سور تاريخي طويل بيمرّ بجبال شمال بكّين؟",
     "answer": "الصين",
     "source": {
       "kind": "editorial-offline",
@@ -1180,7 +1180,7 @@
     "id": "bluff-party-exp-108",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم أكبر بلد منتج للكاكاو بالعالم؟",
+    "question": "أي بلد بغرب أفريقيا عاصمته ياموسوكرو وأكبر مدنه أبيدجان؟",
     "answer": "ساحل العاج",
     "source": {
       "kind": "editorial-offline",
@@ -1191,7 +1191,7 @@
     "id": "bluff-party-exp-109",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم أكبر بلد منتج للأرز بالعالم؟",
+    "question": "بأي بلد بتلاقي جيش التيراكوتا المصنوع من الطين قرب مدينة شيان؟",
     "answer": "الصين",
     "source": {
       "kind": "editorial-offline",
@@ -1202,7 +1202,7 @@
     "id": "bluff-party-exp-110",
     "category": "party",
     "difficulty": "easy",
-    "question": "شو اسم أكبر بلد منتج للزيتون بالعالم؟",
+    "question": "بأي بلد أوروبي بينعمل مهرجان «لا توماتينا» اللي بيتراشقوا فيه بالبندورة؟",
     "answer": "إسبانيا",
     "source": {
       "kind": "editorial-offline",
@@ -1664,7 +1664,7 @@
     "id": "bluff-party-exp-152",
     "category": "party",
     "difficulty": "medium",
-    "question": "شو اسم المسبار الذي غادر حدود النظام الشمسي أولاً؟",
+    "question": "أي مسبار تابع لناسا قطع حدود الغلاف الشمسي وفات بالفضاء بين النجوم سنة 2012؟",
     "answer": "فوياجر 1",
     "source": {
       "kind": "editorial-offline",
@@ -2016,7 +2016,7 @@
     "id": "bluff-party-exp-184",
     "category": "party",
     "difficulty": "hard",
-    "question": "شو اسم أول دولة في العالم اعترفت بالولايات المتحدة الأميركية؟",
+    "question": "بأي بلد عربي بتلاقي ساحة جامع الفنا بمدينة مرّاكش؟",
     "answer": "المغرب",
     "source": {
       "kind": "editorial-offline",
@@ -2115,7 +2115,7 @@
     "id": "bluff-party-exp-193",
     "category": "party",
     "difficulty": "hard",
-    "question": "شو اسم أول محطة فضائية مأهولة لفترات طويلة؟",
+    "question": "شو اسم المحطّة الفضائية السوفياتية اللي أطلقوا أوّل وحدة منها سنة 1986 واسمها بيعني «سلام» بالروسي؟",
     "answer": "مير",
     "source": {
       "kind": "editorial-offline",
@@ -2126,7 +2126,7 @@
     "id": "bluff-party-exp-194",
     "category": "party",
     "difficulty": "hard",
-    "question": "شو اسم أول مسبار هبط بنجاح على سطح المريخ؟",
+    "question": "شو اسم مسبار ناسا اللي هبط على المريخ بـ20 تمّوز 1976؟",
     "answer": "فايكنغ 1",
     "source": {
       "kind": "editorial-offline",
@@ -2137,7 +2137,7 @@
     "id": "bluff-party-exp-195",
     "category": "party",
     "difficulty": "hard",
-    "question": "شو اسم أول مركبة هبطت على سطح الزهرة؟",
+    "question": "أي مسبار سوفياتي هبط على الزهرة سنة 1970 وبعت قياسات من سطحه للأرض؟",
     "answer": "فينيرا 7",
     "source": {
       "kind": "editorial-offline",
@@ -2236,7 +2236,7 @@
     "id": "bluff-party-exp-204",
     "category": "party",
     "difficulty": "hard",
-    "question": "شو اسم الفيلم الشهير سنة 1927 اللي قدّم أول حوار صوتي متزامن؟",
+    "question": "شو اسم فيلم آل جولسون الصادر سنة 1927 اللي جمع بين مشاهد صامتة ومقاطع غنا وحوار مسجّل؟",
     "answer": "The Jazz Singer",
     "source": {
       "kind": "editorial-offline",

@@ -1,8 +1,10 @@
-# Sahara content verification backlog (prepared 2027-01-01)
+# Sahara content verification register
 
-This is the hand-off backlog for the external factual verification phase. It lists every record that was identified as time-sensitive, potentially changing, suspicious, translation-dependent, or otherwise needing an outside source.
+## Independent review · 2027-01-01
 
-**Status of this pass:** offline editorial review only. No live web research or external citation was performed, and no record below is claimed as externally verified. Existing source records keep their original `verified: false` markers where present. Do not treat an item as confirmed until a researcher checks the cited source/question against official league, club, tournament, publisher or reference material and records the checked date and source URL in a future update.
+See [dated findings and sources](docs/FACT-CHECKS.md) and the [800-card comparison](docs/career-audit.csv). All 21 flagged records were checked, including the English Clash mechanics. The historical register below preserves the original prompts, IDs and concerns, including items since replaced or withheld. The 262 final 2025 milestones in Appendix A have evidence. Later transfer coverage is partial. Uncited rows and Arabic localization remain open.
+
+## Original offline review and verification queue
 
 Exact data files: `data/quiz-imported.json`, `data/thirty-original.json`, `data/quiz-party-expansion.json`, `data/bluff-party-expansion.json`, `data/coins-expansion.json`, `data/artist-words-expansion.json`, `data/drawing-prompts-expansion.json`, `data/taboo-expansion.json`, `data/bara-expansion.json`, `data/thirty-expansion.json`, `data/careers.json`, and the source HTML `tahaddi_althalatheen_auction_open_2026_27-1.html`.
 
