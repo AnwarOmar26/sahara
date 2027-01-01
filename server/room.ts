@@ -354,6 +354,10 @@ export class Room {
     this.connections.delete(id);
     if (this.match?.judge === id && !this.paused)
       this.pause("الحكم فصل. منكمّل لما يرجع أو يتعيّن حكم جديد");
+    else if (this.match && !this.paused) {
+      const reason = this.game?.disconnectPauseReason?.(id);
+      if (reason) this.pause(reason);
+    }
     if (this.cloudMode) {
       this.reconcileHost();
     } else if (failoverHost && hostDisconnected) {
@@ -395,6 +399,11 @@ export class Room {
     requireThat(
       !this.match.judge || this.connected(this.match.judge),
       "الحكم لازم يكون متصل",
+    );
+    requireThat(
+      !this.game.canResume ||
+        this.game.canResume((pid: string) => this.connected(pid)),
+      "الدور الأساسي لازم يكون متصل",
     );
     this.paused = false;
     if (this.remaining !== null) {
@@ -586,8 +595,8 @@ export class Room {
   complete(winners: string[], scores: Record<string, number>) {
     requireThat(this.match && this.game);
     requireThat(
-      winners.length > 0 &&
-        winners.every((p) => this.match.participants.includes(p)),
+      winners.every((p) => this.match.participants.includes(p)) &&
+        new Set(winners).size === winners.length,
     );
     this.finalize("completed", winners, scores);
   }
@@ -690,6 +699,7 @@ export class Room {
           s.revealStep,
           s.cardSeq,
           s.questionSeq,
+          s.interaction,
         ].join(":")
       : "";
   }

@@ -715,11 +715,17 @@ export default function App() {
             <h1>
               {room.lastResult.cancelled ? "منرجع عاللوبي" : "هيدي إلكن!"}
             </h1>
-            <h2>{room.lastResult.winners.map(playerName).join("، ")}</h2>
+            <h2>
+              {room.lastResult.winners.length
+                ? room.lastResult.winners.map(playerName).join("، ")
+                : "ما في فايز هالمرة"}
+            </h2>
             <p>
               {room.lastResult.cancelled
                 ? "المباراة انلغت. نقاط السهرة السابقة محفوظة، وما نضافت نقاط."
-                : "+1 نقطة سهرة لكل فائز. مبروك!"}
+                : room.lastResult.winners.length
+                  ? "+1 نقطة سهرة لكل فائز. مبروك!"
+                  : "ولا واحد حقّق شرط الفوز. ما انضافت نقاط سهرة."}
             </p>
             <ScoreList scores={room.lastResult.scores} name={playerName} />
             {host && (

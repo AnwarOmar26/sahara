@@ -117,4 +117,8 @@ export abstract class Game {
       tied: this.s.tied,
     };
   }
+  // Optional hooks for games with a non-judge essential role. Reasons must be
+  // generic and never reveal a hidden role.
+  disconnectPauseReason?(id: string): string | null;
+  canResume?(connected: (id: string) => boolean): boolean;
 }
