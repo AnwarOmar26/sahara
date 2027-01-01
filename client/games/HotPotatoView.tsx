@@ -903,7 +903,7 @@ export default function HotPotatoView({ room, act, name }: Props) {
       return (
         <div className="hotpotato-hero holder">
           <div className="hotpotato-bomb" aria-hidden="true">
-            <img src="/art/hotpotato.svg" alt="" width="110" height="110" />
+            <img src="/art/hotpotato.webp" alt="" width="110" height="110" />
           </div>
           <div>
             <span className="gold">
@@ -919,7 +919,7 @@ export default function HotPotatoView({ room, act, name }: Props) {
       return (
         <div className="hotpotato-hero">
           <div className="hotpotato-bomb" aria-hidden="true">
-            <img src="/art/hotpotato.svg" alt="" width="110" height="110" />
+            <img src="/art/hotpotato.webp" alt="" width="110" height="110" />
           </div>
           <div>
             <span className="gold">شاشة العرض</span>
@@ -933,7 +933,7 @@ export default function HotPotatoView({ room, act, name }: Props) {
       return (
         <div className="hotpotato-hero">
           <div className="hotpotato-bomb" aria-hidden="true">
-            <img src="/art/hotpotato.svg" alt="" width="110" height="110" />
+            <img src="/art/hotpotato.webp" alt="" width="110" height="110" />
           </div>
           <div>
             <span className="gold">خلص دورك</span>
@@ -948,7 +948,7 @@ export default function HotPotatoView({ room, act, name }: Props) {
     return (
       <div className="hotpotato-hero">
         <div className="hotpotato-bomb" aria-hidden="true">
-          <img src="/art/hotpotato.svg" alt="" width="110" height="110" />
+          <img src="/art/hotpotato.webp" alt="" width="110" height="110" />
         </div>
         <div>
           <span className="gold">القنبلة عند</span>
@@ -1068,7 +1068,7 @@ export default function HotPotatoView({ room, act, name }: Props) {
       {g.phase === "boom" && g.lastBoom && (
         <div className="hotpotato-boom panel">
           <div className="hotpotato-boom-art" aria-hidden="true">
-            <img src="/art/hotpotato.svg" alt="" width="86" height="86" />
+            <img src="/art/hotpotato.webp" alt="" width="86" height="86" />
           </div>
           <span className="hotpotato-boom-mark">بوم!</span>
           <h2>القنبلة انفجرت عند {name(g.lastBoom.player)}</h2>

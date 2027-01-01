@@ -1,4 +1,4 @@
-﻿import { test, expect, type Browser, type Page } from "@playwright/test";
+import { test, expect, type Browser, type Page } from "@playwright/test";
 import fs from "node:fs";
 import { solveHotpotatoChallenge } from "../server/games/hotpotatoChallenges.ts";
 import { messageKeywordKey } from "../server/games/message.ts";
@@ -230,6 +230,26 @@ test.describe.serial("phone browsers over the local server", () => {
   }) => {
     const host = pages[0];
     fs.mkdirSync("output/playwright", { recursive: true });
+    // Every catalog card must load its own 320x320 transparent WebP artwork.
+    const catalogArt = await host.locator(".game-art").evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const img = node as HTMLImageElement;
+        return {
+          src: img.getAttribute("src") || "",
+          complete: img.complete,
+          width: img.naturalWidth,
+          height: img.naturalHeight,
+        };
+      }),
+    );
+    expect(catalogArt).toHaveLength(18);
+    expect(new Set(catalogArt.map((art) => art.src)).size).toBe(18);
+    for (const art of catalogArt) {
+      expect(art.src).toMatch(/^\/art\/[a-z]+\.webp$/);
+      expect(art.complete).toBe(true);
+      expect(art.width).toBe(320);
+      expect(art.height).toBe(320);
+    }
     for (const width of [390, 768, 1024, 1440]) {
       await host.setViewportSize({ width, height: 900 });
       await expect
@@ -244,6 +264,53 @@ test.describe.serial("phone browsers over the local server", () => {
         fullPage: true,
       });
     }
+    for (const theme of ["dark", "light"] as const) {
+      const currentTheme = await host.evaluate(
+        () => document.documentElement.dataset.theme,
+      );
+      if (currentTheme !== theme)
+        await host.locator(".theme-toggle").click();
+      await expect
+        .poll(() =>
+          host.evaluate(() => document.documentElement.dataset.theme),
+        )
+        .toBe(theme);
+      for (const width of [390, 1440]) {
+        await host.setViewportSize({ width, height: 900 });
+        await expect
+          .poll(() =>
+            host.evaluate(
+              () => document.documentElement.scrollWidth <= innerWidth,
+            ),
+          )
+          .toBe(true);
+      }
+      await host.setViewportSize({ width: 1440, height: 900 });
+      await host.screenshot({
+        path: `output/playwright/lobby-all-${theme}-1440.png`,
+        fullPage: true,
+      });
+      await host.setViewportSize({ width: 390, height: 844 });
+      await host.screenshot({
+        path: `output/playwright/lobby-all-${theme}-390.png`,
+        fullPage: true,
+      });
+      await expect
+        .poll(() =>
+          host.evaluate(() =>
+            Array.from(
+              document.querySelectorAll<HTMLImageElement>(".game-art"),
+            ).every((img) => img.complete && img.naturalWidth === 320),
+          ),
+        )
+        .toBe(true);
+    }
+    if (
+      (await host.evaluate(() => document.documentElement.dataset.theme)) !==
+      "dark"
+    )
+      await host.locator(".theme-toggle").click();
+    await host.setViewportSize({ width: 390, height: 844 });
     await host.getByRole("button", { name: "جيب باقي الرفقة" }).click();
     await expect(host.locator(".invite img")).toBeVisible();
     const display = await browser.newPage({
@@ -410,17 +477,17 @@ test.describe.serial("phone browsers over the local server", () => {
       await host.getByRole("button", { name: game, exact: false }).click();
       if (game === "غمزة")
         await expect(host.locator(".game-card[data-game='wink'] .game-art"))
-          .toHaveAttribute("src", "/art/wink.svg");
+          .toHaveAttribute("src", "/art/wink.webp");
       if (game === "مرّقها!") {
         await expect(host.locator(".game-card[data-game='hotpotato'] .game-art"))
-          .toHaveAttribute("src", "/art/hotpotato.svg");
+          .toHaveAttribute("src", "/art/hotpotato.webp");
         await expect(host.getByLabel("القلوب لكل لاعب")).toHaveValue("3");
         await expect(host.getByLabel("صعوبة الألغاز")).toHaveValue("normal");
         await expect(host.getByLabel("سرعة القنبلة")).toHaveValue("normal");
       }
       if (game === "عَ نفس الموجة") {
         await expect(host.locator(".game-card[data-game='wave'] .game-art"))
-          .toHaveAttribute("src", "/art/wave.svg");
+          .toHaveAttribute("src", "/art/wave.webp");
         await expect(host.getByLabel("عدد الجولات")).toHaveValue("6");
         await expect(host.getByLabel("وقت التخمين (اختياري)")).toHaveValue(
           "30",
@@ -431,13 +498,13 @@ test.describe.serial("phone browsers over the local server", () => {
       }
       if (game === "ضحّكني") {
         await expect(host.locator(".game-card[data-game='laugh'] .game-art"))
-          .toHaveAttribute("src", "/art/laugh.svg");
+          .toHaveAttribute("src", "/art/laugh.webp");
         await expect(host.getByLabel("عدد الجولات")).toHaveValue("3");
         await expect(host.getByLabel("وقت كتابة الجواب (ثانية)")).toHaveValue("40");
       }
       if (game === "المحكمة") {
         await expect(host.locator(".game-card[data-game='court'] .game-art"))
-          .toHaveAttribute("src", "/art/court.svg");
+          .toHaveAttribute("src", "/art/court.webp");
         await expect(host.getByLabel("عدد الجلسات (الجولات)")).toHaveValue("5");
         await expect(
           host.getByLabel("وقت كلمة الادعاء (ثانية)"),
@@ -454,7 +521,7 @@ test.describe.serial("phone browsers over the local server", () => {
       }
       if (game === "الرسالة السرّية") {
         await expect(host.locator(".game-card[data-game='message'] .game-art"))
-          .toHaveAttribute("src", "/art/message.svg");
+          .toHaveAttribute("src", "/art/message.webp");
         await expect(host.getByLabel("أقصى عدد جولات مزدوجة")).toHaveValue("6");
         await expect(
           host.getByLabel("وقت التلاخيص والتخمين (ثانية)"),
@@ -465,7 +532,7 @@ test.describe.serial("phone browsers over the local server", () => {
       }
       if (game === "المهمّة السرّية") {
         await expect(host.locator(".game-card[data-game='mission'] .game-art"))
-          .toHaveAttribute("src", "/art/mission.svg");
+          .toHaveAttribute("src", "/art/mission.webp");
         await expect(host.getByLabel("عدد الجولات")).toHaveValue("2");
         await expect(host.getByLabel("وقت المهمّة (ثانية)")).toHaveValue("180");
       }
@@ -1142,7 +1209,7 @@ test.describe.serial("phone browsers over the local server", () => {
       .getByRole("button", { name: "الرسالة السرّية", exact: false })
       .click();
     await expect(host.locator(".game-card[data-game='message'] .game-art"))
-      .toHaveAttribute("src", "/art/message.svg");
+      .toHaveAttribute("src", "/art/message.webp");
     await expect(host.getByLabel("أقصى عدد جولات مزدوجة")).toHaveValue("6");
     await host.getByLabel("أقصى عدد جولات مزدوجة").selectOption("2");
     await host.getByLabel("وقت التلاخيص والتخمين (ثانية)").fill("30");

@@ -181,7 +181,7 @@ export default function Lobby({
             >
               <img
                 className="game-art"
-                src={"art" in g && g.art ? g.art : `/art/${g.id}.webp`}
+                src={`/art/${g.id}.webp`}
                 alt=""
                 aria-hidden="true"
                 width="320"

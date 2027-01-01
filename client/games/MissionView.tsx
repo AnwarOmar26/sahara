@@ -60,7 +60,7 @@ export default function MissionView({ room, act, name }: Props) {
           {g.mission && id && (
             <div className="mission-secret panel">
               <div className="mission-art" aria-hidden="true">
-                <img src="/art/mission.svg" alt="" width="96" height="96" />
+                <img src="/art/mission.webp" alt="" width="96" height="96" />
               </div>
               <span className="pill">
                 <Lock size={13} /> إنت بس شايفها
@@ -132,7 +132,7 @@ export default function MissionView({ room, act, name }: Props) {
           {!id && (
             <div className="mission-display panel">
               <div className="mission-art" aria-hidden="true">
-                <img src="/art/mission.svg" alt="" width="110" height="110" />
+                <img src="/art/mission.webp" alt="" width="110" height="110" />
               </div>
               <h2>كل لاعب عنده مهمّة سرّية!</h2>
               <p>
