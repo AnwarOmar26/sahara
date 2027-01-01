@@ -1374,6 +1374,10 @@ body {
 .app.pp .hotpotato {
   display: grid;
   gap: 14px;
+  min-width: 0;
+}
+.app.pp .hotpotato > * {
+  min-width: 0;
 }
 .app.pp .hotpotato-status {
   display: flex;
@@ -1387,21 +1391,26 @@ body {
   align-items: center;
   gap: 5px;
 }
+.app.pp .hotpotato .pill.hotpotato-you {
+  color: var(--pp-accent-text);
+  background: var(--pp-accent-soft);
+}
 .app.pp .hotpotato-hero {
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 16px;
-  border-radius: var(--pp-radius);
+  border-radius: var(--pp-radius-lg);
   background: var(--pp-surface);
 }
 .app.pp .hotpotato-hero.holder {
-  border: 1px solid var(--pp-accent);
+  outline: 2px solid var(--pp-accent);
+  animation: hotpotato-tension 1.8s ease-in-out infinite;
 }
 .app.pp .hotpotato-bomb {
-  flex: 0 0 92px;
-  width: 92px;
-  height: 92px;
+  flex: 0 0 88px;
+  width: 88px;
+  height: 88px;
   display: grid;
   place-items: center;
 }
@@ -1411,76 +1420,740 @@ body {
   object-fit: contain;
 }
 .app.pp .hotpotato-hero.holder .hotpotato-bomb {
-  animation: hotpotato-shake 0.8s ease-in-out infinite;
+  animation: hotpotato-shake 0.85s ease-in-out infinite;
 }
 @keyframes hotpotato-shake {
-  0%, 100% { transform: rotate(-4deg); }
-  50% { transform: rotate(4deg); }
+  0%, 100% { transform: rotate(-4deg) scale(1); }
+  50% { transform: rotate(4deg) scale(1.04); }
+}
+@keyframes hotpotato-tension {
+  0%, 100% { outline-color: var(--pp-accent); }
+  50% { outline-color: var(--pp-accent-border); }
 }
 .app.pp .hotpotato-hero h2 {
   margin: 4px 0 6px;
   font-size: 20px;
   line-height: 1.35;
   color: var(--pp-text);
+  font-family: var(--pp-font-display);
+  font-weight: 400;
 }
 .app.pp .hotpotato-hero p {
   color: var(--pp-text-2);
   font-size: 13px;
   line-height: 1.6;
 }
+.app.pp .hotpotato-last-pass {
+  font-size: 13px;
+  color: var(--pp-text);
+}
 .app.pp .hotpotato-challenge {
   display: grid;
+  gap: 12px;
+  padding: 16px;
+  align-content: start;
+}
+.app.pp .hotpotato-challenge.interactive {
+  outline: 1px solid var(--pp-accent-border);
+}
+.app.pp .hotpotato-challenge.viewing button:disabled {
+  opacity: 0.74;
+}
+.app.pp .hotpotato-challenge-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-  justify-items: start;
 }
-.app.pp .hotpotato-challenge h3 {
+.app.pp .hotpotato-prompt {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.55;
   color: var(--pp-text);
-  font-size: 16px;
 }
-.app.pp .hotpotato-challenge p {
+.app.pp .hotpotato-view-hint {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--pp-text-2);
+}
+.app.pp .hotpotato-options-grid {
+  display: grid;
+  gap: 8px;
+}
+.app.pp .hotpotato-options-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.app.pp .hotpotato-options-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.app.pp .hotpotato-option {
+  appearance: none;
+  border: 1px solid var(--pp-border);
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+  min-height: 54px;
+  padding: 10px 12px;
+  font-family: var(--pp-font-body);
   font-size: 18px;
   font-weight: 700;
-  line-height: 1.6;
-  color: var(--pp-text);
-}
-.app.pp .hotpotato-challenge small {
-  color: var(--pp-text-2);
-  font-size: 12px;
-}
-.app.pp .hotpotato-pass {
-  display: grid;
-  gap: 12px;
-}
-.app.pp .hotpotato-pass .notice {
-  display: grid;
-  gap: 4px;
-}
-.app.pp .hotpotato-pass .notice h3,
-.app.pp .hotpotato-boom h3 {
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  min-width: 0;
+  transition: background-color var(--pp-transition), border-color var(--pp-transition), transform 100ms ease;
 }
-.app.pp .hotpotato-pass .notice.ready h3 {
+.app.pp .hotpotato-option:hover:not(:disabled) {
+  background: var(--pp-surface-3);
+  border-color: var(--pp-border-strong);
+}
+.app.pp .hotpotato-option:active:not(:disabled) {
+  transform: scale(0.985);
+}
+.app.pp .hotpotato-option b {
+  color: inherit;
+  font-size: 22px;
+  font-family: var(--pp-font-body);
+}
+.app.pp .hotpotato-option.used {
+  background: var(--pp-accent-soft);
+  border-color: var(--pp-accent);
+}
+.app.pp .hotpotato-option.number {
+  position: relative;
+  min-height: 58px;
+}
+.app.pp .hotpotato-order-tag {
+  position: absolute;
+  top: 4px;
+  inset-inline-start: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--pp-accent-text);
+}
+.app.pp .hotpotato-option.true-option {
+  background: var(--pp-good-bg);
   color: var(--pp-good-text);
+  border-color: transparent;
 }
-.app.pp .hotpotato-targets {
+.app.pp .hotpotato-option.false-option {
+  background: var(--pp-danger-bg);
+  color: var(--pp-danger-text);
+  border-color: transparent;
+}
+.app.pp .hotpotato-option.true-option b,
+.app.pp .hotpotato-option.false-option b {
+  color: inherit;
+  font-size: 20px;
+}
+.app.pp .hotpotato-big-expression {
+  display: grid;
+  place-items: center;
+  min-height: 76px;
+  padding: 12px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  direction: ltr;
+}
+.app.pp .hotpotato-expression {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  direction: ltr;
+  font-size: 30px;
+  line-height: 1.2;
+  color: var(--pp-text);
+  flex-wrap: wrap;
+}
+.app.pp .hotpotato-expression .hotpotato-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.app.pp .hotpotato-expression b {
+  color: var(--pp-text);
+  font-family: var(--pp-font-body);
+  font-size: inherit;
+  font-weight: 700;
+}
+.app.pp .hotpotato-expression .hotpotato-op {
+  color: var(--pp-accent-text);
+  font-weight: 700;
+}
+.app.pp .hotpotato-number-sequence,
+.app.pp .hotpotato-draft-row,
+.app.pp .hotpotato-pattern-row,
+.app.pp .hotpotato-show-cards {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.app.pp .hotpotato-number-sequence {
+  direction: ltr;
+}
+.app.pp .hotpotato-seq-chip {
+  min-width: 44px;
+  min-height: 46px;
+  padding: 4px 10px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+.app.pp .hotpotato-seq-chip.missing,
+.app.pp .hotpotato-pattern-cell.missing {
+  background: var(--pp-accent-soft);
+  color: var(--pp-accent-text);
+  outline: 1px dashed var(--pp-accent);
+}
+.app.pp .hotpotato-draft-row {
+  min-height: 48px;
+  padding: 6px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+}
+.app.pp .hotpotato-draft-slot {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-3);
+  color: var(--pp-text-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  border: 1px dashed var(--pp-border-strong);
+}
+.app.pp .hotpotato-draft-slot.filled {
+  background: var(--pp-accent-soft);
+  color: var(--pp-text);
+  border-style: solid;
+  border-color: var(--pp-accent);
+}
+.app.pp .hotpotato-color-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--chip);
+  color: #fffaf2;
+  font-size: 17px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+.app.pp .hotpotato-color-dot.large {
+  width: 54px;
+  height: 54px;
+  font-size: 25px;
+}
+.app.pp .hotpotato-show-block {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  padding: 8px 0 2px;
+}
+.app.pp .hotpotato-show-cards {
+  width: 100%;
+}
+.app.pp .hotpotato-show-card {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-width: 64px;
+  padding: 8px 6px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  opacity: 0.25;
+  animation: hotpotato-show-card 0.4s ease both;
+}
+.app.pp .hotpotato-show-card b {
+  color: var(--pp-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+@keyframes hotpotato-show-card {
+  0% { opacity: 0.25; transform: scale(0.86); }
+  35% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 0.88; transform: scale(1); }
+}
+.app.pp .hotpotato-sequence-puzzle,
+.app.pp .hotpotato-sorting,
+.app.pp .hotpotato-parity,
+.app.pp .hotpotato-puzzle-arithmetic,
+.app.pp .hotpotato-puzzle-sequence,
+.app.pp .hotpotato-stroop,
+.app.pp .hotpotato-direction-puzzle,
+.app.pp .hotpotato-comparison,
+.app.pp .hotpotato-counting,
+.app.pp .hotpotato-pattern,
+.app.pp .hotpotato-truefalse,
+.app.pp .hotpotato-reaction {
+  display: grid;
+  gap: 12px;
+  justify-items: stretch;
+}
+.app.pp .hotpotato-color-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
-.app.pp .hotpotato-players {
+.app.pp .hotpotato-color-button {
+  appearance: none;
+  border: 1px solid var(--pp-border);
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+  min-height: 58px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  font-family: var(--pp-font-body);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  min-width: 0;
+  transition: background-color var(--pp-transition), border-color var(--pp-transition), transform 100ms ease;
+}
+.app.pp .hotpotato-color-button:hover:not(:disabled) {
+  background: var(--pp-surface-3);
+  border-color: var(--pp-border-strong);
+}
+.app.pp .hotpotato-color-button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+.app.pp .hotpotato-color-button.selected,
+.app.pp .hotpotato-color-button[aria-pressed="true"] {
+  border-color: var(--pp-accent);
+  background: var(--pp-accent-soft);
+}
+.app.pp .hotpotato-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--pp-text);
+  min-width: 0;
+}
+.app.pp .hotpotato-stroop-stage {
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  padding: 16px;
+}
+.app.pp .hotpotato-stroop-word {
+  font-family: var(--pp-font-display);
+  font-size: 48px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.app.pp .hotpotato-clear {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--pp-text-2);
+  min-height: 44px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-family: var(--pp-font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  justify-self: center;
+}
+.app.pp .hotpotato-clear:hover:not(:disabled) {
+  color: var(--pp-text);
+}
+.app.pp .hotpotato-shape-grid {
+  display: grid;
+  gap: 8px;
+}
+.app.pp .hotpotato-shape-button,
+.app.pp .hotpotato-pattern-option {
+  appearance: none;
+  border: 1px solid var(--pp-border);
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+  min-height: 66px;
+  padding: 8px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color var(--pp-transition), border-color var(--pp-transition), transform 100ms ease;
+  min-width: 0;
+}
+.app.pp .hotpotato-shape-button:hover:not(:disabled),
+.app.pp .hotpotato-pattern-option:hover:not(:disabled) {
+  background: var(--pp-surface-3);
+  border-color: var(--pp-border-strong);
+}
+.app.pp .hotpotato-shape-button:active:not(:disabled),
+.app.pp .hotpotato-pattern-option:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.app.pp .hotpotato-shape-svg {
+  display: block;
+  color: var(--pp-text);
+}
+.app.pp .hotpotato-reaction {
+  justify-items: center;
+  text-align: center;
+  padding: 6px 0;
+}
+.app.pp .hotpotato-react-button {
+  appearance: none;
+  border: 0;
+  border-radius: var(--pp-radius-lg);
+  width: 100%;
+  min-height: 132px;
+  max-width: 280px;
+  padding: 16px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  font-family: var(--pp-font-body);
+  cursor: pointer;
+  transition: background-color var(--pp-transition), color var(--pp-transition), transform 100ms ease;
+}
+.app.pp .hotpotato-react-button b {
+  font-size: 22px;
+  font-weight: 700;
+  color: inherit;
+}
+.app.pp .hotpotato-reaction.waiting .hotpotato-react-button {
+  background: var(--pp-warning-bg);
+  color: var(--pp-warning-text);
+  border: 1px solid var(--pp-warning);
+}
+.app.pp .hotpotato-reaction.waiting .hotpotato-react-light {
+  animation: hotpotato-react-wait 1.1s ease-in-out infinite;
+}
+.app.pp .hotpotato-reaction.go .hotpotato-react-button {
+  background: var(--pp-good);
+  color: var(--pp-on-good);
+  animation: hotpotato-react-go 0.24s ease both;
+}
+.app.pp .hotpotato-reaction.go .hotpotato-react-button b {
+  color: inherit;
+}
+.app.pp .hotpotato-react-light {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--pp-surface);
+  color: inherit;
+}
+.app.pp .hotpotato-reaction.go .hotpotato-react-light {
+  background: rgba(255, 255, 255, 0.24);
+}
+@keyframes hotpotato-react-wait {
+  0%, 100% { transform: scale(1); opacity: 0.78; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+@keyframes hotpotato-react-go {
+  0% { transform: scale(0.94); }
+  60% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+.app.pp .hotpotato-react-copy {
+  margin: 0;
+  color: var(--pp-text-2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.app.pp .hotpotato-early-warning {
+  color: var(--pp-warning-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+.app.pp .hotpotato-direction-stimulus {
+  display: grid;
+  place-items: center;
+  min-height: 108px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  color: var(--pp-accent-text);
+}
+.app.pp .hotpotato-arrow-svg {
+  display: block;
+  color: currentColor;
+}
+.app.pp .hotpotato-direction-grid {
+  display: grid;
+  gap: 8px;
+}
+.app.pp .hotpotato-direction-grid.count-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.app.pp .hotpotato-direction-grid.count-8 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.app.pp .hotpotato-option.direction-option {
+  min-height: 62px;
+  padding: 8px;
+  color: var(--pp-text);
+}
+.app.pp .hotpotato-comparison-card {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.app.pp .hotpotato-comparison-card small {
+  color: var(--pp-text-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.app.pp .hotpotato-comparison-card .hotpotato-expression {
+  font-size: 21px;
+  gap: 5px;
+}
+.app.pp .hotpotato-option.expr-option {
+  padding: 12px 8px;
+  min-height: 84px;
+}
+.app.pp .hotpotato-count-target {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: center;
+  padding: 8px 14px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-accent-soft);
+  color: var(--pp-accent-text);
+}
+.app.pp .hotpotato-count-target b {
+  color: inherit;
+  font-size: 15px;
+}
+.app.pp .hotpotato-count-shapes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+}
+.app.pp .hotpotato-count-shapes .hotpotato-shape-svg {
+  color: var(--pp-text);
+}
+.app.pp .hotpotato-pattern-cell {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 700;
+}
+.app.pp .hotpotato-pattern-cell .hotpotato-shape-svg {
+  width: 32px;
+  height: 32px;
+}
+.app.pp .hotpotato-pattern-row {
+  direction: ltr;
+}
+.app.pp .hotpotato-pattern-option .hotpotato-shape-svg {
+  color: var(--pp-text);
+}
+.app.pp .hotpotato-keypad {
+  display: grid;
+  gap: 8px;
+}
+.app.pp .hotpotato-key {
+  appearance: none;
+  border: 1px solid var(--pp-border);
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+  min-height: 58px;
+  padding: 8px;
+  display: grid;
+  place-items: center;
+  font-family: var(--pp-font-body);
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--pp-transition), border-color var(--pp-transition), transform 100ms ease;
+  min-width: 0;
+}
+.app.pp button.hotpotato-key:hover:not(:disabled) {
+  background: var(--pp-surface-3);
+  border-color: var(--pp-border-strong);
+}
+.app.pp button.hotpotato-key:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.app.pp span.hotpotato-key {
+  cursor: default;
+  opacity: 0.45;
+}
+.app.pp span.hotpotato-key.lit {
+  opacity: 0.3;
+  animation: hotpotato-key-lit 0.4s ease both;
+}
+@keyframes hotpotato-key-lit {
+  0% { opacity: 0.3; background: var(--pp-surface-2); color: var(--pp-text); transform: scale(1); }
+  35% { opacity: 1; background: var(--pp-accent); color: var(--pp-on-accent); transform: scale(1.05); }
+  100% { opacity: 0.45; background: var(--pp-surface-2); color: var(--pp-text); transform: scale(1); }
+}
+.app.pp .hotpotato-light-order {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  direction: ltr;
+}
+.app.pp .hotpotato-light-step {
+  min-width: 32px;
+  height: 30px;
+  border-radius: var(--pp-radius-sm);
+  background: var(--pp-accent-soft);
+  color: var(--pp-accent-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  animation: hotpotato-light-step 0.4s ease both;
+}
+@keyframes hotpotato-light-step {
+  0% { opacity: 0.25; transform: scale(0.9); }
+  40% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 0.85; transform: scale(1); }
+}
+.app.pp .hotpotato-number-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.app.pp .hotpotato-number-toggle {
+  appearance: none;
+  border: 1px solid var(--pp-border);
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+  min-height: 54px;
+  padding: 8px;
+  font-family: var(--pp-font-body);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--pp-transition), border-color var(--pp-transition), transform 100ms ease;
+}
+.app.pp .hotpotato-number-toggle:hover:not(:disabled) {
+  background: var(--pp-surface-3);
+  border-color: var(--pp-border-strong);
+}
+.app.pp .hotpotato-number-toggle.selected,
+.app.pp .hotpotato-number-toggle[aria-pressed="true"] {
+  background: var(--pp-accent);
+  border-color: var(--pp-accent);
+  color: var(--pp-on-accent);
+}
+.app.pp .hotpotato-parity-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.app.pp .hotpotato-parity-actions .button {
+  min-height: 50px;
+  padding: 10px 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.app.pp .hotpotato-words {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.app.pp .hotpotato-option.word-option {
+  font-size: 17px;
+  min-height: 58px;
+}
+.app.pp .hotpotato-option.word-option b {
+  font-size: 17px;
+  font-weight: 700;
+}
+.app.pp .hotpotato-feedback {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-danger-bg);
+  color: var(--pp-danger-text);
+}
+.app.pp .hotpotato-feedback.timeout {
+  background: var(--pp-warning-bg);
+  color: var(--pp-warning-text);
+}
+.app.pp .hotpotato-feedback-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--pp-font-display);
+  font-size: 24px;
+  line-height: 1.2;
+}
+.app.pp .hotpotato-feedback p {
+  margin: 0;
+  color: var(--pp-text);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.app.pp .hotpotato-feedback small {
+  color: var(--pp-text-2);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.app.pp .hotpotato-players,
+.app.pp .hotpotato-history {
   display: grid;
   gap: 10px;
 }
 .app.pp .hotpotato-players h3,
 .app.pp .hotpotato-history h3 {
+  margin: 0;
   color: var(--pp-text-2);
   font-size: 13px;
   font-weight: 600;
 }
 .app.pp .hotpotato-lives {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 6px;
 }
 .app.pp .hotpotato-life {
@@ -1488,27 +2161,41 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 7px 10px;
-  border-radius: 10px;
+  padding: 8px 10px;
+  border-radius: var(--pp-radius);
   background: var(--pp-surface-2);
   color: var(--pp-text);
   font-size: 13px;
+  min-width: 0;
+}
+.app.pp .hotpotato-life-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.app.pp .hotpotato-life-name small {
+  color: var(--pp-text-2);
+  font-size: 11px;
 }
 .app.pp .hotpotato-life.holding {
   outline: 1px solid var(--pp-accent);
+  background: var(--pp-accent-soft);
 }
 .app.pp .hotpotato-life.out {
   opacity: 0.55;
   text-decoration: line-through;
 }
 .app.pp .hotpotato-life.blown {
-  background: var(--pp-bad-soft, rgba(239, 129, 120, 0.2));
+  background: var(--pp-danger-bg);
+  outline: 1px solid var(--pp-danger);
 }
 .app.pp .hotpotato-life .hearts {
   display: inline-flex;
   align-items: center;
   gap: 2px;
   color: #e9685c;
+  flex: 0 0 auto;
 }
 .app.pp .hotpotato-life .hearts small {
   color: var(--pp-text-2);
@@ -1521,27 +2208,87 @@ body {
   text-align: center;
   padding: 20px 14px;
 }
+.app.pp .hotpotato-boom-art {
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  animation: hotpotato-boom-art 0.42s ease both;
+}
+.app.pp .hotpotato-boom-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@keyframes hotpotato-boom-art {
+  0% { transform: scale(0.8) rotate(-8deg); opacity: 0.7; }
+  55% { transform: scale(1.08) rotate(4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
 .app.pp .hotpotato-boom-mark {
   display: inline-block;
-  padding: 4px 14px;
-  border-radius: 999px;
-  background: #e9685c;
-  color: #fffaf2;
+  padding: 4px 18px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-danger);
+  color: var(--pp-on-danger);
   font-family: var(--pp-font-display);
-  font-size: 28px;
+  font-size: 30px;
   line-height: 1.2;
+  animation: hotpotato-boom-mark 0.36s ease both;
+}
+@keyframes hotpotato-boom-mark {
+  0% { transform: scale(0.72); opacity: 0.6; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
 }
 .app.pp .hotpotato-boom h2 {
+  margin: 0;
   color: var(--pp-text);
-  font-size: 20px;
+  font-family: var(--pp-font-display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.35;
 }
 .app.pp .hotpotato-boom p {
+  margin: 0;
   color: var(--pp-text-2);
   font-size: 14px;
+  line-height: 1.6;
 }
-.app.pp .hotpotato-boom .hotpotato-lives {
-  width: 100%;
-  text-align: start;
+.app.pp .hotpotato-boom-solution {
+  display: grid;
+  gap: 4px;
+  padding: 10px 14px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  color: var(--pp-text-2);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.app.pp .hotpotato-boom-solution span {
+  color: var(--pp-text);
+}
+.app.pp .hotpotato-boom-solution b {
+  color: var(--pp-text);
+}
+.app.pp .hotpotato-boom .button {
+  min-height: 50px;
+  padding: 10px 20px;
+}
+.app.pp .hotpotato-reveal p {
+  color: var(--pp-text-2);
+}
+.app.pp .hotpotato-reveal-last h3 {
+  margin: 0 0 4px;
+  color: var(--pp-text-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+.app.pp .hotpotato-reveal-last p {
+  margin: 0;
+  color: var(--pp-text);
+  font-size: 14px;
+  line-height: 1.6;
 }
 .app.pp .hotpotato-history ul {
   display: grid;
@@ -1561,8 +2308,49 @@ body {
 .app.pp .hotpotato-history li b {
   color: var(--pp-text);
 }
-.app.pp .hotpotato-wait {
-  font-size: 13px;
+.app.pp .display .hotpotato {
+  max-width: 900px;
+  margin-inline: auto;
+}
+@media (max-width: 380px) {
+  .app.pp .hotpotato-hero {
+    padding: 12px;
+    gap: 10px;
+  }
+  .app.pp .hotpotato-bomb {
+    flex-basis: 70px;
+    width: 70px;
+    height: 70px;
+  }
+  .app.pp .hotpotato-challenge {
+    padding: 12px;
+  }
+  .app.pp .hotpotato-stroop-word {
+    font-size: 40px;
+  }
+  .app.pp .hotpotato-expression {
+    font-size: 26px;
+  }
+  .app.pp .hotpotato-number-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .app.pp .hotpotato-number-toggle {
+    min-height: 48px;
+    font-size: 18px;
+    padding: 4px;
+  }
+  .app.pp .hotpotato-option {
+    min-height: 50px;
+    padding: 8px;
+  }
+  .app.pp .hotpotato-option b {
+    font-size: 20px;
+  }
+  .app.pp .hotpotato-life {
+    padding: 7px 8px;
+    font-size: 12px;
+  }
 }
 
 .app.pp .wave {

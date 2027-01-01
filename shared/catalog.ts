@@ -136,8 +136,8 @@ export const catalog = [
   {
     id: "hotpotato",
     name: "مرّقها!",
-    tag: "قنبلة مخفية وقلوب على المحكّ",
-    description: "مرّر القنبلة قبل ما تنفجر! كل واحد بيستلم تحدّي سريع، والوقت مخفي — اللي بينفجر بوجهه بيخسر قلب.",
+    tag: "ألغاز سريعة وقنبلة مخفية",
+    description: "حلّ التحدّي بسرعة لتمرّق القنبلة! الصح بيمرّرها تلقائياً، والغلط بيوقّفك شوي — والوقت مخفي. اللي بتنفجر عنده بيخسر قلب.",
     icon: "Bomb",
     color: "#ff7d5c",
     art: "/art/hotpotato.svg",
@@ -232,6 +232,7 @@ export const defaultSettings: Settings = {
   winkTimer: 0,
   winkAccuseAfterFirst: true,
   hotpotatoLives: 3,
+  hotpotatoDifficulty: "normal",
   hotpotatoSpeed: "normal",
   laughVoteSeconds: 20,
   careerTeams: false,

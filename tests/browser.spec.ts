@@ -1,5 +1,6 @@
 ﻿import { test, expect, type Browser, type Page } from "@playwright/test";
 import fs from "node:fs";
+import { solveHotpotatoChallenge } from "../server/games/hotpotatoChallenges.ts";
 const bank = ["quiz-curated", "quiz-party", "quiz-party-expansion"].flatMap((file) =>
   JSON.parse(fs.readFileSync("data/" + file + ".json", "utf8")),
 );
@@ -369,6 +370,7 @@ test.describe.serial("phone browsers over the local server", () => {
         await expect(host.locator(".game-card[data-game='hotpotato'] .game-art"))
           .toHaveAttribute("src", "/art/hotpotato.svg");
         await expect(host.getByLabel("القلوب لكل لاعب")).toHaveValue("3");
+        await expect(host.getByLabel("صعوبة الألغاز")).toHaveValue("normal");
         await expect(host.getByLabel("سرعة القنبلة")).toHaveValue("normal");
       }
       if (game === "عَ نفس الموجة") {
@@ -591,12 +593,7 @@ test.describe.serial("phone browsers over the local server", () => {
           }
         }
         await expect(holderPage.locator(".hotpotato-challenge")).toBeVisible();
-        const firstTarget = holderPage.locator(".hotpotato-targets button").first();
-        await expect(firstTarget).toBeDisabled();
-        await expect(firstTarget).toBeEnabled({ timeout: 7000 });
-        await expect(holderPage.locator(".hotpotato-targets button")).toHaveCount(4);
-        await firstTarget.click();
-        await expect(holderPage.locator(".hotpotato-hero.holder")).toHaveCount(0);
+        await expect(holderPage.locator(".hotpotato-targets")).toHaveCount(0);
         await expect(host.locator('[role="timer"]')).toHaveCount(0);
       }
       if (game === "عَ نفس الموجة") {
@@ -974,6 +971,163 @@ test.describe.serial("phone browsers over the local server", () => {
       if (game === "الرسالة السرّية")
         await host.getByRole("checkbox", { name: "رفيق 5" }).check();
     }
+    expect(errors).toEqual([]);
+  });
+  test("hotpotato plays through all 15 interactive challenge types using real controls", async () => {
+    test.setTimeout(120000);
+    const host = pages[0];
+    expect(pages.length).toBe(5);
+    await host.setViewportSize({ width: 390, height: 844 });
+    await host.getByRole("button", { name: "مرّقها!", exact: false }).click();
+    await host.getByLabel("القلوب لكل لاعب").selectOption("3");
+    await host.getByLabel("صعوبة الألغاز").selectOption("normal");
+    await host.getByLabel("سرعة القنبلة").selectOption("calm");
+    await host.getByRole("button", { name: "بلّش اللعبة" }).click();
+    await expect(host.locator(".hotpotato")).toBeVisible();
+    await expect(host.locator('[role="timer"]')).toHaveCount(0);
+
+    const seen = new Set<string>();
+    const capturedSequences = new Map<string, string[]>();
+    const deadline = Date.now() + 75000;
+    const findHolder = async (): Promise<Page | null> => {
+      for (const p of pages) {
+        if ((await p.locator(".hotpotato-hero.holder").count()) === 1) return p;
+      }
+      return null;
+    };
+    const hostNext = async () => {
+      const next = host.locator(".hotpotato-boom button");
+      if ((await next.count()) === 1 && (await next.isEnabled())) {
+        await next.click();
+        await host.waitForTimeout(180);
+        return true;
+      }
+      return false;
+    };
+
+    while (seen.size < 15 && Date.now() < deadline) {
+      const holder = await findHolder();
+      if (!holder) {
+        if (await hostNext()) continue;
+        if ((await host.locator(".hotpotato-reveal").count()) > 0)
+          throw new Error("hotpotato ended before all 15 challenge types were played");
+        await host.waitForTimeout(40);
+        continue;
+      }
+      const card = holder.locator(".hotpotato-challenge");
+      if ((await card.count()) !== 1) {
+        await host.waitForTimeout(40);
+        continue;
+      }
+      const snapshot = await card.evaluate((el) => ({
+        id: el.getAttribute("data-challenge-id") || "",
+        type: el.getAttribute("data-challenge-type") || "",
+        stage: el.getAttribute("data-stage") || "",
+        puzzle: JSON.parse(el.getAttribute("data-puzzle") || "{}"),
+      }));
+      if (!snapshot.id || !snapshot.type) {
+        await host.waitForTimeout(40);
+        continue;
+      }
+      if (snapshot.stage === "show") {
+        if (Array.isArray(snapshot.puzzle.sequence))
+          capturedSequences.set(snapshot.id, [...snapshot.puzzle.sequence]);
+        await expect
+          .poll(async () => {
+            const current = holder.locator(
+              `.hotpotato-challenge[data-challenge-id="${snapshot.id}"]`,
+            );
+            if ((await current.count()) === 0) return "gone";
+            return current.getAttribute("data-stage");
+          })
+          .not.toBe("show");
+        continue;
+      }
+      if (snapshot.stage === "waiting") {
+        await expect
+          .poll(async () => {
+            const current = holder.locator(
+              `.hotpotato-challenge[data-challenge-id="${snapshot.id}"]`,
+            );
+            if ((await current.count()) === 0) return "gone";
+            return current.getAttribute("data-stage");
+          })
+          .not.toBe("waiting");
+        continue;
+      }
+      if (snapshot.stage === "cooldown" || snapshot.stage === "go") {
+        if (snapshot.stage === "cooldown") {
+          await host.waitForTimeout(60);
+          continue;
+        }
+      }
+      if (snapshot.stage === "answer" || snapshot.stage === "go") {
+        const puzzleAttr = await card.getAttribute("data-puzzle");
+        expect(puzzleAttr || "").not.toContain("answerKey");
+        if (
+          snapshot.type === "colorMemory" ||
+          snapshot.type === "buttonSequence"
+        ) {
+          expect("sequence" in snapshot.puzzle).toBe(false);
+          expect(capturedSequences.has(snapshot.id)).toBe(true);
+        }
+        const answer = solveHotpotatoChallenge(snapshot.puzzle, {
+          sequence: capturedSequences.get(snapshot.id),
+        });
+        try {
+          const click = (selector: string) =>
+            card.locator(selector).click({ timeout: 2500 });
+          if (
+            snapshot.type === "colorMemory" ||
+            snapshot.type === "buttonSequence" ||
+            snapshot.type === "numberSorting"
+          ) {
+            for (const optionId of answer as string[]) {
+              await click(`[data-option-id="${optionId}"]`);
+            }
+          } else if (snapshot.type === "selectParity") {
+            for (const optionId of answer as string[]) {
+              await click(`[data-option-id="${optionId}"]`);
+            }
+            await click(".hotpotato-submit");
+          } else if (snapshot.type === "reaction") {
+            await click(".hotpotato-react-button");
+          } else {
+            await click(`[data-option-id="${answer}"]`);
+          }
+        } catch {
+          // A stale per-page view can briefly lag the server pass; re-read.
+          await host.waitForTimeout(40);
+          continue;
+        }
+        seen.add(snapshot.type);
+        await expect
+          .poll(async () => {
+            const holderAfter = await findHolder();
+            if (holderAfter) {
+              const currentId = await holderAfter
+                .locator(".hotpotato-challenge")
+                .getAttribute("data-challenge-id");
+              if (currentId && currentId !== snapshot.id) return "next";
+            }
+            if ((await host.locator(".hotpotato-boom").count()) > 0)
+              return "boom";
+            if ((await host.locator(".hotpotato-reveal").count()) > 0)
+              return "reveal";
+            return "waiting";
+          })
+          .not.toBe("waiting");
+      }
+    }
+    expect(seen.size).toBe(15);
+    expect(seen.has("reaction")).toBe(true);
+    expect(seen.has("colorMemory")).toBe(true);
+    expect(seen.has("buttonSequence")).toBe(true);
+    await host.locator(".host-controls summary").click();
+    await host.getByRole("button", { name: "إلغاء المباراة" }).click();
+    await host.getByRole("button", { name: "إيه، إلغي المباراة" }).click();
+    await host.getByRole("button", { name: "لعبة تانية؟ يلّا" }).click();
+    await expect(host.locator(".lobby-shell")).toBeVisible();
     expect(errors).toEqual([]);
   });
   test("host resets scores with confirmation, removes all identities and rejoins on the same live socket", async () => {

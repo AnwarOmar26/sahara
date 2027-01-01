@@ -476,8 +476,22 @@ export default function Lobby({
                         <option value={1}>قلب واحد</option>
                         <option value={2}>قلبين</option>
                         <option value={3}>٣ قلوب</option>
-                        <option value={4}>٤ قلوب</option>
-                        <option value={5}>٥ قلوب</option>
+                      </select>
+                    </label>
+                    <label>
+                      صعوبة الألغاز
+                      <select
+                        value={String(settings.hotpotatoDifficulty)}
+                        onChange={(e) =>
+                          setSettings({
+                            ...settings,
+                            hotpotatoDifficulty: e.target.value,
+                          })
+                        }
+                      >
+                        <option value="easy">سهل</option>
+                        <option value="normal">عادي</option>
+                        <option value="hard">صعب</option>
                       </select>
                     </label>
                     <label>
@@ -497,9 +511,14 @@ export default function Lobby({
                       </select>
                     </label>
                     <p className="muted">
-                      القنبلة بتدوّر بين اللاعبين ووقتها سرّ! كل واحد بيوصله
-                      تحدّي سريع لازم يعمله قبل ما يمرّرها. اللي بتنفجر عنده
-                      بيخسر قلب، وآخر واحد بيضلّ عنده قلب بيربح.
+                      القنبلة بتدوّر عشوائياً بين الرفقة ووقتها سرّ! اللي
+                      بتوصله القنبلة بياخد لغز تفاعلي: الجواب الصح بيمرّرها
+                      لحاله عاللاعب الجاي، والغلط بيوقّفه شوي والقنبلة لسّا
+                      عم تدق. ما في تمرير يدوي ولا اختيار للاعب الجاي. اللي
+                      بتنفجر عنده بيخسر قلب، وآخر واحد بيضلّ عنده قلب بيربح.
+                      وإذا قرّب وقت الانفجار كتير، ما بتلحق تمرّقها — بتنفجر
+                      عند اللي ماسكها. الصعوبة بتغيّر الألغاز بس، وسرعة
+                      القنبلة بتغيّر الوقّت المخفي بس.
                     </p>
                   </>
                 )}

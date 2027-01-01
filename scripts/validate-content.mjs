@@ -24,7 +24,13 @@ import {
   thirtyExpansion,
 } from "../server/banks.ts";
 import { contentKey } from "../server/content.ts";
-import { hotpotatoTypes } from "../server/games/hotpotatoChallenges.ts";
+import {
+  HOTPOTATO_DIFFICULTIES,
+  generateHotpotatoChallenge,
+  hotpotatoTypes,
+  solveHotpotatoChallenge,
+  validateHotpotatoAnswer,
+} from "../server/games/hotpotatoChallenges.ts";
 
 const errors = [];
 const warnings = [];
@@ -239,27 +245,90 @@ for (const c of careers) {
   });
 }
 
-// Hot Potato procedural challenges: 15 distinct Arabic types with varied parameters.
+// Hot Potato interactive procedural challenges: 15 distinct mechanics, each
+// generated for every difficulty and independently solved/validated.
 uniqueBy("hotpotato", hotpotatoTypes, (t) => t.id, "type id");
 if (hotpotatoTypes.length !== 15)
   fail("hotpotato", "", `expected 15 challenge types, got ${hotpotatoTypes.length}`);
 let hotpotatoVaried = 0;
+let hotpotatoSamples = 0;
+function hotpotatoRng(seed) {
+  let state = seed >>> 0;
+  return () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 0x100000000;
+  };
+}
 for (const type of hotpotatoTypes) {
   if (!cleanText(type.title) || !isArabic(type.title))
     fail("hotpotato", type.id, "missing Arabic title");
-  const outputs = [0, 1].map((offset) =>
-    type.build((_key, items) => items[Math.min(offset, items.length - 1)]),
-  );
-  if (outputs[0] !== outputs[1]) hotpotatoVaried++;
-  for (const text of outputs) {
-    if (!cleanText(text) || !isArabic(text))
-      fail("hotpotato", type.id, "missing Arabic text");
-    if (/[{}]/.test(text)) fail("hotpotato", type.id, "unresolved placeholder");
-    if (text.length > 130) fail("hotpotato", type.id, "text too long");
+  const variants = new Set();
+  for (const difficulty of HOTPOTATO_DIFFICULTIES) {
+    for (let sample = 0; sample < 12; sample++) {
+      const gen = generateHotpotatoChallenge(
+        type.id,
+        difficulty,
+        hotpotatoRng(
+          1000 + type.id.length * 97 + difficulty.length * 13 + sample * 7919,
+        ),
+      );
+      hotpotatoSamples++;
+      variants.add(
+        JSON.stringify({
+          publicData: gen.publicData,
+          showMs: gen.showMs,
+          waitMs: gen.waitMs,
+          reactionWindowMs: gen.reactionWindowMs,
+        }),
+      );
+      if (gen.type !== type.id)
+        fail("hotpotato", type.id, "generator returned another type");
+      if (gen.title !== type.title)
+        fail("hotpotato", type.id, "generator title mismatch");
+      for (const text of [gen.publicData.prompt, gen.answerData.prompt]) {
+        if (!cleanText(text) || !isArabic(text))
+          fail("hotpotato", type.id, "missing Arabic prompt");
+        if (/[{}]/.test(String(text)))
+          fail("hotpotato", type.id, "unresolved placeholder");
+        if (String(text).length > 130)
+          fail("hotpotato", type.id, "prompt too long");
+      }
+      if (/answerKey/.test(JSON.stringify(gen.publicData)))
+        fail("hotpotato", type.id, "answer key leaked into public data");
+      const answer = solveHotpotatoChallenge(
+        { type: gen.type, ...gen.publicData },
+        { sequence: gen.publicData.sequence },
+      );
+      if (
+        validateHotpotatoAnswer(
+          type.id,
+          gen.answerData,
+          gen.answerKey,
+          answer,
+        ) !== "correct"
+      )
+        fail("hotpotato", type.id, "solver answer is not accepted");
+      if (
+        validateHotpotatoAnswer(
+          type.id,
+          gen.answerData,
+          gen.answerKey,
+          undefined,
+        ) !== "invalid"
+      )
+        fail("hotpotato", type.id, "incomplete answer is not rejected");
+    }
   }
+  if (variants.size > 1) hotpotatoVaried++;
 }
-if (hotpotatoVaried < 14)
-  fail("hotpotato", "", `expected parameter variation in at least 14 types, got ${hotpotatoVaried}`);
+if (hotpotatoVaried !== 15)
+  fail(
+    "hotpotato",
+    "",
+    `expected procedural variation in all 15 types, got ${hotpotatoVaried}`,
+  );
+if (hotpotatoSamples !== 15 * 3 * 12)
+  fail("hotpotato", "", `unexpected sample count ${hotpotatoSamples}`);
 
 // Wave spectrum pairs: 150+ unique, coherent Arabic opposites.
 uniqueBy("wave", spectrumBank, (p) => p.id, "id");
@@ -363,6 +432,7 @@ for (const item of missionBank) {
 const report = {
   counts: {
     hotpotatoChallengeTypes: hotpotatoTypes.length,
+    hotpotatoDifficultySamples: hotpotatoSamples,
     waveSpectrumPairs: spectrumBank.length,
     laughPrompts: laughBank.length,
     courtCases: courtBank.length,

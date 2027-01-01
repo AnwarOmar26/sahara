@@ -758,7 +758,7 @@ export default function App() {
                   <strong className="gold">العرض {room.game.bid || "—"}</strong>
                 )}
               <span className="pill">
-                {room.selfId === room.match.judge
+                {room.match.judge && room.selfId === room.match.judge
                   ? "إنت الحكم"
                   : room.match.participants.includes(room.selfId)
                     ? "إنت مشارك"

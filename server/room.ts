@@ -90,6 +90,7 @@ export class Room {
             ? Math.max(0, this.game.s.deadline - saved.savedAt)
             : null);
         this.game.s.deadline = null;
+        this.game.recoverTimers?.(saved.savedAt ?? this.now());
       }
     }
   }
@@ -393,6 +394,7 @@ export class Room {
       ? Math.max(0, this.game.s.deadline - this.now())
       : null;
     this.game.s.deadline = null;
+    this.game.pauseTimers?.();
   }
   resume() {
     requireThat(this.game && this.paused);
@@ -415,6 +417,7 @@ export class Room {
             Number(this.match.settings.seconds) * 1000 -
             this.remaining);
     }
+    this.game.resumeTimers?.();
     this.remaining = null;
     this.pauseReason = "";
   }
@@ -469,7 +472,10 @@ export class Room {
       requireThat(
         Number.isInteger(Number(settings.hotpotatoLives)) &&
           Number(settings.hotpotatoLives) >= 1 &&
-          Number(settings.hotpotatoLives) <= 5 &&
+          Number(settings.hotpotatoLives) <= 3 &&
+          ["easy", "normal", "hard"].includes(
+            String(settings.hotpotatoDifficulty),
+          ) &&
           ["calm", "normal", "fast"].includes(
             String(settings.hotpotatoSpeed),
           ),
@@ -662,13 +668,17 @@ export class Room {
     );
     const game = makeGame(saved.match.game, this.context(saved.match));
     game.s = saved.game;
+    const referenceAt =
+      this.recoveryAt !== null ? this.recoveryAt : (saved.savedAt ?? this.now());
     if (this.recoveryAt !== null) {
       this.remaining =
         saved.remaining ??
         (game.s.deadline ? Math.max(0, game.s.deadline - this.recoveryAt) : null);
       this.pauseReason = "رجعنا آخر وضع محفوظ. المضيف فيّه يكمّل اللعبة.";
     }
+    game.recoverTimers?.(referenceAt);
     if (this.paused) game.s.deadline = null;
+    else game.resumeTimers?.();
     this.match = saved.match;
     this.game = game;
     this.used = saved.used || {};
@@ -883,7 +893,28 @@ export class Room {
         a.matchId === this.match.id && a.key === this.key(),
         "هالدور تغيّر. جرّب كمان مرة",
       );
-      this.game.action(id, a);
+      const before = this.key();
+      let actionError: unknown;
+      try {
+        this.game.action(id, a);
+      } catch (error) {
+        actionError = error;
+      }
+      // Some games resolve an expired deadline inside the action handler and
+      // then reject the stale command. Persist and broadcast that resolution
+      // atomically instead of leaving the live view stale until the next tick.
+      if (actionError !== undefined && this.key() !== before) {
+        if (this.match) {
+          try {
+            this.persist();
+          } catch (error) {
+            this.enterRecovery();
+            throw error;
+          }
+        }
+        this.onChange();
+      }
+      if (actionError !== undefined) throw actionError;
     }
     // Finalization already committed its snapshot with the result.
     if (this.match) {

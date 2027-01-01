@@ -20,7 +20,14 @@ import {
   tabooBank,
   thirtyExpansion,
 } from "../server/banks.ts";
-import { hotpotatoTypes } from "../server/games/hotpotatoChallenges.ts";
+import {
+  HOTPOTATO_CHALLENGE_IDS,
+  HOTPOTATO_DIFFICULTIES,
+  generateHotpotatoChallenge,
+  hotpotatoTypes,
+  solveHotpotatoChallenge,
+  validateHotpotatoAnswer,
+} from "../server/games/hotpotatoChallenges.ts";
 import {
   drawContent,
   drawWeightedContent,
@@ -153,6 +160,96 @@ function simulateWeighted(
   };
 }
 
+function simulateHotpotatoGenerators(samplesPerBucket = 100) {
+  const random = lcg(271828);
+  const puzzles: string[] = [];
+  let solved = 0;
+  let validWrong = 0;
+  let invalidRejected = 0;
+  for (const type of HOTPOTATO_CHALLENGE_IDS) {
+    for (const difficulty of HOTPOTATO_DIFFICULTIES) {
+      for (let sample = 0; sample < samplesPerBucket; sample++) {
+        const gen = generateHotpotatoChallenge(type, difficulty, random);
+        puzzles.push(type + ":" + difficulty + ":" + JSON.stringify(gen.publicData));
+        const answer = solveHotpotatoChallenge(
+          { type: gen.type, ...gen.publicData },
+          { sequence: gen.publicData.sequence },
+        );
+        if (
+          validateHotpotatoAnswer(
+            type,
+            gen.answerData,
+            gen.answerKey,
+            answer,
+          ) === "correct"
+        )
+          solved++;
+        if (
+          validateHotpotatoAnswer(
+            type,
+            gen.answerData,
+            gen.answerKey,
+            undefined,
+          ) === "invalid"
+        )
+          invalidRejected++;
+        if (type !== "reaction") {
+          let wrong: any;
+          if (
+            ["colorMemory", "buttonSequence"].includes(type)
+          ) {
+            wrong = [...answer];
+            const first = wrong[0];
+            const other = wrong.findIndex((value) => value !== first);
+            [wrong[0], wrong[other]] = [wrong[other], wrong[0]];
+          } else if (type === "numberSorting") {
+            wrong = [...answer].reverse();
+          } else if (type === "selectParity") {
+            const all = gen.answerData.numbers.map((item: any) => item.id);
+            const missing = all.find((id: string) => !answer.includes(id));
+            wrong = missing ? [...answer, missing] : answer.slice(1);
+          } else if (type === "trueFalseArithmetic") {
+            wrong = answer === "true" ? "false" : "true";
+          } else if (type === "arithmeticComparison") {
+            wrong = answer === "a" ? "b" : "a";
+          } else {
+            const options =
+              gen.answerData.options ||
+              gen.answerData.items ||
+              gen.answerData.words ||
+              [];
+            wrong = options.find((option: any) => option.id !== answer)?.id;
+          }
+          if (
+            validateHotpotatoAnswer(
+              type,
+              gen.answerData,
+              gen.answerKey,
+              wrong,
+            ) === "wrong"
+          )
+            validWrong++;
+        }
+      }
+    }
+  }
+  const unique = new Set(puzzles).size;
+  return {
+    label: `Hot Potato interactive generators (${HOTPOTATO_CHALLENGE_IDS.length} types x ${HOTPOTATO_DIFFICULTIES.length} difficulties x ${samplesPerBucket})`,
+    poolSize: HOTPOTATO_CHALLENGE_IDS.length * HOTPOTATO_DIFFICULTIES.length,
+    draws: puzzles.length,
+    unique,
+    duplicates: puzzles.length - unique,
+    immediateRepeats: 0,
+    poolExhaustionDraws: 0,
+    minRepeatGap: null,
+    cap: USED_HISTORY_LIMIT,
+    solverAccepted: solved,
+    validWrongRejected: validWrong,
+    incompleteRejected: invalidRejected,
+  };
+}
+
 function measureDistribution(
   label: string,
   groups: { level: string; weight: number; items: any[] }[],
@@ -271,6 +368,7 @@ const results = [
     15,
     117,
   ),
+  simulateHotpotatoGenerators(100),
   {
     ...(simulate(
       "Bara smallest category " +

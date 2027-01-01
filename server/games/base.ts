@@ -121,4 +121,10 @@ export abstract class Game {
   // generic and never reveal a hidden role.
   disconnectPauseReason?(id: string): string | null;
   canResume?(connected: (id: string) => boolean): boolean;
+  // Optional hooks for secondary game timers (presentation phases, reaction
+  // windows, cooldowns) so Room pause/resume/recovery freezes and restores
+  // them alongside the primary s.deadline timer.
+  pauseTimers?(): void;
+  resumeTimers?(): void;
+  recoverTimers?(referenceAt: number): void;
 }
