@@ -85,7 +85,7 @@ Do not touch `main`/`v0.1.0`; work only on `dev`, preserve existing games and in
 
 ## Release eligibility
 
-All seven games are release-eligible locally: full gate passed on code commit `e48afd8` (validate 0/0, simulation 0 immediate repeats, 209/209 server tests, 8/8 browser scenarios, git diff --check), docs updated and per-game commits pushed to `origin/dev`. Production deployment withheld solely by the live active-session gate.
+All seven games are release-eligible locally: full gate passed on code commit `e48afd8` (validate 0/0, simulation 0 immediate repeats, 209/209 server tests, 8/8 browser scenarios, git diff --check), docs commit `062c7bc`, per-game commits pushed to `origin/dev`. Production deployment withheld solely by the live active-session gate: `/api/info` still reported `sessionActive:true` when rechecked after the docs commit, so `production` stays at `49ae575`.
 
 ## Next action if interrupted
 
