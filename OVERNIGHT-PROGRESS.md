@@ -7,8 +7,8 @@ Do not touch `main`/`v0.1.0`; work only on `dev`, preserve existing games and in
 
 1. **غمزة (`wink`)** — 4–20; roles, individual/double accusation, hidden killer, timers. — **done** (`354213f`)
 2. **مرّقها! (`hotpotato`)** — 3–20; hidden bomb timer, 15 procedural challenge types, lives, server validation. — **done** (this commit)
-3. **عَ نفس الموجة (`wave`)** — 4–20; two teams, spectrum pairs (150+). — next
-4. **ضحّكني (`laugh`)** — 3–20; prompts (250+), anonymous answers, head-to-head voting.
+3. **عَ نفس الموجة (`wave`)** — 4–20; two teams, spectrum pairs (150+). — **done** (this commit)
+4. **ضحّكني (`laugh`)** — 3–20; prompts (250+), anonymous answers, head-to-head voting. — next
 5. **المحكمة (`court`)** — 5–20; roles, cases (150+ with 2+ coherent evidence), jury voting.
 6. **الرسالة السرّية (`message`)** — 4–20; two teams, 500+ private keywords, interception game.
 7. **المهمّة السرّية (`mission`)** — 4–20; private missions (200+), timed standalone social activity.
@@ -28,9 +28,17 @@ Do not touch `main`/`v0.1.0`; work only on `dev`, preserve existing games and in
 - `scripts/validate-content.mjs`: validates 15 challenge types, Arabic text, placeholders, length and parameter variation; `validate:content` 0 errors / 0 warnings (new count `hotpotatoChallengeTypes: 15`).
 - Screenshots (ignored `output/overnight/hotpotato/`): play at 360×800, 390×844, 430×932 in dark/light; boom + reveal at 390×844 dark/light; desktop `/display` 1440×900 dark/light. Capture reported `errors []`.
 
+### عَ نفس الموجة (`wave`)
+
+- Engine `server/games/wave.ts`: 4–20 even players split into two alternating teams; even rounds 2–20 (Lobby default 6), guess timer 10–120s (default 30), clue phase 45s; one rotating guide per active team; hidden target center 20–80 drawn per round; 3/2/1 points for distance ≤4/≤10/≤18, else 0; first active-team non-guide guess resolves immediately; timeout with no guess scores 0; host can open guessing if guide is absent; host-only next/overtime/finish; tie triggers overtime (+2 rounds); winning team members get the session point via base finish while team totals are recorded in scores; roles/target center shown only to the guide or on reveal (verified absent from non-guide/display views); pause/recovery preserves round/card/target/team state.
+- Content: `data/spectrum-bank.json` 160 original Arabic spectrum pairs (`server/banks.ts` export). `scripts/validate-content.mjs` checks ≥150, unique ids/unordered pairs, Arabic sides, equality, length; `scripts/content-simulation.ts` ran 20 matches × 8 rounds = 160 draws: **160 unique, 0 duplicates, 0 immediate repeats, 0 exhaustion**. Report: 0 errors / 0 warnings.
+- UI `client/games/WaveView.tsx` + CSS + `/art/wave.svg` + lobby settings (rounds select, guess seconds, team labels, even-player validation) + catalog/room validation. Team score cards, active/guide badges, LTR spectrum bar with scoring zones and target/guess markers, interactive RTL-aware slider, reveal/legend, tie overtime.
+- Tests: `tests/wave.test.ts` 5/5 passing (teams/guide rotation/privacy, guess validation + exact zone scoring, timeouts, finish/tie/overtime/scoring, settings/Room privacy/pause-recovery/stale actions). Browser suite extended with 4-player wave flow (art/settings, guide-only target, clue→guess slider→reveal, participant restore) — **8/8** browser scenarios passing.
+- Screenshots (ignored `output/overnight/wave/`): clue-guide at 360×800, 390×844, 430×932 in dark/light; guess + reveal at 390×844 dark/light; desktop `/display` 1440×900 dark/light. Capture reported `errors []`.
+
 ## Tests actually performed
 
-- `npm.cmd run check` passed: build + **180/180** server tests.
+- `npm.cmd run check` passed: build + **186/186** server tests.
 - `npm.cmd run test:browser` passed **8/8** scenarios.
 - `npm.cmd run validate:content` passed 0 errors / 0 warnings.
 - `git diff --check` passed.
@@ -44,8 +52,8 @@ Do not touch `main`/`v0.1.0`; work only on `dev`, preserve existing games and in
 
 ## Release eligibility
 
-Wink and Hotpotato are implemented/tested locally; full release gate pending after remaining games.
+Wink, Hotpotato and Wave are implemented/tested locally; full release gate pending after remaining games.
 
 ## Next action if interrupted
 
-Finish current game's engine/UI/tests/art/screenshots/docs, run checks, commit on `dev`, push `dev`, update this file, then continue with **عَ نفس الموجة (`wave`)**.
+Finish current game's engine/UI/tests/art/screenshots/docs, run checks, commit on `dev`, push `dev`, update this file, then continue with **ضحّكني (`laugh`)**.

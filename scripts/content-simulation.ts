@@ -12,9 +12,11 @@ import {
   partyBluff,
   partyQuiz,
   prompts,
+  spectrumBank,
   tabooBank,
   thirtyExpansion,
 } from "../server/banks.ts";
+import { hotpotatoTypes } from "../server/games/hotpotatoChallenges.ts";
 import {
   drawContent,
   drawWeightedContent,
@@ -252,6 +254,14 @@ const results = [
     careerUniformGroups,
     25_000,
     120,
+  ),
+  simulate("Wave spectrum pairs (20A-8)", spectrumBank, 20, 8, 116),
+  simulate(
+    "Hot Potato challenge types (8A-15)",
+    hotpotatoTypes,
+    8,
+    15,
+    117,
   ),
   {
     ...(simulate(

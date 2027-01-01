@@ -95,6 +95,7 @@ html[data-theme="dark"] {
   --pp-card-quick: #b7d97d;
   --pp-card-wink: #f3b36a;
   --pp-card-hotpotato: #ff7d5c;
+  --pp-card-wave: #5bb8e8;
 }
 
 html[data-theme="light"] {
@@ -612,6 +613,7 @@ body {
 .app.pp .game-card[data-game="quick"] { --card-bg: var(--pp-card-quick); }
 .app.pp .game-card[data-game="wink"] { --card-bg: var(--pp-card-wink); }
 .app.pp .game-card[data-game="hotpotato"] { --card-bg: var(--pp-card-hotpotato); }
+.app.pp .game-card[data-game="wave"] { --card-bg: var(--pp-card-wave); }
 
 .app.pp .game-card:hover {
   border-color: transparent;
@@ -1553,6 +1555,225 @@ body {
 }
 .app.pp .hotpotato-wait {
   font-size: 13px;
+}
+
+.app.pp .wave {
+  display: grid;
+  gap: 14px;
+}
+.app.pp .wave-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.app.pp .wave .pill {
+  background: var(--pp-surface-2);
+  color: var(--pp-text-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.app.pp .wave-teams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.app.pp .wave-team {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface);
+  min-width: 0;
+}
+.app.pp .wave-team.active {
+  outline: 2px solid var(--pp-accent);
+  background: var(--pp-surface-2);
+}
+.app.pp .wave-team.winner {
+  outline: 2px solid var(--pp-good-text);
+}
+.app.pp .wave-team-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--pp-text);
+}
+.app.pp .wave-team-head strong {
+  font-family: var(--pp-font-display);
+  font-size: 26px;
+  line-height: 1;
+  color: var(--pp-accent-text);
+}
+.app.pp .wave-team-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.app.pp .wave-member {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--pp-surface-3);
+  color: var(--pp-text-2);
+  font-size: 12px;
+}
+.app.pp .wave-member.guide {
+  background: var(--pp-accent);
+  color: #fffaf2;
+}
+.app.pp .wave-member.guide small {
+  font-size: 10px;
+  opacity: 0.9;
+}
+.app.pp .wave-spectrum {
+  display: grid;
+  gap: 10px;
+  padding: 16px 12px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface);
+}
+.app.pp .wave-poles {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--pp-text);
+  font-weight: 700;
+  font-size: 16px;
+}
+.app.pp .wave-poles span {
+  max-width: 46%;
+  line-height: 1.35;
+}
+.app.pp .wave-poles span:last-child {
+  text-align: right;
+}
+.app.pp .wave-poles span:first-child {
+  text-align: left;
+}
+.app.pp .wave-track-wrap {
+  display: grid;
+  gap: 4px;
+}
+.app.pp .wave-track {
+  position: relative;
+  height: 44px;
+  border-radius: 22px;
+  background: linear-gradient(90deg, #7ea8e8 0%, #7fd2c2 35%, #f5c84f 60%, #ef8178 100%);
+  overflow: visible;
+}
+.app.pp .wave-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 22px;
+  pointer-events: none;
+}
+.app.pp .wave-zone.zone-1 {
+  background: rgba(255, 250, 242, 0.14);
+}
+.app.pp .wave-zone.zone-2 {
+  background: rgba(255, 250, 242, 0.22);
+}
+.app.pp .wave-zone.zone-3 {
+  background: rgba(255, 250, 242, 0.36);
+}
+.app.pp .wave-marker {
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 56px;
+  margin-left: -2px;
+  transform: translateY(-50%);
+  border-radius: 4px;
+  z-index: 2;
+}
+.app.pp .wave-marker.target {
+  background: #201d20;
+  box-shadow: 0 0 0 2px #fffaf2;
+}
+.app.pp .wave-marker.guess {
+  background: #a65316;
+  box-shadow: 0 0 0 2px #fffaf2;
+}
+.app.pp .wave-marker i {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: inherit;
+}
+.app.pp .wave-ticks {
+  display: flex;
+  justify-content: space-between;
+  color: var(--pp-text-2);
+  font-size: 11px;
+}
+.app.pp .wave-slider {
+  width: 100%;
+  margin: 8px 0 0;
+  accent-color: var(--pp-accent);
+  height: 32px;
+  cursor: pointer;
+}
+.app.pp .wave-guess-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--pp-text-2);
+  font-size: 13px;
+}
+.app.pp .wave-guess-value b {
+  font-family: var(--pp-font-display);
+  font-size: 26px;
+  line-height: 1;
+  color: var(--pp-accent-text);
+}
+.app.pp .wave-actions {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.app.pp .wave-actions .muted,
+.app.pp .wave .muted {
+  color: var(--pp-text-2);
+}
+.app.pp .wave-reveal h2 {
+  text-wrap: balance;
+}
+.app.pp .wave-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--pp-text-2);
+  font-size: 12px;
+}
+.app.pp .wave-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.app.pp .wave-legend .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.app.pp .wave-legend .dot.target {
+  background: #201d20;
+  border: 1px solid #fffaf2;
+}
+.app.pp .wave-legend .dot.guess {
+  background: #a65316;
+  border: 1px solid #fffaf2;
 }
 
 /* ==========================================================================

@@ -15,6 +15,7 @@ import {
   partyBluff,
   partyQuiz,
   prompts,
+  spectrumBank,
   tabooBank,
   thirtyExpansion,
 } from "../server/banks.ts";
@@ -256,9 +257,31 @@ for (const type of hotpotatoTypes) {
 if (hotpotatoVaried < 14)
   fail("hotpotato", "", `expected parameter variation in at least 14 types, got ${hotpotatoVaried}`);
 
+// Wave spectrum pairs: 150+ unique, coherent Arabic opposites.
+uniqueBy("wave", spectrumBank, (p) => p.id, "id");
+if (spectrumBank.length < 150)
+  fail("wave", "", `expected at least 150 spectrum pairs, got ${spectrumBank.length}`);
+uniqueBy(
+  "wave",
+  spectrumBank,
+  (p) => [contentKey(p.left), contentKey(p.right)].sort().join("|"),
+  "unordered pair",
+);
+for (const pair of spectrumBank) {
+  for (const side of [pair.left, pair.right]) {
+    if (!cleanText(side) || !isArabic(side))
+      fail("wave", pair.id, "missing/non-Arabic side");
+    if (String(side).length > 28)
+      fail("wave", pair.id, `side too long: ${side}`);
+  }
+  if (contentKey(pair.left) === contentKey(pair.right))
+    fail("wave", pair.id, "identical spectrum sides");
+}
+
 const report = {
   counts: {
     hotpotatoChallengeTypes: hotpotatoTypes.length,
+    waveSpectrumPairs: spectrumBank.length,
     quizCurated: curated.length,
     quizImported: imported.length,
     quizParty: partyQuiz.length,

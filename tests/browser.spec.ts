@@ -348,6 +348,7 @@ test.describe.serial("phone browsers over the local server", () => {
       "تحدّي الثلاثين",
       "غمزة",
       "مرّقها!",
+      "عَ نفس الموجة",
     ]) {
       await host.getByRole("button", { name: game, exact: false }).click();
       if (game === "غمزة")
@@ -358,6 +359,13 @@ test.describe.serial("phone browsers over the local server", () => {
           .toHaveAttribute("src", "/art/hotpotato.svg");
         await expect(host.getByLabel("القلوب لكل لاعب")).toHaveValue("3");
         await expect(host.getByLabel("سرعة القنبلة")).toHaveValue("normal");
+      }
+      if (game === "عَ نفس الموجة") {
+        await expect(host.locator(".game-card[data-game='wave'] .game-art"))
+          .toHaveAttribute("src", "/art/wave.svg");
+        await expect(host.getByLabel("عدد الجولات")).toHaveValue("6");
+        await expect(host.getByLabel("وقت التخمين (ثانية)")).toHaveValue("30");
+        await host.getByRole("checkbox", { name: "رفيق 5" }).uncheck();
       }
       if (["أسرع إصبع", "مافيا", "تحدّي الثلاثين"].includes(game))
         await host
@@ -549,7 +557,86 @@ test.describe.serial("phone browsers over the local server", () => {
         await expect(holderPage.locator(".hotpotato-hero.holder")).toHaveCount(0);
         await expect(host.locator('[role="timer"]')).toHaveCount(0);
       }
+      if (game === "عَ نفس الموجة") {
+        await host.locator(".wave").waitFor();
+        await expect
+          .poll(async () => {
+            let count = 0;
+            for (const p of pages.slice(0, 4)) {
+              if (
+                await p
+                  .getByRole("button", {
+                    name: "قلت التلميح — افتح التخمين",
+                  })
+                  .isVisible()
+                  .catch(() => false)
+              )
+                count++;
+            }
+            return count;
+          })
+          .toBe(1);
+        let guidePage = pages[0];
+        for (const p of pages.slice(0, 4)) {
+          if (
+            await p
+              .getByRole("button", { name: "قلت التلميح — افتح التخمين" })
+              .isVisible()
+              .catch(() => false)
+          ) {
+            guidePage = p;
+            break;
+          }
+        }
+        await expect(guidePage.locator(".wave-marker.target")).toHaveCount(1);
+        for (const p of pages.slice(0, 4)) {
+          if (p !== guidePage)
+            await expect(p.locator(".wave-marker.target")).toHaveCount(0);
+        }
+        await expect(pages[4].locator(".wave-marker.target")).toHaveCount(0);
+        await guidePage
+          .getByRole("button", { name: "قلت التلميح — افتح التخمين" })
+          .click();
+        await expect
+          .poll(async () => {
+            let count = 0;
+            for (const p of pages.slice(0, 4)) {
+              count += await p.locator(".wave-slider").count();
+            }
+            return count;
+          })
+          .toBe(1);
+        let guesserPage = pages[1];
+        for (const p of pages.slice(0, 4)) {
+          if ((await p.locator(".wave-slider").count()) === 1) {
+            guesserPage = p;
+            break;
+          }
+        }
+        await expect(guesserPage.locator(".wave-slider")).toBeVisible();
+        await expect(guesserPage.locator(".wave-marker.target")).toHaveCount(0);
+        await expect(guidePage.locator(".wave-marker.target")).toHaveCount(1);
+        await guesserPage.locator(".wave-slider").evaluate((el: any) => {
+          const setter = Object.getOwnPropertyDescriptor(
+            HTMLInputElement.prototype,
+            "value",
+          )!.set!;
+          setter.call(el, "60");
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        await expect(guesserPage.locator(".wave-guess-value b")).toHaveText("60");
+        await guesserPage.getByRole("button", { name: "ثبّت التخمين" }).click();
+        await expect(host.locator(".wave-reveal")).toBeVisible();
+        await expect(host.locator(".wave-marker.target")).toHaveCount(1);
+        await expect(host.locator(".wave-marker.guess")).toHaveCount(1);
+        await expect(
+          host.getByRole("button", { name: "الجولة الجاية" }),
+        ).toBeVisible();
+      }
       await cancel();
+      if (game === "عَ نفس الموجة")
+        await host.getByRole("checkbox", { name: "رفيق 5" }).check();
     }
     expect(errors).toEqual([]);
   });

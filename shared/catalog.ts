@@ -145,6 +145,18 @@ export const catalog = [
     max: 20,
     judge: false,
   },
+  {
+    id: "wave",
+    name: "عَ نفس الموجة",
+    tag: "فريقين وتلميح واحد على مقياس",
+    description: "فريقين، موجّه واحد وتلميح واحد. خلّي رفقتك تخمّن وين الهدف على الخط بين الكلمتين!",
+    icon: "Waves",
+    color: "#5bb8e8",
+    art: "/art/wave.svg",
+    min: 4,
+    max: 20,
+    judge: false,
+  },
 ] as const;
 export type GameId = (typeof catalog)[number]["id"];
 export const needsJudge = (
