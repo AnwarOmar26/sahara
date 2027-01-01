@@ -24,6 +24,7 @@ import {
   thirtyExpansion,
 } from "../server/banks.ts";
 import { contentKey } from "../server/content.ts";
+import { messageKeywordKey } from "../server/games/message.ts";
 import {
   HOTPOTATO_DIFFICULTIES,
   generateHotpotatoChallenge,
@@ -400,17 +401,25 @@ for (const item of courtBank) {
 // Secret Message private keywords: 500+ unique guessable Arabic words/phrases.
 uniqueBy("message", messageBank, (w) => w.id, "id");
 uniqueBy("message", messageBank, (w) => contentKey(w.word), "normalized keyword");
-if (messageBank.length < 500)
-  fail("message", "", `expected at least 500 secret keywords, got ${messageBank.length}`);
+uniqueBy(
+  "message",
+  messageBank,
+  (w) => messageKeywordKey(w.word),
+  "obvious-variant keyword",
+);
+if (messageBank.length < 900)
+  fail("message", "", `expected reviewed 900+ secret keywords, got ${messageBank.length}`);
 for (const item of messageBank) {
   if (!cleanText(item.word) || !isArabic(item.word))
     fail("message", item.id, "missing/non-Arabic keyword");
   if (/[^\u0600-\u06FF\s]/.test(String(item.word || "")))
     fail("message", item.id, "non-Arabic characters in keyword");
-  if (String(item.word || "").length < 2 || String(item.word || "").length > 30)
+  if (String(item.word || "").length < 2 || String(item.word || "").length > 20)
     fail("message", item.id, "keyword length out of range");
   if (/\s{2,}/.test(String(item.word || "")))
     fail("message", item.id, "double spaces in keyword");
+  if (!messageKeywordKey(item.word) || messageKeywordKey(item.word).length < 2)
+    fail("message", item.id, "empty obvious-variant keyword");
 }
 
 // Secret Mission private missions: 200+ unique Arabic social missions.

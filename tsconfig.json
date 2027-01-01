@@ -20,6 +20,7 @@
     "scripts/benchmark.ts",
     "scripts/benchmark-server.ts",
     "scripts/benchmark-hotpotato.ts",
+    "scripts/benchmark-message.ts",
     "vite.config.ts",
     "playwright.config.ts"
   ]

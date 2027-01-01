@@ -3072,11 +3072,16 @@ body {
 .app.pp .message {
   display: grid;
   gap: 14px;
+  min-width: 0;
+}
+.app.pp .message > * {
+  min-width: 0;
 }
 .app.pp .message-status {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  align-items: center;
 }
 .app.pp .message .pill {
   background: var(--pp-surface-2);
@@ -3084,6 +3089,29 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+}
+.app.pp .message .pill.message-protect-pill {
+  background: var(--pp-info-bg);
+  color: var(--pp-info-text);
+}
+.app.pp .message-tutorial-open {
+  appearance: none;
+  border: 1px solid var(--pp-accent-border);
+  border-radius: var(--pp-radius);
+  background: var(--pp-accent-soft);
+  color: var(--pp-accent-text);
+  min-height: 42px;
+  padding: 8px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--pp-font-body);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.app.pp .message-tutorial-open:hover {
+  background: var(--pp-surface-3);
 }
 .app.pp .message-teams {
   display: grid;
@@ -3094,7 +3122,7 @@ body {
   display: grid;
   gap: 8px;
   padding: 12px;
-  border-radius: var(--pp-radius);
+  border-radius: var(--pp-radius-lg);
   background: var(--pp-surface);
   min-width: 0;
 }
@@ -3112,11 +3140,21 @@ body {
   gap: 6px;
   color: var(--pp-text);
 }
-.app.pp .message-team-head strong {
-  font-family: var(--pp-font-display);
-  font-size: 26px;
-  line-height: 1;
+.app.pp .message-team-head b {
+  display: block;
+  font-size: 15px;
+  color: var(--pp-text);
+}
+.app.pp .message-team-head svg {
+  color: var(--pp-text-2);
+  flex: 0 0 auto;
+}
+.app.pp .message-active-label {
+  display: block;
   color: var(--pp-accent-text);
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 2px;
 }
 .app.pp .message-team-members {
   display: flex;
@@ -3132,142 +3170,791 @@ body {
   background: var(--pp-surface-3);
   color: var(--pp-text-2);
   font-size: 12px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .app.pp .message-member.sender {
   background: var(--pp-accent);
-  color: #fffaf2;
+  color: var(--pp-on-accent);
+  font-weight: 700;
 }
 .app.pp .message-member.sender small {
   font-size: 10px;
   opacity: 0.9;
 }
-.app.pp .message-secret {
-  display: grid;
+.app.pp .message-counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.app.pp .message-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 7px;
+  border-radius: var(--pp-radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.app.pp .message-counter b {
+  font-size: 12px;
+  color: inherit;
+}
+.app.pp .message-counter.shield {
+  background: var(--pp-info-bg);
+  color: var(--pp-info-text);
+}
+.app.pp .message-counter.fail {
+  background: var(--pp-danger-bg);
+  color: var(--pp-danger-text);
+}
+.app.pp .message-counter.success {
+  background: var(--pp-good-bg);
+  color: var(--pp-good-text);
+}
+.app.pp .message-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.app.pp .message-section-head h3 {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
   gap: 6px;
-  justify-items: center;
-  text-align: center;
-  padding: 18px 14px;
-  background: var(--pp-surface-2);
-}
-.app.pp .message-secret.small {
-  justify-items: start;
-  text-align: start;
-  padding: 12px 14px;
-}
-.app.pp .message-secret p {
   color: var(--pp-text-2);
   font-size: 13px;
-  margin: 0;
+  font-weight: 600;
 }
-.app.pp .message-secret h2 {
-  font-family: var(--pp-font-display);
-  font-size: 34px;
-  line-height: 1.25;
+.app.pp .message-private,
+.app.pp .message-sequence-panel,
+.app.pp .message-clue-form,
+.app.pp .message-guess-form,
+.app.pp .message-intercept-form,
+.app.pp .message-clues-panel,
+.app.pp .message-reveal,
+.app.pp .message-final,
+.app.pp .message-history {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  align-content: start;
+}
+.app.pp .message-private-toggle,
+.app.pp .message-sequence-toggle {
+  appearance: none;
+  border: 1px solid var(--pp-accent-border);
+  border-radius: var(--pp-radius);
+  background: var(--pp-accent-soft);
   color: var(--pp-accent-text);
-  overflow-wrap: anywhere;
+  min-height: 44px;
+  padding: 8px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--pp-font-body);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
 }
-.app.pp .message-secret small {
+.app.pp .message-private-toggle:hover,
+.app.pp .message-sequence-toggle:hover {
+  background: var(--pp-surface-3);
+}
+.app.pp .message-private-hidden {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
   color: var(--pp-text-2);
+}
+.app.pp .message-private-hidden.compact {
+  padding: 10px 12px;
+}
+.app.pp .message-private-hidden svg {
+  color: var(--pp-accent-text);
+  flex: 0 0 auto;
+}
+.app.pp .message-private-hidden p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--pp-text-2);
+}
+.app.pp .message-keywords-visible {
+  display: grid;
+  gap: 8px;
+}
+.app.pp .message-keywords-visible small {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--pp-text-2);
+}
+.app.pp .message-keywords-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.app.pp .message-keyword {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 8px 10px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+  min-width: 0;
+}
+.app.pp .message-keyword-number {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--pp-accent);
+  color: var(--pp-on-accent);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+.app.pp .message-keyword b {
+  color: var(--pp-text);
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.app.pp .message-sequence-panel {
+  background: var(--pp-surface-2);
+}
+.app.pp .message-sequence-panel small {
   font-size: 12px;
   line-height: 1.65;
+  color: var(--pp-text-2);
 }
-.app.pp .message-form {
+.app.pp .message-secret-sequence {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  direction: ltr;
+}
+.app.pp .message-inline-sequence {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  direction: ltr;
+  vertical-align: middle;
+}
+.app.pp .message-sequence-chip {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: var(--pp-radius-sm);
+  background: var(--pp-surface-3);
+  color: var(--pp-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  direction: ltr;
+}
+.app.pp .message-sequence-chip.large {
+  min-width: 48px;
+  height: 48px;
+  font-size: 24px;
+  background: var(--pp-accent);
+  color: var(--pp-on-accent);
+}
+.app.pp .message-seq-empty {
+  color: var(--pp-text-2);
+  font-size: 13px;
+}
+.app.pp .message-clue-fields {
   display: grid;
   gap: 10px;
-  justify-items: start;
 }
-.app.pp .message-form label {
+.app.pp .message-clue-field {
   display: grid;
   gap: 6px;
-  width: 100%;
   color: var(--pp-text);
   font-size: 13px;
   font-weight: 600;
 }
-.app.pp .message-form input {
+.app.pp .message-clue-field input {
   width: 100%;
   min-height: 48px;
   padding: 10px 12px;
-  border: 1px solid var(--pp-border, transparent);
+  border: 1px solid var(--pp-input-border);
   border-radius: var(--pp-radius);
-  background: var(--pp-surface-2);
+  background: var(--pp-input);
   color: var(--pp-text);
+  font-family: var(--pp-font-body);
   font-size: 16px;
-  font-family: inherit;
 }
-.app.pp .message-form input:focus {
+.app.pp .message-clue-field input:focus {
   outline: 2px solid var(--pp-accent);
   outline-offset: 2px;
 }
-.app.pp .message-form small {
-  color: var(--pp-text-2);
+.app.pp .message-clue-form small {
   font-size: 12px;
-  line-height: 1.6;
-}
-.app.pp .message-clue {
-  display: grid;
-  gap: 8px;
-  justify-items: center;
-  text-align: center;
-  padding: 18px 14px;
-}
-.app.pp .message-clue h2 {
-  font-family: var(--pp-font-display);
-  font-size: 32px;
-  line-height: 1.3;
-  color: var(--pp-text);
-  overflow-wrap: anywhere;
-}
-.app.pp .message-clue p {
-  color: var(--pp-text-2);
-  font-size: 13px;
   line-height: 1.65;
-}
-.app.pp .message-progress,
-.app.pp .message-wait {
-  color: var(--pp-text-2);
-  font-size: 13px;
-}
-.app.pp .message-wait {
-  color: var(--pp-text);
-  line-height: 1.65;
-}
-.app.pp .message .muted {
   color: var(--pp-text-2);
 }
-.app.pp .message-reveal h2 {
-  font-size: 21px;
-  line-height: 1.45;
+.app.pp .message-clue-form .button,
+.app.pp .message-guess-form .button,
+.app.pp .message-intercept-form .button,
+.app.pp .message-reveal .button,
+.app.pp .message-final .button {
+  min-height: 50px;
+  padding: 10px 18px;
+  justify-self: start;
 }
-.app.pp .message-guesses {
+.app.pp .message-clues-public {
   display: grid;
   gap: 8px;
 }
-.app.pp .message-guesses h3 {
+.app.pp .message-clue-card {
   display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+  min-width: 0;
+}
+.app.pp .message-clue-index {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--pp-accent-soft);
+  color: var(--pp-accent-text);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+.app.pp .message-clue-card b {
+  color: var(--pp-text);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.app.pp .message-no-clues {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--pp-text-2);
+}
+.app.pp .message-selector {
+  display: grid;
+  gap: 10px;
+}
+.app.pp .message-seq-slots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  direction: ltr;
+}
+.app.pp .message-seq-slot {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  border: 1px dashed var(--pp-border-strong);
+  color: var(--pp-text-2);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-weight: 700;
+}
+.app.pp .message-seq-slot.filled {
+  background: var(--pp-accent-soft);
+  border-style: solid;
+  border-color: var(--pp-accent);
+  color: var(--pp-text);
+}
+.app.pp .message-seq-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  direction: ltr;
+}
+.app.pp .message-seq-btn {
+  appearance: none;
+  border: 1px solid var(--pp-border);
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+  min-height: 52px;
+  padding: 6px;
+  font-family: var(--pp-font-body);
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--pp-transition), border-color var(--pp-transition), transform 100ms ease;
+}
+.app.pp .message-seq-btn:hover:not(:disabled) {
+  background: var(--pp-surface-3);
+  border-color: var(--pp-border-strong);
+}
+.app.pp .message-seq-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.app.pp .message-seq-btn.used,
+.app.pp .message-seq-btn:disabled {
+  background: var(--pp-surface-3);
+  color: var(--pp-text-2);
+  cursor: default;
+}
+.app.pp .message-seq-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.app.pp .message-seq-tool {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--pp-text-2);
+  min-height: 42px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--pp-font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.app.pp .message-seq-tool:hover:not(:disabled) {
+  color: var(--pp-text);
+}
+.app.pp .message-guess-form .muted,
+.app.pp .message-intercept-form .muted {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--pp-text-2);
+}
+.app.pp .message-waiting-card {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border-radius: var(--pp-radius-lg);
+  background: var(--pp-surface);
+}
+.app.pp .message-waiting-card > span {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
+  color: var(--pp-accent-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+.app.pp .message-waiting-card h2 {
+  margin: 0;
+  color: var(--pp-text);
+  font-family: var(--pp-font-display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.35;
+}
+.app.pp .message-waiting-card p {
+  margin: 0;
   color: var(--pp-text-2);
   font-size: 13px;
+  line-height: 1.65;
 }
-.app.pp .message-guess {
+.app.pp .message-waiting-card.intercept {
+  background: var(--pp-surface-2);
+}
+.app.pp .message-locked-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--pp-text);
+  font-size: 13px;
+  line-height: 1.65;
+  background: var(--pp-surface-2);
+}
+.app.pp .message-locked-note svg {
+  color: var(--pp-accent-text);
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+.app.pp .message-display-note {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--pp-text-2);
+  text-align: center;
+  padding: 8px 4px;
+}
+.app.pp .message-reveal {
+  outline: 1px solid var(--pp-accent-border);
+}
+.app.pp .message-reveal-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
-  padding: 8px 10px;
-  border-radius: 10px;
+  color: var(--pp-accent-text);
+}
+.app.pp .message-reveal-head h2 {
+  margin: 0;
+  color: var(--pp-text);
+  font-family: var(--pp-font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.35;
+}
+.app.pp .message-reveal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+.app.pp .message-reveal-block {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--pp-radius);
   background: var(--pp-surface-2);
+}
+.app.pp .message-reveal-block > span:first-child {
+  color: var(--pp-text-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.app.pp .message-reveal-clues {
+  display: grid;
+  gap: 6px;
+}
+.app.pp .message-block-label {
+  color: var(--pp-text-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.app.pp .message-history-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.app.pp .message-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--pp-radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--pp-surface-2);
+  color: var(--pp-text-2);
+}
+.app.pp .message-tag.good {
+  background: var(--pp-good-bg);
+  color: var(--pp-good-text);
+}
+.app.pp .message-tag.bad {
+  background: var(--pp-danger-bg);
+  color: var(--pp-danger-text);
+}
+.app.pp .message-tag.intercepted {
+  background: var(--pp-accent-soft);
+  color: var(--pp-accent-text);
+}
+.app.pp .message-tag.protected {
+  background: var(--pp-info-bg);
+  color: var(--pp-info-text);
+}
+.app.pp .message-tag.muted-tag {
+  background: var(--pp-surface-2);
+  color: var(--pp-text-2);
+}
+.app.pp .message-history-list {
+  display: grid;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-inline-end: 2px;
+}
+.app.pp .message-history-item {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  min-width: 0;
+}
+.app.pp .message-history-item.intercepted {
+  outline: 1px solid var(--pp-accent-border);
+}
+.app.pp .message-history-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  color: var(--pp-text-2);
+  font-size: 12px;
+}
+.app.pp .message-history-head b {
+  color: var(--pp-text);
+  font-size: 13px;
+}
+.app.pp .message-protect-tag {
+  padding: 2px 6px;
+  border-radius: var(--pp-radius-sm);
+  background: var(--pp-info-bg);
+  color: var(--pp-info-text);
+  font-size: 11px;
+  font-weight: 600;
+}
+.app.pp .message-history-clues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
   color: var(--pp-text);
   font-size: 13px;
   line-height: 1.5;
 }
-.app.pp .message-guess.correct {
+.app.pp .message-history-sequences {
+  display: grid;
+  gap: 4px;
+  color: var(--pp-text-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.app.pp .message-history-sequences > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.app.pp .message-final {
   outline: 1px solid var(--pp-good-text);
 }
-.app.pp .message-guess b {
+.app.pp .message-final-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--pp-accent-text);
+}
+.app.pp .message-final-head h2 {
+  margin: 2px 0 0;
+  color: var(--pp-text);
+  font-family: var(--pp-font-display);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.3;
+}
+.app.pp .message-final > p {
+  margin: 0;
+  color: var(--pp-text-2);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.app.pp .message-final-winners {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.app.pp .message-final-winners .pill {
+  background: var(--pp-good-bg);
   color: var(--pp-good-text);
-  flex: 0 0 auto;
+}
+.app.pp .message-final-keywords {
+  display: grid;
+  gap: 10px;
+}
+.app.pp .message-final-team {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+}
+.app.pp .message-final-team.winner {
+  outline: 2px solid var(--pp-good-text);
+}
+.app.pp .message-final-actions {
+  display: grid;
+  justify-items: start;
+}
+.app.pp .message-final-actions .muted {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--pp-text-2);
+}
+.app.pp .message-tutorial {
+  width: min(92vw, 620px);
+  max-height: 88vh;
+  overflow-y: auto;
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  color: var(--pp-text);
+}
+.app.pp .message-tutorial-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.app.pp .message-tutorial-close {
+  appearance: none;
+  border: 0;
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--pp-radius);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.app.pp .message-tutorial h2 {
+  margin: 0;
+  color: var(--pp-text);
+  font-family: var(--pp-font-display);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.3;
+}
+.app.pp .message-tutorial-steps {
+  display: flex;
+  gap: 6px;
+}
+.app.pp .message-tutorial-steps span {
+  height: 5px;
+  flex: 1;
+  border-radius: 999px;
+  background: var(--pp-surface-3);
+}
+.app.pp .message-tutorial-steps span.active {
+  background: var(--pp-accent);
+}
+.app.pp .message-tutorial-body {
+  display: grid;
+  gap: 12px;
+}
+.app.pp .message-tutorial-body p {
+  margin: 0;
+  color: var(--pp-text-2);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.app.pp .message-tutorial-body b {
+  color: var(--pp-text);
+}
+.app.pp .message-tutorial-board {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+}
+.app.pp .message-tutorial-board .muted {
+  font-size: 12px;
+  color: var(--pp-text-2);
+}
+.app.pp .message-tutorial-note {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+  color: var(--pp-text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.app.pp .message-tutorial-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.app.pp .message-tutorial-actions .button {
+  min-height: 48px;
+  padding: 8px 14px;
+}
+.app.pp .message-tutorial-feedback {
+  flex: 1 1 100%;
+  padding: 8px 10px;
+  border-radius: var(--pp-radius);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.app.pp .message-tutorial-feedback.right {
+  background: var(--pp-good-bg);
+  color: var(--pp-good-text);
+}
+.app.pp .message-tutorial-feedback.wrong {
+  background: var(--pp-danger-bg);
+  color: var(--pp-danger-text);
+}
+.app.pp .message-tutorial-rules {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface-2);
+}
+.app.pp .message-tutorial-rules p {
+  font-size: 13px;
+}
+.app.pp .display .message {
+  max-width: 960px;
+  margin-inline: auto;
+}
+.app.pp .display .message-history-list {
+  max-height: 420px;
+}
+@media (max-width: 380px) {
+  .app.pp .message-team {
+    padding: 10px;
+  }
+  .app.pp .message-private,
+  .app.pp .message-sequence-panel,
+  .app.pp .message-clue-form,
+  .app.pp .message-guess-form,
+  .app.pp .message-intercept-form,
+  .app.pp .message-clues-panel,
+  .app.pp .message-reveal,
+  .app.pp .message-final,
+  .app.pp .message-history {
+    padding: 12px;
+  }
+  .app.pp .message-seq-btn {
+    min-height: 48px;
+    font-size: 20px;
+  }
+  .app.pp .message-seq-slot {
+    width: 42px;
+    height: 42px;
+  }
+  .app.pp .message-keyword b {
+    font-size: 13px;
+  }
+  .app.pp .message-reveal-head h2 {
+    font-size: 21px;
+  }
+  .app.pp .message-final-head h2 {
+    font-size: 22px;
+  }
+  .app.pp .message-tutorial {
+    padding: 14px;
+  }
 }
 
 .app.pp .mission {

@@ -1,6 +1,180 @@
 import { Game, PlayerError, clean, norm, requireThat, type Action } from "./base.ts";
 import { messageBank } from "../banks.ts";
-import { contentKey } from "../content.ts";
+
+export const MESSAGE_REVEAL_MS = 4_500;
+export const MESSAGE_FINAL_MS = 10_000;
+
+type Keyword = { number: number; id: string; word: string };
+type HistoryEntry = {
+  id: string;
+  number: number;
+  round: number;
+  slot: number;
+  activeTeam: number;
+  sender: string | null;
+  protected: boolean;
+  clues: string[] | null;
+  actualSequence: number[];
+  activeGuess: number[] | null;
+  interceptGuess: number[] | null;
+  activeGuessBy: string | null;
+  interceptGuessBy: string | null;
+  activeSuccess: boolean;
+  intercepted: boolean;
+  failedTransmission: boolean;
+};
+type MatchOutcome = {
+  teams: number[];
+  reason:
+    | "threshold"
+    | "threshold_tiebreak"
+    | "shared_threshold"
+    | "max_rounds_tiebreak"
+    | "shared_max_rounds_tie";
+};
+
+const SEQUENCE_CODES: string[] = (() => {
+  const codes: string[] = [];
+  for (let a = 1; a <= 4; a++)
+    for (let b = 1; b <= 4; b++)
+      if (b !== a)
+        for (let c = 1; c <= 4; c++)
+          if (c !== a && c !== b) codes.push(`${a}${b}${c}`);
+  return codes;
+})();
+
+export function messageKeywordKey(value: string): string {
+  return norm(value)
+    .replace(/ى/g, "ي")
+    .replace(/ؤ/g, "و")
+    .replace(/ئ/g, "ي")
+    .replace(/(.)\1+/gu, "$1");
+}
+
+const NUMBER_WORD_KEYS = [
+  "واحد",
+  "واحدة",
+  "اثنين",
+  "اثنان",
+  "تنين",
+  "تنتين",
+  "اثنتين",
+  "اثنتان",
+  "ثلاثة",
+  "ثلاث",
+  "تلاتة",
+  "تلات",
+  "أربعة",
+  "أربع",
+  "اربعة",
+  "اربع",
+].map(messageKeywordKey);
+
+function parseSequenceCode(code: unknown): number[] {
+  requireThat(
+    typeof code === "string" && /^[1-4]{3}$/.test(code),
+    "تسلسل غير صالح",
+  );
+  const sequence = code.split("").map(Number);
+  requireThat(
+    new Set(sequence).size === 3,
+    "تسلسل غير صالح",
+  );
+  return sequence;
+}
+
+function validSequence(value: unknown): number[] | null {
+  if (!Array.isArray(value) || value.length !== 3) return null;
+  if (
+    value.some(
+      (item) =>
+        typeof item !== "number" ||
+        !Number.isInteger(item) ||
+        item < 1 ||
+        item > 4,
+    )
+  )
+    return null;
+  if (new Set(value).size !== 3) return null;
+  return [...value];
+}
+
+function sameSequence(a: number[], b: number[]) {
+  return (
+    a.length === b.length && a.every((value, index) => value === b[index])
+  );
+}
+
+function cloneKeywords(items: Keyword[]): Keyword[] {
+  return items.map((item) => ({
+    number: item.number,
+    id: item.id,
+    word: item.word,
+  }));
+}
+
+function cloneEntry(entry: HistoryEntry): HistoryEntry {
+  return {
+    ...entry,
+    clues: entry.clues ? [...entry.clues] : null,
+    actualSequence: [...entry.actualSequence],
+    activeGuess: entry.activeGuess ? [...entry.activeGuess] : null,
+    interceptGuess: entry.interceptGuess ? [...entry.interceptGuess] : null,
+  };
+}
+
+function validateClues(
+  raw: unknown,
+  keywords: Keyword[],
+): string[] {
+  requireThat(
+    Array.isArray(raw) && raw.length === 3,
+    "لازم تكتب ثلاث تلاخيص بالضبط",
+  );
+  const keywordKeys = keywords.map((keyword) =>
+    messageKeywordKey(keyword.word),
+  );
+  const keywordTokenKeys = keywords.flatMap((keyword) =>
+    keyword.word
+      .split(/\s+/)
+      .map(messageKeywordKey)
+      .filter((key) => key.length >= 2),
+  );
+  return raw.map((value) => {
+    requireThat(typeof value === "string", "كل تلميح لازم يكون نص");
+    const text = value.trim();
+    requireThat(
+      text.length >= 2 && text.length <= 60,
+      "كل تلميح لازم يكون بين حرفين و٦٠ حرف",
+    );
+    const clue = clean(text, 60);
+    requireThat(clue === text, "في حروف مش مسموحة بالتلميح");
+    requireThat(/\p{L}/u.test(clue), "التلميح لازم يحوي كلمات");
+    requireThat(
+      !/[0-9٠-٩]/.test(clue),
+      "التلميح ما بيقدر يحتوي أرقام",
+    );
+    const clueKey = messageKeywordKey(clue);
+    requireThat(clueKey.length >= 2, "التلميح قصير كتير");
+    for (const numberKey of NUMBER_WORD_KEYS)
+      requireThat(
+        !clueKey.includes(numberKey),
+        "التلميح ما بيقدر يحتوي أرقام أو أسماء أرقام",
+      );
+    for (const keywordKey of keywordKeys)
+      requireThat(
+        !clueKey.includes(keywordKey) &&
+          !keywordKey.includes(clueKey),
+        "التلميح ما بيقدر يحتوي كلمة سرّية أو جزء منها",
+      );
+    for (const tokenKey of keywordTokenKeys)
+      requireThat(
+        !clueKey.includes(tokenKey),
+        "التلميح ما بيقدر يحتوي كلمة سرّية أو جزء منها",
+      );
+    return clue;
+  });
+}
 
 export class Message extends Game {
   id = "message" as const;
@@ -10,260 +184,596 @@ export class Message extends Game {
     const rounds = Number(cfg.rounds);
     const seconds = Number(cfg.seconds);
     requireThat(
-      Number.isInteger(rounds) &&
-        rounds >= 2 &&
-        rounds <= 20 &&
-        rounds % 2 === 0,
-      "عدد جولات الرسالة السرّية لازم يكون زوجي بين ٢ و٢٠",
+      Number.isInteger(rounds) && rounds >= 1 && rounds <= 20,
+      "عدد الجولات لازم يكون من ١ لـ٢٠",
     );
     requireThat(
       Number.isInteger(seconds) && seconds >= 10 && seconds <= 120,
-      "وقت الرسالة السرّية لازم يكون بين ١٠ و١٢٠ ثانية",
+      "وقت التلاخيص والتخمين لازم يكون بين ١٠ و١٢٠ ثانية",
     );
     requireThat(
-      this.c.participants.length >= 4 && this.c.participants.length % 2 === 0,
-      "الرسالة السرّية بدها ٤ لاعبين على الأقل وعدد زوجي",
+      this.c.participants.length >= 4 &&
+        this.c.participants.length <= 20,
+      "الرسالة السرّية بتتلعب من ٤ لـ٢٠ لاعب",
     );
+    const now = this.c.now();
     this.s.teams = [
-      this.c.participants.filter((_: string, i: number) => i % 2 === 0),
-      this.c.participants.filter((_: string, i: number) => i % 2 === 1),
+      this.c.participants.filter((_: string, index: number) => index % 2 === 0),
+      this.c.participants.filter((_: string, index: number) => index % 2 === 1),
     ];
-    this.s.teamScores = [0, 0];
-    this.s.round = 0;
     this.s.rounds = rounds;
     this.s.seconds = seconds;
-    this.s.used = [];
-    this.s.cardSeq = 0;
-    this.s.winnerTeam = null;
-    this.s.tied = undefined;
-    for (const p of this.c.participants) this.s.scores[p] = 0;
-    this.startRound();
-  }
-
-  drawKeyword() {
-    let available = messageBank.filter(
-      (item) => !this.s.used.includes(contentKey(item)),
-    );
-    if (!available.length) {
-      this.s.used = [];
-      available = messageBank;
-    }
-    const card = this.c.pick("message", available);
-    this.s.used.push(contentKey(card));
-    this.s.keyword = card.word;
-    this.s.cardSeq++;
-  }
-
-  startRound() {
-    this.s.round++;
-    const active = (this.s.round - 1) % 2;
-    const team = this.s.teams[active];
-    const occurrence = Math.floor((this.s.round - 1) / 2);
-    this.s.activeTeam = active;
-    this.s.sender = team[occurrence % team.length];
-    this.drawKeyword();
-    this.s.clue = null;
-    this.s.guesses = {};
-    this.s.solvedBy = null;
-    this.s.solvedRole = null;
-    this.s.roundWinner = null;
-    this.s.roundPoints = null;
+    this.s.round = 0;
+    this.s.slot = 0;
+    this.s.transmissionSeq = 0;
+    this.s.transmissionId = null;
+    this.s.stage = "start";
+    this.s.interaction = 0;
+    this.s.step = 0;
     this.s.phase = "msgClue";
-    this.s.deadline = this.c.now() + this.s.seconds * 1000;
-  }
-
-  endRoundNoSolve() {
-    this.s.clue = this.s.clue ?? null;
-    this.s.solvedBy = null;
-    this.s.solvedRole = null;
-    this.s.roundWinner = null;
-    this.s.roundPoints = 0;
-    this.s.phase = "msgReveal";
     this.s.deadline = null;
+    this.s.activeTeam = 0;
+    this.s.protectedTransmission = false;
+    this.s.sender = null;
+    this.s.sentCounts = Object.fromEntries(
+      this.c.participants.map((id: string) => [id, 0]),
+    );
+    this.s.scores = Object.fromEntries(
+      this.c.participants.map((id: string) => [id, 0]),
+    );
+    this.s.usedKeywords = [];
+    this.s.teamKeywords = [
+      this.drawTeamKeywords(),
+      this.drawTeamKeywords(),
+    ];
+    this.s.sequence = null;
+    this.s.clues = null;
+    this.s.activeGuess = null;
+    this.s.interceptGuess = null;
+    this.s.activeGuessBy = null;
+    this.s.interceptGuessBy = null;
+    this.s.reveal = null;
+    this.s.history = [];
+    this.s.interceptions = [0, 0];
+    this.s.failedTransmissions = [0, 0];
+    this.s.successfulTransmissions = [0, 0];
+    this.s.transmissionsSent = [0, 0];
+    this.s.matchOutcome = null;
+    this.s.winnerTeams = null;
+    this.s.winners = null;
+    this.s.finished = false;
+    this.s.round = 1;
+    this.s.slot = 0;
+    this.startTransmission(now);
   }
 
-  resolveSolve(solverId: string) {
-    const s = this.s;
-    const solverTeam = s.teams[0].includes(solverId) ? 0 : 1;
-    const active = s.activeTeam;
-    const roundWinner = solverTeam === active ? "active" : "interceptor";
-    const points = roundWinner === "active" ? 2 : 3;
-    const winTeam = roundWinner === "active" ? active : 1 - active;
-    s.solvedBy = solverId;
-    s.solvedRole = roundWinner;
-    s.roundWinner = roundWinner;
-    s.roundPoints = points;
-    s.teamScores[winTeam] += points;
-    for (const p of this.c.participants) {
-      const team = s.teams[0].includes(p) ? 0 : 1;
-      s.scores[p] = s.teamScores[team];
+  touch() {
+    this.s.interaction++;
+    this.s.step++;
+  }
+
+  teamOf(id: string) {
+    if (this.s.teams[0].includes(id)) return 0;
+    if (this.s.teams[1].includes(id)) return 1;
+    return -1;
+  }
+
+  drawTeamKeywords(): Keyword[] {
+    const keywords: Keyword[] = [];
+    for (let number = 1; number <= 4; number++) {
+      const available = messageBank.filter(
+        (item: any) =>
+          !this.s.usedKeywords.includes(messageKeywordKey(item.word)),
+      );
+      requireThat(
+        available.length > 0,
+        "ما في كلمات سرّية كفاية لهالمباراة",
+      );
+      const card = this.c.pick("message", available) as {
+        id: string;
+        word: string;
+      };
+      const key = messageKeywordKey(card.word);
+      requireThat(
+        !this.s.usedKeywords.includes(key),
+        "تكرار بكلمات السرّ",
+      );
+      this.s.usedKeywords.push(key);
+      keywords.push({ number, id: card.id, word: card.word });
     }
-    s.phase = "msgReveal";
-    s.deadline = null;
+    return keywords;
   }
 
-  nextRound() {
-    if (this.s.round >= this.s.rounds) {
-      if (this.s.teamScores[0] === this.s.teamScores[1]) {
-        this.s.phase = "msgTie";
-        this.s.deadline = null;
-        return;
+  drawSequence(): number[] {
+    const code = this.c.pick("message:sequence", SEQUENCE_CODES);
+    return parseSequenceCode(code);
+  }
+
+  assignSender(team: number, exclude: string | null = null): string | null {
+    const members = this.s.teams[team].filter(
+      (id: string) => id !== exclude && this.c.connected(id),
+    );
+    if (!members.length) return null;
+    const min = Math.min(
+      ...members.map((id: string) => this.s.sentCounts[id] || 0),
+    );
+    const chosen = members.find(
+      (id: string) => (this.s.sentCounts[id] || 0) === min,
+    )!;
+    this.s.sentCounts[chosen] = (this.s.sentCounts[chosen] || 0) + 1;
+    return chosen;
+  }
+
+  ensureSender() {
+    const s = this.s;
+    if (s.phase !== "msgClue") return false;
+    const old = s.sender;
+    if (old && this.c.connected(old)) return false;
+    if (old) {
+      s.sentCounts[old] = Math.max(0, (s.sentCounts[old] || 0) - 1);
+    }
+    const replacement = this.assignSender(s.activeTeam, old);
+    if (replacement) {
+      s.sender = replacement;
+      this.touch();
+      return true;
+    }
+    if (old !== null) {
+      s.sender = null;
+      this.touch();
+      return true;
+    }
+    return false;
+  }
+
+  startTransmission(now: number) {
+    const s = this.s;
+    s.transmissionSeq++;
+    s.transmissionId = "t" + s.transmissionSeq;
+    s.stage = s.transmissionId;
+    const firstTeam = (s.round - 1) % 2 === 0 ? 0 : 1;
+    s.activeTeam = s.slot === 0 ? firstTeam : 1 - firstTeam;
+    s.transmissionsSent[s.activeTeam]++;
+    s.protectedTransmission = s.transmissionsSent[s.activeTeam] === 1;
+    s.sequence = this.drawSequence();
+    s.clues = null;
+    s.activeGuess = null;
+    s.interceptGuess = null;
+    s.activeGuessBy = null;
+    s.interceptGuessBy = null;
+    s.reveal = null;
+    s.matchOutcome = null;
+    s.sender = this.assignSender(s.activeTeam);
+    s.phase = "msgClue";
+    s.deadline = now + s.seconds * 1000;
+    this.touch();
+  }
+
+  evaluateMatchOutcome(): MatchOutcome | null {
+    const s = this.s;
+    const q0 =
+      s.interceptions[0] >= 2 || s.failedTransmissions[1] >= 2;
+    const q1 =
+      s.interceptions[1] >= 2 || s.failedTransmissions[0] >= 2;
+    const atMax = s.round >= s.rounds;
+    if (!q0 && !q1 && !atMax) return null;
+    if (q0 && !q1) return { teams: [0], reason: "threshold" };
+    if (q1 && !q0) return { teams: [1], reason: "threshold" };
+    const rank = (team: number) => [
+      s.interceptions[team],
+      s.failedTransmissions[1 - team],
+      s.successfulTransmissions[team],
+      -s.failedTransmissions[team],
+    ];
+    const r0 = rank(0);
+    const r1 = rank(1);
+    let cmp = 0;
+    for (let i = 0; i < r0.length; i++) {
+      if (r0[i] !== r1[i]) {
+        cmp = r0[i] > r1[i] ? 1 : -1;
+        break;
       }
-      const winnerTeam = this.s.teamScores[0] > this.s.teamScores[1] ? 0 : 1;
-      this.s.winnerTeam = winnerTeam;
-      this.s.phase = "finished";
-      this.s.deadline = null;
-      this.finish(this.s.teams[winnerTeam]);
-      return;
     }
-    this.startRound();
+    const bothQualify = q0 && q1;
+    if (cmp > 0)
+      return {
+        teams: [0],
+        reason: bothQualify ? "threshold_tiebreak" : "max_rounds_tiebreak",
+      };
+    if (cmp < 0)
+      return {
+        teams: [1],
+        reason: bothQualify ? "threshold_tiebreak" : "max_rounds_tiebreak",
+      };
+    return {
+      teams: [0, 1],
+      reason: bothQualify ? "shared_threshold" : "shared_max_rounds_tie",
+    };
   }
 
-  action(id: string, a: Action) {
+  afterReveal(now: number) {
     const s = this.s;
-    if (s.phase === "msgTie") {
-      requireThat(a.type === "overtime", "وقت الجولة الإضافية");
-      this.host(id);
-      s.rounds += 2;
-      this.startRound();
+    s.matchOutcome = s.slot === 1 ? this.evaluateMatchOutcome() : null;
+    s.phase = "msgReveal";
+    s.deadline = now + MESSAGE_REVEAL_MS;
+    this.touch();
+  }
+
+  resolveMissingClues(now: number) {
+    const s = this.s;
+    const actual = [...(s.sequence || [])];
+    const entry: HistoryEntry = {
+      id: s.transmissionId,
+      number: s.transmissionSeq,
+      round: s.round,
+      slot: s.slot,
+      activeTeam: s.activeTeam,
+      sender: s.sender,
+      protected: s.protectedTransmission,
+      clues: null,
+      actualSequence: actual,
+      activeGuess: null,
+      interceptGuess: null,
+      activeGuessBy: null,
+      interceptGuessBy: null,
+      activeSuccess: false,
+      intercepted: false,
+      failedTransmission: true,
+    };
+    s.failedTransmissions[s.activeTeam]++;
+    s.reveal = entry;
+    s.history.push(entry);
+    s.sequence = null;
+    s.clues = null;
+    s.activeGuess = null;
+    s.interceptGuess = null;
+    s.activeGuessBy = null;
+    s.interceptGuessBy = null;
+    this.afterReveal(now);
+  }
+
+  resolveGuessPhase(now: number) {
+    const s = this.s;
+    const actual = [...(s.sequence || [])];
+    const clues = s.clues ? [...s.clues] : null;
+    const activeGuess = s.activeGuess ? [...s.activeGuess] : null;
+    const interceptGuess =
+      !s.protectedTransmission && s.interceptGuess
+        ? [...s.interceptGuess]
+        : null;
+    const activeSuccess =
+      !!activeGuess && sameSequence(activeGuess, actual);
+    const intercepted =
+      !s.protectedTransmission &&
+      !!interceptGuess &&
+      sameSequence(interceptGuess, actual);
+    if (activeSuccess) s.successfulTransmissions[s.activeTeam]++;
+    else s.failedTransmissions[s.activeTeam]++;
+    if (intercepted) s.interceptions[1 - s.activeTeam]++;
+    const entry: HistoryEntry = {
+      id: s.transmissionId,
+      number: s.transmissionSeq,
+      round: s.round,
+      slot: s.slot,
+      activeTeam: s.activeTeam,
+      sender: s.sender,
+      protected: s.protectedTransmission,
+      clues,
+      actualSequence: actual,
+      activeGuess,
+      interceptGuess,
+      activeGuessBy: s.activeGuessBy,
+      interceptGuessBy: s.interceptGuessBy,
+      activeSuccess,
+      intercepted,
+      failedTransmission: !activeSuccess,
+    };
+    s.reveal = entry;
+    s.history.push(entry);
+    s.sequence = null;
+    s.clues = null;
+    s.activeGuess = null;
+    s.interceptGuess = null;
+    s.activeGuessBy = null;
+    s.interceptGuessBy = null;
+    this.afterReveal(now);
+  }
+
+  enterFinished(now: number) {
+    const s = this.s;
+    const outcome = s.matchOutcome!;
+    s.winnerTeams = [...outcome.teams];
+    s.winners = this.c.participants.filter((id: string) =>
+      s.winnerTeams.includes(this.teamOf(id)),
+    );
+    s.scores = Object.fromEntries(
+      this.c.participants.map((id: string) => [
+        id,
+        s.winnerTeams.includes(this.teamOf(id)) ? 1 : 0,
+      ]),
+    );
+    s.phase = "msgFinished";
+    s.deadline = now + MESSAGE_FINAL_MS;
+    s.finished = false;
+    s.reveal = null;
+    s.sequence = null;
+    s.clues = null;
+    s.activeGuess = null;
+    s.interceptGuess = null;
+    s.activeGuessBy = null;
+    s.interceptGuessBy = null;
+    s.sender = null;
+    s.stage = "finished";
+    this.touch();
+  }
+
+  advanceReveal(now: number) {
+    const s = this.s;
+    if (s.matchOutcome) {
+      this.enterFinished(now);
       return;
     }
-    if (s.phase === "msgReveal") {
-      requireThat(a.type === "next", "استنّوا الكشف");
-      this.host(id);
-      this.nextRound();
+    if (s.slot === 0) {
+      s.slot = 1;
+      this.startTransmission(now);
       return;
     }
+    s.round++;
+    s.slot = 0;
+    if (s.round > s.rounds) {
+      s.matchOutcome = this.evaluateMatchOutcome() || {
+        teams: [0, 1],
+        reason: "shared_max_rounds_tie",
+      };
+      this.enterFinished(now);
+      return;
+    }
+    this.startTransmission(now);
+  }
+
+  finalizeFinished() {
+    const s = this.s;
+    if (s.finished) return false;
+    s.finished = true;
+    s.deadline = null;
+    this.touch();
+    this.finish([...(s.winners || [])]);
+    return true;
+  }
+
+  syncTimers(now: number) {
+    const s = this.s;
+    if (s.deadline === null || now < s.deadline) return false;
     if (s.phase === "msgClue") {
-      requireThat(a.type === "clue", "المرسل بس بيكتب التلميح");
-      this.participant(id);
-      requireThat(this.c.now() < s.deadline, "خلص وقت التلميح");
-      requireThat(id === s.sender, "المرسل بس بيكتب التلميح");
-      const clue = clean(a.text, 40);
-      requireThat(clue.length >= 2, "اكتب تلميح قصير");
-      requireThat(
-        clue.split(/\s+/).filter(Boolean).length <= 2,
-        "التلميح كلمة أو كلمتين بس",
-      );
-      const nk = norm(s.keyword);
-      const nc = norm(clue);
-      requireThat(
-        nc !== nk && !nc.includes(nk) && !nk.includes(nc),
-        "التلميح ما بيقدر يحتوي الكلمة السرّية",
-      );
-      s.clue = clue;
-      s.guesses = {};
-      s.phase = "msgGuess";
-      s.deadline = this.c.now() + s.seconds * 1000;
-      return;
+      s.deadline = null;
+      this.resolveMissingClues(now);
+      return true;
     }
     if (s.phase === "msgGuess") {
-      requireThat(a.type === "guess", "خمّن الكلمة السرّية");
-      this.participant(id);
-      requireThat(this.c.now() < s.deadline, "خلص وقت التخمين");
-      requireThat(s.clue !== null, "ما في تلميح");
-      requireThat(id !== s.sender, "المرسل ما بيخمّن");
-      requireThat(s.guesses[id] === undefined, "عندك محاولة وحدة بس");
-      const guess = clean(a.text, 40);
-      requireThat(guess.length > 0, "اكتب تخمينك");
-      s.guesses[id] = guess;
-      if (norm(guess) === norm(s.keyword)) {
-        this.resolveSolve(id);
-        return;
-      }
-      if (
-        this.c.participants.every(
-          (p: string) => p === s.sender || s.guesses[p] !== undefined,
-        )
-      ) {
-        this.endRoundNoSolve();
-      }
-      return;
+      s.deadline = null;
+      this.resolveGuessPhase(now);
+      return true;
     }
-    throw new PlayerError("اللعبة مش جاهزة");
+    if (s.phase === "msgReveal") {
+      s.deadline = null;
+      this.advanceReveal(now);
+      return true;
+    }
+    if (s.phase === "msgFinished" && !s.finished) {
+      s.deadline = null;
+      this.finalizeFinished();
+      return true;
+    }
+    return false;
   }
 
   timeout() {
-    if (this.s.phase === "msgClue" || this.s.phase === "msgGuess") {
-      this.endRoundNoSolve();
+    this.syncTimers(this.c.now());
+  }
+
+  tick() {
+    const now = this.c.now();
+    if (this.syncTimers(now)) return true;
+    if (this.s.phase === "msgClue" && this.ensureSender()) return true;
+    return false;
+  }
+
+  action(id: string, a: Action) {
+    const now = this.c.now();
+    this.syncTimers(now);
+    const s = this.s;
+    if (
+      a.transmissionId !== undefined &&
+      a.transmissionId !== s.transmissionId
+    )
+      throw new PlayerError("انتهت هاي الرسالة. جرّب الجديدة");
+    if (
+      a.interactionId !== undefined &&
+      a.interactionId !== "i" + s.interaction &&
+      a.interactionId !== s.interaction
+    )
+      throw new PlayerError("هالدور تغيّر. جرّب كمان مرة");
+    if (s.phase === "msgFinished") {
+      requireThat(!s.finished, "المباراة خلصت");
+      requireThat(a.type === "finish", "النتيجة جاهزة");
+      this.host(id);
+      this.finalizeFinished();
+      return;
     }
+    if (s.phase === "msgReveal") {
+      requireThat(a.type === "next", "استنّى كشف الرسالة");
+      this.host(id);
+      this.advanceReveal(now);
+      return;
+    }
+    if (s.phase === "msgClue") {
+      requireThat(a.type === "clue", "المرسل لازم يكتب التلاخيص");
+      this.participant(id);
+      requireThat(this.c.connected(id), "مش متصل");
+      this.ensureSender();
+      requireThat(
+        s.sender !== null && id === s.sender,
+        "المرسل بس بيقدر يكتب التلاخيص",
+      );
+      const clues = validateClues(
+        a.clues,
+        s.teamKeywords[s.activeTeam],
+      );
+      s.clues = clues;
+      s.phase = "msgGuess";
+      s.deadline = now + s.seconds * 1000;
+      s.activeGuess = null;
+      s.interceptGuess = null;
+      s.activeGuessBy = null;
+      s.interceptGuessBy = null;
+      this.touch();
+      return;
+    }
+    if (s.phase === "msgGuess") {
+      this.participant(id);
+      requireThat(this.c.connected(id), "مش متصل");
+      const team = this.teamOf(id);
+      if (a.type === "guess") {
+        requireThat(team === s.activeTeam, "هالتخمين لفريق البثّ بس");
+        requireThat(
+          id !== s.sender,
+          "المرسل بيعرف التسلسل — رفقتك بيخمّنوا",
+        );
+        requireThat(s.activeGuess === null, "الفريق ثبّت تخمينه");
+        const sequence = validSequence(a.sequence);
+        requireThat(
+          sequence,
+          "اختار ٣ أرقام مختلفة من ١ لـ٤",
+        );
+        s.activeGuess = sequence;
+        s.activeGuessBy = id;
+        this.touch();
+        if (s.protectedTransmission || s.interceptGuess !== null) {
+          s.deadline = null;
+          this.resolveGuessPhase(now);
+        }
+        return;
+      }
+      if (a.type === "intercept") {
+        requireThat(
+          !s.protectedTransmission,
+          "أول رسالة من كل فريق محمية من الاعتراض",
+        );
+        requireThat(
+          team !== s.activeTeam,
+          "فريق البثّ ما بيعترض على حاله",
+        );
+        requireThat(s.interceptGuess === null, "فريق الاعتراض ثبّت تخمينه");
+        const sequence = validSequence(a.sequence);
+        requireThat(
+          sequence,
+          "اختار ٣ أرقام مختلفة من ١ لـ٤",
+        );
+        s.interceptGuess = sequence;
+        s.interceptGuessBy = id;
+        this.touch();
+        if (s.activeGuess !== null) {
+          s.deadline = null;
+          this.resolveGuessPhase(now);
+        }
+        return;
+      }
+      throw new PlayerError("هالحركة مش متاحة هلق");
+    }
+    throw new PlayerError("هالمرحلة مش صحيحة");
   }
 
   view(id: string | null) {
     const s = this.s;
-    const participant =
-      !!id && this.c.participants.includes(id);
-    const team = participant
-      ? s.teams[0].includes(id)
-        ? 0
-        : 1
-      : -1;
-    const active = s.activeTeam;
-    const isSender = !!id && id === s.sender;
+    const participant = !!id && this.c.participants.includes(id);
+    const team = participant ? this.teamOf(id as string) : -1;
+    const isSender = !!id && s.sender === id;
     const role = !participant
       ? "spectator"
       : isSender
         ? "sender"
-        : team === active
-          ? "receiver"
+        : team === s.activeTeam
+          ? "teammate"
           : "interceptor";
-    const inClue = s.phase === "msgClue";
-    const inGuess = s.phase === "msgGuess";
     const base: any = {
       phase: s.phase,
-      scores: s.scores,
+      scores: { ...s.scores },
       round: s.round,
       rounds: s.rounds,
-      teamScores: s.teamScores,
-      teams: s.teams,
-      activeTeam: active,
+      slot: s.slot,
+      transmissionNumber: s.transmissionSeq,
+      transmissionId: s.transmissionId,
+      interactionId: "i" + s.interaction,
+      deadline: s.deadline,
+      teams: s.teams.map((members: string[]) => [...members]),
+      activeTeam: s.activeTeam,
+      protectedTransmission: s.protectedTransmission,
       sender: s.sender,
+      myTeam: team,
       role,
-      ...(inClue || inGuess ? { deadline: s.deadline } : {}),
+      interceptions: [...s.interceptions],
+      failedTransmissions: [...s.failedTransmissions],
+      successfulTransmissions: [...s.successfulTransmissions],
+      history: s.history.map(cloneEntry),
     };
-    if (inClue) {
+    if (s.phase === "msgFinished") {
       return {
         ...base,
-        canClue: role === "sender",
-        ...(isSender ? { keyword: s.keyword } : {}),
+        teamKeywords: [
+          cloneKeywords(s.teamKeywords[0]),
+          cloneKeywords(s.teamKeywords[1]),
+        ],
+        winnerTeams: [...(s.winnerTeams || [])],
+        winners: [...(s.winners || [])],
+        outcomeReason: s.matchOutcome?.reason,
       };
     }
-    if (inGuess) {
+    if (team >= 0)
+      base.myTeamKeywords = cloneKeywords(s.teamKeywords[team]);
+    if (s.phase === "msgClue") {
       return {
         ...base,
-        clue: s.clue,
+        canClue:
+          role === "sender" &&
+          !!id &&
+          this.c.connected(id as string),
+        ...(isSender && s.sequence
+          ? { sequence: [...s.sequence] }
+          : {}),
+      };
+    }
+    if (s.phase === "msgGuess") {
+      return {
+        ...base,
+        clues: s.clues ? [...s.clues] : [],
         canGuess:
-          (role === "receiver" || role === "interceptor") &&
-          s.guesses[id as string] === undefined,
-        guessed: participant && s.guesses[id as string] !== undefined,
-        guessesReceived: Object.keys(s.guesses || {}).length,
-        guessersTotal: this.c.participants.length - 1,
-        ...(isSender ? { keyword: s.keyword } : {}),
+          team === s.activeTeam &&
+          !!id &&
+          id !== s.sender &&
+          this.c.connected(id as string) &&
+          s.activeGuess === null,
+        canIntercept:
+          team >= 0 &&
+          team !== s.activeTeam &&
+          !!id &&
+          this.c.connected(id as string) &&
+          !s.protectedTransmission &&
+          s.interceptGuess === null,
+        activeGuessSubmitted: s.activeGuess !== null,
+        interceptGuessSubmitted: s.interceptGuess !== null,
+        youSubmitted:
+          !!id &&
+          (s.activeGuessBy === id || s.interceptGuessBy === id),
+        ...(isSender && s.sequence
+          ? { sequence: [...s.sequence] }
+          : {}),
       };
     }
     if (s.phase === "msgReveal") {
       return {
         ...base,
-        clue: s.clue,
-        keyword: s.keyword,
-        roundWinner: s.roundWinner,
-        roundPoints: s.roundPoints,
-        solvedBy: s.solvedBy,
-        solvedRole: s.solvedRole,
-        guesses: this.c.participants
-          .filter((p: string) => s.guesses[p] !== undefined)
-          .map((p: string) => ({
-            player: p,
-            text: s.guesses[p],
-            correct: norm(s.guesses[p]) === norm(s.keyword),
-          })),
+        reveal: s.reveal ? cloneEntry(s.reveal) : null,
       };
-    }
-    if (s.phase === "msgTie") {
-      return { ...base, tie: true };
-    }
-    if (s.phase === "finished") {
-      return { ...base, winnerTeam: s.winnerTeam };
     }
     return base;
   }

@@ -518,9 +518,8 @@ export class Room {
     if (data.game === "message")
       requireThat(
         Number.isInteger(Number(settings.rounds)) &&
-          Number(settings.rounds) >= 2 &&
+          Number(settings.rounds) >= 1 &&
           Number(settings.rounds) <= 20 &&
-          Number(settings.rounds) % 2 === 0 &&
           Number.isInteger(Number(settings.seconds)) &&
           Number(settings.seconds) >= 10 &&
           Number(settings.seconds) <= 120,

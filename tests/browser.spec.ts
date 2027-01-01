@@ -1,6 +1,51 @@
 ﻿import { test, expect, type Browser, type Page } from "@playwright/test";
 import fs from "node:fs";
 import { solveHotpotatoChallenge } from "../server/games/hotpotatoChallenges.ts";
+import { messageKeywordKey } from "../server/games/message.ts";
+
+const MESSAGE_CLUE_CANDIDATES = [
+  "لمحة بعيدة",
+  "إشارة غامضة",
+  "علامة واضحة",
+  "صدى قديم",
+  "ظل خفيف",
+  "نسمة باردة",
+  "لون داكن",
+  "صوت هادئ",
+  "حركة بطيئة",
+  "رائحة غريبة",
+];
+const MESSAGE_NUMBER_WORDS = [
+  "واحد",
+  "واحده",
+  "اثنين",
+  "اثنان",
+  "تنين",
+  "ثلاثه",
+  "ثلاث",
+  "تلاته",
+  "تلات",
+  "اربعه",
+  "اربع",
+];
+function browserSafeClues(keywords: string[]): string[] {
+  const safe = MESSAGE_CLUE_CANDIDATES.filter((clue) => {
+    const ck = messageKeywordKey(clue);
+    if (/[0-9٠-٩]/.test(clue)) return false;
+    if (MESSAGE_NUMBER_WORDS.some((word) => ck.includes(word))) return false;
+    return keywords.every((keyword) => {
+      const kk = messageKeywordKey(keyword);
+      if (ck.includes(kk) || kk.includes(ck)) return false;
+      const tokens = keyword
+        .split(/\s+/)
+        .map(messageKeywordKey)
+        .filter((token) => token.length >= 2);
+      return tokens.every((token) => !ck.includes(token));
+    });
+  });
+  if (safe.length < 3) throw new Error("No safe browser clues");
+  return safe.slice(0, 3);
+}
 const bank = ["quiz-curated", "quiz-party", "quiz-party-expansion"].flatMap((file) =>
   JSON.parse(fs.readFileSync("data/" + file + ".json", "utf8")),
 );
@@ -399,11 +444,13 @@ test.describe.serial("phone browsers over the local server", () => {
       if (game === "الرسالة السرّية") {
         await expect(host.locator(".game-card[data-game='message'] .game-art"))
           .toHaveAttribute("src", "/art/message.svg");
-        await expect(host.getByLabel("عدد الجولات")).toHaveValue("6");
+        await expect(host.getByLabel("أقصى عدد جولات مزدوجة")).toHaveValue("6");
         await expect(
-          host.getByLabel("وقت التلميح والتخمين (ثانية)"),
+          host.getByLabel("وقت التلاخيص والتخمين (ثانية)"),
         ).toHaveValue("30");
-        await host.getByRole("checkbox", { name: "رفيق 5" }).uncheck();
+        await expect(
+          host.getByRole("checkbox", { name: "رفيق 5" }),
+        ).toBeChecked();
       }
       if (game === "المهمّة السرّية") {
         await expect(host.locator(".game-card[data-game='mission'] .game-art"))
@@ -807,63 +854,10 @@ test.describe.serial("phone browsers over the local server", () => {
       }
       if (game === "الرسالة السرّية") {
         await host.locator(".message").waitFor();
-        await expect
-          .poll(async () => {
-            let count = 0;
-            for (const p of pages.slice(0, 4)) {
-              count += await p.getByLabel("تلميحك").count();
-            }
-            return count;
-          })
-          .toBe(1);
-        let senderPage = pages[0];
-        for (const p of pages.slice(0, 4)) {
-          if ((await p.getByLabel("تلميحك").count()) === 1) {
-            senderPage = p;
-            break;
-          }
-        }
-        const keyword = (
-          await senderPage.locator(".message-secret h2").innerText()
-        ).trim();
-        expect(keyword.length).toBeGreaterThan(1);
-        for (const p of pages) {
-          if (p === senderPage) continue;
-          await expect(p.locator(".message-secret")).toHaveCount(0);
-        }
-        await expect(pages[4].locator(".message-form")).toHaveCount(0);
-        await senderPage.getByLabel("تلميحك").fill("تلميح");
-        await senderPage
-          .getByRole("button", { name: "ابعث التلميح" })
-          .click();
-        await expect(host.locator(".message-clue")).toContainText("تلميح");
-        await expect
-          .poll(async () => {
-            let count = 0;
-            for (const p of pages.slice(0, 4)) {
-              count += await p.getByLabel("تخمين الكلمة السرّية").count();
-            }
-            return count;
-          })
-          .toBe(3);
-        await expect(
-          senderPage.getByLabel("تخمين الكلمة السرّية"),
-        ).toHaveCount(0);
-        let guesserPage = pages[0];
-        for (const p of pages.slice(0, 4)) {
-          if (p !== senderPage) {
-            guesserPage = p;
-            break;
-          }
-        }
-        await guesserPage.getByLabel("تخمين الكلمة السرّية").fill(keyword);
-        await guesserPage.getByRole("button", { name: "ابعث التخمين" }).click();
-        await expect(host.locator(".message-reveal")).toBeVisible();
-        await expect(host.locator(".message-reveal")).toContainText(keyword);
-        await expect(host.locator(".message-guess.correct")).toHaveCount(1);
-        await expect(
-          host.getByRole("button", { name: "الجولة الجاية" }),
-        ).toBeVisible();
+        await expect(host.locator(".message-teams .message-team")).toHaveCount(2);
+        await expect(host.locator(".message-tutorial-open")).toBeVisible();
+        await expect(host.locator(".message-private-toggle")).toBeVisible();
+        await expect(host.locator(".message-secret-sequence")).toHaveCount(0);
       }
       if (game === "المهمّة السرّية") {
         await host.locator(".mission").waitFor();
@@ -968,8 +962,6 @@ test.describe.serial("phone browsers over the local server", () => {
         ).toBeVisible();
       }
       await cancel();
-      if (game === "الرسالة السرّية")
-        await host.getByRole("checkbox", { name: "رفيق 5" }).check();
     }
     expect(errors).toEqual([]);
   });
@@ -1128,6 +1120,207 @@ test.describe.serial("phone browsers over the local server", () => {
     await host.getByRole("button", { name: "إيه، إلغي المباراة" }).click();
     await host.getByRole("button", { name: "لعبة تانية؟ يلّا" }).click();
     await expect(host.locator(".lobby-shell")).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+  test("secret message plays a complete match with private boards, clues, interception, reveal and final results", async () => {
+    test.setTimeout(120000);
+    const host = pages[0];
+    expect(pages.length).toBe(5);
+    await host.setViewportSize({ width: 390, height: 844 });
+    await host
+      .getByRole("button", { name: "الرسالة السرّية", exact: false })
+      .click();
+    await expect(host.locator(".game-card[data-game='message'] .game-art"))
+      .toHaveAttribute("src", "/art/message.svg");
+    await expect(host.getByLabel("أقصى عدد جولات مزدوجة")).toHaveValue("6");
+    await host.getByLabel("أقصى عدد جولات مزدوجة").selectOption("2");
+    await host.getByLabel("وقت التلاخيص والتخمين (ثانية)").fill("30");
+    await expect(host.getByRole("checkbox", { name: "رفيق 5" })).toBeChecked();
+    await host.getByRole("button", { name: "بلّش اللعبة" }).click();
+    await host.locator(".message").waitFor();
+    await expect(host.locator(".message-team").first().locator(".message-member"))
+      .toHaveCount(3);
+    await expect(host.locator(".message-team").nth(1).locator(".message-member"))
+      .toHaveCount(2);
+
+    // Interactive tutorial with an example transmission.
+    await host.locator(".message-tutorial-open").click();
+    const tutorial = host.locator(".message-tutorial");
+    await expect(tutorial).toBeVisible();
+    await tutorial.getByRole("button", { name: "جرّب مثال رسالة" }).click();
+    for (const number of [2, 4, 1])
+      await tutorial
+        .locator(`.message-seq-btn[data-seq-number="${number}"]`)
+        .click();
+    await tutorial.locator(".message-tutorial-check").click();
+    await expect(tutorial.locator(".message-tutorial-feedback.right"))
+      .toBeVisible();
+    await tutorial.getByRole("button", { name: "جرّب دور الاعتراض" }).click();
+    for (const number of [2, 4, 1])
+      await tutorial
+        .locator(`.message-seq-btn[data-seq-number="${number}"]`)
+        .click();
+    await tutorial.locator(".message-tutorial-check-intercept").click();
+    await expect(tutorial.locator(".message-tutorial-feedback.right"))
+      .toBeVisible();
+    await tutorial.locator(".message-tutorial-close").click();
+    await expect(host.getByRole("dialog")).toHaveCount(0);
+
+    const readKeywords = async (page: Page) => {
+      const toggle = page.locator(".message-private-toggle");
+      if ((await toggle.getAttribute("aria-pressed")) !== "true")
+        await toggle.click();
+      return page
+        .locator(".message-keywords-visible .message-keyword b")
+        .allInnerTexts();
+    };
+    const readSequence = async (page: Page) => {
+      const toggle = page.locator(".message-sequence-toggle");
+      await expect(toggle).toHaveCount(1);
+      if ((await toggle.getAttribute("aria-pressed")) !== "true")
+        await toggle.click();
+      return page
+        .locator(".message-secret-sequence .message-sequence-chip")
+        .evaluateAll((nodes) =>
+          nodes.map((node) => Number(node.getAttribute("data-sequence-number"))),
+        );
+    };
+    const fillClues = async (page: Page, clues: string[]) => {
+      for (let index = 0; index < 3; index++)
+        await page.locator(".message-clue-input").nth(index).fill(clues[index]);
+      await page.locator(".message-clue-submit").click();
+    };
+    const clickSequence = async (
+      page: Page,
+      scope: string,
+      sequence: number[],
+    ) => {
+      for (const number of sequence)
+        await page
+          .locator(`${scope} .message-seq-btn[data-seq-number="${number}"]`)
+          .click();
+    };
+
+    // Round 1, transmission 1: team 0 (رفيق 1، 3، 5) is protected.
+    const sender0 = pages[0];
+    await expect(host.locator(".message-secret-sequence")).toHaveCount(0);
+    const team0Keywords = await readKeywords(sender0);
+    expect(team0Keywords.length).toBe(4);
+    const team1Keywords = await readKeywords(pages[1]);
+    expect(team1Keywords.length).toBe(4);
+    expect(new Set([...team0Keywords, ...team1Keywords]).size).toBe(8);
+    for (const word of team0Keywords)
+      expect(await pages[1].locator("body").innerText()).not.toContain(word);
+    for (const word of team1Keywords)
+      expect(await pages[0].locator("body").innerText()).not.toContain(word);
+    expect(await pages[2].locator(".message-secret-sequence").count()).toBe(0);
+    await expect(pages[2].locator(".message-sequence-toggle")).toHaveCount(0);
+    const actual0 = await readSequence(sender0);
+    expect(new Set(actual0).size).toBe(3);
+    const clues0 = browserSafeClues(team0Keywords);
+    await fillClues(sender0, clues0);
+    await expect(host.locator(".message-clues-panel")).toBeVisible();
+    await expect(pages[1].locator(".message-clues-panel")).toContainText(
+      clues0[0],
+    );
+    await expect(pages[1].locator(".message-intercept-form")).toHaveCount(0);
+    await expect(pages[1].locator(".message-waiting-card.intercept"))
+      .toContainText("محمية");
+    await expect(sender0.locator(".message-guess-form")).toHaveCount(0);
+    await expect(pages[2].locator(".message-guess-form")).toBeVisible();
+    await clickSequence(pages[2], ".message-guess-form", [
+      actual0[1],
+      actual0[0],
+      actual0[2],
+    ]);
+    await pages[2].locator(".message-guess-submit").click();
+    await expect(host.locator(".message-reveal")).toBeVisible();
+    await expect(host.locator(".message-reveal")).toContainText(clues0[0]);
+    await expect(host.locator(".message-history-item")).toHaveCount(1);
+    await expect(host.locator(".message-reveal")).toContainText("رسالة فاشلة");
+    for (const word of team0Keywords)
+      expect(await pages[1].locator("body").innerText()).not.toContain(word);
+    await host.locator(".message-next").click();
+
+    // Round 1, transmission 2: team 1 protected, sender rotates to رفيق 2.
+    await expect(pages[1].locator(".message-sequence-toggle")).toHaveCount(1);
+    expect(await readKeywords(pages[1])).toEqual(team1Keywords);
+    const actual1 = await readSequence(pages[1]);
+    const clues1 = browserSafeClues(team1Keywords);
+    await fillClues(pages[1], clues1);
+    await expect(pages[3].locator(".message-guess-form")).toBeVisible();
+    await clickSequence(pages[3], ".message-guess-form", actual1);
+    await pages[3].locator(".message-guess-submit").click();
+    await expect(host.locator(".message-reveal")).toBeVisible();
+    await expect(host.locator(".message-reveal")).toContainText("رسالة ناجحة");
+    await host.locator(".message-next").click();
+
+    // Round 2 starts with team 1 and is now open to interception.
+    await expect(pages[3].locator(".message-sequence-toggle")).toHaveCount(1);
+    expect(await readKeywords(pages[3])).toEqual(team1Keywords);
+    const actual2 = await readSequence(pages[3]);
+    const clues2 = browserSafeClues(team1Keywords);
+    await fillClues(pages[3], clues2);
+    await expect(pages[1].locator(".message-guess-form")).toBeVisible();
+    await expect(host.locator(".message-intercept-form")).toBeVisible();
+    await clickSequence(pages[1], ".message-guess-form", actual2);
+    await pages[1].locator(".message-guess-submit").click();
+    await expect(pages[1].locator(".message-guess-locked")).toBeVisible();
+    await expect(host.locator(".message-intercept-form")).toBeVisible();
+    await expect(host.locator(".message-reveal")).toHaveCount(0);
+    await clickSequence(host, ".message-intercept-form", [
+      actual2[1],
+      actual2[0],
+      actual2[2],
+    ]);
+    await host.locator(".message-intercept-submit").click();
+    await expect(host.locator(".message-reveal")).toBeVisible();
+    await expect(host.locator(".message-reveal")).toContainText("رسالة ناجحة");
+    await host.locator(".message-next").click();
+
+    // Round 2, transmission 2: team 0 active, sender rotates to رفيق 3.
+    await expect(pages[2].locator(".message-sequence-toggle")).toHaveCount(1);
+    const actual3 = await readSequence(pages[2]);
+    const clues3 = browserSafeClues(team0Keywords);
+    await fillClues(pages[2], clues3);
+    await expect(host.locator(".message-guess-form")).toBeVisible();
+    await expect(pages[1].locator(".message-intercept-form")).toBeVisible();
+    await clickSequence(host, ".message-guess-form", [
+      actual3[1],
+      actual3[0],
+      actual3[2],
+    ]);
+    await host.locator(".message-guess-submit").click();
+    await expect(pages[1].locator(".message-intercept-form")).toBeVisible();
+    await clickSequence(pages[1], ".message-intercept-form", [
+      actual3[1],
+      actual3[0],
+      actual3[2],
+    ]);
+    await pages[1].locator(".message-intercept-submit").click();
+    await expect(host.locator(".message-reveal")).toBeVisible();
+    await host.locator(".message-next").click();
+
+    // Final results: team 1 wins because team 0 failed two transmissions.
+    await expect(host.locator(".message-final")).toBeVisible();
+    await expect(host.locator(".message-final-winners")).toContainText("رفيق 2");
+    await expect(host.locator(".message-final-winners")).toContainText("رفيق 4");
+    await expect(host.locator(".message-final-team")).toHaveCount(2);
+    await expect(host.locator(".message-final-team .message-keyword"))
+      .toHaveCount(8);
+    await expect(host.locator(".message-history-item")).toHaveCount(4);
+    await host.locator(".message-finish").click();
+    await expect(host.locator(".winner-page")).toBeVisible();
+    await expect(host.locator(".winner-page")).toContainText("رفيق 2");
+    await expect(host.locator(".winner-page")).toContainText("رفيق 4");
+    await host.getByRole("button", { name: "لعبة تانية؟ يلّا" }).click();
+    await expect(host.locator(".lobby-shell")).toBeVisible();
+    await expect(
+      host
+        .locator(".leader-row")
+        .filter({ hasText: "رفيق 1" })
+        .locator("strong"),
+    ).toHaveText("1");
     expect(errors).toEqual([]);
   });
   test("host resets scores with confirmation, removes all identities and rejoins on the same live socket", async () => {
