@@ -10,7 +10,7 @@
 - Geometry: Career before/after interactive drift 0.0px; across the baseline comparison all tracked widths/heights/x remain intact, with content-dependent vertical offsets in some randomized prompt captures (for example Telephone/Bluff/Thirty) and the known Artist free-mode extra controls. Theme toggle is the only added control (36×36 beside sound; topbar gap non-negative at 360).
 - Bundle/assets: main JS 325.90 → 323.91 kB raw (101.38 → 100.88 kB gzip); main CSS 30.40 → 55.69 kB raw (7.74 → 11.97 kB gzip); added web assets above plus `theme-init.js` 758 bytes. `dist/assets` totals 870.11 kB across 16 files; full `dist` is 1,179.65 kB across 32 files. Full `DESIGN.md` documents tokens, themes, Career pitch, illustration mapping and maintenance.
 - Review artifacts (ignored): `output/final-redesign/boards/` (14 boards including dedicated `12-career.png` and `13-career-progress.png`), `screens/{dark,light}/` (75 PNGs per theme), `viewports/` (16 compact-viewport PNGs), `illustrations-contact-sheet.png`, `verification.json` / `verify.log`, `geometry.json` / `geometry-compare.txt`, `capture.log`, `check.log`, `browser-tests.log`, and reproducible `verify.ts` / `capture-all.ts` / `make-boards.py`.
-- Release authorization: final redesign approved for Git finalization and production promotion following successful validation. Commit/push `dev`, fast-forward `production` to that exact tested commit only if public session discovery on the Render service establishes no active session, verify remote hashes and deployment health, then return to `dev`. Never force-push; never modify `main` or `v0.1.0`; never change Render configuration. Physical phones and live Render checks remain separate follow-up verification.
+- Release status (2027-01-01): the validated redesign commit `fa765bb` was pushed to `dev` (`origin/dev`). Production promotion was intentionally stopped before updating `production`: the Render service URL is not recorded in the repository and the public discovery probe to `https://sahara.onrender.com/api/info` timed out (HTTP 000 after 180s), so the no-active-session gate could not be established. `production` and `origin/production` remain at `7dd7ee5`; `main` and `v0.1.0` are unchanged. No Render configuration was changed and no force-push occurred. Obtain the actual service URL and confirm `sessionActive:false` before fast-forwarding production to the tested `dev` commit. Physical phones and live Render checks remain separate follow-up verification.
 
 ## Phase 3C complete on dev
 
@@ -129,7 +129,7 @@
 
 ## Next task
 
-**Verify the deployed Render service after the approved release** (health, cloud `/api/info`, Arabic UI and gameplay) and record any release gate that could not be verified. Do not modify `main` or `v0.1.0`, and do not start content expansion.
+**Confirm the Render service URL and session-inactive status, then fast-forward `production` to the tested `dev` commit and verify deployment health/availability.** If the service is active or status remains unverifiable, do not update `production`. Do not modify `main` or `v0.1.0`, do not start content expansion, and do not change Render configuration.
 
 ## Open work and decisions
 
