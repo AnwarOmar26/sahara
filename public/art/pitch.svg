@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="500" fill="#1d583e"/>
+  <g>
+    <rect x="0" width="80" height="500" fill="#1a5038"/>
+    <rect x="160" width="80" height="500" fill="#1a5038"/>
+    <rect x="320" width="80" height="500" fill="#1a5038"/>
+    <rect x="480" width="80" height="500" fill="#1a5038"/>
+    <rect x="640" width="80" height="500" fill="#1a5038"/>
+    <rect x="80" width="80" height="500" fill="#206346"/>
+    <rect x="240" width="80" height="500" fill="#206346"/>
+    <rect x="400" width="80" height="500" fill="#206346"/>
+    <rect x="560" width="80" height="500" fill="#206346"/>
+    <rect x="720" width="80" height="500" fill="#206346"/>
+  </g>
+  <g fill="none" stroke="#f5f0e6" stroke-opacity="0.16" stroke-width="2">
+    <rect x="22" y="22" width="756" height="456" rx="4"/>
+    <path d="M400 22v456"/>
+    <circle cx="400" cy="250" r="72"/>
+    <path d="M22 140h92v220H22M778 140h-92v220h92"/>
+    <path d="M114 195a55 55 0 0 1 0 110M686 195a55 55 0 0 0 0 110"/>
+    <path d="M22 64a42 42 0 0 0 42-42M778 64a42 42 0 0 1-42-42M22 436a42 42 0 0 1 42 42M778 436a42 42 0 0 0-42 42"/>
+  </g>
+  <circle cx="400" cy="250" r="4" fill="#f5f0e6" fill-opacity="0.24"/>
+</svg>

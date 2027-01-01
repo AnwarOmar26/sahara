@@ -4,7 +4,7 @@
 
 See [RENDER.md](RENDER.md) for release settings, cost controls, live checks and rollback. Render rejects missing or LAN mode. Local startup defaults to LAN.
 
-Permanently preserve `main` at `v0.1.0` for the original LAN game. Develop and verify every change on `dev`. Once deployment is approved, create `production` from the approved `dev` commit and connect Render Auto-Deploy only to `production`. Future updates to that branch will publish stable online releases. **No production branch, Render configuration or deployment exists.**
+Permanently preserve `main` at `v0.1.0` for the original LAN game. Develop and verify every change on `dev`. The `production` branch is reserved for Render Auto-Deploy and is promoted only from an approved, tested `dev` commit after confirming no active cloud session. Render owns the live service configuration and URL; do not store service secrets or launch URLs in Git.
 
 ## Current behavior
 

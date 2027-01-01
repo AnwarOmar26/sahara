@@ -1,6 +1,6 @@
 # Sahara on Render Free
 
-Preparation only. Wait for explicit approval of a tested dev revision. Keep main and v0.1.0 permanently unchanged.
+`production` is connected to Render Auto-Deploy. Update it only from an approved, tested `dev` revision after confirming no active cloud session with the public discovery endpoint (`GET /api/info` returns `sessionActive`). Keep `main` and `v0.1.0` permanently unchanged. The service URL and runtime environment live in Render, not in Git.
 
 ## First release
 

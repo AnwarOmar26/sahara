@@ -1,16 +1,6 @@
 import { useEffect, useState } from "react";
 import {
-  Shirt,
-  Coins,
-  Zap,
-  Pencil,
-  MessagesSquare,
-  MessageCircleOff,
-  Palette,
-  ScanFace,
-  VenetianMask,
   Trophy,
-  Timer,
   Check,
   Users,
   Wifi,
@@ -26,19 +16,6 @@ import {
 } from "../shared/catalog";
 import { Button } from "./common";
 import type { Send } from "./net";
-const icons = {
-  Shirt,
-  Coins,
-  Zap,
-  Pencil,
-  MessagesSquare,
-  MessageCircleOff,
-  Palette,
-  ScanFace,
-  VenetianMask,
-  Trophy,
-  Timer,
-};
 export default function Lobby({
   room,
   act,
@@ -161,10 +138,13 @@ export default function Lobby({
             </p>
           </div>
           <div className="intro-mark" aria-hidden="true">
-            <span>س</span>
-            <span>ه</span>
-            <span>ر</span>
-            <span>ة</span>
+            <img
+              className="intro-art"
+              src="/art/lobby.webp"
+              alt=""
+              width="1024"
+              height="1024"
+            />
           </div>
         </section>
         <div className="section-heading">
@@ -172,38 +152,42 @@ export default function Lobby({
           <span>{catalog.length} لعبة · سهرة وحدة</span>
         </div>
         <div className="game-grid">
-          {catalog.map((g) => {
-            const Icon = icons[g.icon];
-            return (
-              <button
-                key={g.id}
-                className={`game-card ${selected === g.id ? "selected" : ""}`}
-                style={{ "--game-color": g.color } as any}
-                onClick={() => choose(g.id)}
-                aria-pressed={selected === g.id}
-              >
-                <div className="game-card-top">
-                  <div className="game-icon">
-                    <Icon strokeWidth={1.6} />
-                  </div>
-                  {selected === g.id ? (
-                    <Check size={18} />
-                  ) : (
-                    <span className="game-count">
-                      {g.id === "thirty" ? "٢ أو ٤" : `${g.min}–${g.max}`}
-                      <Users size={12} />
-                    </span>
-                  )}
-                </div>
-                <h3>{g.name}</h3>
-                <p>{g.tag}</p>
-              </button>
-            );
-          })}
+          {catalog.map((g) => (
+            <button
+              key={g.id}
+              className={`game-card ${selected === g.id ? "selected" : ""}`}
+              data-game={g.id}
+              style={{ "--game-color": g.color } as any}
+              onClick={() => choose(g.id)}
+              aria-pressed={selected === g.id}
+            >
+              <img
+                className="game-art"
+                src={`/art/${g.id}.webp`}
+                alt=""
+                aria-hidden="true"
+                width="320"
+                height="320"
+              />
+              <div className="game-card-top">
+                {selected === g.id ? (
+                  <Check size={18} strokeWidth={2.5} />
+                ) : (
+                  <span className="game-count">
+                    {g.id === "thirty" ? "٢ أو ٤" : `${g.min}–${g.max}`}
+                    <Users size={12} />
+                  </span>
+                )}
+              </div>
+              <h3>{g.name}</h3>
+              <p>{g.tag}</p>
+            </button>
+          ))}
         </div>
         {host && (
           <section
             className="setup panel"
+            data-game={selected}
             style={{ "--game-color": game.color } as any}
           >
             <div className="section-heading">

@@ -4,8 +4,9 @@ import {
   Volume2,
   VolumeX,
   Expand,
-  PartyPopper,
   ArrowLeft,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { catalog } from "../shared/catalog";
 import { listenForViews, socket, request, send, type Send } from "./net";
@@ -27,6 +28,25 @@ const ArtistView = lazy(() => Draw().then((m) => ({ default: m.ArtistView }))),
 const Judges = () => import("./games/JudgeViews");
 const MafiaView = lazy(() => Judges().then((m) => ({ default: m.MafiaView }))),
   ThirtyView = lazy(() => Judges().then((m) => ({ default: m.ThirtyView })));
+const storage = {
+  get(key: string) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  },
+  set(key: string, value: string) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch {}
+  },
+  remove(key: string) {
+    try {
+      window.localStorage.removeItem(key);
+    } catch {}
+  },
+};
 function tone() {
   try {
     const a = new AudioContext(),
@@ -75,17 +95,40 @@ export default function App() {
     [info, setInfo] = useState<any>(null),
     [name, setName] = useState(""),
     [hostCode, setHostCode] = useState(""),
-    [muted, setMuted] = useState(
-      () => localStorage.getItem("sahra-mute") !== "false",
-    ),
-    [reduce, setReduce] = useState(
-      () => localStorage.getItem("sahra-motion") === "true",
-    ),
+    [muted, setMuted] = useState(() => storage.get("sahra-mute") !== "false"),
+    [reduce, setReduce] = useState(() => storage.get("sahra-motion") === "true"),
     [cancel, setCancel] = useState(false),
-    [newJudge, setNewJudge] = useState("");
+    [newJudge, setNewJudge] = useState(""),
+    [theme, setTheme] = useState<"dark" | "light">(() =>
+      document.documentElement.dataset.theme === "light" ? "light" : "dark",
+    );
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    document.documentElement.style.colorScheme = next;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", next === "light" ? "#F5F0E6" : "#201D20");
+    storage.set("sahra-theme", next);
+  };
+  useEffect(() => {
+    const media = window.matchMedia?.("(prefers-color-scheme: dark)");
+    if (!media?.addEventListener) return;
+    const onChange = (event: MediaQueryListEvent) => {
+      const stored = storage.get("sahra-theme");
+      if (stored === "light" || stored === "dark") return;
+      const next = event.matches ? "dark" : "light";
+      setTheme(next);
+      document.documentElement.dataset.theme = next;
+      document.documentElement.style.colorScheme = next;
+    };
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
   const display = location.pathname === "/display";
   const winnerRef = useRef<HTMLDivElement>(null);
-  const credential = useRef(localStorage.getItem("sahra-identity"));
+  const credential = useRef(storage.get("sahra-identity"));
   const cloudPlayerId = useRef<string | null>(null);
   const [mode, setMode] = useState<"lan" | "cloud" | null>(null);
   const [cloudStatus, setCloudStatus] = useState("");
@@ -114,7 +157,7 @@ export default function App() {
         } catch (e) {
           if ((e as Error).message === "هالهوية مش موجودة. فوت باسم جديد") {
             credential.current = null;
-            localStorage.removeItem("sahra-identity");
+            storage.remove("sahra-identity");
             return;
           }
           setError((e as Error).message);
@@ -196,7 +239,7 @@ export default function App() {
         socket.disconnect();
       } else {
         credential.current = null;
-        localStorage.removeItem("sahra-identity");
+        storage.remove("sahra-identity");
       }
       setError("المضيف شال المستخدمين من الغرفة. فيكن تفوتوا من جديد.");
     });
@@ -207,8 +250,7 @@ export default function App() {
         setInfo(data);
         currentMode = data.mode === "cloud" ? "cloud" : "lan";
         setMode(currentMode);
-        if (currentMode === "cloud")
-          localStorage.removeItem("sahra-cloud-identity");
+        if (currentMode === "cloud") storage.remove("sahra-cloud-identity");
         if (currentMode === "lan") {
           socket.auth = { sync: 1 };
           socket.connect();
@@ -239,7 +281,7 @@ export default function App() {
   }, [display]);
   useEffect(() => {
     document.documentElement.dataset.reduced = String(reduce);
-    localStorage.setItem("sahra-motion", String(reduce));
+    storage.set("sahra-motion", String(reduce));
   }, [reduce]);
   useEffect(() => {
     if (
@@ -295,7 +337,7 @@ export default function App() {
         hostCode: hostCode || undefined,
       });
       credential.current = result.credential;
-      localStorage.setItem("sahra-identity", result.credential);
+      storage.set("sahra-identity", result.credential);
       setError("");
     } catch (e) {
       setError((e as Error).message);
@@ -377,8 +419,30 @@ export default function App() {
     thirty: ThirtyView,
   };
   const View = gameViews[current?.id || "quick"];
+  const pocketScreen =
+    mode === "cloud" && !display && !room?.selfId
+      ? "cloud"
+      : display && !room
+        ? ""
+        : !room ||
+            room.recovering ||
+            (!room.selfId && !display) ||
+            (display && !room.displayEnabled)
+          ? ""
+          : room.lastResult
+            ? room.lastResult.game === "quick"
+              ? "quick-result"
+              : ""
+            : room.match
+              ? room.match.game === "quick"
+                ? "quick"
+                : ""
+              : "lobby";
   return (
-    <div className={display ? "app display" : "app"}>
+    <div
+      className={`app pp${display ? " display" : ""}${pocketScreen ? ` screen-${pocketScreen}` : ""}`}
+      data-screen={pocketScreen || undefined}
+    >
       <header className="topbar">
         <a href="/" className="brand" aria-label="سهرة — الرئيسية">
           <span className="brand-mark">س</span>
@@ -396,10 +460,21 @@ export default function App() {
                 : "عم نرجع الاتصال"}
           </span>
           <button
+            type="button"
+            className="icon-button theme-toggle"
+            aria-label={
+              theme === "dark" ? "تفعيل الوضع الفاتح" : "تفعيل الوضع الداكن"
+            }
+            aria-pressed={theme === "light"}
+            onClick={toggleTheme}
+          >
+            {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
+          </button>
+          <button
             className="icon-button"
             aria-label={muted ? "شغّل الصوت" : "اكتم الصوت"}
             onClick={() => {
-              localStorage.setItem("sahra-mute", String(!muted));
+              storage.set("sahra-mute", String(!muted));
               setMuted(!muted);
               if (muted) tone();
             }}
@@ -520,8 +595,13 @@ export default function App() {
       ) : !room.selfId && !display ? (
         <main className="join-page">
           <div className="join-art" aria-hidden="true">
-            <span>يلّا</span>
-            <PartyPopper size={64} />
+            <img
+              className="join-art-img"
+              src="/art/lobby.webp"
+              alt=""
+              width="1024"
+              height="1024"
+            />
           </div>
           <div className="join-copy">
             <span className="connection-label">
@@ -579,7 +659,7 @@ export default function App() {
                 kind="quiet"
                 onClick={() => {
                   credential.current = null;
-                  localStorage.removeItem("sahra-identity");
+                  storage.remove("sahra-identity");
                   setError(
                     "هلق فيك تدخل باسم جديد. الاسم السابق بيضل محجوز للمضيف.",
                   );
@@ -600,8 +680,18 @@ export default function App() {
         </main>
       ) : room.lastResult ? (
         <main className="winner-page" ref={winnerRef}>
-          <div className="winner-symbol">
-            {room.lastResult.cancelled ? "↩" : "✦"}
+          <div className="winner-symbol" aria-hidden="true">
+            {room.lastResult.cancelled ? (
+              "↩"
+            ) : (
+              <img
+                className="winner-art"
+                src="/art/winner.svg"
+                alt=""
+                width="200"
+                height="170"
+              />
+            )}
           </div>
           <div className="winner-copy">
             <span className="gold">

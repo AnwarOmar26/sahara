@@ -1,5 +1,17 @@
 # Current handover
 
+## Completed: Pocket Party finalization, Career pitch polish and release validation (2027-01-01)
+
+- Completed the approved Pocket Party redesign across every screen and state: Cloud create/join/invalid/reconnect, LAN join, host/guest lobby, leaderboard, results, host controls, pause/recovery, judge/host/private panels and all 11 games. Kept Warm Black (`#201D20`), Warm Cream (`#F5F0E6`), all card colours, custom illustrations, flat borderless styling, theme switching and Arabic RTL. `client/pocket.css` owns semantic `--pp-*` tokens and scoped overrides; navigation, layout, controls, game rules, banks, networking, auth and scoring behaviour are unchanged.
+- Career (مين اللاعب؟) now has a recognizable football identity: fixed deep-green pitch `#1D583E` with flat grass stripes and faint field markings from original local `public/art/pitch.svg`; scoreboard header strip with gold points/reveal chip; gold shirt stage marker; generated shield abbreviations kept with deeper hues; readable cream club names/gold years; progression connector line behind badges; dashed question-mark placeholder; existing reveal animations preserved. Pitch stays green in both themes while surrounding UI follows the selected theme. Before/after Career mobile/desktop captures verified 0.0px drift for all interactive controls.
+- Final polish/contrast audit over all rendered states fixed light-theme readability: added `--pp-accent-text` (`#86410F` light) for gold/small accent text, links and scoreboard points while keeping foundation accent `#A65316` for fills/timers; darkened light muted text to `#665D63`; increased card ink tints to 84–86%; adjusted second team card surface; verified 0 legacy navy/purple colours, 0 horizontal overflow, 0 clipped text, 0 broken images and 0 low-contrast text findings across 148 capture records. Local fonts, illustrations, lobby art, theme boot, guarded storage and keyboard focus rings verified.
+- Assets: 12 local WebPs in `public/art/` total 305,524 bytes — 11 game assets 320×320 RGBA WebP (296px content box, 15,704–27,198 bytes each) extracted from the supplied sheet, plus lobby `lobby.webp` 1024×1024 RGBA WebP (947px box, 67,206 bytes, quality 92) from the supplied high-resolution standalone artwork. Added original `pitch.svg` (1,273 bytes) and retained `winner.svg` (1,312 bytes). Dev-only `scripts/extract-illustrations.py` supports `--lobby-art` override (requires local Pillow/numpy/opencv; no runtime dependency). Bundled Lalezar WOFF2 is 50,072 bytes with OFL licence. No new npm dependencies or remote requests.
+- Verification: `npm.cmd run check` passed the build (`tsc --noEmit` + Vite) and 148/148 server tests; `npm.cmd run test:browser` passed 8/8 scenarios (30.5 s); `git diff --check` passed. `output/final-redesign/verify.ts`: 77 PASS / 0 FAIL covering startup/early-paint/persistence/storage-blocked themes, toggle preservation of state/scroll/canvas pixels, reduced motion, 360/430 viewports/topbar spacing, long text, asset mapping including 1024px lobby art and local Career pitch, green pitch in both themes, and keyboard focus indicator.
+- Geometry: Career before/after interactive drift 0.0px; across the baseline comparison all tracked widths/heights/x remain intact, with content-dependent vertical offsets in some randomized prompt captures (for example Telephone/Bluff/Thirty) and the known Artist free-mode extra controls. Theme toggle is the only added control (36×36 beside sound; topbar gap non-negative at 360).
+- Bundle/assets: main JS 325.90 → 323.91 kB raw (101.38 → 100.88 kB gzip); main CSS 30.40 → 55.69 kB raw (7.74 → 11.97 kB gzip); added web assets above plus `theme-init.js` 758 bytes. `dist/assets` totals 870.11 kB across 16 files; full `dist` is 1,179.65 kB across 32 files. Full `DESIGN.md` documents tokens, themes, Career pitch, illustration mapping and maintenance.
+- Review artifacts (ignored): `output/final-redesign/boards/` (14 boards including dedicated `12-career.png` and `13-career-progress.png`), `screens/{dark,light}/` (75 PNGs per theme), `viewports/` (16 compact-viewport PNGs), `illustrations-contact-sheet.png`, `verification.json` / `verify.log`, `geometry.json` / `geometry-compare.txt`, `capture.log`, `check.log`, `browser-tests.log`, and reproducible `verify.ts` / `capture-all.ts` / `make-boards.py`.
+- Release authorization: final redesign approved for Git finalization and production promotion following successful validation. Commit/push `dev`, fast-forward `production` to that exact tested commit only if public session discovery on the Render service establishes no active session, verify remote hashes and deployment health, then return to `dev`. Never force-push; never modify `main` or `v0.1.0`; never change Render configuration. Physical phones and live Render checks remain separate follow-up verification.
+
 ## Phase 3C complete on dev
 
 - Cloud admission, display count, identity churn and match growth are bounded. Render requires explicit cloud mode. Production installs retain tsx. Match startup now commits atomically, failed gameplay saves enter controlled recovery, and optional history failures no longer interrupt socket callbacks.
@@ -117,13 +129,13 @@
 
 ## Next task
 
-**Stop for approval of the tested dev release.** Do not create `production`, connect Auto-Deploy or deploy until explicitly authorized.
+**Verify the deployed Render service after the approved release** (health, cloud `/api/info`, Arabic UI and gameplay) and record any release gate that could not be verified. Do not modify `main` or `v0.1.0`, and do not start content expansion.
 
 ## Open work and decisions
 
 - Preserve private single-room play. Verify physical mobile browsers and the real proxy before deployment. Deployment remains separate, unapproved work. Snapshot persistence, personalized view construction, host history queries and drawing payloads remain possible future work.
 - Review question accuracy, ambiguous wording and difficulty. Verify quiz score visibility and drawing recipient boundaries before expanding access.
-- Future interests include a UI redesign, new games, selected removals and eventual public release of the playable service. No target games or designs selected. The source repository is public.
+- Future interests include new games, selected removals and eventual public release of the playable service. No target games or selections chosen. The source repository is public.
 - Multiple rooms deferred. Zero recurring cost is a priority. Cloud gameplay is implemented and locally verified, but no deployment or public gameplay access is authorized.
 
 Replace this status after meaningful work. Record what changed, checks and failures, remaining risks and the next approved step.

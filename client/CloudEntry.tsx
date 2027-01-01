@@ -82,7 +82,13 @@ export default function CloudEntry({
     return (
       <main className="cloud-entry panel">
         <div className="join-art" aria-hidden="true">
-          <Wifi size={52} />
+          <img
+            className="join-art-img"
+            src="/art/lobby.webp"
+            alt=""
+            width="1024"
+            height="1024"
+          />
         </div>
         <span className="connection-label">إعادة الاتصال</span>
         <h1>عم نرجعك عالسهرة…</h1>
@@ -96,8 +102,13 @@ export default function CloudEntry({
   return (
     <main className="cloud-entry">
       <div className="join-art" aria-hidden="true">
-        <span>يلّا</span>
-        <PartyPopper size={60} />
+        <img
+          className="join-art-img"
+          src="/art/lobby.webp"
+          alt=""
+          width="320"
+          height="320"
+        />
       </div>
       <div className="cloud-entry-copy">
         <span className="connection-label">
